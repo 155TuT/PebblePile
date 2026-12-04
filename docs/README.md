@@ -11,7 +11,7 @@
 ## 设计与前端
 
 - [本地记事本](frontend/android-record-flow.md)按保存、查找、修改和删除讲解实际操作。[Android 客户端](frontend/android-client.md)说明页面怎样调用本地核心，以及 Expo 与独立 Android 工程怎样共用实现。
-- [信息架构](frontend/information-architecture.md)和[移动端原型](frontend/prototype-design.md)说明首页记录流、左侧记录树、搜索和设置的分工。[Paper 原型](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-5-0) · [本地点击导览](../assets/prototype/index.html)
+- [信息架构](frontend/information-architecture.md)和[移动端原型](frontend/prototype-design.md)说明欢迎页、对话目录、记录内编辑、搜索和设置的分工。[Paper 原型](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-5-0) · [本地点击导览](../assets/prototype/index.html)
 - [VI 规范](vi-design.md)定义字体、颜色、间距和组件状态。[Compose 共用组件](android-components-compose.md)说明这些规则在 Android 上的实现与验证。[视觉选择记录](frontend/design-decisions.md) · [设计 token](../assets/design-tokens.json) · [字体与图标](../assets/README.md)
 
 ## 本地后端

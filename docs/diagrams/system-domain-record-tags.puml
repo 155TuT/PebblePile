@@ -12,7 +12,11 @@ class Record {
   title : String
   revision : Integer
 }
-class InteractionSession
+class Conversation {
+  id : Identifier
+  title : String
+  titleOrigin : first_note | model | user
+}
 class Source
 class SourceVersion
 class EventVersion
@@ -37,7 +41,7 @@ class TagAssignmentInput {
   sourceSpan : StructuredData
 }
 Notebook "0..1" -- "0..*" Record : 浅层归属
-Record "1" -- "0..*" InteractionSession
+Conversation "1" -- "1..*" Record
 Record "1" -- "0..*" Source : 原材料归属
 Source "1" *-- "1..*" SourceVersion
 Record "0..*" -left- "0..*" SourceVersion : 正文与材料

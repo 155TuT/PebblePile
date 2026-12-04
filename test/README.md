@@ -1,6 +1,6 @@
 # Android 回归测试
 
-记事本验收从首页写一条笔记开始。核对发送后原话与回应的位置，在左侧日期树长按改名，再到独立搜索页用新名称找回。另留一条笔记，用来检查删除范围。草稿恢复、正文修订和来源回查见[本地记事本设备复验](../docs/frontend/android-record-flow.md#在设备上复验)。
+从欢迎页连续写两条笔记，再建一段对话。核对侧栏里有两个名称，搜索能定位到具体原话，改名与删除作用于所选对话。草稿恢复、Markdown 原地编辑、回应与记忆的状态见[设备复验](../docs/frontend/android-record-flow.md#在设备上复验)。
 
 晚餐样例单独验证推荐、纠正与反馈。按 `recordId` 找回记录，按 `sourceId` 和来源版本找回引文，再按 `decisionId` 核对反馈对应的建议。[逐字输入与预期](fixtures/issue10/README.md) · [业务接口与回执](../docs/backend/core-api-contract.md)
 
@@ -19,15 +19,23 @@ python scripts/gradle.py :app:connectedDebugAndroidTest
 
 | 层次 | 主要用例 | 核对内容 |
 | --- | --- | --- |
-| 业务与存储 | [共享契约](shared/service/CoreApiContractSuite.kt)、[笔记与事项迁移](unit/db/RoomNotebookTest.kt)、[Room 事务](unit/db/RoomCoreContractTest.kt)、[设备存储](device/db/RoomStorageContractTest.kt) | 首次写入、编辑后的来源版本、5 → 6 升级、删除隔离、重发、修订冲突、事务回滚与冷启动读取 |
+| 业务与存储 | [共享契约](shared/service/CoreApiContractSuite.kt)、[对话与记录迁移](unit/db/ConversationTest.kt)、[笔记与事项迁移](unit/db/RoomNotebookTest.kt)、[Room 事务](unit/db/RoomCoreContractTest.kt)、[设备存储](device/db/RoomStorageContractTest.kt) | 首次写入、编辑后的来源版本、5 → 6 和 7 → 8 升级、整段删除与隔离、重发、修订冲突、事务回滚与冷启动读取 |
 | 算法 | [笔记主题与人物](unit/algorithm/CaptureMetadataTest.kt)、[饮食回放](unit/algorithm/AlgorithmBaselineTest.kt) | 关键词与实际引文、人物提及与邮箱的区分，以及场景证据、条件和排序 |
 | 任务 | [调度测试](scheduler-core/SchedulerSelfTest.kt)、[Room 检查点](device/db/RoomTaskStoreTest.kt)、[WorkManager 集成](device/db/WorkDispatchIntegrationTest.kt) | 任务中断后从检查点恢复，同一阶段只提交一次，重复唤醒保留原决定 |
-| 页面 | [日期树与长按菜单](device/RecordDrawerTest.kt)、[记录与分享](device/RecordFlowTest.kt)、[编辑与删除](device/NotebookEditingFlowTest.kt)、[失败恢复](device/PageRecoveryTest.kt)、[建议与反馈](device/DinnerDetailIntegrationTest.kt) | 侧栏宽度、改名、取消与确认删除、旧预览复查，以及给原决定补记反馈 |
+| 页面 | [日期树与长按菜单](device/RecordDrawerTest.kt)、[记录与分享](device/RecordFlowTest.kt)、[Markdown 排版](unit/NoteMarkdownTest.kt)、[编辑与删除](device/NotebookEditingFlowTest.kt)、[失败恢复](device/PageRecoveryTest.kt)、[建议与反馈](device/DinnerDetailIntegrationTest.kt) | 冷启动、侧栏宽度、会话改名、搜索定位、原位编辑、删除预览和旧预览复查，以及给原决定补记反馈 |
 | 模型与连接器 | [笔记上下文](unit/algorithm/NotebookContextTest.kt)、[回应与来源](unit/db/NoteResponderTest.kt)、[密钥与服务地址](device/ModelConnectionDeviceTest.kt)、[设置与文档导出](device/ConnectionSettingsFlowTest.kt) | 用测试模型检查提示词、材料预算、来源修订和授权变更。用设备密钥库保存接入设置，核对导出文件与预览的内容 |
 
 Android CI 按提交保存 JVM 测试报告。发布工作流在 API 35 模拟器上运行调试版本的设备测试，再安装签名候选 APK，检查应用能否启动并保持运行。真机操作记录需注明所测 APK 的 SHA-256、机型、系统版本和操作结果。[Android CI](../.github/workflows/android-ci.yml) · [候选包检查脚本](release/android-candidate-smoke.sh)
 
-## 单一记录流与连接器复验
+## 12 月 4 日对话与记录复验
+
+在 Android 16 模拟器上将屏宽设为 360 dp，开启飞行模式。冷启动和从桌面重开都进入欢迎页。连续写下两条笔记后，再建一段对话。侧栏宽 270 dp，按对话列出两个名称。改名后仍能用原词找到第一条笔记，在首页就地修改 Markdown。删除预览列出同段的两条记录和三个来源版本。取消后仍可编辑，确认并重开后可以继续读写另一段对话。
+
+设置行的图标左边距和图文间距均为 16 dp。滑杆在字号文字右侧，GitHub 地址和各项许可可以直接阅读。HTTPS 适配器使用模拟连接分别核对回应与命名请求，Room 回归覆盖回应落盘后恢复记忆处理、手工改名优先和旧笔记升级。[对话与迁移](unit/db/ConversationTest.kt) · [设置与连接器](device/ConnectionSettingsFlowTest.kt)
+
+独立 Android 工程与 Expo 宿主均已构建。最终调试包通过 153 项 JVM 测试和 109 项设备测试，全部执行。应用 Lint 为 0 错误、8 项警告，调度模块通过 Lint。独立调试 APK 的 SHA-256 为 `64bfa8291cc465e8f9634c0b7d6773cdc546136ee01d41d73dfa7a75fbe21aa3`。
+
+## 12 月 2 日开发版记录流与连接器复验
 
 2026 年 12 月 2 日，在 360 dp 宽的 Android 16 模拟器上开启飞行模式。从首页写下草稿，强制停止并重开应用后，发送恢复的原文，再从系统分享补入两条中文记录。侧栏按日期列出三条原文，长按其中一条改名后，可以用新名称独立搜索。取消删除后原文可读，确认并重开后搜索结果随之更新。
 
