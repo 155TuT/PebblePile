@@ -7,7 +7,7 @@
 - 原始目录：`icons/regular`
 - 许可证：[MIT](LICENSE)
 - 语义索引：[manifest.json](manifest.json)
-- 设计依据：[视觉选择记录](../../docs/design-decisions.md)
+- 设计依据：[视觉选择记录](../../docs/frontend/design-decisions.md)
 - 获取与选定日期：2026-11-09
 
 ## 使用规则

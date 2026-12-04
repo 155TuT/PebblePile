@@ -3,10 +3,10 @@
 | 文档信息 | 内容 |
 | --- | --- |
 | 项目 | PebblePile · 叠石 |
-| 版本与日期 | v1.3 · 2026-11-09 |
+| 版本与日期 | v1.5 · 2026-12-02 |
 | 已选方向 | 新拟物控件、Iconoir Regular、LXGW WenKai + Leftist Mono Serif |
 | 字体状态 | 三个原文件已安装；六张正式画板已应用并视查，本地导览已核验真实字形 |
-| 产品依据 | [产品需求](prd.md) · [产品与技术调研](research.md) · [信息架构](information-architecture.md) |
+| 产品依据 | [产品需求](product/prd.md) · [产品与技术调研](product/research.md) · [信息架构](frontend/information-architecture.md) |
 | 实现资产 | [设计 token](../assets/design-tokens.json) · [主题 CSS](../assets/theme.css) · [组件 CSS](../assets/components.css) · [Iconoir 集合](../assets/icons/SOURCES.md) |
 | Paper | [VI 基线](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-1-0) · [探索与字体对照](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-3-0) |
 | 字体规范 | [来源、字重与加载](../assets/fonts/README.md) · [文件记录](../assets/fonts/manifest.json) |
@@ -143,7 +143,7 @@ Paper 的英文节点与混排片段直接设置同一字体名称链，解析�
 
 间隔以 4 为基本节奏，2 用于细部调整。保留 `0、2、4、8、12、16、20、24、32、40、48、64、96` 十三级间隔：图标与文字间隔 8，卡片内部间隔 12，普通区块间隔 16，卡片与弹窗内边距 24。
 
-手机基准宽度 390、页面边距 20；紧凑宽度 360 时边距可降至 16。宽屏断点 768，桌面断点 1200；阅读区、内容区、展示画板宽度分别为 640、1120、1440。CSS 媒体查询使用对应的构建常量。
+手机基准宽度为 390。Android 首页、顶栏、记录库、详情和设置共用页面左右边距。屏幕宽度 360 dp 及以下取 16 dp，其余宽度取 20 dp。宽屏断点为 768，桌面断点为 1200。阅读区、内容区和展示画板宽度分别为 640、1120、1440。
 
 | 组件 | 尺寸与圆角 | 对应 token |
 | --- | --- | --- |
@@ -152,7 +152,7 @@ Paper 的英文节点与混排片段直接设置同一字体名称链，解析�
 | 多行输入 | 最小高 80，内边距 16，圆角 16 | 组件组合值 |
 | 卡片 | 内边距 24，圆角 24 | `spacing-24`、`radius-card` |
 | 顶栏 | 内容高 64，透明容器；独立图标按钮圆角 16、触点 48 | `container-topbar`、`radius-control` |
-| 对话与记录输入区 | 最小高 172，内边距 16，间隔 12，圆角 24；输入最小高 80，操作行 48 | `container-composer`、`radius-card` |
+| 记录输入胶囊 | 单行，最小高 64，圆角 32。左右各容纳一个圆形按钮，触点 48，四周留 8 | `container-composer`、`radius-toolbar` |
 | 语义标签 | 最小触点 48，内边距 10／16，圆角 16；多行内容自然增高 | `container-touch`、`radius-control` |
 | 悬浮工具栏 | 高 64，圆角 32 | `container-topbar`、`radius-toolbar` |
 | 对话框 | 标准最大宽 360，宽版 480，内边距与圆角均为 24 | `container-dialog`、`container-dialog-wide`、`radius-card` |
@@ -160,7 +160,13 @@ Paper 的英文节点与混排片段直接设置同一字体名称链，解析�
 | 功能图标 | 视图 24、描边 1.5、触点 48 | `container-icon`、`icon-stroke-width`、`container-touch` |
 | 状态标记／列表行 | 视觉高 32／最小高 64；可操作区域至少 48 | 组件组合值 |
 
-表中的 token 均加 `--`。顶栏和输入区的系统安全区另计，由外层容器承担；滚动内容按输入区实际高度留出空间。首页直接对话与记录，顶栏提供记录库和设置入口；记录库通过时间线、记录本、语义标签与状态筛选组织内容，记忆管理位于设置。详细入口关系见[信息架构](information-architecture.md)。
+独立凸起控件在触点外四周各留 8，用于柔光、投影和焦点环。一个 48 × 48 的顶栏按钮占用 64 × 64。按住、选中和禁用时保留这块空间。分段选项共用一组间距，菜单项和列表行共用容器内边距。
+
+表中的 token 均加 `--`。首页只有一条按时间排列的记录流。原话靠右，回应靠左，两侧内容最多占可用宽度的 88%。相关笔记列出匹配依据，点击苔绿色标题可以回到原文。输入胶囊距键盘或系统安全区 8。
+
+左上角打开占屏宽四分之三的侧栏。侧栏两边各留 12，日期下的笔记向内缩进 24，图标与标题间隔 8。日期和笔记行至少高 48，常态平放，按住时下凹，键盘焦点使用外环。长标题在一行末尾显示省略号。长按时，改名与删除菜单靠近当前条目。搜索图标进入独立页。
+
+在设置中点「文字大小」，滑杆在当前字号值左侧展开，支持标准、大号和特大三档。点右侧当前值可收起滑杆。[信息架构](frontend/information-architecture.md)
 
 原圆角阶梯 `0、4、8、12、16、24、9999` 保留，正式组件使用新增的 `radius-control 16`、`radius-card 24`、`radius-toolbar 32`。字号与控件采用最小高度，内容增多时自然增高。
 
@@ -168,13 +174,24 @@ Paper 的英文节点与混排片段直接设置同一字体名称链，解析�
 
 | 扩展 token | 值 | 用途 |
 | --- | --- | --- |
-| `--shadow-raised` | `6px 6px 14px #D6D7CF, -6px -6px 14px #FFFFFF` | 次要按钮、卡片、菜单、工具栏与提示 |
+| `--shadow-space` | `var(--spacing-8)` | 独立控件在触点外预留的绘制空间 |
+| `--shadow-raised` | `2px 2px 4px #D6D7CF, -2px -2px 4px #FFFFFF` | 次要按钮、可操作标签、菜单、悬浮工具栏与提示 |
 | `--shadow-inset` | `inset 3px 3px 7px #D1D4C9, inset -3px -3px 7px #FFFFFF` | 输入、选中与次要按下态 |
-| `--shadow-primary` | `4px 4px 10px #C6CCC0, -4px -4px 10px #FFFFFF` | 主色按钮 |
+| `--shadow-primary` | `2px 2px 4px #C6CCC0, -2px -2px 4px #FFFFFF` | 主色和危险按钮 |
 | `--shadow-pressed` | `inset 3px 3px 6px #263F2D, inset -3px -3px 6px #58765F` | 主色按钮按下态 |
 | `--shadow-overlay` | `12px 12px 32px #222C2433, -4px -4px 16px #FFFFFF80` | 对话框与底部面板 |
 
-内容优先采用连续排版。普通操作采用默认凸起态；凹陷用于输入、页面方式与标签的当前项、按下反馈。通用分段选择保留凹陷轨道与凸起选项，选项状态在同一控件内保持一致。层级由位置、排版和组件状态表达，图标按钮提供可访问名称，省去功能解释型副标题和重复按钮文案。普通轮廓宽 1，必要强调宽 2；焦点环为 `2px solid var(--color-focus)`，外偏移 3。焦点和错误边界同时可见。
+| 对象 | 静止时 | 交互与状态 |
+| --- | --- | --- |
+| 保存、编辑、删除、独立图标按钮 | 凸起 | 按住时下凹，松手恢复。提交中转为平面，保留进度文字。 |
+| 搜索、正文、标题输入框 | 内凹 | 聚焦后加外环，错误时同时显示红色边界与原因。 |
+| 单选、复选和分段选项 | 组内普通项平面，独立选择按钮凸起 | 当前项内凹。分段项加轮廓，单选用圆点，复选与筛选标签用勾。 |
+| 开关与滑块 | 开关滑钮和可拖动的滑块凸起，轨道平面 | 开启时轨道内凹，滑钮移到另一端，读屏播报开关状态。拖动时滑块下凹，行尾显示当前值。 |
+| 卡片、引文、只读标签、行内提示 | 平面，用底色、标题和间距分组 | 查看原文的引文行和带箭头的列表行按住时下凹。待核对、失败等业务状态用颜色、图标和文字表达。 |
+| 菜单、工具栏、对话框、悬浮提示 | 浮起表示窗口层级 | 菜单项、文字链接和嵌入工具栏的图标按钮平放，按住时下凹。 |
+| 禁用控件 | 平面，保留当前值、勾选或滑钮位置 | 使用禁用语义和文字色。 |
+
+每个表面先绘制底色和阴影，再绘制文字、图标与光标。外阴影收在组件预留的 8 个单位内，让相邻标题与按钮即使紧贴排版，笔画也保持完整。普通轮廓宽 1，键盘焦点环宽 2、外偏移 3。
 
 层级依次为内容 0、吸顶区域 10、菜单 20、对话框 30、提示 40。遮罩为 `#222C24` 的 **32%** 透明度。浮层内容保留自己的不透明表面。
 
@@ -188,24 +205,25 @@ Paper 的英文节点与混排片段直接设置同一字体名称链，解析�
 | 图标按钮 | `.pp-icon-button`、`.pp-icon` | 48 触点内放置 24 图标；按钮提供动作名称 |
 | 输入与错误 | `.pp-field`、`.pp-input`、`.pp-field__error` | 输入凹陷，错误通过边界和文字表达；帮助与错误内容关联字段 |
 | 焦点 | `:focus-visible` | 2 外环、3 偏移；与按下、错误状态共存 |
-| 认识卡 | `.pp-card` | 内边距 24、间隔 16、凸起表面；人物、起源、原话、依据和纠正操作分层 |
+| 认识卡 | `.pp-card` | 平面内容底色，内边距 24、间隔 16。卡内的纠正按钮凸起。 |
 | 菜单 | `.pp-menu`、`.pp-menu-item` | 容器圆角 20、内边距 8、凸起阴影；每项触点至少 48，圆角 12，左右内边距与图文间隔均为 16 |
 | 顶栏与工具栏 | `.pp-topbar`、`.pp-toolbar` | 记录库入口、当前内容与设置对齐，详情页保留返回与更多 |
-| 对话输入区 | `.pp-composer`、`.pp-composer__actions` | 最多四行、超出内部滚动的输入；固定操作行；附件、语音与图标提交；切换保留草稿，提交按钮按模式提供发送或保存的可访问名称 |
-| 页面方式 | `.pp-capture-mode`、`.pp-capture-mode__item` | 顶栏下方选择对话／记录，位于输入区之外；选中项内凹，切换保留草稿与上下文 |
+| 记录输入胶囊 | `.pp-composer` | 左侧圆形加号打开更多操作。输入保持单行，文字沿水平方向滚动。右侧在空白草稿时显示语音，输入有效文字后显示发送 |
 | 语义标签 | `.pp-tag-list`、`.pp-tag` | 选中筛选项使用内凹阴影与 `aria-pressed`；待核对使用警告文字和浅底；起源与核对状态分别显示 |
 | 对话框 | `.pp-modal`、`.pp-modal--wide` | 360／480 最大宽度、间隔 20；窄屏保留边距，长内容滚动 |
 | 底部面板 | `.pp-sheet` | 最大宽 480，圆角与内边距 24，间隔 12，底部叠加安全区 |
 | 短暂提示 | `.pp-toast-region`、`.pp-toast` | 居中对齐，上下／左右内边距 12／16，间隔 16，凸起阴影；由组件设置状态播报 |
-| 行内提示 | `.pp-banner` | 凹陷表面，圆角、内边距与图文间隔均为 16 |
+| 行内提示 | `.pp-banner` | 平面次级底色，圆角、内边距与图文间隔均为 16 |
 | 复选／单选 | `.pp-choice`、`.pp-choice__input` | 原生输入配可点击标签行，触点至少 48；复选勾号使用 Iconoir |
-| 授权开关 | `.pp-switch`、`.pp-switch__input` | 开关同步“已开启／已关闭”状态文字 |
-| 分段选择 | `.pp-segmented`、`.pp-segmented__item` | 外壳圆角 16、选项圆角 12，凹陷容器中以凸起项表达选择 |
+| 授权开关 | `.pp-switch`、`.pp-switch__input` | 轨道与滑钮表达状态，读屏播报开关值 |
+| 分段选择 | `.pp-segmented`、`.pp-segmented__item` | 普通项平面，当前项用浅苔绿底、轮廓和内凹阴影，选项圆角 12。 |
 | 滑块 | `.pp-slider` | 48 高操作区，显示当前值；进度由组件同步 `--pp-slider-progress` |
 
 顶栏、输入区外层分别使用 `.pp-topbar-safe-area`、`.pp-composer-safe-area`。输入区随内容与键盘变化，运行时测量高度并同步 `--composer-occupied-height`，用于内容避让和提示定位。原生 `dialog` 通过 `showModal()` 打开，关闭态由 `[open]` 管理；自定义浮层由 `.pp-overlay` 承载。菜单键盘行为、模态焦点约束、关闭后的焦点归还、禁用动作与状态播报由组件程序实现。`data-state` 用于静态样张，真实状态以原生属性和语义属性更新。
 
 卡片、菜单、对话框、面板和提示采用无描边表面；输入保留必要轮廓。加载时保留按钮宽度与状态文字。删除等操作说明对象与影响范围；提交结果、错误原因和重试入口放在稳定位置。多行内容增加容器高度，证据行的前导槽与尾部操作槽保持对齐。
+
+下图为 Paper 正式 VI 的基础组件和系统组件，Android 的状态与调用方式见[共用组件](android-components-compose.md)。
 
 ![新拟物基础组件](../assets/vi/components.png)
 
@@ -245,12 +263,12 @@ Paper 的英文节点与混排片段直接设置同一字体名称链，解析�
 
 ## 9 Token 交付与验证记录
 
-`paperTokens` 共 **122 项**。新拟物方案的颜色、尺寸与圆角沿用原值；字体族改为正式配对，中文保留 400/500，英文独立为 400。原 600/700 字重由实际可用字重替代。字号、行高与字距保持原值。`extensions` 保存字体角色、阴影、动效、层级、组件组合、对比配对与验证记录。
+`paperTokens` 共 **124 项**。本次调整输入胶囊高度，增加侧栏和记录气泡的宽度占比。中文使用 400/500 字重，英文使用 400。`extensions` 保存字体角色、阴影、动效、层级、组件组合、对比配对与验证记录。
 
 | 新增类型 | token |
 | --- | --- |
 | color | `color-control-surface`、`color-relief-shade`、`color-relief-light` |
-| container | `container-input`、`container-topbar`、`container-composer`、`container-dialog`、`container-dialog-wide` |
+| container | `container-input`、`container-topbar`、`container-composer`、`container-dialog`、`container-dialog-wide`、`record-drawer-width`、`record-turn-width` |
 | radius | `radius-control`、`radius-card`、`radius-toolbar` |
 
 表内名称均加 `--`。Paper 保留颜色、断点、间隔、容器、字体族、字重、字号、行高、字距、圆角、透明度 11 类原生 token；扩展样式由精确 CSS 配方表达。
@@ -259,12 +277,12 @@ Paper 的英文节点与混排片段直接设置同一字体名称链，解析�
 | --- | --- |
 | 已选方案 | 新拟物 A、Iconoir Regular、LXGW WenKai + Leftist Mono Serif |
 | 字体整合 | 原文件名称与字重已核对，JSON、CSS 已映射；三个文件已安装，Paper 已识别，本地 Chrome 导览已核验实际字形来源 |
-| Paper token | 122 项已回读，与 JSON／CSS 等价；当前 hash 为 `23078a09` |
+| Paper token | 124 项已回读，字体、字重和百分比按等价值核对，hash 为 `856f4858` |
 | 本地资产 | JSON、主题变量与组件配方已同步；Iconoir 34 枚与固定官方提交一致 |
-| 静态样张 | 字体整合保留已确认绑定；本次更新顶栏、输入区、语义标签、图标与信息架构，并回读样式、检查受影响区域 |
-| 信息架构 | [Paper 架构页](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-4-0)区分日常入口与处理能力；对话与记录、记录库、设置与需求矩阵一致 |
+| 静态样张 | 正式组件画板展示单行胶囊的语音与发送两种状态，顶栏入口及开关状态已同步。 |
+| 信息架构 | [Paper 架构页](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-4-0)收录记录流、侧栏、搜索、设置和处理模块的关系 |
 | 对比计算 | 19 组声明配对沿用已核数值 |
 | 历史记录 | 原 112 项基线与字体替换前的 123 项检查分别保存在 `previousBaseline`、`previousTypographyBaseline` |
 | 运行时验证 | 键盘、读屏、动效、文字放大与设备触点按第 8 节验收 |
 
-Paper 探索页保留字体、控件与图标的选择过程，正式规则以本文件和本地主题为准。移动端原型见[原型说明](prototype-design.md)，与[信息架构](information-architecture.md)共同维护。
+Paper 探索页保留字体、控件与图标的选择过程，正式规则以本文件和本地主题为准。移动端原型见[原型说明](frontend/prototype-design.md)，与[信息架构](frontend/information-architecture.md)共同维护。

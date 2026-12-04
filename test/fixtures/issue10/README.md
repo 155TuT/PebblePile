@@ -16,7 +16,7 @@
 val quote = text.substring(text.offsetByCodePoints(0, start), text.offsetByCodePoints(0, end))
 ```
 
-在仓库根目录运行 `python test/fixtures/issue10/check_fixtures.py`。脚本将样例与[研究文档中的逐字输入](../../../docs/user-research.md)对读，检查数据集版本、三条记录中的 16 处区间，以及 emoji 前缀样例。修改原话时同步更新输入和预期，重算区间并标明新的数据集版本。
+在仓库根目录运行 `python test/fixtures/issue10/check_fixtures.py`。脚本将样例与[研究文档中的逐字输入](../../../docs/product/user-research.md)对读，检查数据集版本、三条记录中的 16 处区间，以及 emoji 前缀样例。修改原话时同步更新输入和预期，重算区间并标明新的数据集版本。
 
 ## 怎样读预期
 

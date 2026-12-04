@@ -4,7 +4,7 @@
 
 ## 安装开发工具
 
-1. 安装 Node.js 与随附的 npm。项目使用 Expo SDK 55，要求 Node.js 20.19.4 或更高版本，CI 使用 22.x。[Node.js 下载](https://nodejs.org/en/download) · [项目版本要求](../package.json)
+1. 安装 Node.js 与随附的 npm。项目使用 Expo SDK 55，要求 Node.js 20.19.4 或更高版本，CI 使用 22.x。[Node.js 下载](https://nodejs.org/en/download) · [项目版本要求](../../package.json)
 2. 安装 OpenJDK 17 的 **JDK**，记下包含 `bin/java` 和 `bin/javac` 的安装目录。[Temurin 17 下载](https://adoptium.net/temurin/releases/?version=17)
 3. 安装 Android Studio，完成首次启动向导。Python 3.9 及以上可运行仓库提供的环境检查和 Gradle 脚本。[Android Studio 下载](https://developer.android.com/studio) · [Python 下载](https://www.python.org/downloads/)
 
@@ -70,12 +70,12 @@ Expo 首次生成根目录的 `android/`，随后编译并安装开发包，启�
 
 | 改动 | 操作 |
 | --- | --- |
-| TypeScript 与 React 组件 | 在首页输入草稿，修改 [App.tsx](../src/App.tsx) 的 `homeTitle` 并保存。标题随 Fast Refresh 更新，草稿仍可编辑。验完将标题改回“叠石”。 |
+| TypeScript 与 React 组件 | 在首页输入草稿，修改 [App.tsx](../../src/App.tsx) 的 `homeTitle` 并保存。标题随 Fast Refresh 更新，草稿仍可编辑。验完将标题改回“叠石”。 |
 | JavaScript 断点与日志 | 在 Expo 终端按 `j` 打开 React Native DevTools，在 Sources 设置断点，在 Console 查看日志。[React Native DevTools](https://reactnative.dev/docs/react-native-devtools) |
 | Kotlin、Room、Worker 或原生视图 | 修改后重新运行 `npx expo run:android` 编译并安装开发包。用 Android Studio 打开生成的 `android/` 工程并同步 Gradle，通过 **Attach Debugger to Android Process** 连接 `com.pebblepile.mobile.dev`。 |
-| Compose 页面布局 | 用 Android Studio 打开独立工程 [config/gradle/](../config/gradle/)，选择 JDK 17 完成同步并运行 `app`。启用 **Live Edit** 后，可以在设备上预览受支持的 Composable 函数体改动。[Live Edit 使用条件](https://developer.android.com/develop/ui/compose/tooling/iterative-development) |
+| Compose 页面布局 | 用 Android Studio 打开独立工程 [config/gradle/](../../config/gradle/)，选择 JDK 17 完成同步并运行 `app`。启用 **Live Edit** 后，可以在设备上预览受支持的 Composable 函数体改动。[Live Edit 使用条件](https://developer.android.com/develop/ui/compose/tooling/iterative-development) |
 
-页面、应用入口、Room 和系统任务分别在 [src/screens/](../src/screens/)、[src/runtime/](../src/runtime/)、[src/storage/](../src/storage/) 和 [src/work/](../src/work/)。业务与算法在 [lib/](../lib/)，Expo 原生视图在 [modules/pebble-client/](../modules/pebble-client/)。要修改生成的宿主行为，请编辑[应用配置](../app.json)和[配置插件](../config/withPebbleAndroid.js)，再运行以下两条命令。第一条会替换整份本地 `android/`，第二条安装重建后的开发包。
+页面、应用入口、Room 和系统任务分别在 [src/screens/](../../src/screens/)、[src/runtime/](../../src/runtime/)、[src/storage/](../../src/storage/) 和 [src/work/](../../src/work/)。业务与算法在 [lib/](../../lib/)，Expo 原生视图在 [modules/pebble-client/](../../modules/pebble-client/)。要修改生成的宿主行为，请编辑[应用配置](../../app.json)和[配置插件](../../config/withPebbleAndroid.js)，再运行以下两条命令。第一条会替换整份本地 `android/`，第二条安装重建后的开发包。
 
 ```sh
 npx expo prebuild --clean --platform android

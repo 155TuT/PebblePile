@@ -17,7 +17,7 @@
 
 原生尺寸 **24 × 24 px**，描边 **1.5 px**，颜色为 `currentColor`，点击区域至少 **48 × 48 px**。内联 SVG 或组件通过 CSS `color` 使用界面的语义颜色。独立图标按钮提供可读名称，状态图标配合具体文字。
 
-[manifest.json](icons/manifest.json) 按业务语义返回图标路径，并提供 `plus → add`、`upload → import`、`user → subject` 等别名。[SOURCES.md](icons/SOURCES.md) 记录每枚图标的用途、固定提交与来源；[LICENSE](icons/LICENSE) 保留上游 MIT 许可。字体、图标与控件的选择依据见[视觉选择记录](../docs/design-decisions.md)。
+[manifest.json](icons/manifest.json) 按业务语义返回图标路径，并提供 `plus → add`、`upload → import`、`user → subject` 等别名。[SOURCES.md](icons/SOURCES.md) 记录每枚图标的用途、固定提交与来源；[LICENSE](icons/LICENSE) 保留上游 MIT 许可。字体、图标与控件的选择依据见[视觉选择记录](../docs/frontend/design-decisions.md)。
 
 ## 设计资产
 

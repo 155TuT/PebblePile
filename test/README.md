@@ -1,6 +1,8 @@
 # Android 回归测试
 
-叠石用一组虚构的晚餐记录验证从保存、推荐到纠正和反馈的完整流程。复验时，按 `recordId` 找回同一条记录，按 `sourceId` 和来源版本找回建议所引的原话，再按 `decisionId` 核对实际选择记在哪一次建议下。[逐字输入与预期](fixtures/issue10/README.md) · [业务接口与回执](../docs/core-api-contract.md)
+记事本验收从首页写一条笔记开始。核对发送后原话与回应的位置，在左侧日期树长按改名，再到独立搜索页用新名称找回。另留一条笔记，用来检查删除范围。草稿恢复、正文修订和来源回查见[本地记事本设备复验](../docs/frontend/android-record-flow.md#在设备上复验)。
+
+晚餐样例单独验证推荐、纠正与反馈。按 `recordId` 找回记录，按 `sourceId` 和来源版本找回引文，再按 `decisionId` 核对反馈对应的建议。[逐字输入与预期](fixtures/issue10/README.md) · [业务接口与回执](../docs/backend/core-api-contract.md)
 
 ## 运行测试
 
@@ -17,12 +19,27 @@ python scripts/gradle.py :app:connectedDebugAndroidTest
 
 | 层次 | 主要用例 | 核对内容 |
 | --- | --- | --- |
-| 业务与存储 | [共享契约](shared/service/CoreApiContractSuite.kt)、[Room JVM 测试](unit/db/RoomCoreContractTest.kt)、[Room 设备测试](device/db/RoomStorageContractTest.kt) | 首次写入、重发、修订冲突、事务回滚，以及数据库关闭重开后的记录、来源版本与回执 |
-| 算法 | [饮食回放](unit/algorithm/AlgorithmBaselineTest.kt) | 原话区间、独立经历计数、人工排除、预算筛选、条件命中与排序 |
+| 业务与存储 | [共享契约](shared/service/CoreApiContractSuite.kt)、[笔记与事项迁移](unit/db/RoomNotebookTest.kt)、[Room 事务](unit/db/RoomCoreContractTest.kt)、[设备存储](device/db/RoomStorageContractTest.kt) | 首次写入、编辑后的来源版本、5 → 6 升级、删除隔离、重发、修订冲突、事务回滚与冷启动读取 |
+| 算法 | [笔记主题与人物](unit/algorithm/CaptureMetadataTest.kt)、[饮食回放](unit/algorithm/AlgorithmBaselineTest.kt) | 关键词与实际引文、人物提及与邮箱的区分，以及场景证据、条件和排序 |
 | 任务 | [调度测试](scheduler-core/SchedulerSelfTest.kt)、[Room 检查点](device/db/RoomTaskStoreTest.kt)、[WorkManager 集成](device/db/WorkDispatchIntegrationTest.kt) | 任务中断后从检查点恢复，同一阶段只提交一次，重复唤醒保留原决定 |
-| 页面 | [记录流程](device/RecordFlowTest.kt)、[失败恢复](device/PageRecoveryTest.kt)、[晚餐建议与反馈](device/DinnerDetailIntegrationTest.kt) | 分享确认、草稿恢复、冲突重载，以及纠正前后给原决定补记反馈 |
+| 页面 | [日期树与长按菜单](device/RecordDrawerTest.kt)、[记录与分享](device/RecordFlowTest.kt)、[编辑与删除](device/NotebookEditingFlowTest.kt)、[失败恢复](device/PageRecoveryTest.kt)、[建议与反馈](device/DinnerDetailIntegrationTest.kt) | 侧栏宽度、改名、取消与确认删除、旧预览复查，以及给原决定补记反馈 |
+| 模型与连接器 | [笔记上下文](unit/algorithm/NotebookContextTest.kt)、[回应与来源](unit/db/NoteResponderTest.kt)、[密钥与服务地址](device/ModelConnectionDeviceTest.kt)、[设置与文档导出](device/ConnectionSettingsFlowTest.kt) | 用测试模型检查提示词、材料预算、来源修订和授权变更。用设备密钥库保存接入设置，核对导出文件与预览的内容 |
 
 Android CI 按提交保存 JVM 测试报告。发布工作流在 API 35 模拟器上运行调试版本的设备测试，再安装签名候选 APK，检查应用能否启动并保持运行。真机操作记录需注明所测 APK 的 SHA-256、机型、系统版本和操作结果。[Android CI](../.github/workflows/android-ci.yml) · [候选包检查脚本](release/android-candidate-smoke.sh)
+
+## 单一记录流与连接器复验
+
+2026 年 12 月 2 日，在 360 dp 宽的 Android 16 模拟器上开启飞行模式。从首页写下草稿，强制停止并重开应用后，发送恢复的原文，再从系统分享补入两条中文记录。侧栏按日期列出三条原文，长按其中一条改名后，可以用新名称独立搜索。取消删除后原文可读，确认并重开后搜索结果随之更新。
+
+在连接器预览中核对笔记摘录，使用 Android 系统文件选择器存入下载目录。从设备取回文件后，可以按记录编号和来源版本找到原文。模型接入使用模拟服务验证消息、凭据和回应，设备测试另行检查密钥存储及更换服务地址时的处理。[模型与导出契约](../docs/backend/core-api-contract.md#笔记回应与文档连接器)
+
+独立 Android 工程与 Expo 宿主均已构建。144 项 JVM 测试、105 项设备测试全部通过。独立调试 APK 的 SHA-256 为 `24432bdf70bd65e444eef9cd4f499171a7f1b4307a38d7bc5860eec90dffc5c0`。
+
+## 上一版记事本设备复验
+
+2026 年 12 月 2 日，在 Android 16（API 36）模拟器上开启飞行模式，以 360 dp 屏宽写下一条还书笔记。强制停止再打开，草稿仍在。把还书日期从周四改为周五后，再次启动应用，能按新日期找回原笔记。取消删除后原文可读，确认删除并再次启动后，记录库和搜索均已移除这条笔记。
+
+该版本通过 134 项 JVM 测试和 99 项设备测试。设备复验使用的独立调试 APK 的 SHA-256 为 `a0a67a2082e69727901cc2a3177b5e7da7da02b3bb1f191f3e61217f6a1d67e5`。
 
 ## 根目录迁移验证
 
@@ -33,7 +50,7 @@ Android CI 按提交保存 JVM 测试报告。发布工作流在 API 35 模拟�
 ## 0.1.0 已有验证
 
 - **晚餐建议和反馈。** 2026 年 11 月 25 日，在 Android 16、API 36.1 模拟器上，用提交 `2a9bfbb8` 的调试包离线录入 E01 和 E02。Q01 首选 16 元的盖饭，依据分别定位到「加班到八点半」和「又加班了」。纠正条件后，周六首选轻食便当，周四首选盖饭。给原决定补记实际吃的热汤面，强制停止应用再冷启动，原决定、两条引文和反馈仍可回查。设备回归还分别验证了先反馈再纠正、先纠正再补反馈两种顺序。[对应设备用例](device/DinnerDetailIntegrationTest.kt)
-- **发布候选包。** 0.1.0 候选构建在 API 35 模拟器上完成 96 项调试版仪器测试，随后安装并启动签名 APK。正式版沿用该候选文件。两次运行分别记录了候选验证和原包发布。[候选构建](https://github.com/155TuT/PebblePile/actions/runs/45604399762) · [正式发布](https://github.com/155TuT/PebblePile/actions/runs/45618461469) · [版本与校验值](../docs/android-build-release.md)
+- **发布候选包。** 0.1.0 候选构建在 API 35 模拟器上完成 96 项调试版仪器测试，随后安装并启动签名 APK。正式版沿用该候选文件。两次运行分别记录了候选验证和原包发布。[候选构建](https://github.com/155TuT/PebblePile/actions/runs/45604399762) · [正式发布](https://github.com/155TuT/PebblePile/actions/runs/45618461469) · [版本与校验值](../docs/engineering/android-build-release.md)
 
 ## 保存与修订
 
@@ -43,7 +60,7 @@ Android CI 按提交保存 JVM 测试报告。发布工作流在 API 35 模拟�
 | K02 原样重发 | 保留入口、操作号和完整参数，重发 K01 | 两次回执逐字段一致。库中仍是一条记录、一份来源和一个整理任务。 |
 | K03 旧修订 | 先更新记录，再用新操作号和旧 `baseRevision` 提交条件纠正 | 返回 `REVISION_CONFLICT` 和当前修订。重载后可用当前版本再次提交。 |
 
-若沿用 K01 的操作号，把正文改成 E02，核心返回 `INVALID_INPUT`，原因为 `OPERATION_ID_REUSED`。若用户从分享入口再次送入同一经历，则使用新操作号，按下文 D01 核对经历计数。[回执样例](../docs/core-api-receipt-examples.json)
+若沿用 K01 的操作号，把正文改成 E02，核心返回 `INVALID_INPUT`，原因为 `OPERATION_ID_REUSED`。若用户从分享入口再次送入同一经历，则使用新操作号，按下文 D01 核对经历计数。[回执样例](../docs/backend/core-api-receipt-examples.json)
 
 ## 晚餐回放
 

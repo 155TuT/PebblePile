@@ -65,7 +65,7 @@ def main():
     bg, text, muted, primary, line = (tokens[k] for k in ("--color-bg", "--color-text", "--color-text-secondary", "--color-primary", "--color-border"))
     width, margin, gap, column = 1440, 24, 24, 448
     svg = ET.Element("{%s}svg" % NS, {"width":str(width), "role":"img", "aria-labelledby":"ia-title ia-desc"})
-    element(svg, "title", id="ia-title").text = "叠石：日常入口、内容与处理能力、系统与扩展"
+    element(svg, "title", id="ia-title").text = "叠石的日常入口、本地资料与连接方式"
     element(svg, "desc", id="ia-desc").text = "由 information-architecture.mmd 生成。语义标签由 Agent 与本地算法生成，用于组织和检索内容。"
     background = element(svg, "rect", x=0, y=0, width=width, height=1, rx=24, fill=bg)
     root_lines = tree["label"].split("<br/>")
@@ -97,7 +97,7 @@ def main():
             y += 18
         max_y = max(max_y,y)
     footer_y = max_y+12
-    draw_text(svg, "日常入口负责操作；记录与事项承载内容；标签、个人模型与持久任务共同支撑处理。", 44, footer_y, 18, muted)
+    draw_text(svg, "用户保存和修改原话，其他 Agent 可通过用户导出的文档使用已确认的个人资料。", 44, footer_y, 18, muted)
     height = footer_y+32
     svg.set("height",str(height))
     svg.set("viewBox",f"0 0 {width} {height}")

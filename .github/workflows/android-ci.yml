@@ -21,7 +21,7 @@ on:
       - "*.ts"
       - "*.tsx"
       - "test/**"
-      - "docs/user-research.md"
+      - "docs/product/user-research.md"
       - ".github/workflows/android-ci.yml"
       - ".github/workflows/android-release.yml"
       - ".github/scripts/android-*"

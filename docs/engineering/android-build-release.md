@@ -1,6 +1,6 @@
 # Android 构建、签名与发布
 
-0.1.0 稳定版的安装包为 `PebblePile-0.1.0.apk`，`versionCode` 为 2，最低支持 Android 8.0。正式版沿用候选构建产出的签名 APK。[下载 0.1.0](https://github.com/155TuT/PebblePile/releases/tag/v0.1.0) · [本版功能与晚餐示例](releases/0.1.0.md)
+0.1.0 稳定版的安装包为 `PebblePile-0.1.0.apk`，`versionCode` 为 2，最低支持 Android 8.0。正式版沿用候选构建产出的签名 APK。[下载 0.1.0](https://github.com/155TuT/PebblePile/releases/tag/v0.1.0) · [本版功能与晚餐示例](../releases/0.1.0.md)
 
 | 发布记录 | 0.1.0 |
 | --- | --- |
@@ -9,13 +9,13 @@
 | 候选验证 | API 35 模拟器通过 96 项调试版设备用例，随后安装签名 APK 并启动首页。[候选构建](https://github.com/155TuT/PebblePile/actions/runs/45604399762) |
 | 正式发布 | 工作流校验同一份候选文件，在来源提交上建标签并上传 Release。[发布运行](https://github.com/155TuT/PebblePile/actions/runs/45618461469) |
 
-从仓库根目录运行 [Gradle 启动脚本](../scripts/gradle.py)，可为正式应用构建调试包和签名包。脚本调用独立工程锁定版本的 Gradle Wrapper。日常在模拟器上用 Expo 联调时，按 [Android 开发指南](development.md)启动开发包。
+从仓库根目录运行 [Gradle 启动脚本](../../scripts/gradle.py)，可为正式应用构建调试包和签名包。脚本调用独立工程锁定版本的 Gradle Wrapper。日常在模拟器上用 Expo 联调时，按 [Android 开发指南](development.md)启动开发包。
 
 ## 原生工程环境基线
 
 | 项目 | 取值 |
 | --- | --- |
-| 应用工程 | [config/gradle/](../config/gradle/)，应用模块为 `:app` |
+| 应用工程 | [config/gradle/](../../config/gradle/)，应用模块为 `:app` |
 | 包名 | `com.pebblepile.android` |
 | 最低 Android | 8.0 / API 26 |
 | compileSdk / targetSdk | 35 / 35 |
@@ -30,7 +30,7 @@ Gradle 按 Android Gradle Plugin 8.7.3 的默认配置使用 Build Tools 34.0.0�
 
 ## 版本规则
 
-`versionName` 和 `versionCode` 保存在[版本文件](../config/version.properties)。准备新版本时，更新版本名，递增版本号，在 `docs/releases/` 写明功能、体验步骤和适用范围。文件名取版本名中第一个连字符之前的部分，例如 `0.2.0-rc1` 使用 `0.2.0.md`。同一版本的候选包需要修复时，保留版本名、递增版本号，并记录新文件的 SHA-256。[0.1.0 示例](releases/0.1.0.md)
+`versionName` 和 `versionCode` 保存在[版本文件](../../config/version.properties)。准备新版本时，更新版本名，递增版本号，在 `docs/releases/` 写明功能、体验步骤和适用范围。文件名取版本名中第一个连字符之前的部分，例如 `0.2.0-rc1` 使用 `0.2.0.md`。同一版本的候选包需要修复时，保留版本名、递增版本号，并记录新文件的 SHA-256。[0.1.0 示例](../releases/0.1.0.md)
 
 ## 调试构建
 
@@ -131,7 +131,7 @@ Get-FileHash $target -Algorithm SHA256 |
 
 ### 1. 日常检查
 
-应用与调度代码、Expo 配置、Gradle 配置、测试和发布脚本有改动时，PR 和 `main` 推送会触发 [Android CI](../.github/workflows/android-ci.yml)。也可从 Actions 页手动运行。
+应用与调度代码、Expo 配置、Gradle 配置、测试和发布脚本有改动时，PR 和 `main` 推送会触发 [Android CI](../../.github/workflows/android-ci.yml)。也可从 Actions 页手动运行。
 
 1. 在 Node.js 环境安装锁定依赖，检查 TypeScript，生成 Expo Android 宿主。另一项作业运行发布晋级测试并校验晚餐样例。
 2. 设置 JDK 17，安装调试 SDK 包，运行调度核心测试、Android 调度模块和应用的单元测试、Lint 与调试构建。
@@ -148,7 +148,7 @@ Get-FileHash $target -Algorithm SHA256 |
 5. 在 API 35 模拟器上先跑 Debug 仪器测试，再安装签名 APK，启动首页并检查应用进程。
 6. 生成 `PebblePile-<版本>.apk`、`SHA256SUMS.txt`、`build-info.json` 和发布说明，上传 90 天。
 
-运行摘要列出来源提交、Actions run ID、artifact 名称和 APK SHA-256。设备复验时记录这组信息，便于后续定位同一个安装包。[设备复验](../test/README.md)
+运行摘要列出来源提交、Actions run ID、artifact 名称和 APK SHA-256。设备复验时记录这组信息，便于后续定位同一个安装包。[设备复验](../../test/README.md)
 
 ### 3. 发布已验收的 APK
 

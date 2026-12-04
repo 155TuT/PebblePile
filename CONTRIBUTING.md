@@ -2,7 +2,7 @@
 
 PebblePile · 叠石面向移动端个人记忆与偏好建模。当前冲刺交付 Android 客户端。需求、系统与数据库设计、VI 和原型约定产品目标，业务接口与仓储契约供各模块联调。
 
-开始前阅读 [README](README.md)、[PRD](docs/prd.md)、[VI 规范](docs/vi-design.md)、[信息架构](docs/information-architecture.md)和 [AI 协作约定](AGENTS.md)。涉及业务与数据时，再阅读[系统设计](docs/system-design.md)和[数据库设计](docs/database-design.md)。
+开始前阅读 [README](README.md)、[PRD](docs/product/prd.md)、[VI 规范](docs/vi-design.md)、[信息架构](docs/frontend/information-architecture.md)和 [AI 协作约定](AGENTS.md)。涉及业务与数据时，再阅读[系统设计](docs/backend/system-design.md)和[数据库设计](docs/backend/database-design.md)。
 
 ## 工作流程
 
@@ -21,12 +21,12 @@ PebblePile · 叠石面向移动端个人记忆与偏好建模。当前冲刺交
 | `src/` | React 入口、Compose 页面、应用装配、Room 存储与 Android 系统适配 |
 | `components/` | 页面共用的 Compose 控件、主题与预览 |
 | `lib/`、`utils/` | Kotlin 业务、算法、调度与跨模块共用工具 |
-| `modules/`、`config/` | Expo 原生桥接、宿主生成插件和版本。独立工程与 Gradle Wrapper 在 `config/gradle/`。Expo 按配置在根目录生成 `android/`。[开发指南](docs/development.md) |
+| `modules/`、`config/` | Expo 原生桥接、宿主生成插件和版本。独立工程与 Gradle Wrapper 在 `config/gradle/`。Expo 按配置在根目录生成 `android/`。[开发指南](docs/engineering/development.md) |
 | `scripts/` | Python 脚本负责检查开发环境、调用独立工程构建和维护设计资产 |
 | `assets/android/` | 打包进应用的字体、图标、Android 资源和许可 |
 | `test/` | JVM 和设备用例、共享契约、固定样例与发布校验。[测试入口](test/README.md) |
 | `.github/workflows/` | 调试构建、候选 APK 签名与验收后的原包发布 |
-| `docs/` | [项目文档](docs/README.md)按开发、产品、设计和实现提供导航 |
+| `docs/` | [项目文档](docs/README.md)按产品与调研、设计与前端、本地后端、算法、工程与验证归类 |
 | `docs/diagrams/` | PlantUML／Mermaid 源文件及正式 SVG；修改源文件后更新对应图形 |
 | `assets/design-tokens.json` | 语义 token、扩展样式、组件组合与验证状态 |
 | `assets/theme.css`、`assets/components.css` | 与 JSON 对应的主题变量和组件配方 |
@@ -58,7 +58,7 @@ Leftist 原文件的内部族名为 `Leftist Mono Sans`，PostScript 名为 `Lef
 
 ## Paper 与本地同步
 
-工作文件为 [PebblePile](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q)。[正式 VI 页](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-1-0)维护当前视觉规则，[信息架构页](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-4-0)维护入口层级。[原型页](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-5-0)维护移动端页面与流转。探索页保存选择过程。原型修改同时同步导出源、动作映射和导览，运行规则见[原型说明](docs/prototype-design.md)。
+工作文件为 [PebblePile](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q)。[正式 VI 页](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-1-0)维护当前视觉规则，[信息架构页](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-4-0)维护入口层级。[原型页](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-5-0)维护移动端页面与流转。探索页保存选择过程。原型修改同时同步导出源、动作映射和导览，运行规则见[原型说明](docs/frontend/prototype-design.md)。
 
 1. 修改前读取当前文件、页面、节点与 token。若画布已有他人变更，先确认差异再编辑相关部分。
 2. 字体先检查实际可用的 family、字重与文件版本。缺失、别名或回退情况如实记录；轮廓字样用于固定展示时保留原文和来源。
@@ -86,7 +86,7 @@ python scripts/render-diagrams.py --plantuml-jar "/实际路径/plantuml.jar"
 git diff --check
 ```
 
-渲染脚本需要 Java，可读取 `.build/tools/plantuml.jar`。Android 改动按[构建与发布说明](docs/android-build-release.md)运行调试构建和 Lint，涉及回执或页面时在设备上跑 `connectedDebugAndroidTest`。
+渲染脚本需要 Java，可读取 `.build/tools/plantuml.jar`。Android 改动按[构建与发布说明](docs/engineering/android-build-release.md)运行调试构建和 Lint，涉及回执或页面时在设备上跑 `connectedDebugAndroidTest`。
 
 PR 说明以具体结果为主，列出执行过的检查和仍待验证的部分。设计变更附对应 Paper 页或必要的前后对照；新增依赖说明用途并提交相应锁文件。示例使用虚构资料，密钥、真实生活材料、个人路径和环境缓存保持在正式交付之外。
 
