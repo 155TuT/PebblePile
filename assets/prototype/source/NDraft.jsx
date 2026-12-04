@@ -19,9 +19,9 @@
         </div>
         <div id="4EI-0" style={{ boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexGrow: '1', minHeight: '1px' }} />
         <div id="4EJ-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-bg)', borderRadius: '24px', boxShadow: '#D1D4C9 3px 3px 7px, #FFFFFF -3px -3px 7px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '48px', justifyContent: 'center', width: '48px' }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4EK-0" style={{ display: 'inline-block', flexShrink: 0 }}>
-            <path d="M17 17L21 21" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M3 11C3 15.418 6.582 19 11 19C13.213 19 15.216 18.102 16.664 16.649C18.108 15.202 19 13.205 19 11C19 6.582 15.418 3 11 3C6.582 3 3 6.582 3 11Z" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4SC-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+            <path d="M12 15C13.657 15 15 13.657 15 12C15 10.343 13.657 9 12 9C10.343 9 9 10.343 9 12C9 13.657 10.343 15 12 15Z" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M19.622 10.395L18.525 7.745L20 6L18 4L16.265 5.483L13.558 4.37L12.935 2H10.981L10.349 4.401L7.704 5.516L6 4L4 6L5.453 7.789L4.372 10.446L2 11V13L4.401 13.655L5.516 16.3L4 18L6 20L7.791 18.54L10.397 19.612L11 22H13L13.604 19.613L16.255 18.515C16.697 18.831 18 20 18 20L20 18L18.516 16.249L19.614 13.598L22 12.977L22 11L19.622 10.395Z" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
       </div>

@@ -27,7 +27,7 @@
           模型服务
         </div>
         <div id="4ND-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '17px', lineHeight: '26px' }}>
-          启用后，将本条笔记及适用的长期条件发送给你配置的服务。
+          回应模型读取本条笔记和已保存的长期条件。标题模型根据首条笔记为对话命名。
         </div>
         <div id="4NE-0" style={{ backgroundColor: 'var(--color-surface)', borderRadius: '18px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', paddingBlock: '4px', paddingInline: '16px' }}>
           <div id="4NF-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '21px' }}>
@@ -36,17 +36,27 @@
           <div id="4NG-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
             https://example.org/v1
           </div>
-          <div id="4NH-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '21px' }}>
-            模型
+          <div id="4SW-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            回应模型
           </div>
           <div id="4NI-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
             my-notes-model
           </div>
-          <div id="4NJ-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '21px' }}>
-            密钥
+          <div id="4SY-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div id="4SZ-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              标题模型
+            </div>
+            <div id="4T0-0" style={{ boxSizing: 'border-box', color: '#000000', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
+              my-titles-model
+            </div>
           </div>
-          <div id="4NK-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
-            ••••••••
+          <div id="4XZ-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div id="4Y0-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              密钥
+            </div>
+            <div id="4Y1-0" style={{ boxSizing: 'border-box', color: '#000000', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
+              ••••••••
+            </div>
           </div>
         </div>
         <div id="4QA-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: 0, gap: '12px', height: '48px' }}>

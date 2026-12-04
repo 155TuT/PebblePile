@@ -19,27 +19,45 @@
         </div>
         <div id="4FF-0" style={{ boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexGrow: '1', minHeight: '1px' }} />
         <div id="4FG-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-bg)', borderRadius: '24px', boxShadow: '#D1D4C9 3px 3px 7px, #FFFFFF -3px -3px 7px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '48px', justifyContent: 'center', width: '48px' }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4FH-0" style={{ display: 'inline-block', flexShrink: 0 }}>
-            <path d="M17 17L21 21" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M3 11C3 15.418 6.582 19 11 19C13.213 19 15.216 18.102 16.664 16.649C18.108 15.202 19 13.205 19 11C19 6.582 15.418 3 11 3C6.582 3 3 6.582 3 11Z" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4SG-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+            <path d="M12 15C13.657 15 15 13.657 15 12C15 10.343 13.657 9 12 9C10.343 9 9 10.343 9 12C9 13.657 10.343 15 12 15Z" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M19.622 10.395L18.525 7.745L20 6L18 4L16.265 5.483L13.558 4.37L12.935 2H10.981L10.349 4.401L7.704 5.516L6 4L4 6L5.453 7.789L4.372 10.446L2 11V13L4.401 13.655L5.516 16.3L4 18L6 20L7.791 18.54L10.397 19.612L11 22H13L13.604 19.613L16.255 18.515C16.697 18.831 18 20 18 20L20 18L18.516 16.249L19.614 13.598L22 12.977L22 11L19.622 10.395Z" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
       </div>
-      <div id="4FL-0" style={{ boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexDirection: 'column', flexGrow: '1', gap: '16px', paddingBottom: '12px', paddingInline: '20px', paddingTop: '28px' }}>
-        <div id="4FM-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
-          12 / 02
-        </div>
-        <div id="4FN-0" style={{ alignSelf: 'end', backgroundColor: 'var(--color-primary-soft)', borderRadius: '18px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', marginLeft: '48px', paddingBlock: '16px', paddingInline: '18px' }}>
+      <div id="4FL-0" style={{ boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexDirection: 'column', flexGrow: '1', gap: '4px', paddingBottom: '12px', paddingInline: '20px', paddingTop: '28px' }}>
+        <div id="4FN-0" style={{ alignSelf: 'end', backgroundColor: 'var(--color-primary-soft)', borderRadius: '16px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', paddingBlock: '12px', paddingInline: '16px', width: 'round(88%, 1px)' }}>
           <div id="4FO-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '18px', lineHeight: '27px' }}>
             周三去图书馆还书。
           </div>
         </div>
-        <div id="4FP-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '4px', paddingBlock: '8px' }}>
-          <div id="4RV-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '15px', lineHeight: '23px' }}>
-            已记下
+        <div id="4T2-0" style={{ alignItems: 'center', alignSelf: 'end', boxSizing: 'border-box', display: 'flex', width: 'round(88%, 1px)' }}>
+          <div id="4T3-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', flexBasis: '0%', flexGrow: '1', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+            2026-12-02 09:41
           </div>
-          <div id="4FR-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '17px', lineHeight: '26px' }}>
-            &nbsp;
+          <div id="4T4-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '48px', justifyContent: 'center', width: '48px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4T5-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M14.363 5.652L15.843 4.172C16.624 3.391 17.89 3.391 18.672 4.172L20.086 5.586C20.867 6.367 20.867 7.633 20.086 8.414L18.606 9.894M14.363 5.652L4.747 15.267C4.415 15.599 4.211 16.038 4.169 16.505L3.927 19.246C3.873 19.866 4.391 20.385 5.011 20.33L7.752 20.088C8.22 20.047 8.658 19.842 8.99 19.51L18.606 9.894M14.363 5.652L18.606 9.894" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div id="4T7-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '48px', justifyContent: 'center', width: '48px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4T8-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M19.4 20H9.6C9.269 20 9 19.731 9 19.4V9.6C9 9.269 9.269 9 9.6 9H19.4C19.731 9 20 9.269 20 9.6V19.4C20 19.731 19.731 20 19.4 20Z" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M15 9V4.6C15 4.269 14.731 4 14.4 4H4.6C4.269 4 4 4.269 4 4.6V14.4C4 14.731 4.269 15 4.6 15H9" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <div id="4FP-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '8px', paddingBlock: '8px' }}>
+          <div id="4RV-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '15px', lineHeight: '23px' }}>
+            回应 · 本地模式
+          </div>
+          <div id="4ZB-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', gap: '4px', minHeight: '48px' }}>
+            <div id="4ZC-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              记忆 · 已整理
+            </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4ZD-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M9 6L15 12L9 18" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
         </div>
       </div>

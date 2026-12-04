@@ -3,17 +3,16 @@
   "defaultState": {
     "draft": "",
     "note": "周三去图书馆还书。",
-    "title": "周三去图书馆还书。",
+    "title": "图书馆还书",
     "hasNote": true,
     "treeOpen": true,
-    "fontOpen": true,
     "textScale": "标准",
-    "autoOrganize": true,
-    "inference": true,
     "connected": false,
-    "query": "图书馆",
+    "query": "",
     "address": "https://example.org/v1",
-    "model": "my-notes-model"
+    "model": "my-notes-model",
+    "titleModel": "my-titles-model",
+    "editNote": "周三去图书馆还书。"
   },
   "returnTargets": {},
   "paperSources": [
@@ -26,20 +25,20 @@
   "screens": [
     {
       "id": "NHome",
-      "title": "首页 · 单一记录流",
+      "title": "首页 · 新对话",
       "nodeId": "4D8-0",
       "width": 390,
       "height": 844,
       "actions": [
         {
           "nodeId": "4DH-0",
-          "label": "打开记录树",
+          "label": "打开对话树",
           "target": "NTree"
         },
         {
           "nodeId": "4DL-0",
-          "label": "搜索",
-          "target": "NSearch"
+          "label": "设置",
+          "target": "NSettings"
         },
         {
           "nodeId": "4DW-0",
@@ -89,13 +88,13 @@
       "actions": [
         {
           "nodeId": "4EF-0",
-          "label": "打开记录树",
+          "label": "打开对话树",
           "target": "NTree"
         },
         {
           "nodeId": "4EJ-0",
-          "label": "搜索",
-          "target": "NSearch"
+          "label": "设置",
+          "target": "NSettings"
         },
         {
           "nodeId": "4EU-0",
@@ -141,20 +140,20 @@
     },
     {
       "id": "NFlow",
-      "title": "首页 · 原话已保存",
+      "title": "首页 · 记录与反馈",
       "nodeId": "4F3-0",
       "width": 390,
       "height": 844,
       "actions": [
         {
           "nodeId": "4FC-0",
-          "label": "打开记录树",
+          "label": "打开对话树",
           "target": "NTree"
         },
         {
           "nodeId": "4FG-0",
-          "label": "搜索",
-          "target": "NSearch"
+          "label": "设置",
+          "target": "NSettings"
         },
         {
           "nodeId": "4FV-0",
@@ -182,9 +181,27 @@
           }
         },
         {
-          "nodeId": "4FN-0",
-          "label": "打开原文",
+          "nodeId": "4T4-0",
+          "label": "编辑记录",
+          "setStateFrom": {
+            "editNote": "note"
+          },
           "target": "NNote"
+        },
+        {
+          "nodeId": "4FN-0",
+          "label": "长按编辑记录",
+          "longPressTarget": "NNote"
+        },
+        {
+          "nodeId": "4T7-0",
+          "label": "复制原文",
+          "copyFromState": "note"
+        },
+        {
+          "nodeId": "4ZB-0",
+          "label": "展开记忆依据",
+          "showMemory": true
         }
       ],
       "bindings": [
@@ -211,11 +228,21 @@
           "singleLine": true
         }
       ],
+      "notebookTurn": {
+        "container": "4FL-0",
+        "bubble": "4FN-0",
+        "source": "4FO-0",
+        "actions": "4T2-0",
+        "status": "4FP-0",
+        "edit": "4T4-0",
+        "copy": "4T7-0",
+        "memory": "4ZB-0"
+      },
       "jsxFile": "NFlow.jsx"
     },
     {
       "id": "NTree",
-      "title": "侧栏 · 日期记录树",
+      "title": "侧栏 · 日期对话树",
       "nodeId": "4G5-0",
       "width": 390,
       "height": 844,
@@ -226,14 +253,9 @@
           "target": "NSearch"
         },
         {
-          "nodeId": "4GW-0",
-          "label": "设置",
-          "target": "NSettings"
-        },
-        {
           "nodeId": "4H3-0",
           "label": "关闭侧栏",
-          "target": "NFlow"
+          "target": "back"
         },
         {
           "nodeId": "4GL-0",
@@ -242,14 +264,15 @@
         },
         {
           "nodeId": "4GP-0",
-          "label": "打开记录",
-          "target": "NNote",
+          "label": "打开对话",
+          "target": "NFlow",
           "longPressTarget": "NMenu"
         },
         {
-          "nodeId": "4GR-0",
-          "label": "查找较早记录",
-          "target": "NSearch"
+          "nodeId": "4TC-0",
+          "label": "新建对话",
+          "target": "NHome",
+          "newConversation": true
         }
       ],
       "bindings": [
@@ -264,12 +287,16 @@
         }
       ],
       "fields": [],
-      "description": "长按记录可改名或删除。使用键盘时，可在记录上按 Shift + F10。",
+      "description": "点对话打开原文。长按或按 Shift + F10 改名、删除。",
+      "notebookList": {
+        "template": "4GP-0",
+        "text": "4GQ-0"
+      },
       "jsxFile": "NTree.jsx"
     },
     {
       "id": "NMenu",
-      "title": "侧栏 · 长按记录",
+      "title": "侧栏 · 长按对话",
       "nodeId": "4H5-0",
       "width": 390,
       "height": 844,
@@ -280,14 +307,9 @@
           "target": "NSearch"
         },
         {
-          "nodeId": "4I2-0",
-          "label": "设置",
-          "target": "NSettings"
-        },
-        {
           "nodeId": "4I9-0",
           "label": "关闭侧栏",
-          "target": "NFlow"
+          "target": "NTree"
         },
         {
           "nodeId": "4HL-0",
@@ -299,16 +321,17 @@
           "label": "改名",
           "prompt": {
             "stateKey": "title",
-            "label": "记录名称",
+            "label": "对话名称",
             "title": "改名"
           },
-          "target": "NTree"
+          "target": "NTree",
+          "renameConversation": true
         },
         {
           "nodeId": "4HW-0",
           "label": "删除",
-          "dialogTitle": "删除记录",
-          "message": "将删除选中的笔记及其回应。",
+          "dialogTitle": "删除这段对话？",
+          "message": "这段对话里的原话、回应和对应记忆会一起删除。",
           "choices": [
             {
               "label": "确认删除",
@@ -316,7 +339,8 @@
                 "hasNote": false,
                 "draft": ""
               },
-              "target": "NHome"
+              "target": "NHome",
+              "deleteConversation": true
             }
           ]
         }
@@ -344,8 +368,8 @@
         },
         {
           "nodeId": "4IX-0",
-          "label": "打开匹配的笔记",
-          "target": "NNote"
+          "label": "定位原文",
+          "target": "NFlow"
         }
       ],
       "bindings": [
@@ -369,53 +393,88 @@
           "singleLine": true
         }
       ],
+      "notebookList": {
+        "template": "4IX-0",
+        "text": "4J5-0",
+        "search": true
+      },
       "jsxFile": "NSearch.jsx"
     },
     {
       "id": "NNote",
-      "title": "笔记详情 · 还书",
+      "title": "首页 · 就地修改记录",
       "nodeId": "4J9-0",
       "width": 390,
       "height": 844,
       "actions": [
         {
-          "nodeId": "4JI-0",
-          "label": "返回",
-          "target": "back"
+          "nodeId": "4Y4-0",
+          "label": "打开对话树",
+          "target": "NTree"
         },
         {
-          "nodeId": "4JR-0",
-          "label": "编辑记录",
-          "prompt": {
-            "stateKey": "note",
-            "label": "正文",
-            "title": "编辑记录"
-          }
+          "nodeId": "4Y8-0",
+          "label": "设置",
+          "target": "NSettings"
         },
         {
-          "nodeId": "4JX-0",
-          "label": "删除记录",
-          "dialogTitle": "删除记录",
-          "message": "将删除选中的笔记及其回应。",
+          "nodeId": "4YH-0",
+          "label": "取消编辑",
+          "target": "NFlow"
+        },
+        {
+          "nodeId": "4YJ-0",
+          "label": "保存编辑",
+          "requiresText": "editNote",
+          "setStateFrom": {
+            "note": "editNote"
+          },
+          "saveTurn": true,
+          "target": "NFlow"
+        },
+        {
+          "nodeId": "4YO-0",
+          "label": "更多",
           "choices": [
             {
-              "label": "确认删除",
-              "setState": {
-                "hasNote": false,
-                "draft": ""
-              },
-              "target": "NHome"
+              "label": "添加材料",
+              "prompt": {
+                "stateKey": "draft",
+                "title": "添加材料",
+                "label": "补充文字"
+              }
             }
           ]
-        }
-      ],
-      "bindings": [
+        },
         {
-          "nodeId": "4JQ-0",
-          "textFromState": "note"
+          "nodeId": "4YS-0",
+          "label": "语音输入",
+          "composer": {
+            "key": "draft",
+            "send": "NFlow",
+            "bodyKey": "note",
+            "titleKey": "title",
+            "visibleKey": "hasNote"
+          }
         }
       ],
-      "fields": [],
+      "bindings": [],
+      "fields": [
+        {
+          "nodeId": "4YF-0",
+          "stateKey": "editNote",
+          "label": "Markdown 原文",
+          "maxLines": 10
+        },
+        {
+          "nodeId": "4YR-0",
+          "stateKey": "draft",
+          "label": "记录输入",
+          "maxLines": 1,
+          "singleLine": true,
+          "placeholder": "记点什么"
+        }
+      ],
       "jsxFile": "NNote.jsx"
     },
     {
@@ -429,25 +488,6 @@
           "nodeId": "4KE-0",
           "label": "返回",
           "target": "back"
-        },
-        {
-          "nodeId": "4KN-0",
-          "label": "文字大小",
-          "toggleState": "fontOpen"
-        },
-        {
-          "nodeId": "4OX-0",
-          "label": "自动整理",
-          "toggle": {
-            "key": "autoOrganize"
-          }
-        },
-        {
-          "nodeId": "4P3-0",
-          "label": "推断辅助",
-          "toggle": {
-            "key": "inference"
-          }
         },
         {
           "nodeId": "4LK-0",
@@ -480,58 +520,10 @@
         {
           "nodeId": "4MC-0",
           "label": "项目地址",
-          "message": "github.com/155TuT/PebblePile",
-          "messageTitle": "项目地址"
-        },
-        {
-          "nodeId": "4MK-0",
-          "label": "版权与许可",
-          "message": "项目采用 MIT License，随包字体及图标沿用各自许可。",
-          "messageTitle": "版权与许可"
+          "openProject": true
         }
       ],
-      "bindings": [
-        {
-          "nodeId": "4KY-0",
-          "key": "fontOpen",
-          "visibleByValue": {
-            "false": false,
-            "true": true
-          }
-        },
-        {
-          "nodeId": "4L1-0",
-          "textFromState": "textScale"
-        },
-        {
-          "nodeId": "4P1-0",
-          "key": "autoOrganize",
-          "styleByValue": {
-            "true": {
-              "justifyContent": "flex-end",
-              "backgroundColor": "var(--color-primary-soft)"
-            },
-            "false": {
-              "justifyContent": "flex-start",
-              "backgroundColor": "var(--color-surface-muted)"
-            }
-          }
-        },
-        {
-          "nodeId": "4PK-0",
-          "key": "inference",
-          "styleByValue": {
-            "true": {
-              "justifyContent": "flex-end",
-              "backgroundColor": "var(--color-primary-soft)"
-            },
-            "false": {
-              "justifyContent": "flex-start",
-              "backgroundColor": "var(--color-surface-muted)"
-            }
-          }
-        }
-      ],
+      "bindings": [],
       "fields": [],
       "sliders": [
         {
@@ -597,8 +589,16 @@
         {
           "nodeId": "4NI-0",
           "stateKey": "model",
-          "label": "演示模型",
+          "label": "回应模型",
           "maxLines": 1
+        },
+        {
+          "nodeId": "4T0-0",
+          "stateKey": "titleModel",
+          "label": "标题模型",
+          "maxLines": 1,
+          "singleLine": true,
+          "placeholder": "默认使用回应模型"
         }
       ],
       "jsxFile": "NApi.jsx"
