@@ -3,7 +3,7 @@ package com.pebblepile.android.db
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import com.pebblepile.android.DemoCoreApi
+import com.pebblepile.android.AndroidCoreApi
 import com.pebblepile.android.model.DeleteRequest
 import com.pebblepile.android.model.DeleteTarget
 import com.pebblepile.android.model.DeleteTargetType
@@ -31,7 +31,7 @@ class RoomCleanupRunnerTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val name = "cleanup-${UUID.randomUUID()}.db"
     private var database = open()
-    private val core get() = DemoCoreApi(RoomCoreRepository(database))
+    private val core get() = AndroidCoreApi(RoomCoreRepository(database))
     private val runner get() = RoomCleanupRunner(database)
 
     private fun open() = Room.databaseBuilder(context, PebbleDatabase::class.java, name)
@@ -103,6 +103,8 @@ class RoomCleanupRunnerTest {
         val untouched = store.get(requireNotNull(other.jobId))
         val target = DeleteTarget(DeleteTargetType.SOURCE, version.sourceId)
         val preview = requireNotNull(api.previewDeleteMemory(target).deletePreview)
+        assertTrue(question.recordId in preview.impact.affectedRecordIds)
+        assertEquals(1, preview.impact.invalidate["task_result"])
         assertTrue(api.deleteMemory(DeleteRequest(target, preview.previewId, preview.baseRevision, "delete-meal")).success)
         reopen()
         val revoked = requireNotNull(RoomTaskStore(database).get(id))
@@ -145,7 +147,7 @@ class RoomCleanupRunnerTest {
     @Test fun unlinkPreservesSharedSourceAndNewJobsWhileDroppingOldLeasesAndOutputs() {
         val api = core
         val first = api.recordExperience(CaptureRequest("加班晚饭想省事", "app_home_record", "first"))
-        val second = api.recordExperience(CaptureRequest("另一个人的记录", "android_share", "second"))
+        val second = api.recordExperience(CaptureRequest("另一个人的午餐记录", "android_share", "second"))
         val owner = requireNotNull(first.recordId)
         val borrower = requireNotNull(second.recordId)
         val shared = requireNotNull(first.source)
@@ -164,7 +166,7 @@ class RoomCleanupRunnerTest {
         assertThrows(LeaseLostException::class.java) {
             store.recordCheckpoint(oldId, claimed.leaseToken, TaskStage.UPDATE, StageOutput("late-output"), 1002, 60000)
         }
-        val newer = api.recordExperience(CaptureRequest("新的独立内容", "app_home_record", "append",
+        val newer = api.recordExperience(CaptureRequest("新的独立晚餐记录", "app_home_record", "append",
             recordId = borrower, baseRevision = unlink.revision))
         val newId = requireNotNull(newer.jobId)
         val newClaim = requireNotNull(store.claim(newId, 1100, 60000))

@@ -119,20 +119,19 @@ class WorkDispatchIntegrationTest {
         assertEquals(decision.id, api.getRecordDetail(detailAfterPublish.record.id)?.record?.outcomes?.single()?.decisionId)
     }
 
-    @Test fun originalReceiptsAddressTheWorkersThatOrganizeAndCleanTheRecord() {
+    @Test fun ordinaryNoteIsIndexedAtSaveAndDeletionSchedulesOnlyCleanup() {
         api.setAutoOrganize(true)
         val token = UUID.randomUUID().toString()
-        val request = CaptureRequest("后台整理联调 $token", "android_share", "capture-$token")
+        val request = CaptureRequest("周五带上课程讲义 $token", "android_share", "capture-$token")
         val receipt = api.recordExperience(request)
         assertTrue(receipt.success)
         val recordId = requireNotNull(receipt.recordId)
-        val organize = requireNotNull(receipt.jobId)
+        assertNull(receipt.jobId)
         val source = requireNotNull(receipt.source)
         assertEquals(receipt, api.recordExperience(request))
-        await("整理 Worker 完成最初回执中的任务") {
-            api.getTask(organize)?.state == TaskState.COMPLETED && workSucceeded(organize)
-        }
-        assertEquals(listOf(organize), requireNotNull(api.getRecordDetail(recordId)).jobIds)
+        val detail = requireNotNull(api.getRecordDetail(recordId))
+        assertTrue(detail.jobIds.isEmpty())
+        assertTrue(detail.record.tags.any { it.name == "学习" && it.sourceRef == source })
         val target = DeleteTarget(DeleteTargetType.RECORD, recordId)
         val preview = requireNotNull(api.previewDeleteMemory(target).deletePreview)
         val deletion = DeleteRequest(target, preview.previewId, preview.baseRevision, "delete-$token")
@@ -145,7 +144,6 @@ class WorkDispatchIntegrationTest {
         }
         val finished = requireNotNull(api.getTask(cleanup))
         assertEquals("complete", finished.phase)
-        assertEquals(TaskState.STALE, api.getTask(organize)?.state)
         assertEquals(deleted, api.deleteMemory(deletion))
         assertEquals(finished, api.getTask(cleanup))
 
@@ -154,7 +152,7 @@ class WorkDispatchIntegrationTest {
             assertNull(db.recordDao().get(recordId))
             assertNull(db.sourceDao().get(source.sourceId, source.sourceVersion))
             assertEquals("complete", db.checkpointDao().get(cleanup)?.stage)
-            assertEquals(setOf(organize, cleanup), db.taskDao().forRecord(recordId).map { it.id }.toSet())
+            assertEquals(listOf(cleanup), db.taskDao().forRecord(recordId).map { it.id })
         } finally {
             db.close()
         }

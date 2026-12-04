@@ -3,7 +3,7 @@ package com.pebblepile.android.db
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.pebblepile.android.DemoCoreApi
+import com.pebblepile.android.AndroidCoreApi
 import com.pebblepile.android.legacySuggestionFixture
 import com.pebblepile.android.model.CorrectionScope
 import com.pebblepile.android.model.DeleteRequest
@@ -25,7 +25,7 @@ class RoomDeletionReviewTest {
     private val name = "room-deletion-${UUID.randomUUID()}"
     private var database = PebbleDatabase.build(context, name)
     private var repository = RoomCoreRepository(database)
-    private var core = DemoCoreApi(repository)
+    private var core = AndroidCoreApi(repository)
     private val ownerRequest = CaptureRequest("@阿叶 晚餐想省事", "app_home_record", "owner")
     private val otherRequest = CaptureRequest("加班晚饭想吃面，省事", "android_share", "other")
 
@@ -38,7 +38,7 @@ class RoomDeletionReviewTest {
         database.close()
         database = PebbleDatabase.build(context, name)
         repository = RoomCoreRepository(database)
-        core = DemoCoreApi(repository)
+        core = AndroidCoreApi(repository)
     }
 
     private fun request(target: DeleteTarget): DeleteRequest {
@@ -85,7 +85,8 @@ class RoomDeletionReviewTest {
     @Test fun deletingSourceRemovesEveryVersionAndReferencedProjectionsAfterReopen() {
         val link = linkRecords()
         val owner = requireNotNull(core.getRecordDetail(link.owner))
-        assertEquals(ownerRequest.text, owner.record.title)
+        // Simulate older captures that copied the first line into the title.
+        repository.write { it.putRecord(owner.record.copy(title = ownerRequest.text)) }
         assertEquals(listOf("阿叶"), owner.record.people)
         val secondVersion = link.source.copy(sourceVersion = 2)
         repository.write { it.putSource(owner.sources.single().copy(ref = secondVersion, text = "第二版原话")) }
