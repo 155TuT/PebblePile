@@ -131,7 +131,7 @@ abstract class CoreApiContractSuite {
     }
 
     @Test
-    fun futureConditionIsStoredWithRebuildTaskAndSnapshot() = runBlocking {
+    fun futureConditionIsAvailableInContextImmediatelyWithoutAJob() = runBlocking {
         val h = harness()
         val saved = h.core.recordExperience(E01, "app_home_record", "op-save")
         val recordId = saved.recordId!!
@@ -143,7 +143,7 @@ abstract class CoreApiContractSuite {
 
         assertTrue(receipt.success)
         assertEquals(2L, receipt.revision!!)
-        assertNotNull(receipt.jobId)
+        assertNull(receipt.jobId)
 
         val record = h.core.getRecord(recordId)!!
         assertEquals(C01, record.currentCondition)
@@ -159,8 +159,7 @@ abstract class CoreApiContractSuite {
         val replay = h.core.reviseMemory(recordId, saved.revision!!, C01, CorrectionScope.FUTURE, "op-c01")
         assertEquals(receipt, replay)
         assertEquals(context, h.core.queryContext(recordId))
-        assertEquals(2, h.core.getRecordDetail(recordId)!!.jobIds.size)
-        assertEquals(TaskState.QUEUED, h.core.getTask(receipt.jobId!!)?.state)
+        assertEquals(listOf(saved.jobId), h.core.getRecordDetail(recordId)!!.jobIds)
     }
 
     @Test
@@ -263,7 +262,7 @@ abstract class CoreApiContractSuite {
     }
 
     @Test
-    fun outcomeIsPersistedWithJobAndReplays() = runBlocking {
+    fun outcomeIsPersistedSynchronouslyAndReplays() = runBlocking {
         val h = harness()
         val saved = h.core.recordExperience(E01, "app_home_record", "op-save")
         val recordId = saved.recordId!!
@@ -278,7 +277,7 @@ abstract class CoreApiContractSuite {
         assertTrue(outcome.success)
         assertEquals(2L, outcome.revision!!)
         assertNotNull(outcome.outcomeId)
-        assertNotNull(outcome.jobId)
+        assertNull(outcome.jobId)
         assertEquals(outcome, replay)
         assertEquals(1, h.core.getRecord(recordId)!!.outcomes.size)
     }
@@ -470,7 +469,7 @@ abstract class CoreApiContractSuite {
             autoOrganize = autoOrganize,
             clock = { "2026-11-16 20:30" },
             newId = { "id-${ids.incrementAndGet()}" },
-            decorateSampleRecord = decorate,
+            decorateCreatedRecord = { record, _ -> decorate(record) },
         )
         return Harness(core, repository)
     }

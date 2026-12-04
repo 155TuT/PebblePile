@@ -1,5 +1,6 @@
 package com.pebblepile.android.service
 
+import com.pebblepile.android.algorithm.CaptureMetadata
 import com.pebblepile.android.model.ApiReceipt
 import com.pebblepile.android.model.CapturedSource
 import com.pebblepile.android.model.CleanupState
@@ -35,13 +36,9 @@ import com.pebblepile.android.repository.StoredReceipt
 import com.pebblepile.utils.toLowerHex
 import java.nio.ByteBuffer
 import java.security.MessageDigest
-import java.time.DateTimeException
-import java.time.Instant
+import com.pebblepile.android.model.captureInstant
 import java.time.LocalDateTime
-import java.time.OffsetDateTime
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoField
 import java.util.UUID
 
 data class CaptureRequest(
@@ -77,11 +74,9 @@ class LocalCoreApi(
     @Volatile private var autoOrganize: Boolean = true,
     private val clock: () -> String = { LocalDateTime.now().format(dateTimeFormat) },
     private val newId: () -> String = { UUID.randomUUID().toString() },
-    private val decorateSampleRecord: (PebbleRecord) -> PebbleRecord = { it },
-    private val decorateCreatedRecord: (PebbleRecord, SourceRef) -> PebbleRecord = { record, _ ->
-        decorateSampleRecord(record)
-    },
+    private val decorateCreatedRecord: (PebbleRecord, SourceRef) -> PebbleRecord = CaptureMetadata::apply,
     private val onTaskQueued: (CoreTask, Boolean) -> Unit = { _, _ -> },
+    private val requiresBackgroundProcessing: (String) -> Boolean = { true },
 ) : CoreApi {
     private val deletionTokens by lazy { DeletionPreviewTokens() }
 
@@ -121,12 +116,13 @@ class LocalCoreApi(
         val source = SourceRef(newId(), 1)
         val organize = autoOrganize
         val record = old?.copy(revision = old.revision + 1) ?: run {
-            val captured = PebbleRecord(recordId, request.text, capturedAt, request.captureMethod)
+            val captured = PebbleRecord(recordId, request.text, capturedAt, request.captureMethod, bodySource = source)
             if (organize) decorateCreatedRecord(captured, source) else captured
         }
         tx.putRecord(record)
         tx.putSource(CapturedSource(source, recordId, request.text, request.captureMethod, capturedAt))
-        saved(record, "已保存").copy(source = source, jobId = enqueue(tx, record, TaskKind.ORGANIZE, organize))
+        saved(record, "已保存").copy(source = source,
+            jobId = enqueue(tx, record, TaskKind.ORGANIZE, organize && requiresBackgroundProcessing(request.text)))
     }
 
     override suspend fun getRecord(recordId: String): PebbleRecord? = getRecordDetail(recordId)?.record
@@ -141,6 +137,11 @@ class LocalCoreApi(
     }
 
     override suspend fun recentRecords(): List<PebbleRecord> = queryRecords().records
+
+    override fun exportMemoryMarkdown(): String = repository.read { tx ->
+        val records = tx.records().asReversed().sortedByDescending { captureInstant(it.capturedAt) }
+        com.pebblepile.android.algorithm.memoryMarkdown(tx, records)
+    }
 
     override fun queryRecords(tags: Set<String>): RecordQueryResult = repository.read { tx ->
         val preference = tx.futureCondition
@@ -169,6 +170,68 @@ class LocalCoreApi(
             tx.putRecord(updated)
             saved(updated, "记录标题已更新").copy(title = updated.title)
         }
+
+    override fun editRecord(
+        recordId: String, baseRevision: Long, title: String, text: String, operationId: String,
+    ): ApiReceipt = changeRecord(recordId, baseRevision, operationId, "edit_record", title, text) { tx, old ->
+        if (text.isBlank() || text.codePointCount(0, text.length) > 10_000) {
+            return@changeRecord invalid("请输入 1 至 10000 个字符的正文")
+        }
+        if (old.isGoal && title.isBlank()) return@changeRecord invalid("事项名称不能为空")
+        val next = old.copy(revision = old.revision + 1, title = title.trim(), rawText = text)
+        if (text == old.rawText) {
+            tx.putRecord(next)
+            return@changeRecord saved(next, "记录已更新")
+        }
+        val owned = tx.sources(recordId).filter { it.recordId == recordId }
+        val primary = owned.find { it.ref == old.bodySource } ?: owned.firstOrNull { it.text == old.rawText }
+        // Some migrated notes have only a text projection. Keep their original as version one.
+        val sourceId = primary?.ref?.sourceId ?: newId()
+        val previousVersion = if (primary != null) {
+            owned.filter { it.ref.sourceId == sourceId }.maxOf { it.ref.sourceVersion }
+        } else if (old.rawText.isNotBlank()) {
+            tx.putSource(CapturedSource(SourceRef(sourceId, 1), recordId, old.rawText, old.captureMethod, old.capturedAt))
+            1L
+        } else 0L
+        val source = CapturedSource(SourceRef(sourceId, previousVersion + 1), recordId, text,
+            primary?.captureMethod ?: old.captureMethod, primary?.capturedAt ?: old.capturedAt)
+        val organize = autoOrganize
+        val updated = revisedProjection(next, owned, primary?.ref, source.ref, organize)
+        tx.putRecord(updated)
+        tx.putSource(source)
+        saved(updated, "记录已更新").copy(source = source.ref,
+            jobId = enqueue(tx, updated, TaskKind.ORGANIZE, organize && requiresBackgroundProcessing(text)))
+    }
+
+    private fun revisedProjection(
+        record: PebbleRecord, owned: List<CapturedSource>, previous: SourceRef?, source: SourceRef, organize: Boolean,
+    ): PebbleRecord {
+        val retained = record.tags.filter { tag ->
+            tag.userReviewed || tag.excluded || tag.reviewState == TagReviewState.CONFIRMED ||
+                (tag.sourceRef != null && tag.sourceRef.sourceId != previous?.sourceId)
+        }
+        val generated = if (organize) decorateCreatedRecord(record.copy(people = emptyList(), tags = emptyList()), source) else null
+        // 0.1.0 assigned positional IDs to two rules. Recover the original topic even when a user renamed it.
+        val reviewedTopics = retained.mapNotNull { tag ->
+            val index = tag.id.removePrefix("${record.id}:rule-").toIntOrNull()
+            if (tag.algorithmVersion != "local-rules-0.1" || index == null) return@mapNotNull null
+            val original = owned.firstOrNull { it.ref == tag.sourceRef }?.text ?: return@mapNotNull null
+            buildList {
+                if (original.contains(Regex("吃|饭|汤|晚餐|预算"))) add("饮食")
+                if (original.contains(Regex("加班|工作|忙|省事"))) add("加班")
+            }.getOrNull(index)
+        }.toSet()
+        val computed = generated?.tags.orEmpty().filter { tag ->
+            tag.name !in reviewedTopics && retained.none { it.id == tag.id || it.name == tag.name }
+        }
+        return record.copy(
+            bodySource = source,
+            people = generated?.people.orEmpty(),
+            tags = retained + computed,
+            supersededDinnerDecisionId = record.dinnerDecisions?.lastOrNull()?.id,
+            suggestions = emptyList(),
+        )
+    }
 
     override fun previewDeleteMemory(target: DeleteTarget): ApiReceipt {
         if (target.id.isBlank()) return invalid("缺少删除目标")
@@ -283,7 +346,7 @@ class LocalCoreApi(
                     TagAction.MODIFY -> tag.copy(name = name!!.trim(), excluded = false, reviewState = TagReviewState.CONFIRMED)
                     TagAction.EXCLUDE -> tag.copy(excluded = true, reviewState = TagReviewState.CONFIRMED)
                     TagAction.REVIEW -> tag.copy(excluded = false, reviewState = TagReviewState.NEEDS_REVIEW)
-                }
+                }.copy(userReviewed = true)
             },
         )
         tx.putRecord(updated)
@@ -310,6 +373,7 @@ class LocalCoreApi(
             revision = record.revision + 1,
             title = title.trim(),
             itemStatus = status,
+            goalEnabled = true,
         )
         tx.putRecord(updated)
         saved(updated, "事项信息已更新")
@@ -332,7 +396,6 @@ class LocalCoreApi(
         tx.putRecord(updated)
         saved(updated, "实际反馈已保存").copy(
             outcomeId = outcome.id,
-            jobId = enqueue(tx, updated, TaskKind.APPLY_FEEDBACK),
             decisionId = outcome.decisionId,
         )
     }
@@ -366,6 +429,7 @@ class LocalCoreApi(
             conditionScope = scope,
             revision = record.revision + 1,
             currentGoalCondition = if (scope == CorrectionScope.THIS_TIME) condition else record.currentGoalCondition,
+            goalEnabled = if (scope == CorrectionScope.THIS_TIME) true else record.goalEnabled,
             supersededDinnerDecisionId = if (scope == CorrectionScope.THIS_TIME && condition != record.currentGoalCondition)
                 record.dinnerDecisions?.lastOrNull()?.id else record.supersededDinnerDecisionId,
         )
@@ -374,7 +438,7 @@ class LocalCoreApi(
             saved(updated, "仅本次条件已更新")
         } else {
             tx.setFutureCondition(ConditionSetting(condition, recordId, tx.revision + 1))
-            saved(updated, "已保存为以后适用的明确偏好").copy(jobId = enqueue(tx, updated, TaskKind.REBUILD_CONTEXT))
+            saved(updated, "已保存为以后适用的明确偏好")
         }
     }
 
@@ -548,12 +612,5 @@ class LocalCoreApi(
     private companion object {
         val dateTimeFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 
-        fun captureInstant(text: String): Instant? = try {
-            val time = DateTimeFormatter.ISO_DATE_TIME.parse(text.replace(' ', 'T'))
-            if (time.isSupported(ChronoField.OFFSET_SECONDS)) OffsetDateTime.from(time).toInstant()
-            else LocalDateTime.from(time).atZone(ZoneId.systemDefault()).toInstant()
-        } catch (_: DateTimeException) {
-            null
-        }
     }
 }

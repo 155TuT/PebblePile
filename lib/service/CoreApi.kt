@@ -27,14 +27,20 @@ interface CoreApi {
     /** Emit once on subscription and again when the visible record or its preference changes. */
     fun observeRecordChanges(recordId: String): Flow<Unit> = kotlinx.coroutines.flow.flowOf(Unit)
 
+    /** Emit when records enter, leave or change in the visible notebook. */
+    fun observeLibraryChanges(): Flow<Unit> = kotlinx.coroutines.flow.flowOf(Unit)
+
     fun setAutoOrganize(enabled: Boolean)
     fun recordExperience(request: CaptureRequest): ApiReceipt
     fun getRecordDetail(recordId: String, sourceRef: SourceRef? = null): RecordDetail?
     fun getDinnerDecision(recordId: String, decisionId: String): DinnerDecision? =
         getRecordDetail(recordId)?.record?.dinnerDecisions?.firstOrNull { it.id == decisionId }
     fun queryRecords(tags: Set<String> = emptySet()): RecordQueryResult
+    suspend fun requestNoteReply(recordId: String): String? = null
+    fun exportMemoryMarkdown(): String
     fun queryContext(recordId: String): LocalContext?
     fun updateRecordTitle(recordId: String, baseRevision: Long, title: String, operationId: String): ApiReceipt
+    fun editRecord(recordId: String, baseRevision: Long, title: String, text: String, operationId: String): ApiReceipt
     fun previewDeleteMemory(target: DeleteTarget): ApiReceipt
     fun deleteMemory(request: DeleteRequest): ApiReceipt
     fun removeSourceReference(recordId: String, baseRevision: Long, sourceRef: SourceRef, operationId: String): ApiReceipt

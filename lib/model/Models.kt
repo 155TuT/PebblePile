@@ -22,6 +22,7 @@ data class RecordTag(
     val excluded: Boolean = false,
     val reviewState: TagReviewState = TagReviewState.AUTO,
     val sourceRef: SourceRef? = null,
+    val userReviewed: Boolean = false,
 )
 
 data class EvidenceItem(
@@ -56,6 +57,8 @@ data class DinnerDecision(
     val constraint: QueryConstraint?,
     val suggestions: List<SuggestionItem>,
     val rankingBasis: DinnerRankingBasis? = null,
+    val inputSources: List<SourceRef>? = null,
+    val conditionRecordId: String? = null,
 ) {
     val redacted: Boolean get() = snapshotId == null
 }
@@ -98,11 +101,27 @@ data class PebbleRecord(
     // Nullable for records already stored as JSON before dinner decisions were published.
     val dinnerDecisions: List<DinnerDecision>? = null,
     val supersededDinnerDecisionId: String? = null,
+    // Older captures locate the primary text through their owned source versions on the first edit.
+    val bodySource: SourceRef? = null,
+    val goalEnabled: Boolean? = null,
+    // Populated from the independent response table for the current source version.
+    val modelReply: NoteReply? = null,
 ) {
+    val isGoal: Boolean get() = goalEnabled ?: (itemStatus != ItemStatus.OPEN || !currentGoalCondition.isNullOrBlank())
     val currentDinnerDecision: DinnerDecision? get() = dinnerDecisions?.lastOrNull()?.takeUnless {
         it.redacted || it.id == supersededDinnerDecisionId
     }
 }
+
+data class NoteReply(
+    val text: String,
+    val model: String,
+    val source: SourceRef,
+    val promptVersion: String,
+    val tags: List<RecordTag>,
+    val conditionRecordId: String?,
+    val conditionRevision: Long?,
+)
 
 enum class CorrectionScope(val label: String) {
     THIS_TIME("仅本次"), FUTURE("以后按此条件")
@@ -171,6 +190,13 @@ data class CoreTask(
 }
 
 data class ConditionSetting(val text: String, val recordId: String, val revision: Long)
+
+/** Old builds committed the edit and also created a follow-up that had no executor. */
+internal fun CoreTask.retireLegacyFollowUp(): CoreTask {
+    if (kind != TaskKind.APPLY_FEEDBACK && kind != TaskKind.REBUILD_CONTEXT) return this
+    if (allowedActions.isEmpty()) return this
+    return copy(state = TaskState.CANCELLED, phase = "synchronous_change_saved", waitReason = null, revision = revision + 1)
+}
 
 /** The suggestion a record's feedback belongs to, including decisions hidden after a correction. */
 fun PebbleRecord.decisionForOutcome(outcome: OutcomeItem): DinnerDecision? =
