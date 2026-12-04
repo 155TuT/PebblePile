@@ -59,6 +59,10 @@ class SnapshotCoreRepository internal constructor(
         override fun records() = state.records.values.toList()
         override fun conversations() = state.conversations.values.toList()
         override fun putConversation(conversation: Conversation) { state.conversations[conversation.id] = conversation }
+        override fun putNoteReply(recordId: String, reply: com.pebblepile.android.model.NoteReply) {
+            val record = requireNotNull(record(recordId))
+            putRecord(record.copy(modelReply = reply))
+        }
         override fun sources(recordId: String) = state.sources.values.filter { it.recordId == recordId }
         override fun task(id: String) = state.tasks[id]
         override fun tasks(recordId: String) = state.tasks.values.filter { it.recordId == recordId }

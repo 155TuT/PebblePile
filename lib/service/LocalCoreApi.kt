@@ -81,6 +81,7 @@ class LocalCoreApi(
     private val decorateCreatedRecord: (PebbleRecord, SourceRef) -> PebbleRecord = CaptureMetadata::apply,
     private val onTaskQueued: (CoreTask, Boolean) -> Unit = { _, _ -> },
     private val requiresBackgroundProcessing: (String) -> Boolean = { true },
+    private val onTurnSaved: (String, SourceRef) -> Unit = { _, _ -> },
 ) : CoreApi {
     private val deletionTokens by lazy { DeletionPreviewTokens() }
 
@@ -564,6 +565,8 @@ class LocalCoreApi(
             ApiReceipt(false, message = "保存失败，请重试", code = "PROCESSING_FAILED", nextAction = "retry", retryable = true)
         }
         if (receipt.success) wake?.let { onTaskQueued(it, replace) }
+        if (receipt.success && receipt.conversationId != null && receipt.recordId != null && receipt.source != null)
+            onTurnSaved(receipt.recordId, receipt.source)
         return receipt
     }
 

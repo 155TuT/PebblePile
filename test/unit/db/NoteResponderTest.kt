@@ -32,7 +32,6 @@ class NoteResponderTest {
     private var db = open()
     private var beforeReturn: () -> Unit = {}
     private var enabled = true
-    private var organize = true
     private var calls = 0
     private var input: NoteContext? = null
     private val client = object : NotebookModel {
@@ -47,7 +46,7 @@ class NoteResponderTest {
     }
     private fun core(): AndroidCoreApi {
         val repository = RoomCoreRepository(db)
-        val responder = NoteResponder(repository, { client.takeIf { enabled } }, { organize })
+        val responder = NoteResponder(repository, { client.takeIf { enabled } })
         return AndroidCoreApi(repository, responder = responder)
     }
 
@@ -117,10 +116,9 @@ class NoteResponderTest {
         assertTrue(api.exportMemoryMarkdown().contains("出行时优先步行"))
         assertTrue(api.reviseMemory(ownerId, first.revision!!, "雨天改乘地铁", CorrectionScope.FUTURE, "revise", first.libraryRevision).success)
         assertNull(api.getRecordDetail(id)!!.record.modelReply)
-        organize = false
         assertNull(api.requestNoteReply(id))
         assertEquals("雨天改乘地铁", input?.condition)
-        assertTrue(api.getRecordDetail(id)!!.record.tags.isEmpty())
+        assertEquals(listOf("还书"), api.getRecordDetail(id)!!.record.tags.map { it.name })
         val target = DeleteTarget(DeleteTargetType.RECORD, ownerId)
         val preview = api.previewDeleteMemory(target).deletePreview!!
         assertTrue(id in preview.impact.affectedRecordIds)

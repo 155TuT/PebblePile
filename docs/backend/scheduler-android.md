@@ -1,6 +1,8 @@
 # Android 后台任务与进程恢复
 
-`:scheduler-android` 使用 AndroidX WorkManager 2.9.1 唤醒已写入资料库的任务。首页输入和系统分享都先在 Room 提交。回执带有 `jobId` 时，Android 按该编号入队，系统工作名为 `pebblepile-task-<jobId>`。同一工作默认使用 `KEEP` 去重，用户继续或重试时使用 `REPLACE`。
+新记录先在 Room 提交，`TurnWorker` 再按记录编号和正文版本处理回应与记忆。应用启动时会补派等待中的工作。正文已编辑时，旧 Worker 检查来源版本后结束。接口失败时在记录下保留重试入口。
+
+记忆阶段命中随包场景时，在同一事务内登记来源并创建 `ORGANIZE` 任务。`:scheduler-android` 通过 WorkManager 按 `jobId` 唤醒已有任务。相同任务默认使用 `KEEP` 去重，用户继续或重试场景任务时使用 `REPLACE`。
 
 ## 冷启动怎样恢复
 

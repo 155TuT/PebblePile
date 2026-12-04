@@ -52,6 +52,7 @@ interface CoreWriter : CoreReader {
     fun putSource(source: CapturedSource)
 
     fun putTask(task: CoreTask)
+    fun enableOrganizing(recordId: String, source: com.pebblepile.android.model.SourceRef) {}
 
     /** Store the original successful receipt under its unique operation key. */
     fun putReceipt(key: OperationKey, receipt: StoredReceipt)

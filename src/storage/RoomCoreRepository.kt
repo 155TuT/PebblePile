@@ -9,6 +9,8 @@ import com.pebblepile.android.model.CoreTask
 import com.pebblepile.android.model.PebbleRecord
 import com.pebblepile.android.model.NoteReply
 import com.pebblepile.android.model.Conversation
+import com.pebblepile.android.model.MemoryStage
+import com.pebblepile.android.model.ResponseStage
 import java.util.UUID
 import com.pebblepile.android.repository.CoreReader
 import com.pebblepile.android.repository.CoreRepository
@@ -56,8 +58,12 @@ class RoomCoreRepository(
 
         private fun RecordEntity.readWith(row: NoteResponseEntity?): PebbleRecord {
             val record = checkNotNull(DbJson.decode<PebbleRecord>(recordJson))
-            val reply = DbJson.decode<NoteReply>(row?.replyJson) ?: return record
-            val tags = reply.tags.filter { candidate -> record.tags.none { it.id == candidate.id || it.name == candidate.name } }
+            val reply = DbJson.decode<NoteReply>(row?.replyJson) ?: return if (record.processing?.response == ResponseStage.RECEIVED) {
+                record.copy(processing = record.processing.copy(response = ResponseStage.FAILED, memory = MemoryStage.WAITING,
+                    error = "回应引用的原文或长期条件已更新，可以重新回应"))
+            } else record
+            val tags = if (record.memoryStage != MemoryStage.WRITTEN) emptyList() else
+                reply.tags.filter { candidate -> record.tags.none { it.id == candidate.id || it.name == candidate.name } }
             return record.copy(modelReply = reply, tags = record.tags + tags)
         }
 
@@ -171,6 +177,10 @@ class RoomCoreRepository(
                     )
                 )
             }
+        }
+
+        override fun enableOrganizing(recordId: String, source: com.pebblepile.android.model.SourceRef) {
+            database.sourceDao().enableOrganizing(recordId, source.sourceId, source.sourceVersion)
         }
 
         override fun putReceipt(key: OperationKey, receipt: StoredReceipt) {

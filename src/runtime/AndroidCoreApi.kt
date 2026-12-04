@@ -4,6 +4,7 @@ import android.content.Context
 import com.pebblepile.android.algorithm.CaptureMetadata
 import com.pebblepile.android.db.RoomStore
 import com.pebblepile.android.model.CoreTask
+import com.pebblepile.android.model.SourceRef
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -23,22 +24,25 @@ class AndroidCoreApi internal constructor(
     private val detailChanges: ((String) -> Flow<Unit>)? = null,
     private val libraryChanges: (() -> Flow<Unit>)? = null,
     private val responder: NoteResponder? = null,
-) : CoreApi by LocalCoreApi(
-    onTaskQueued = onQueued,
-    repository = repository,
-    requiresBackgroundProcessing = CaptureMetadata::usesBundledScene,
-) {
+    onTurnSaved: (String, SourceRef) -> Unit = { _, _ -> },
+    private val local: LocalCoreApi = LocalCoreApi(
+        onTaskQueued = onQueued, repository = repository,
+        requiresBackgroundProcessing = CaptureMetadata::usesBundledScene, onTurnSaved = onTurnSaved,
+    ),
+) : CoreApi by local {
     constructor(context: Context) : this(
         RoomStore.repository(context),
         (context.applicationContext as PebblePileApplication).taskRuntime::enqueue,
         RoomStore.database(context).taskDao()::observedRevisions,
         { id -> RoomStore.database(context).recordDao().observeDetailRevision(id).distinctUntilChanged().map { Unit } },
-        { RoomStore.database(context).recordDao().observeVisibleRevisions().distinctUntilChanged().map { Unit } },
+        { RoomStore.database(context).libraryDao().observeRevision().distinctUntilChanged().map { Unit } },
         NoteResponder(RoomStore.repository(context), ModelConnectionStore(context)::session,
-            { PebbleSettingsStore(context).load().autoOrganize }),
+            onTaskQueued = { (context.applicationContext as PebblePileApplication).taskRuntime.enqueue(it, false) }),
+        { id, source -> TurnWorker.enqueue(context, id, source) },
     )
 
     override suspend fun requestNoteReply(recordId: String): String? = responder?.respond(recordId)
+    internal suspend fun resumeTurn(id: String, source: SourceRef) = responder?.respond(id, source)
 
     override fun observeRecordChanges(recordId: String): Flow<Unit> = detailChanges?.invoke(recordId) ?: flowOf(Unit)
 

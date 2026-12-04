@@ -48,6 +48,12 @@ internal class AndroidTaskRuntime(private val context: Context) : PersistentJobR
         // Complete any legacy import before enumerating work from the authoritative database.
         val pending = repository.write { store.recoverableJobIds() }
         for (id in pending) PersistentTaskWorker.enqueue(context, id).result.get()
+        val turns = repository.read { tx -> tx.records().filter { record -> record.processing?.let {
+            it.response in setOf(com.pebblepile.android.model.ResponseStage.PENDING, com.pebblepile.android.model.ResponseStage.SENDING) ||
+                (it.response != com.pebblepile.android.model.ResponseStage.FAILED &&
+                    it.memory in setOf(com.pebblepile.android.model.MemoryStage.WAITING, com.pebblepile.android.model.MemoryStage.PROCESSING))
+        } == true } }
+        for (record in turns) record.bodySource?.let { TurnWorker.enqueue(context, record.id, it) }
     }
 
     override suspend fun run(jobId: String): Result = try {
