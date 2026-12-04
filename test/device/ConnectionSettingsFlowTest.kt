@@ -80,7 +80,7 @@ class ConnectionSettingsFlowTest {
         }
     }
 
-    @Test fun fontSliderExpandsToTheLeftOfItsValueAndCollapsesFromTheValue() {
+    @Test fun fontSliderStaysToTheRightOfTheLabelAndAboutShowsProjectAndLicenses() {
         ActivityScenario.launch(MainActivity::class.java).use { activity ->
             activity.onActivity {
                 it.setContent {
@@ -90,13 +90,15 @@ class ConnectionSettingsFlowTest {
                     }
                 }
             }
-            ui.onNodeWithText("文字大小").performClick()
             val slider = ui.onNodeWithTag("text_scale_slider")
             slider.performSemanticsAction(SemanticsActions.SetProgress) { it(2f) }
-            val current = ui.onNodeWithText("特大")
-            assertTrue(slider.fetchSemanticsNode().boundsInRoot.right <= current.fetchSemanticsNode().boundsInRoot.left)
-            current.performClick()
-            slider.assertDoesNotExist()
+            slider.assert(SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.StateDescription, "特大"))
+            val label = ui.onNodeWithText("文字大小")
+            assertTrue(label.fetchSemanticsNode().boundsInRoot.right <= slider.fetchSemanticsNode().boundsInRoot.left)
+            ui.onNodeWithText("自动整理").assertDoesNotExist()
+            ui.onNodeWithText("推断辅助").assertDoesNotExist()
+            ui.onNodeWithText("https://github.com/155TuT/PebblePile").performScrollTo().assertHasClickAction()
+            ui.onNodeWithText("SIL OFL 1.1", substring = true).performScrollTo().assertIsDisplayed()
         }
     }
 

@@ -6,8 +6,7 @@ import android.net.Uri
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
 import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -49,9 +48,7 @@ internal fun SettingsHomeScreen(
     onOpenConnectors: () -> Unit,
 ) {
     val context = LocalContext.current
-    var scaleExpanded by rememberSaveable { mutableStateOf(false) }
     val external = LocalExternalLaunch.current
-    var licenseOpen by rememberSaveable { mutableStateOf(false) }
     var linkError by rememberSaveable { mutableStateOf<String?>(null) }
     fun openUrl(url: String) {
         try {
@@ -63,44 +60,29 @@ internal fun SettingsHomeScreen(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = PebbleVisuals.pageMargin),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         SettingsGroup("外观") {
-            if (scaleExpanded) {
-                PebbleText("文字大小", style = MaterialTheme.typography.labelMedium)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    PebbleSlider("文字大小", settings.textScale.ordinal.toFloat(), {
-                        onSettingsChange(settings.copy(textScale = PebbleTextScale.entries[it.roundToInt()]))
-                    }, settings.textScale.label, Modifier.weight(1f), valueRange = 0f..2f, steps = 1,
-                        showLabel = false, sliderTag = "text_scale_slider")
-                    PebbleLink(settings.textScale.label, { scaleExpanded = false }, actionLabel = "收起文字大小")
-                }
-            } else {
-                PebbleListRow(label = "文字大小", value = settings.textScale.label, icon = PebbleGlyph.Appearance,
-                    onClick = { scaleExpanded = true })
+            PebbleSettingsRow("文字大小", PebbleGlyph.Appearance) {
+                PebbleSlider("文字大小", settings.textScale.ordinal.toFloat(), {
+                    onSettingsChange(settings.copy(textScale = PebbleTextScale.entries[it.roundToInt()]))
+                }, settings.textScale.label, Modifier.width(112.dp), valueRange = 0f..2f, steps = 1,
+                    showLabel = false, sliderTag = "text_scale_slider")
             }
         }
         SettingsGroup("记忆") {
-            PebbleListRow("记忆与偏好", icon = PebbleGlyph.Memory, onClick = onOpenMemory)
-            PebbleListRow("标签与规则", icon = PebbleGlyph.Tag, onClick = onOpenRules)
-            PebbleListRow("本地数据", icon = PebbleGlyph.Sources, onClick = onOpenData)
+            PebbleSettingsRow("记忆与偏好", PebbleGlyph.Memory, onClick = onOpenMemory)
+            PebbleSettingsRow("标签与规则", PebbleGlyph.Tag, onClick = onOpenRules)
+            PebbleSettingsRow("本地数据", PebbleGlyph.Sources, onClick = onOpenData)
         }
         SettingsGroup("连接") {
-            PebbleListRow("API 接入", icon = PebbleGlyph.Model, onClick = onOpenApi)
-            PebbleListRow("连接器", icon = PebbleGlyph.Connection, onClick = onOpenConnectors)
+            PebbleSettingsRow("API 接入", PebbleGlyph.Model, onClick = onOpenApi)
+            PebbleSettingsRow("连接器", PebbleGlyph.Connection, onClick = onOpenConnectors)
         }
         SettingsGroup("关于") {
-            PebbleListRow("项目地址", icon = PebbleGlyph.Connection, onClick = { openUrl(PROJECT_URL) })
-            PebbleListRow("版权与许可", icon = PebbleGlyph.Info, onClick = { licenseOpen = true })
+            PebbleSettingsRow("项目地址", PebbleGlyph.GitHub, detail = PROJECT_URL, onClick = { openUrl(PROJECT_URL) })
+            PebbleSettingsRow("版权与许可", PebbleGlyph.Info,
+                detail = "© 2026 155TuT · MIT\n霞鹜文楷 · SIL OFL 1.1\nIconoir 图标 · MIT\nCommonMark · BSD-2-Clause")
         }
         linkError?.let { PebbleText(it, color = PebbleVisuals.Danger) }
         Spacer(Modifier.height(8.dp))
-    }
-    if (licenseOpen) {
-        PebbleSheet("版权与许可", { licenseOpen = false }) {
-            PebbleText("Copyright © 2026 155TuT")
-            PebbleLink("MIT License", { openUrl("$PROJECT_URL/blob/main/LICENSE") })
-            PebbleLink("霞鹜文楷与字体许可", { openUrl("$PROJECT_URL/blob/main/assets/fonts/README.md") })
-            PebbleLink("Iconoir 图标与许可", { openUrl("$PROJECT_URL/blob/main/assets/icons/SOURCES.md") })
-        }
     }
 }
 
@@ -111,7 +93,7 @@ private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         PebbleText(title, color = PebbleVisuals.Muted, style = MaterialTheme.typography.labelLarge)
         Column(Modifier.fillMaxWidth().pebbleSurface(Relief.Flat, 24.dp, PebbleVisuals.Content)
-            .padding(horizontal = 16.dp, vertical = 8.dp), content = content)
+            .padding(vertical = 8.dp), content = content)
     }
 }
 

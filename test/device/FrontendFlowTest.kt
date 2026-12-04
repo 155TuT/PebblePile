@@ -93,7 +93,6 @@ class FrontendFlowTest {
             waitForText("文字大小")
             ui.onNodeWithText("自动整理").assertDoesNotExist()
             ui.onNodeWithText("推断辅助").assertDoesNotExist()
-            ui.onNodeWithText("文字大小").activate()
             ui.onNodeWithTag("text_scale_slider").performSemanticsAction(SemanticsActions.SetProgress) { it(2f) }
             ui.waitUntil(5_000) { settingsStore.load().textScale == PebbleTextScale.EXTRA_LARGE }
             activity.recreate()
