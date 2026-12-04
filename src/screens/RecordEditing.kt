@@ -1,13 +1,15 @@
 package com.pebblepile.android
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.pebblepile.android.model.ApiReceipt
 import com.pebblepile.android.model.DeletePreview
@@ -32,56 +34,47 @@ internal suspend fun noteOperation(action: () -> ApiReceipt): ApiReceipt = try {
 }
 
 @Composable
-internal fun EditRecordDialog(
-    api: CoreApi, record: PebbleRecord, onDismiss: () -> Unit, onSaved: suspend () -> Unit,
+internal fun InlineRecordEditor(
+    api: CoreApi, record: PebbleRecord, draft: RecordEditDraft, onSaved: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    var title by rememberSaveable(record.id) {
-        mutableStateOf(record.title.ifBlank { if (record.isGoal) record.rawText.notePreview(24) else "" })
-    }
-    var text by rememberSaveable(record.id) { mutableStateOf(record.rawText) }
-    var base by rememberSaveable(record.id) { mutableLongStateOf(record.revision) }
-    var operation by rememberSaveable(record.id) { mutableStateOf<String?>(null) }
+    val text = draft.text
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var conflict by remember { mutableStateOf<PebbleRecord?>(null) }
     val length = text.codePointCount(0, text.length)
-    PebbleDialog(
-        title = "编辑记录",
-        onDismiss = { if (!busy) onDismiss() },
-        confirmLabel = if (busy) "保存中…" else "保存修改",
-        confirmEnabled = !busy && conflict == null && (!record.isGoal || title.isNotBlank()) && text.isNotBlank() && length <= 10_000 &&
-            (title.trim() != record.title || text != record.rawText),
-        onConfirm = {
-            if (busy || conflict != null) return@PebbleDialog
-            busy = true
-            val id = operation ?: UUID.randomUUID().toString().also { operation = it }
-            val submittedTitle = title
-            val submittedText = text
-            val submittedBase = base
-            scope.launch {
-                val result = noteOperation { api.editRecord(record.id, submittedBase, submittedTitle, submittedText, id) }
-                if (result.success) onSaved() else {
-                    busy = false
-                    conflict = result.currentRecord.takeIf { result.conflict }
-                    error = result.message
-                }
+    fun save() {
+        if (busy || conflict != null || text.isBlank() || length > 10_000) return
+        busy = true
+        scope.launch {
+            val result = noteOperation {
+                val receipt = api.editRecord(record.id, draft.baseRevision, draft.title, draft.text, draft.operationId)
+                if (receipt.success) RecordEditDrafts.finish(record.id, draft.operationId)
+                receipt
             }
-        },
-    ) {
-        PebbleInput(title, { title = it; operation = null }, if (record.isGoal) "事项名称" else "标题（选填）",
-            enabled = !busy, kind = PebbleFieldKind.SingleLine)
-        PebbleInput(text, { text = it; operation = null }, "正文", enabled = !busy,
+            busy = false
+            if (result.success) onSaved() else {
+                conflict = result.currentRecord.takeIf { result.conflict }
+                error = result.message
+            }
+        }
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        PebbleInput(text, { next -> RecordEditDrafts.change(record.id) { it.copy(text = next) } }, "正文", enabled = !busy, showLabel = false,
             errorMessage = if (length > 10_000) "正文最多 10000 个字符" else null)
         error?.let { PebbleFeedback(PebbleFeedbackState.FAILED, detail = it) }
         conflict?.let { latest ->
             PebbleQuote(latest.rawText, source = latest.title.ifBlank { "已保存的正文" })
             PebbleLink("核对后保留我的修改", {
-                base = latest.revision
-                operation = null
+                RecordEditDrafts.change(record.id) { it.copy(title = latest.title, baseRevision = latest.revision) }
                 conflict = null
                 error = null
             })
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PebbleLink("取消", { RecordEditDrafts.finish(record.id, draft.operationId) }, enabled = !busy)
+            PebbleLink(if (busy) "保存中…" else "保存修改", ::save,
+                enabled = !busy && conflict == null && text.isNotBlank() && text != record.rawText && length <= 10_000)
         }
     }
 }
@@ -90,7 +83,15 @@ internal fun EditRecordDialog(
 internal fun DeleteRecordDialog(
     api: CoreApi, record: PebbleRecord, detailScope: CoroutineScope, onDismiss: () -> Unit, onDeleted: () -> Unit,
 ) {
-    val target = remember(record.id) { DeleteTarget(DeleteTargetType.RECORD, record.id) }
+    DeleteNotebookItemDialog(api, DeleteTarget(DeleteTargetType.RECORD, record.id),
+        record.title.ifBlank { record.rawText }.notePreview(60), detailScope, onDismiss, onDeleted)
+}
+
+@Composable
+internal fun DeleteNotebookItemDialog(
+    api: CoreApi, target: DeleteTarget, label: String, detailScope: CoroutineScope,
+    onDismiss: () -> Unit, onDeleted: () -> Unit,
+) {
     var preview by remember { mutableStateOf<DeletePreview?>(null) }
     var requestKey by remember { mutableStateOf(0) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -103,7 +104,7 @@ internal fun DeleteRecordDialog(
         if (!result.success) error = result.message
     }
     PebbleDialog(
-        title = "删除这条记录？",
+        title = if (target.type == DeleteTargetType.CONVERSATION) "删除这段对话？" else "删除这条记录？",
         danger = true,
         onDismiss = { if (!busy) onDismiss() },
         confirmLabel = if (busy) "删除中…" else "确认删除",
@@ -123,11 +124,13 @@ internal fun DeleteRecordDialog(
             }
         },
     ) {
-        PebbleText(record.title.ifBlank { record.rawText }.notePreview(60))
+        PebbleText(label)
         val impact = preview?.impact
         if (impact != null) {
             val versions = impact.remove["source_version"] ?: 0
-            PebbleText("记录及其 ${versions} 个来源版本将从本机删除，此操作无法撤销。")
+            val subject = if (target.type == DeleteTargetType.CONVERSATION)
+                "这段对话中的 ${impact.remove["record"] ?: 0} 条记录" else "这条记录"
+            PebbleText("${subject}和 ${versions} 个来源版本将从本机永久删除。")
             val related = impact.affectedRecordIds.size
             if (related > 0) PebbleText("另有 ${related} 条记录使用了这些材料，相关依据或整理结果将撤回。")
             if (impact.invalidate.containsKey("future_condition")) PebbleText("由这条记录设置的长期条件也将移除。")

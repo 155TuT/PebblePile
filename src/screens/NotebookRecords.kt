@@ -19,12 +19,15 @@ internal sealed interface NotebookRecords {
 }
 
 @Composable
-internal fun rememberNotebookRecords(api: CoreApi, attempt: Int): NotebookRecords {
-    var result by remember(api, attempt) { mutableStateOf<NotebookRecords>(NotebookRecords.Loading) }
-    LaunchedEffect(api, attempt) {
+internal fun rememberNotebookRecords(api: CoreApi, attempt: Int, conversationId: String? = null): NotebookRecords {
+    var result by remember(api, attempt, conversationId) { mutableStateOf<NotebookRecords>(NotebookRecords.Loading) }
+    LaunchedEffect(api, attempt, conversationId) {
         try {
             api.observeLibraryChanges().collect {
-                result = NotebookRecords.Ready(withContext(Dispatchers.IO) { api.queryRecords().records })
+                val records = withContext(Dispatchers.IO) {
+                    if (conversationId == null) api.queryRecords().records else api.conversationRecords(conversationId)
+                }
+                result = NotebookRecords.Ready(records)
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -35,7 +38,7 @@ internal fun rememberNotebookRecords(api: CoreApi, attempt: Int): NotebookRecord
     return result
 }
 
-/** List previews end at a whole code point. The detail page keeps the original paragraphs. */
+/** List previews end at a whole code point. */
 internal fun String.notePreview(length: Int): String {
     val compact = trim().replace(whitespace, " ")
     if (compact.codePointCount(0, compact.length) <= length) return compact

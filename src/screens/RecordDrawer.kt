@@ -23,32 +23,60 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.pebblepile.android.model.PebbleRecord
+import com.pebblepile.android.model.Conversation
+import com.pebblepile.android.model.DeleteTarget
+import com.pebblepile.android.model.DeleteTargetType
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.pebblepile.android.model.captureInstant
 import com.pebblepile.android.service.CoreApi
 import kotlinx.coroutines.launch
 import java.time.ZoneId
 import java.util.UUID
 
+internal data class ConversationIndex(
+    val conversations: List<Conversation> = emptyList(),
+    val loaded: Boolean = false,
+    val failed: Boolean = false,
+)
+
+@Composable
+internal fun rememberConversations(api: CoreApi, retry: Int): ConversationIndex {
+    var index by remember(api, retry) { mutableStateOf(ConversationIndex()) }
+    LaunchedEffect(api, retry) {
+        try {
+            api.observeLibraryChanges().collect {
+                index = ConversationIndex(withContext(Dispatchers.IO) { api.queryConversations() }, loaded = true)
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            index = index.copy(failed = true)
+        }
+    }
+    return index
+}
+
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
 internal fun RecordDrawer(
-    api: CoreApi, title: String, onDismiss: () -> Unit, onOpen: (String) -> Unit,
-    onSearch: () -> Unit, onSettings: () -> Unit,
+    api: CoreApi, title: String, selectedId: String?, onDismiss: () -> Unit, onOpen: (String) -> Unit,
+    onNew: () -> Unit, onSearch: () -> Unit, onDeleted: (String) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     var retry by remember { mutableIntStateOf(0) }
-    val notebook = rememberNotebookRecords(api, retry)
+    val index = rememberConversations(api, retry)
     var collapsed by rememberSaveable(stateSaver = StringSetSaver) { mutableStateOf(emptySet<String>()) }
     var menuId by remember { mutableStateOf<String?>(null) }
     var activeId by rememberSaveable { mutableStateOf<String?>(null) }
     var deleting by rememberSaveable { mutableStateOf(false) }
-    val records = (notebook as? NotebookRecords.Ready)?.records.orEmpty()
+    val conversations = index.conversations
     val zone = ZoneId.systemDefault()
-    val dates = remember(records, zone) {
-        records.groupBy { record ->
-            captureInstant(record.capturedAt)?.atZone(zone)?.toLocalDate()?.toString()
-                ?: record.capturedAt.take(10).ifBlank { "日期待核对" }
+    val dates = remember(conversations, zone) {
+        conversations.groupBy { conversation ->
+            captureInstant(conversation.updatedAt)?.atZone(zone)?.toLocalDate()?.toString()
+                ?: conversation.updatedAt.take(10).ifBlank { "日期待核对" }
         }.toSortedMap(reverseOrder())
     }
     val drawer = remember { DrawerState(DrawerValue.Open) }
@@ -60,13 +88,18 @@ internal fun RecordDrawer(
         drawerContent = {
             Column(Modifier.fillMaxWidth(.75f).fillMaxHeight().testTag("record_drawer")
                 .background(PebbleVisuals.Sand)
-                .padding(horizontal = 12.dp).semantics { paneTitle = "记录侧栏" }) {
-                PebbleTopBar(title, trailing = { PebbleIconButton(PebbleGlyph.Search, "搜索记录", onSearch) })
+                .padding(horizontal = 12.dp).semantics { paneTitle = "对话侧栏" }) {
+                PebbleTopBar(title, trailing = {
+                    Row {
+                        PebbleIconButton(PebbleGlyph.Add, "新建对话", onNew)
+                        PebbleIconButton(PebbleGlyph.Search, "搜索记录", onSearch)
+                    }
+                })
                 LazyColumn(Modifier.weight(1f).testTag("record_tree")) {
-                    when (notebook) {
-                        NotebookRecords.Loading -> item { PebbleText("正在读取记录") }
-                        is NotebookRecords.Failed -> item { PebbleLink("重新读取", { retry++ }) }
-                        is NotebookRecords.Ready -> if (records.isEmpty()) item { PebbleText("还没有记录", color = PebbleVisuals.Muted) }
+                    when {
+                        index.failed -> item { PebbleLink("重新读取", { retry++ }) }
+                        !index.loaded -> item { PebbleText("正在读取对话") }
+                        conversations.isEmpty() -> item { PebbleText("还没有对话", color = PebbleVisuals.Muted) }
                     }
                     dates.forEach { (date, entries) ->
                         val expanded = date !in collapsed
@@ -86,66 +119,65 @@ internal fun RecordDrawer(
                                 PebbleText(date, color = PebbleVisuals.Moss, style = MaterialTheme.typography.labelLarge)
                             }
                         }
-                        if (expanded) items(entries, key = { it.id }) { record ->
+                        if (expanded) items(entries, key = { it.id }) { conversation ->
                             Box {
                                 val interaction = remember { MutableInteractionSource() }
                                 val pressed by interaction.collectIsPressedAsState()
                                 val focused by interaction.collectIsFocusedAsState()
                                 Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                    .pebbleSurface(if (pressed) Relief.Inset else Relief.Flat, 12.dp)
+                                    .pebbleSurface(if (pressed || selectedId == conversation.id) Relief.Inset else Relief.Flat, 12.dp)
                                     .pebbleFocus(focused, 12.dp)
                                     .combinedClickable(interactionSource = interaction, indication = null,
-                                        role = Role.Button, onLongClickLabel = "记录操作",
-                                        onLongClick = { menuId = record.id }, onClick = { onOpen(record.id) })
-                                    .testTag("tree_record_${record.id}").padding(start = 24.dp, end = 8.dp),
+                                        role = Role.Button, onLongClickLabel = "对话操作",
+                                        onLongClick = { menuId = conversation.id }, onClick = { onOpen(conversation.id) })
+                                    .semantics { selected = selectedId == conversation.id }
+                                    .testTag("tree_conversation_${conversation.id}").padding(start = 24.dp, end = 8.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    PebbleIcon(PebbleGlyph.Sources, color = PebbleVisuals.Muted)
-                                    PebbleText(record.title.ifBlank { record.rawText }.notePreview(120),
+                                    PebbleIcon(PebbleGlyph.Library, color = PebbleVisuals.Muted)
+                                    PebbleText(conversation.title,
                                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
-                                PebbleMenu(menuId == record.id, { menuId = null }, listOf(
-                                    PebbleMenuAction("改名", { deleting = false; activeId = record.id }, PebbleGlyph.Edit),
-                                    PebbleMenuAction("删除", { deleting = true; activeId = record.id }, PebbleGlyph.Delete, danger = true),
+                                PebbleMenu(menuId == conversation.id, { menuId = null }, listOf(
+                                    PebbleMenuAction("改名", { deleting = false; activeId = conversation.id }, PebbleGlyph.Edit),
+                                    PebbleMenuAction("删除", { deleting = true; activeId = conversation.id }, PebbleGlyph.Delete, danger = true),
                                 ))
                             }
                         }
                     }
                 }
-                PebbleListRow("设置", icon = PebbleGlyph.Settings, onClick = onSettings)
             }
         }) { Box(Modifier.fillMaxSize()) }
-    val target = records.firstOrNull { it.id == activeId } ?: return
+    val target = conversations.firstOrNull { it.id == activeId } ?: return
     if (deleting) {
-        DeleteRecordDialog(api, target, scope, { activeId = null }, { activeId = null })
+        DeleteNotebookItemDialog(api, DeleteTarget(DeleteTargetType.CONVERSATION, target.id), target.title, scope,
+            onDismiss = { activeId = null }, onDeleted = { activeId = null; onDeleted(target.id) })
     } else {
-        RenameRecordDialog(api, target) { activeId = null }
+        RenameConversationDialog(api, target) { activeId = null }
     }
 }
 
 @Composable
-private fun RenameRecordDialog(api: CoreApi, record: PebbleRecord, onDismiss: () -> Unit) {
+private fun RenameConversationDialog(api: CoreApi, conversation: Conversation, onDismiss: () -> Unit) {
     val scope = rememberCoroutineScope()
-    var name by rememberSaveable(record.id) { mutableStateOf(record.title) }
-    var revision by rememberSaveable(record.id) { mutableLongStateOf(record.revision) }
+    var name by rememberSaveable(conversation.id) { mutableStateOf(conversation.title) }
+    var revision by rememberSaveable(conversation.id) { mutableLongStateOf(conversation.revision) }
     val operation = rememberSaveable(name, revision) { UUID.randomUUID().toString() }
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
-    PebbleDialog("记录改名", { if (!busy) onDismiss() }, "保存名称", {
+    PebbleDialog("对话改名", { if (!busy) onDismiss() }, "保存名称", {
         if (!busy) {
             busy = true
             scope.launch {
-                val result = noteOperation { api.updateRecordTitle(record.id, revision, name.trim(), operation) }
+                val result = noteOperation { api.renameConversation(conversation.id, revision, name.trim(), operation) }
                 busy = false
                 if (result.success) onDismiss() else {
-                    val latest = result.currentRecord
-                    if (result.conflict && latest != null) revision = latest.revision
-                    error = if (result.conflict && latest != null)
-                        "当前名称为「${latest.title.ifBlank { latest.rawText.notePreview(24) }}」，核对后可再次保存。" else result.message
+                    if (result.conflict && result.currentRevision != null) revision = result.currentRevision
+                    error = result.message
                 }
             }
         }
-    }, confirmEnabled = !busy && name.isNotBlank() && name.trim() != record.title) {
+    }, confirmEnabled = !busy && name.isNotBlank() && name.trim() != conversation.title) {
         PebbleInput(name, { name = it }, "名称", enabled = !busy, kind = PebbleFieldKind.SingleLine)
         error?.let { PebbleText(it, color = PebbleVisuals.Danger) }
     }

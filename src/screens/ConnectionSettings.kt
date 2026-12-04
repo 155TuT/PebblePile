@@ -100,6 +100,7 @@ internal fun markdownDigest(markdown: String): String =
 @Composable
 internal fun ConnectorSettingsScreen(api: CoreApi) {
     val context = LocalContext.current
+    val external = LocalExternalLaunch.current
     val scope = rememberCoroutineScope()
     var preview by remember(api) { mutableStateOf<String?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
@@ -151,7 +152,7 @@ internal fun ConnectorSettingsScreen(api: CoreApi) {
             if (document != null) {
                 pendingDigest = markdownDigest(document)
                 try {
-                    picker.launch("叠石-个人建模.md")
+                    external.launch { picker.launch("叠石-个人建模.md") }
                 } catch (_: android.content.ActivityNotFoundException) {
                     pendingDigest = null; message = "本机没有可用的文件选择器"; failed = true
                 }

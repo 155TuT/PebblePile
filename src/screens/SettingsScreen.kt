@@ -50,11 +50,12 @@ internal fun SettingsHomeScreen(
 ) {
     val context = LocalContext.current
     var scaleExpanded by rememberSaveable { mutableStateOf(false) }
+    val external = LocalExternalLaunch.current
     var licenseOpen by rememberSaveable { mutableStateOf(false) }
     var linkError by rememberSaveable { mutableStateOf<String?>(null) }
     fun openUrl(url: String) {
         try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            external.launch { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
         } catch (_: ActivityNotFoundException) {
             linkError = "请在浏览器打开 $url"
         }
@@ -78,8 +79,6 @@ internal fun SettingsHomeScreen(
             }
         }
         SettingsGroup("记忆") {
-            PebbleSwitch("自动整理", settings.autoOrganize, { onSettingsChange(settings.copy(autoOrganize = it)) })
-            PebbleSwitch("推断辅助", settings.inferenceAssist, { onSettingsChange(settings.copy(inferenceAssist = it)) })
             PebbleListRow("记忆与偏好", icon = PebbleGlyph.Memory, onClick = onOpenMemory)
             PebbleListRow("标签与规则", icon = PebbleGlyph.Tag, onClick = onOpenRules)
             PebbleListRow("本地数据", icon = PebbleGlyph.Sources, onClick = onOpenData)
@@ -116,21 +115,26 @@ private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> 
     }
 }
 
-private data class MemoryOverview(val records: List<PebbleRecord>, val future: ConditionSetting?)
+private data class MemoryOverview(
+    val records: List<PebbleRecord>,
+    val future: ConditionSetting?,
+    val futureConversationId: String?,
+)
 
 @Composable
-internal fun MemorySettingsScreen(api: CoreApi, onOpenRecord: (String) -> Unit) {
+internal fun MemorySettingsScreen(api: CoreApi, onOpenRecord: (String, String) -> Unit) {
     SettingsContent(api, load = {
         val records = api.queryRecords().records
+        val future = records.firstOrNull()?.let { api.queryContext(it.id)?.futureCondition }
         MemoryOverview(
-            records.filter { !it.currentGoalCondition.isNullOrBlank() },
-            records.firstOrNull()?.let { api.queryContext(it.id)?.futureCondition },
+            records.filter { !it.currentGoalCondition.isNullOrBlank() }, future,
+            records.find { it.id == future?.recordId }?.conversationId,
         )
     }) { memory ->
         memory.future?.let { preference ->
             PebbleCard {
                 PebbleListRow("长期条件", detail = preference.text, icon = PebbleGlyph.Memory,
-                    onClick = { onOpenRecord(preference.recordId) })
+                    onClick = memory.futureConversationId?.let { thread -> { onOpenRecord(thread, preference.recordId) } })
             }
         }
         memory.records.forEach { record ->
@@ -140,7 +144,7 @@ internal fun MemorySettingsScreen(api: CoreApi, onOpenRecord: (String) -> Unit) 
                     detail = record.currentGoalCondition,
                     value = "仅本次",
                     icon = PebbleGlyph.Memory,
-                    onClick = { onOpenRecord(record.id) },
+                    onClick = { onOpenRecord(record.conversationId, record.id) },
                 )
             }
         }
@@ -176,6 +180,7 @@ private data class DataSummary(val records: Int, val sources: Int, val byStatus:
 @Composable
 internal fun DataManagementScreen(api: CoreApi) {
     val context = LocalContext.current
+    val external = LocalExternalLaunch.current
     SettingsContent(api, load = {
         val records = api.queryRecords().records
         DataSummary(records.size, records.sumOf { api.getRecordDetail(it.id)?.sources?.size ?: 0 },
@@ -194,7 +199,7 @@ internal fun DataManagementScreen(api: CoreApi) {
                     .put("sourceVersions", summary.sources).put("statusCounts", statuses)
                 val intent = Intent(Intent.ACTION_SEND).setType("text/plain")
                     .putExtra(Intent.EXTRA_TEXT, payload.toString(2))
-                context.startActivity(Intent.createChooser(intent, "分享 PebblePile 数据摘要"))
+                external.launch { context.startActivity(Intent.createChooser(intent, "分享 PebblePile 数据摘要")) }
             },
             icon = PebbleGlyph.Export,
         )

@@ -2,10 +2,9 @@ package com.pebblepile.android
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.compose.BackHandler
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.key
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,17 +30,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.pebblepile.android.model.ItemStatus
 import com.pebblepile.android.service.CoreApi
 import kotlinx.coroutines.CancellationException
@@ -48,15 +48,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
-private const val HOME_ROUTE = "home"
-private const val SEARCH_ROUTE = "search"
-private const val API_ROUTE = "settings/api"
-private const val CONNECTORS_ROUTE = "settings/connectors"
-private const val DETAIL_ROUTE = "detail/{recordId}"
-private const val SETTINGS_ROUTE = "settings"
-private const val MEMORY_ROUTE = "settings/memory"
-private const val RULES_ROUTE = "settings/rules"
-private const val DATA_ROUTE = "settings/data"
+private enum class Page { Home, Search, Settings, Memory, Rules, Data, Api, Connectors }
 
 internal data class PendingShare(val text: String, val operationId: String)
 private data class UiToast(val message: String, val state: PebbleFeedbackState)
@@ -107,6 +99,23 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+// A process starts a fresh session. Rotation within it restores the current destination.
+private val processSession = UUID.randomUUID().toString()
+
+internal class ExternalLaunchGuard {
+    var returning = false
+        private set
+
+    fun launch(action: () -> Unit) {
+        action()
+        returning = true
+    }
+
+    fun resumed() { returning = false }
+}
+
+internal val LocalExternalLaunch = staticCompositionLocalOf { ExternalLaunchGuard() }
+
 @Composable
 internal fun PebbleClientContent(
     homeTitle: String = "叠石",
@@ -119,26 +128,68 @@ internal fun PebbleClientContent(
     var settings by remember(store) { mutableStateOf(store.load()) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         settings = store.load()
-        api.setAutoOrganize(settings.autoOrganize)
     }
     val density = LocalDensity.current
     val adjustedDensity = remember(density, settings.textScale) {
         Density(density.density, density.fontScale * settings.textScale.multiplier)
     }
-    CompositionLocalProvider(LocalDensity provides adjustedDensity) {
+    var shareTargetChosen by rememberSaveable(pendingShare?.operationId) { mutableStateOf(false) }
+    var shareConversationId by rememberSaveable(pendingShare?.operationId) { mutableStateOf<String?>(null) }
+    val external = remember { ExternalLaunchGuard() }
+    val owner = LocalLifecycleOwner.current
+    val lifecycle = owner.lifecycle
+    val window = (owner as? ComponentActivity)?.window
+    val view = LocalView.current
+    DisposableEffect(window, view) {
+        val bars = window?.let { WindowCompat.getInsetsController(it, view) }
+        val oldStatus = bars?.isAppearanceLightStatusBars
+        val oldNavigation = bars?.isAppearanceLightNavigationBars
+        bars?.isAppearanceLightStatusBars = true
+        bars?.isAppearanceLightNavigationBars = true
+        onDispose {
+            if (oldStatus != null) bars.isAppearanceLightStatusBars = oldStatus
+            if (oldNavigation != null) bars.isAppearanceLightNavigationBars = oldNavigation
+        }
+    }
+    var launch by rememberSaveable { mutableStateOf(0) }
+    DisposableEffect(lifecycle) {
+        var stopped = false
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_STOP -> stopped = true
+                Lifecycle.Event.ON_START -> {
+                    if (stopped && !external.returning) launch++
+                    stopped = false
+                }
+                Lifecycle.Event.ON_RESUME -> external.resumed()
+                else -> Unit
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    CompositionLocalProvider(LocalDensity provides adjustedDensity, LocalExternalLaunch provides external) {
         PebbleComponentTheme {
-            PebbleApp(
-                api = api,
-                homeTitle = homeTitle,
-                settings = settings,
-                onSettingsChange = { updated ->
-                    settings = updated
-                    store.save(updated)
-                    api.setAutoOrganize(updated.autoOrganize)
-                },
-                pendingShare = pendingShare,
-                onShareConsumed = onShareConsumed,
-            )
+            key(processSession, launch) {
+                PebbleApp(
+                    api = api,
+                    homeTitle = homeTitle,
+                    settings = settings,
+                    onSettingsChange = { updated ->
+                        settings = updated
+                        store.save(updated)
+                    },
+                    pendingShare = pendingShare,
+                    confirmShareTarget = { active ->
+                        if (!shareTargetChosen) {
+                            shareConversationId = active
+                            shareTargetChosen = true
+                        }
+                        shareConversationId
+                    },
+                    onShareConsumed = onShareConsumed,
+                )
+            }
         }
     }
 }
@@ -149,20 +200,30 @@ private fun PebbleApp(
     homeTitle: String,
     settings: PebbleSettings,
     pendingShare: PendingShare?,
+    confirmShareTarget: (String?) -> String?,
     onSettingsChange: (PebbleSettings) -> Unit,
     onShareConsumed: (PendingShare) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    val navController = rememberNavController()
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = backStackEntry?.destination?.route ?: HOME_ROUTE
+    var routes by rememberSaveable { mutableStateOf(arrayOf(Page.Home)) }
+    val currentRoute = routes.last()
+    val pages = rememberSaveableStateHolder()
+    fun navigate(route: Page) {
+        if (route == routes.last()) return
+        // Reopening search or settings from a result returns to that existing page.
+        val previous = routes.indexOfLast { it == route }
+        routes = if (route != Page.Home && previous >= 0) routes.copyOfRange(0, previous + 1)
+            else routes + route
+    }
+    fun returnToPrevious() {
+        if (routes.size <= 1) return
+        pages.removeState(routes.last().name)
+        routes = routes.copyOfRange(0, routes.lastIndex)
+    }
     val context = LocalContext.current.applicationContext
     val drafts = remember(context) { CaptureDraftStore(context) }
-    var draft by remember(drafts) { mutableStateOf(drafts.load()) }
-    fun updateDraft(next: CaptureDraft) {
-        draft = next
-        drafts.save(next)
-    }
+    var conversationId by rememberSaveable { mutableStateOf<String?>(null) }
+    var focusRecordId by rememberSaveable { mutableStateOf<String?>(null) }
     var toast by remember { mutableStateOf<UiToast?>(null) }
     var shareSaving by remember(pendingShare?.operationId) { mutableStateOf(false) }
     var shareFailure by remember(pendingShare?.operationId) { mutableStateOf<String?>(null) }
@@ -178,8 +239,11 @@ private fun PebbleApp(
         toast = UiToast(message, state)
     }
 
-    fun openRecord(recordId: String) {
-        navController.navigate("detail/$recordId") { launchSingleTop = true }
+    fun openConversation(id: String?, focus: String? = null) {
+        conversationId = id
+        focusRecordId = focus
+        drawerOpen = false
+        navigate(Page.Home)
     }
 
     LaunchedEffect(toast) {
@@ -193,106 +257,107 @@ private fun PebbleApp(
         Modifier.fillMaxSize().background(PebbleVisuals.Sand)
             .safeDrawingPadding().imePadding()
     ) {
-        val coverHome = drawerOpen && currentRoute == HOME_ROUTE && pendingShare == null
+        val coverHome = drawerOpen && currentRoute == Page.Home && pendingShare == null
+        BackHandler(enabled = !coverHome && pendingShare == null && (routes.size > 1 || conversationId != null)) {
+            if (routes.size > 1) returnToPrevious() else openConversation(null)
+        }
         Column(Modifier.fillMaxSize().then(if (coverHome) Modifier.clearAndSetSemantics {} else Modifier)) {
             PebbleTopBar(
                 title = when (currentRoute) {
-                    HOME_ROUTE -> ""
-                    SEARCH_ROUTE -> "搜索"
-                    API_ROUTE -> "API 接入"
-                    CONNECTORS_ROUTE -> "连接器"
-                    SETTINGS_ROUTE -> "设置"
-                    MEMORY_ROUTE -> "记忆与偏好"
-                    RULES_ROUTE -> "标签与规则"
-                    DATA_ROUTE -> "本地数据"
-                    else -> "记录详情"
+                    Page.Home -> ""
+                    Page.Search -> "搜索"
+                    Page.Api -> "API 接入"
+                    Page.Connectors -> "连接器"
+                    Page.Settings -> "设置"
+                    Page.Memory -> "记忆与偏好"
+                    Page.Rules -> "标签与规则"
+                    Page.Data -> "本地数据"
                 },
                 modifier = Modifier.padding(horizontal = PebbleVisuals.pageMargin),
                 leading = {
-                    if (currentRoute == HOME_ROUTE) {
-                        PebbleIconButton(PebbleGlyph.Library, "打开记录侧栏", { drawerOpen = true }, tint = PebbleVisuals.Moss)
+                    if (currentRoute == Page.Home) {
+                        PebbleIconButton(PebbleGlyph.Library, "打开对话侧栏", { drawerOpen = true }, tint = PebbleVisuals.Moss)
                     } else {
-                        PebbleIconButton(PebbleGlyph.Back, "返回", { navController.popBackStack() })
+                        PebbleIconButton(PebbleGlyph.Back, "返回", ::returnToPrevious)
                     }
                 },
                 trailing = {
-                    if (currentRoute == HOME_ROUTE && !drawerOpen) {
-                        PebbleIconButton(PebbleGlyph.Search, "搜索记录", {
-                            navController.navigate(SEARCH_ROUTE) { launchSingleTop = true }
+                    if (currentRoute == Page.Home && !drawerOpen) {
+                        PebbleIconButton(PebbleGlyph.Settings, "设置", {
+                            navigate(Page.Settings)
                         })
                     }
                 },
             )
 
-            NavHost(
-                navController = navController,
-                startDestination = HOME_ROUTE,
-                modifier = Modifier.fillMaxSize(),
-                enterTransition = { EnterTransition.None },
-                exitTransition = { ExitTransition.None },
-                popEnterTransition = { EnterTransition.None },
-                popExitTransition = { ExitTransition.None },
-            ) {
-                composable(HOME_ROUTE) {
-                    HomeEntryScreen(
-                        api = api,
-                        draft = draft,
-                        onDraftChange = ::updateDraft,
-                        onOpenRecord = ::openRecord,
-                        onMessage = ::showToast,
-                        onSaved = { updateDraft(CaptureDraft()) },
-                        inferenceAssistEnabled = settings.inferenceAssist,
-                    )
-                }
-                composable(SEARCH_ROUTE) {
-                    RecordSearchScreen(
-                        api = api,
-                        query = libraryQuery,
-                        onQueryChange = { libraryQuery = it },
-                        selectedTags = libraryTags,
-                        onSelectedTagsChange = { libraryTags = it },
-                        selectedPerson = libraryPerson,
-                        onSelectedPersonChange = { libraryPerson = it },
-                        selectedStatus = libraryStatus,
-                        onSelectedStatusChange = { libraryStatus = it },
-                        onOpen = ::openRecord,
-                    )
-                }
-                composable(
-                    route = DETAIL_ROUTE,
-                    arguments = listOf(navArgument("recordId") { type = NavType.StringType })
-                ) { entry ->
-                    RecordDetailScreen(
-                        api = api,
-                        recordId = entry.arguments?.getString("recordId").orEmpty(),
-                        inferenceAssistEnabled = settings.inferenceAssist,
-                        onMessage = ::showToast,
-                        onDeleted = {
-                            navController.popBackStack()
-                        },
-                    )
-                }
-                composable(SETTINGS_ROUTE) {
-                    SettingsHomeScreen(
-                        settings = settings,
-                        onSettingsChange = onSettingsChange,
-                        onOpenMemory = { navController.navigate(MEMORY_ROUTE) },
-                        onOpenRules = { navController.navigate(RULES_ROUTE) },
-                        onOpenData = { navController.navigate(DATA_ROUTE) },
-                        onOpenApi = { navController.navigate(API_ROUTE) },
-                        onOpenConnectors = { navController.navigate(CONNECTORS_ROUTE) },
-                    )
-                }
-                composable(API_ROUTE) { ModelApiSettingsScreen() }
-                composable(CONNECTORS_ROUTE) { ConnectorSettingsScreen(api) }
-                composable(MEMORY_ROUTE) {
-                    MemorySettingsScreen(api, ::openRecord)
-                }
-                composable(RULES_ROUTE) {
-                    TagRulesScreen(api)
-                }
-                composable(DATA_ROUTE) {
-                    DataManagementScreen(api)
+            pages.SaveableStateProvider(currentRoute.name) {
+                when (currentRoute) {
+                    Page.Home -> {
+                        val origin = conversationId
+                        key(origin) {
+                            val draft = rememberCaptureDraft(drafts, origin)
+                            HomeEntryScreen(
+                                api = api, conversationId = origin, focusRecordId = focusRecordId,
+                                onFocusHandled = { focusRecordId = null },
+                                onConversationEmpty = {
+                                    // The drawer owns its pending delete. Keep it open as Room removes its last turn.
+                                    if (origin != null && drawerOpen) drafts.save(CaptureDraft(), origin)
+                                    if (origin != null && !drawerOpen && draft.text.isNotBlank()) {
+                                        val welcome = drafts.load()
+                                        val recovered = listOf(welcome.text, draft.text).filter(String::isNotBlank).joinToString("\n\n")
+                                        drafts.save(CaptureDraft(recovered))
+                                        drafts.save(CaptureDraft(), origin)
+                                    }
+                                    conversationId = null
+                                    focusRecordId = null
+                                },
+                                draft = draft,
+                                onDraftChange = { next -> drafts.save(next, origin) },
+                                onOpenRecord = { id -> openConversation(origin, id) },
+                                onMessage = ::showToast,
+                                onSaved = { thread, record ->
+                                    openConversation(thread, record)
+                                },
+                            )
+                        }
+                    }
+                    Page.Search -> {
+                        RecordSearchScreen(
+                            api = api,
+                            query = libraryQuery,
+                            onQueryChange = { libraryQuery = it },
+                            selectedTags = libraryTags,
+                            onSelectedTagsChange = { libraryTags = it },
+                            selectedPerson = libraryPerson,
+                            onSelectedPersonChange = { libraryPerson = it },
+                            selectedStatus = libraryStatus,
+                            onSelectedStatusChange = { libraryStatus = it },
+                            onOpen = ::openConversation,
+                            onOpenConversation = { openConversation(it) },
+                        )
+                    }
+                    Page.Settings -> {
+                        SettingsHomeScreen(
+                            settings = settings,
+                            onSettingsChange = onSettingsChange,
+                            onOpenMemory = { navigate(Page.Memory) },
+                            onOpenRules = { navigate(Page.Rules) },
+                            onOpenData = { navigate(Page.Data) },
+                            onOpenApi = { navigate(Page.Api) },
+                            onOpenConnectors = { navigate(Page.Connectors) },
+                        )
+                    }
+                    Page.Api -> { ModelApiSettingsScreen() }
+                    Page.Connectors -> { ConnectorSettingsScreen(api) }
+                    Page.Memory -> {
+                        MemorySettingsScreen(api, ::openConversation)
+                    }
+                    Page.Rules -> {
+                        TagRulesScreen(api)
+                    }
+                    Page.Data -> {
+                        DataManagementScreen(api)
+                    }
                 }
             }
         }
@@ -307,9 +372,16 @@ private fun PebbleApp(
         }
         if (coverHome) {
             drawerState.SaveableStateProvider("record_drawer") {
-                RecordDrawer(api, homeTitle, { drawerOpen = false }, ::openRecord,
-                    onSearch = { navController.navigate(SEARCH_ROUTE) },
-                    onSettings = { navController.navigate(SETTINGS_ROUTE) })
+                RecordDrawer(api, homeTitle, conversationId, { drawerOpen = false },
+                    onOpen = { openConversation(it) }, onNew = {
+                        routes = arrayOf(Page.Home)
+                        openConversation(null)
+                    },
+                    onSearch = { navigate(Page.Search) },
+                    onDeleted = { removed ->
+                        drafts.save(CaptureDraft(), removed)
+                        if (conversationId == removed) { conversationId = null; focusRecordId = null }
+                    })
             }
         }
     }
@@ -323,11 +395,12 @@ private fun PebbleApp(
             onConfirm = {
                 if (shareSaving) return@PebbleDialog
                 shareSaving = true
+                val target = confirmShareTarget(conversationId)
                 scope.launch(Dispatchers.Main.immediate) {
                     shareFailure = null
                     val receipt = try {
                         withContext(Dispatchers.IO) {
-                            api.recordExperience(pendingShare.text, "android_share", pendingShare.operationId)
+                            api.recordTurn(pendingShare.text, "android_share", pendingShare.operationId, target)
                         }
                     } catch (cancelled: CancellationException) {
                         throw cancelled
@@ -337,11 +410,10 @@ private fun PebbleApp(
                     } finally {
                         shareSaving = false
                     }
-                    if (receipt.success && receipt.recordId != null) {
+                    if (receipt.success && receipt.conversationId != null && receipt.recordId != null) {
                         onShareConsumed(pendingShare)
                         showToast("记录已保存")
-                        openRecord(receipt.recordId)
-                        scope.launch { api.requestNoteReply(receipt.recordId)?.let { showToast(it, PebbleFeedbackState.FAILED) } }
+                        openConversation(receipt.conversationId, receipt.recordId)
                     } else {
                         shareFailure = receipt.message
                     }

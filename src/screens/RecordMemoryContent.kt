@@ -6,13 +6,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -93,12 +90,10 @@ private fun RecordDetail.evidenceReasons(evidence: List<EvidenceItem>): Map<Stri
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
-internal fun RecordDetailScreen(
+internal fun RecordMemoryContent(
     api: CoreApi,
     recordId: String,
-    inferenceAssistEnabled: Boolean,
     onMessage: (String, PebbleFeedbackState) -> Unit,
-    onDeleted: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     var record by remember(recordId) { mutableStateOf<PebbleRecord?>(null) }
@@ -116,7 +111,6 @@ internal fun RecordDetailScreen(
     var editingPreferenceRevision by rememberSaveable(recordId) { mutableLongStateOf(0L) }
     var showCorrection by rememberSaveable(recordId) { mutableStateOf(false) }
     var showGoalEditor by rememberSaveable(recordId) { mutableStateOf(false) }
-    var editNote by rememberSaveable(recordId) { mutableStateOf(false) }
     var deleteNote by rememberSaveable(recordId) { mutableStateOf(false) }
     var addFeedback by rememberSaveable(recordId) { mutableStateOf(false) }
     var goalTitleDraft by rememberSaveable(recordId) { mutableStateOf("") }
@@ -198,23 +192,22 @@ internal fun RecordDetailScreen(
     }
 
     if (loadError) {
-        Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
             PebbleFeedback(PebbleFeedbackState.FAILED, detail = "无法读取这条记录", onRetry = { readAttempt++ })
         }
         return
     }
     if (loading) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             PebbleFeedback(PebbleFeedbackState.PROCESSING, detail = "正在读取记录")
         }
         return
     }
     val item = record
     if (item == null) {
-        Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
             PebbleCard {
                 PebbleText("没有找到这条记录")
-                PebbleButton("返回记录库", onDeleted, style = PebbleButtonStyle.Secondary)
             }
         }
         return
@@ -265,7 +258,7 @@ internal fun RecordDetailScreen(
         }
     }
 
-    val currentDecision = item.currentDinnerDecision.takeIf { inferenceAssistEnabled }
+    val currentDecision = item.currentDinnerDecision
     val draftStarted = feedbackBaseRevision != 0L
     val targetId = if (draftStarted) feedbackDecisionId else currentDecision?.id
     val feedbackDecision = item.dinnerDecisions.orEmpty().firstOrNull { it.id == targetId && !it.redacted }
@@ -349,24 +342,8 @@ internal fun RecordDetailScreen(
         }
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = PebbleVisuals.pageMargin)) {
-        Spacer(Modifier.height(8.dp))
-
-        SectionTitle("原始记录")
-        PebbleTagGroup {
-            PebbleButton("编辑记录", { editNote = true }, style = PebbleButtonStyle.Secondary, icon = PebbleGlyph.Edit)
-            PebbleButton("删除记录", { deleteNote = true }, style = PebbleButtonStyle.Danger, icon = PebbleGlyph.Delete)
-        }
-        Spacer(Modifier.height(12.dp))
-        PebbleCard {
-            if (item.title.isNotBlank()) PebbleText(item.title, style = MaterialTheme.typography.titleMedium)
-            androidx.compose.foundation.text.selection.SelectionContainer {
-                PebbleText(item.rawText)
-            }
-            PebbleText("${item.capturedAt} · ${if (item.captureMethod == "android_share") "来自系统分享" else "应用内记录"}",
-                color = PebbleVisuals.Muted, style = MaterialTheme.typography.bodySmall)
-            if (!item.isGoal) PebbleLink("设为事项", ::openGoalEditor)
-        }
+    Column(Modifier.fillMaxWidth()) {
+        if (!item.isGoal) PebbleLink("设为事项", ::openGoalEditor)
         if (item.isGoal) {
             Spacer(Modifier.height(20.dp))
             SectionTitle("当前事项")
@@ -414,12 +391,7 @@ internal fun RecordDetailScreen(
         if (hasSuggestions) {
             Spacer(Modifier.height(20.dp))
             SectionTitle("建议与来源")
-            if (!inferenceAssistEnabled) {
-                PebbleFeedback(
-                    PebbleFeedbackState.PAUSED,
-                    detail = "推断辅助已在设置中关闭。已有建议仍保留在资料库中，但当前详情不展示推断内容。",
-                )
-            } else if (currentDecision != null) {
+            if (currentDecision != null) {
                 DinnerDecisionCard(
                     decision = currentDecision,
                     evidenceAvailability = evidenceAvailability,
@@ -473,7 +445,7 @@ internal fun RecordDetailScreen(
                         PebbleQuote(outcome.choice.ifBlank { "未记录选择" })
                         PebbleText("实际体验／结果", color = PebbleVisuals.Moss, style = MaterialTheme.typography.labelLarge)
                         PebbleQuote(outcome.experience.ifBlank { "未记录体验" }, source = outcome.createdAt)
-                        outcome.decisionId?.takeIf { inferenceAssistEnabled }?.let { decisionId ->
+                        outcome.decisionId?.let { decisionId ->
                             PebbleText(
                                 suggestedTitle?.let { "当时建议：$it" }
                                     ?: "原建议已不可用，反馈保留原编号",
@@ -486,62 +458,60 @@ internal fun RecordDetailScreen(
                     }
                     Spacer(Modifier.height(12.dp))
                 }
-                if (inferenceAssistEnabled) {
-                    val options = feedbackDecision ?: currentDecision
-                    options?.let { decision ->
-                        PebbleText(
-                            if (decision.id == currentDecision?.id) "这次建议" else "当时的建议",
-                            color = PebbleVisuals.Moss, style = MaterialTheme.typography.labelLarge,
-                        )
-                        decision.primarySuggestion()?.let { PebbleText("首选：${it.title}", style = MaterialTheme.typography.titleMedium) }
-                        PebbleTagGroup {
-                            decision.suggestions.forEachIndexed { index, suggestion ->
-                                PebbleTag(
-                                    label = suggestion.title,
-                                    selected = decision.id == targetId && !otherDish && choice == suggestion.title,
-                                    onSelectedChange = {
-                                        bindFeedback(decision.id)
-                                        choice = suggestion.title
-                                        otherDish = false
-                                    },
-                                    enabled = !feedbackSaving,
-                                    modifier = Modifier.testTag("decision_choice_$index"),
-                                )
-                            }
+                val options = feedbackDecision ?: currentDecision
+                options?.let { decision ->
+                    PebbleText(
+                        if (decision.id == currentDecision?.id) "这次建议" else "当时的建议",
+                        color = PebbleVisuals.Moss, style = MaterialTheme.typography.labelLarge,
+                    )
+                    decision.primarySuggestion()?.let { PebbleText("首选：${it.title}", style = MaterialTheme.typography.titleMedium) }
+                    PebbleTagGroup {
+                        decision.suggestions.forEachIndexed { index, suggestion ->
                             PebbleTag(
-                                label = "其他菜品",
-                                selected = otherDish && decision.id == targetId,
+                                label = suggestion.title,
+                                selected = decision.id == targetId && !otherDish && choice == suggestion.title,
                                 onSelectedChange = {
                                     bindFeedback(decision.id)
-                                    if (decision.suggestions.any { it.title == choice }) choice = ""
-                                    otherDish = true
+                                    choice = suggestion.title
+                                    otherDish = false
                                 },
                                 enabled = !feedbackSaving,
-                                modifier = Modifier.testTag("decision_choice_other"),
+                                modifier = Modifier.testTag("decision_choice_$index"),
                             )
                         }
-                    }
-                    val earlier = item.dinnerDecisions.orEmpty().withIndex().filter {
-                        !it.value.redacted && it.value.id != currentDecision?.id
-                    }
-                    if (earlier.isNotEmpty()) {
-                        PebbleLink(if (choosingHistory) "收起历史建议" else "选择此前的建议", {
-                            choosingHistory = !choosingHistory
-                        }, enabled = !feedbackSaving)
-                        if (choosingHistory) earlier.forEach { (index, decision) ->
-                            PebbleLink("第 ${index + 1} 次 · ${decision.primarySuggestion()?.title.orEmpty()}", {
+                        PebbleTag(
+                            label = "其他菜品",
+                            selected = otherDish && decision.id == targetId,
+                            onSelectedChange = {
                                 bindFeedback(decision.id)
-                                otherDish = false
-                                choosingHistory = false
-                            }, modifier = Modifier.testTag("feedback_history_${decision.id}"), enabled = !feedbackSaving)
-                        }
+                                if (decision.suggestions.any { it.title == choice }) choice = ""
+                                otherDish = true
+                            },
+                            enabled = !feedbackSaving,
+                            modifier = Modifier.testTag("decision_choice_other"),
+                        )
                     }
-                    if (targetId != currentDecision?.id && currentDecision != null && feedbackDecision != null) {
-                        PebbleLink("改为关联当前建议", {
-                            bindFeedback(currentDecision.id)
+                }
+                val earlier = item.dinnerDecisions.orEmpty().withIndex().filter {
+                    !it.value.redacted && it.value.id != currentDecision?.id
+                }
+                if (earlier.isNotEmpty()) {
+                    PebbleLink(if (choosingHistory) "收起历史建议" else "选择此前的建议", {
+                        choosingHistory = !choosingHistory
+                    }, enabled = !feedbackSaving)
+                    if (choosingHistory) earlier.forEach { (index, decision) ->
+                        PebbleLink("第 ${index + 1} 次 · ${decision.primarySuggestion()?.title.orEmpty()}", {
+                            bindFeedback(decision.id)
                             otherDish = false
-                        }, enabled = !feedbackSaving)
+                            choosingHistory = false
+                        }, modifier = Modifier.testTag("feedback_history_${decision.id}"), enabled = !feedbackSaving)
                     }
+                }
+                if (targetId != currentDecision?.id && currentDecision != null && feedbackDecision != null) {
+                    PebbleLink("改为关联当前建议", {
+                        bindFeedback(currentDecision.id)
+                        otherDish = false
+                    }, enabled = !feedbackSaving)
                 }
                 if (withdrawn) PebbleText("这条建议已撤回，可将草稿保存为独立体验。", color = PebbleVisuals.Muted)
                 if (targetId != null) {
@@ -619,28 +589,22 @@ internal fun RecordDetailScreen(
             Spacer(Modifier.height(12.dp))
             PebbleFeedback(it.state, detail = it.message, onRetry = it.retry)
         }
-        Spacer(Modifier.height(28.dp))
+        PebbleLink("删除记录", { deleteNote = true })
     }
 
-    if (editNote) EditRecordDialog(api, item, onDismiss = { editNote = false }) {
-        reload()
-        onMessage("记录已更新", PebbleFeedbackState.UPDATED)
-        editNote = false
-    }
     if (deleteNote) DeleteRecordDialog(api, item, scope, onDismiss = { deleteNote = false }) {
         deleteNote = false
         onMessage("记录已删除", PebbleFeedbackState.UPDATED)
-        onDeleted()
     }
 
     val evidence = item.suggestions.asSequence().flatMap { it.evidence.asSequence() }.firstOrNull { it.id == evidenceId }
-    if (inferenceAssistEnabled && evidence != null) {
+    if (evidence != null) {
         SourceDialog(api, recordId, evidence, item.currentDinnerDecision?.id, onResolved = { reason ->
             evidenceAvailability = evidenceAvailability + (evidence.id to reason)
         }, onDismiss = { evidenceId = null })
     }
 
-    if (inferenceAssistEnabled) historicalDecisionId?.let { decisionId ->
+    historicalDecisionId?.let { decisionId ->
         HistoricalDinnerDialog(api, recordId, decisionId, item.revision, onDismiss = { historicalDecisionId = null })
     }
 

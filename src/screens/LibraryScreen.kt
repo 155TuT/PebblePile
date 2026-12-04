@@ -42,7 +42,8 @@ internal fun RecordSearchScreen(
     onSelectedPersonChange: (String?) -> Unit,
     selectedStatus: ItemStatus?,
     onSelectedStatusChange: (ItemStatus?) -> Unit,
-    onOpen: (String) -> Unit,
+    onOpen: (conversationId: String, recordId: String) -> Unit,
+    onOpenConversation: (String) -> Unit,
 ) {
     val focus = LocalFocusManager.current
     val searchFocus = remember { FocusRequester() }
@@ -50,6 +51,7 @@ internal fun RecordSearchScreen(
     var retry by remember { mutableIntStateOf(0) }
     var filtersExpanded by rememberSaveable { mutableStateOf(false) }
     val notebook = rememberNotebookRecords(api, retry)
+    val index = rememberConversations(api, retry)
     val records = (notebook as? NotebookRecords.Ready)?.records.orEmpty()
     val availableTags = remember(records) {
         records.flatMap { it.tags }.filterNot { it.excluded }.map { it.name }.distinct().sorted()
@@ -74,6 +76,10 @@ internal fun RecordSearchScreen(
         focus.clearFocus()
     }
     val term = query.trim()
+    val matchingThreads = remember(index, term, filterCount) {
+        if (term.isEmpty() || filterCount > 0) emptyList()
+        else index.conversations.filter { it.title.contains(term, ignoreCase = true) }
+    }
     val visible = remember(records, term, selectedTags, selectedPerson, selectedStatus) {
         records.filter { record ->
             val queryMatches = term.isEmpty() ||
@@ -184,6 +190,14 @@ internal fun RecordSearchScreen(
             }
         }
 
+        if (matchingThreads.isNotEmpty()) {
+            item("threads_label") { PebbleText("对话", style = MaterialTheme.typography.labelLarge) }
+            items(matchingThreads, key = { "thread_${it.id}" }) { thread ->
+                PebbleListRow(thread.title, icon = PebbleGlyph.Library, onClick = { onOpenConversation(thread.id) },
+                    modifier = Modifier.testTag("library_conversation_${thread.id}"))
+            }
+            if (visible.isNotEmpty()) item("turns_label") { PebbleText("记录", style = MaterialTheme.typography.labelLarge) }
+        }
         when {
             notebook is NotebookRecords.Loading -> item("loading") {
                 PebbleFeedback(PebbleFeedbackState.PROCESSING, detail = "正在读取记录")
@@ -194,7 +208,7 @@ internal fun RecordSearchScreen(
                 }
             }
             term.isBlank() && filterCount == 0 -> Unit
-            visible.isEmpty() -> item("empty") {
+            visible.isEmpty() && matchingThreads.isEmpty() -> item("empty") {
                 PebbleText("没有找到匹配的记录", color = PebbleVisuals.Muted)
             }
             else -> items(visible, key = { it.id }) { record ->
@@ -203,7 +217,7 @@ internal fun RecordSearchScreen(
                     detail = if (record.title.isNotBlank()) record.rawText.notePreview(90) else record.capturedAt.take(10),
                     icon = PebbleGlyph.Sources,
                     modifier = Modifier.testTag("library_record_${record.id}"),
-                    onClick = { onOpen(record.id) },
+                    onClick = { onOpen(record.conversationId, record.id) },
                 )
             }
         }

@@ -23,6 +23,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.pebblepile.android.db.SnapshotCoreRepository
 import com.pebblepile.android.service.LocalCoreApi
+import com.pebblepile.android.service.NoteResponder
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Rule
@@ -41,36 +42,41 @@ class ConnectionSettingsFlowTest {
     }
 
     private fun openApi() {
-        ui.onNodeWithContentDescription("打开记录侧栏").performClick()
-        ui.onNodeWithText("设置").performClick()
+        ui.onNodeWithContentDescription("设置").performClick()
         ui.onNodeWithText("API 接入").performScrollTo().performClick()
     }
 
     @Test fun matchingNotesOpenTheEarlierSourceFromTheCurrentTurn() {
         var timestamp = "2026-12-01T10:00"
-        val api = LocalCoreApi(SnapshotCoreRepository(), clock = { timestamp })
-        fun note(text: String): String = runBlocking {
-            requireNotNull(api.recordExperience(text, "app_home_record", UUID.randomUUID().toString()).recordId)
-        }
+        val repository = SnapshotCoreRepository()
+        val api = LocalCoreApi(repository, clock = { timestamp })
+        val responder = NoteResponder(repository, { null })
+        fun note(text: String, conversation: String? = null) = requireNotNull(
+            api.recordTurn(text, "app_home_record", UUID.randomUUID().toString(), conversation).recordId)
         val older = note("和 @小林 复习数学")
+        val conversation = api.queryConversations().single().id
         timestamp = "2026-12-02T10:00"
-        val newer = note("和 @小林 复习电路")
+        val newer = note("和 @小林 复习电路", conversation)
+        runBlocking {
+            responder.respond(older)
+            responder.respond(newer)
+        }
         var opened: String? = null
-        val inferenceEnabled = mutableStateOf(true)
         ActivityScenario.launch(MainActivity::class.java).use { activity ->
             activity.onActivity {
                 it.setContent {
                     PebbleComponentTheme {
-                        HomeEntryScreen(api, CaptureDraft(), {}, { opened = it }, { _, _ -> }, {},
-                            inferenceAssistEnabled = inferenceEnabled.value)
+                        HomeEntryScreen(api, CaptureDraft(), {}, { opened = it }, { _, _ -> }, { _, _ -> }, conversation)
                     }
                 }
             }
             val tag = "related_${newer}_${older}"
+            val memory = "memory_${newer}"
+            ui.waitUntil(10_000) { ui.onAllNodesWithTag(memory).fetchSemanticsNodes().isNotEmpty() }
+            ui.onNodeWithTag(memory).performScrollTo().performClick()
             ui.waitUntil(10_000) { ui.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
-            ui.onNodeWithTag(tag).performClick()
-            ui.runOnIdle { assertEquals(older, opened); inferenceEnabled.value = false }
-            ui.onNodeWithTag(tag).assertDoesNotExist()
+            ui.onNodeWithTag(tag).performScrollTo().performClick()
+            ui.runOnIdle { assertEquals(older, opened) }
         }
     }
 

@@ -1,15 +1,19 @@
 # PebblePile Android 客户端
 
-Android 客户端支持 Android 8.0（API 26）及以上设备。首页以一个记录流保存笔记并显示回应。左侧日期树和独立搜索共用笔记详情。设置收纳模型接入、个人资料导出和外观。[本地记事本](android-record-flow.md) · [已发布的 0.1.0](../releases/0.1.0.md)
+Android 客户端支持 Android 8.0（API 26）及以上设备。打开应用先到欢迎页，侧栏收纳已有对话。目录和搜索都回到首页的一段对话，设置在首页右上。[本地记事本](android-record-flow.md) · [已发布的 0.1.0](../releases/0.1.0.md)
 
 ## 应用怎样处理一条记录
 
-1. 首页文字、语音转写和补充材料共用一份本地草稿。每次发送先以操作编号保存一条笔记，重复请求返回原回执。首页继续显示原话和提要。系统分享另行确认。[记录操作](android-record-flow.md)
+1. 首页文字、语音转写和补充材料按当前对话共用一份本地草稿。每次发送先以操作编号保存一条笔记，重复请求返回原回执。首条笔记建立对话，后续笔记接在同一段里。系统分享另行确认。[记录操作](android-record-flow.md)
 2. 记录、来源版本、事项、任务和操作回执保存在本机 SQLite。Room 通知可见记录或修订发生变化，记录流、侧栏和搜索据此更新。[本地存储](../backend/android-storage.md)
-3. 详情按记录修订保存标题与正文。编辑后的笔记沿用原编号，正文按版本保存。删除先展示依赖影响，确认后隔离记录并交给后台清理。[业务接口](../backend/core-api-contract.md)
-4. 自动整理从原话中提取命中的主题和明确提到的人物。开启模型接入后，适配器注入总结笔记的系统指令，在上下文预算内装入原文和用户设定的条件。回应和标签保留记录归属，场景任务另按适用材料调度。[算法](../algorithm/README.md) · [后台调度](../backend/scheduler-android.md)
+3. 原话在对话内编辑，按记录修订提交。编辑后的笔记沿用原编号，正文按版本保存。删除先展示依赖影响，确认后隔离记录并交给后台清理。[业务接口](../backend/core-api-contract.md)
+4. 开启模型接入后，适配器注入笔记回应指令，按预算传入原文和用户设定的条件。回应阶段结束后，记忆流程依据原话处理主题与人物。命名模型负责对话标题。回应和标签保留记录归属，场景任务另按适用材料调度。[算法](../algorithm/README.md) · [后台调度](../backend/scheduler-android.md)
 
 连接器读取当前有效的个人资料，生成 Markdown 预览。保存时由用户在 Android 系统文件选择器里指定文件，其他 Agent 可按需读取这份快照。[设置实现](../../src/screens/SettingsScreen.kt)
+
+## 笔记排版
+
+原文与模型回应共用 CommonMark 解析和 Compose 文本排版，支持标题、强调、列表、引用、代码块和网页链接。编辑器和剪贴板保留 Markdown 源文。图片显示替代文字。把 LaTeX 写进行内代码或代码块，可按原样阅读公式源码。当前固定版本的解析库 JAR 约 210 KiB。KaTeX 还需 JavaScript 渲染和数学字体，本轮保留原文供后续导出或排版。[显示实现](../../src/screens/NoteMarkdown.kt)
 
 ## 源码怎样分工
 
@@ -19,7 +23,7 @@ Android 客户端支持 Android 8.0（API 26）及以上设备。首页以一个
 
 | 要改的内容 | 位置 |
 | --- | --- |
-| 首页、日期树、搜索、详情、设置 | [src/screens/](../../src/screens/) |
+| 首页、对话目录、搜索、记录内编辑与设置 | [src/screens/](../../src/screens/) |
 | 共用控件、主题、图标和预览 | [components/compose/](../../components/compose/) · [components/preview/](../../components/preview/) |
 | 领域模型、业务接口、修订校验、仓储契约 | [lib/model/](../../lib/model/) · [lib/service/](../../lib/service/) · [lib/repository/](../../lib/repository/) |
 | 笔记主题与人物、场景证据、偏好更新和排序 | [lib/algorithm/](../../lib/algorithm/) · [材料、标签与偏好](../algorithm/README.md) |
@@ -27,6 +31,6 @@ Android 客户端支持 Android 8.0（API 26）及以上设备。首页以一个
 | 应用装配、Room 数据库存取、系统唤醒 | [src/runtime/](../../src/runtime/) · [src/storage/](../../src/storage/) · [src/work/](../../src/work/) |
 | 共用工具、构建参数和版本 | [utils/](../../utils/) · [config/](../../config/) |
 
-应用启动时 `PebblePileApplication` 创建共享的 `CoreApi`。Android 接入层将记录操作交给本地核心，将资料变化接到 Room 和后台调度。界面偏好和草稿分别保存到应用私有设置，草稿操作号随正文一同保留。[应用装配](../../src/runtime/PebblePileApplication.kt) · [业务接入](../../src/runtime/AndroidCoreApi.kt) · [草稿存储](../../src/runtime/CaptureDraft.kt)
+应用启动时 `PebblePileApplication` 创建共享的 `CoreApi`。Android 接入层将记录操作交给本地核心，将资料变化接到 Room 和后台调度。界面偏好和草稿分别保存到应用私有设置，发送草稿按对话保存操作号。编辑已有笔记时，未确认的改稿按记录编号留在进程内；保存或取消会清理这份改稿。[应用装配](../../src/runtime/PebblePileApplication.kt) · [业务接入](../../src/runtime/AndroidCoreApi.kt) · [草稿存储](../../src/runtime/CaptureDraft.kt)
 
 本地联调见[开发指南](../engineering/development.md)，单元测试和设备用例见[测试说明](../../test/README.md)，签名与版本管理见[构建与发布](../engineering/android-build-release.md)。

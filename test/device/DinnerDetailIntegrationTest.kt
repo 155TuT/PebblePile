@@ -45,8 +45,7 @@ class DinnerDetailIntegrationTest {
         ui.waitUntil(15_000) { api.queryRecords().records.any { it.rawText == text && it.id !in before } }
         val id = savedRecordId(text, before)
         ui.waitUntil(15_000) { ui.onAllNodesWithTag("note_$id").fetchSemanticsNodes().isNotEmpty() }
-        ui.onNodeWithTag("note_$id").activate()
-        waitFor("原始记录")
+        ui.expandOnlyTurn()
     }
 
     private fun savedRecordId(text: String, previousIds: Set<String>): String =
@@ -97,7 +96,7 @@ class DinnerDetailIntegrationTest {
             val wednesdayId = ActivityScenario.launch<MainActivity>(share).use {
                 waitFor("确认保存")
                 ui.onNodeWithText("确认保存").activate()
-                waitFor("原始记录")
+                ui.expandOnlyTurn()
                 newId(wednesday).also(::waitForWorker)
             }
             val (recordId, decisionId) = ActivityScenario.launch(MainActivity::class.java).use {
@@ -128,7 +127,7 @@ class DinnerDetailIntegrationTest {
                     val soup = decision.suggestions.indexOfFirst { it.title == "热汤面" }
                     assertTrue(soup >= 0)
                     ui.onNodeWithTag("decision_choice_$soup").performScrollTo().activate()
-                    ui.onAllNodes(hasSetTextAction())[1].performScrollTo().performTextReplacement("省时也省事")
+                    ui.onNodeWithContentDescription("实际体验／结果").performScrollTo().performTextReplacement("省时也省事")
                     Espresso.closeSoftKeyboard()
                     ui.onNodeWithText("保存实际反馈").performScrollTo().activate()
                     waitFor("当时建议：盖饭")
@@ -173,12 +172,14 @@ class DinnerDetailIntegrationTest {
             }
 
             ActivityScenario.launch(MainActivity::class.java).use {
-                ui.waitUntil(10_000) { ui.onAllNodesWithContentDescription("打开记录侧栏").fetchSemanticsNodes().isNotEmpty() }
-                ui.onNodeWithContentDescription("打开记录侧栏").activate()
+                ui.waitUntil(10_000) { ui.onAllNodesWithContentDescription("打开对话侧栏").fetchSemanticsNodes().isNotEmpty() }
+                val conversation = requireNotNull(api.getRecordDetail(recordId)?.record?.conversationId)
+                ui.onNodeWithContentDescription("打开对话侧栏").activate()
                 ui.waitUntil(15_000) {
-                    runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(recordId) }.isSuccess
+                    runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(conversation) }.isSuccess
                 }
-                ui.onNodeWithTag("tree_record_$recordId").activate()
+                ui.onNodeWithTag("tree_conversation_$conversation").activate()
+                ui.expandOnlyTurn()
                 waitFor("当时建议：盖饭")
                 ui.onNodeWithText(query).assertExists()
                 ui.onNodeWithText("热汤面").assertExists()
@@ -210,7 +211,7 @@ class DinnerDetailIntegrationTest {
                 }
             }
             settings.save(originalSettings)
-            api.setAutoOrganize(originalSettings.autoOrganize)
+            api.setAutoOrganize(true)
         }
     }
 }

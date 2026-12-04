@@ -53,7 +53,7 @@ class HistoricalDinnerEvidenceTest {
 
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { it.setContent {
-                PebbleComponentTheme { RecordDetailScreen(controlled, consumer.id, true, { _, _ -> }) }
+                PebbleComponentTheme { ScrollableRecordMemory(controlled, consumer.id) }
             } }
             waitFor("查看当时的候选与依据")
             ui.onNodeWithText("查看当时的候选与依据").performScrollTo().performClick()

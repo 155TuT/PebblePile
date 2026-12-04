@@ -32,7 +32,6 @@ import com.pebblepile.android.model.ItemStatus
 import com.pebblepile.android.service.LocalCoreApi
 import kotlinx.coroutines.runBlocking
 import org.junit.After
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -67,7 +66,7 @@ class FrontendFlowTest {
     }
 
     private fun waitForHome() {
-        ui.waitUntil(10_000) { ui.onAllNodesWithContentDescription("打开记录侧栏").fetchSemanticsNodes().isNotEmpty() }
+        ui.waitUntil(10_000) { ui.onAllNodesWithContentDescription("打开对话侧栏").fetchSemanticsNodes().isNotEmpty() }
     }
 
     private fun scrollLibraryTo(key: String) {
@@ -90,18 +89,16 @@ class FrontendFlowTest {
     @Test fun settingsPersistAndChangeTheVisibleTextScale() {
         ActivityScenario.launch(MainActivity::class.java).use { activity ->
             waitForHome()
-            ui.onNodeWithContentDescription("打开记录侧栏").activate()
-            ui.onNodeWithText("设置").activate()
+            ui.onNodeWithContentDescription("设置").activate()
             waitForText("文字大小")
-            ui.onNodeWithText("自动整理").activate()
-            ui.waitUntil(5_000) { !settingsStore.load().autoOrganize }
+            ui.onNodeWithText("自动整理").assertDoesNotExist()
+            ui.onNodeWithText("推断辅助").assertDoesNotExist()
             ui.onNodeWithText("文字大小").activate()
             ui.onNodeWithTag("text_scale_slider").performSemanticsAction(SemanticsActions.SetProgress) { it(2f) }
             ui.waitUntil(5_000) { settingsStore.load().textScale == PebbleTextScale.EXTRA_LARGE }
             activity.recreate()
             waitForText("文字大小")
             assertTrue(settingsStore.load().textScale == PebbleTextScale.EXTRA_LARGE)
-            assertFalse(settingsStore.load().autoOrganize)
         }
     }
 
@@ -133,8 +130,12 @@ class FrontendFlowTest {
             ui.waitUntil(10_000) { api.queryRecords().records.any { it.rawText == text } }
             val id = api.queryRecords().records.first { it.rawText == text }.id
             ui.waitUntil(10_000) { ui.onAllNodes(hasTestTag("note_$id")).fetchSemanticsNodes().isNotEmpty() }
-            ui.onNodeWithTag("note_$id").activate()
-            waitForText("原始记录")
+            ui.onNodeWithContentDescription("打开对话侧栏").activate()
+            val thread = api.getRecordDetail(id)!!.record.conversationId
+            ui.waitUntil(10_000) { runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(thread) }.isSuccess }
+            ui.onNodeWithTag("tree_conversation_$thread").activate()
+            ui.waitUntil(10_000) { ui.onAllNodes(hasTestTag("note_$id")).fetchSemanticsNodes().isNotEmpty() }
+            ui.onNodeWithText("记录详情").assertDoesNotExist()
             ui.onNodeWithText(text).assertExists()
         }
     }
@@ -156,11 +157,36 @@ class FrontendFlowTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             waitForHome()
             ui.onNode(hasSetTextAction() and hasText("")).assertExists()
-            val id = api.queryRecords().records.single { it.rawText == text }.id
-            ui.waitUntil(10_000) { ui.onAllNodes(hasTestTag("note_$id")).fetchSemanticsNodes().isNotEmpty() }
-            ui.onNodeWithTag("note_$id").activate()
-            waitForText("编辑记录")
-            ui.onNodeWithText(text).assertExists()
+            val record = api.queryRecords().records.single { it.rawText == text }
+            ui.onNodeWithTag("welcome").assertExists()
+            ui.onNodeWithTag("note_${record.id}").assertDoesNotExist()
+            ui.onNodeWithContentDescription("打开对话侧栏").activate()
+            ui.waitUntil(10_000) { runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(record.conversationId) }.isSuccess }
+            ui.onNodeWithTag("tree_conversation_${record.conversationId}").activate()
+            waitForText(text)
+        }
+    }
+
+    @Test fun returnToAppStartsAtWelcomeAndRestoresTheChosenConversationDraft() {
+        val token = UUID.randomUUID().toString().take(8)
+        val saved = api.recordTurn("整理展览图册 $token", "app_home_record", "foreground-$token")
+        val thread = requireNotNull(saved.conversationId)
+        val partial = "还要补一张手稿 $token"
+        ActivityScenario.launch(MainActivity::class.java).use { activity ->
+            waitForHome()
+            ui.onNodeWithContentDescription("打开对话侧栏").activate()
+            ui.waitUntil(10_000) { runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(thread) }.isSuccess }
+            ui.onNodeWithTag("tree_conversation_$thread").activate()
+            ui.onNode(hasSetTextAction()).performTextReplacement(partial)
+            Espresso.closeSoftKeyboard()
+            activity.moveToState(androidx.lifecycle.Lifecycle.State.CREATED)
+            activity.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+            waitForText("今天想记下什么？")
+            ui.onNode(hasSetTextAction() and hasText("")).assertExists()
+            ui.onNodeWithContentDescription("打开对话侧栏").activate()
+            ui.waitUntil(10_000) { runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(thread) }.isSuccess }
+            ui.onNodeWithTag("tree_conversation_$thread").activate()
+            ui.onNode(hasSetTextAction() and hasText(partial)).assertExists()
         }
     }
 
@@ -181,6 +207,7 @@ class FrontendFlowTest {
 
         ActivityScenario.launch(MainActivity::class.java).use {
             waitForHome()
+            ui.onNodeWithContentDescription("打开对话侧栏").activate()
             ui.onNodeWithContentDescription("搜索记录").activate()
             scrollLibraryTo("library_header")
             Espresso.closeSoftKeyboard()
@@ -197,8 +224,8 @@ class FrontendFlowTest {
             search.performImeAction()
             scrollLibraryTo(id)
             ui.onNodeWithTag("library_record_$id").activate()
-            waitForText("当前事项")
-            ui.onNodeWithContentDescription("返回").activate()
+            ui.waitUntil(10_000) { ui.onAllNodes(hasTestTag("note_$id")).fetchSemanticsNodes().isNotEmpty() }
+            Espresso.pressBack()
             scrollLibraryTo("library_header")
             waitForText("搜索")
             ui.onNode(
@@ -226,12 +253,12 @@ class FrontendFlowTest {
 
         ActivityScenario.launch(MainActivity::class.java).use {
             waitForHome()
-            ui.onNodeWithContentDescription("打开记录侧栏").activate()
-            ui.waitUntil(10_000) {
-                runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(id) }.isSuccess
-            }
-            ui.onNodeWithTag("tree_record_$id").activate()
-            waitForText("原始记录")
+            ui.onNodeWithContentDescription("打开对话侧栏").activate()
+            val thread = api.getRecordDetail(id)!!.record.conversationId
+            ui.waitUntil(10_000) { runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(thread) }.isSuccess }
+            ui.onNodeWithTag("tree_conversation_$thread").activate()
+            ui.waitUntil(10_000) { ui.onAllNodes(hasTestTag("memory_$id")).fetchSemanticsNodes().isNotEmpty() }
+            ui.onNodeWithTag("memory_$id").activate()
 
             ui.onNodeWithText("设为事项").performScrollTo().activate()
             waitForText("保存事项")
@@ -278,7 +305,7 @@ class FrontendFlowTest {
             scenario.onActivity { activity ->
                 activity.setContent {
                     PebbleComponentTheme {
-                        RecordDetailScreen(localApi, id, true, { _, _ -> })
+                        ScrollableRecordMemory(localApi, id)
                     }
                 }
             }

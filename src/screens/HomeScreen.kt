@@ -6,27 +6,19 @@ import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.pebblepile.android.algorithm.NotebookIntelligence
-import com.pebblepile.android.algorithm.RelatedNote
 import com.pebblepile.android.algorithm.RelatedNoteIndex
-import com.pebblepile.android.model.PebbleRecord
 import com.pebblepile.android.service.CoreApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -43,42 +35,30 @@ internal fun HomeEntryScreen(
     onDraftChange: (CaptureDraft) -> Unit,
     onOpenRecord: (String) -> Unit,
     onMessage: (String, PebbleFeedbackState) -> Unit,
-    onSaved: (String) -> Unit,
-    inferenceAssistEnabled: Boolean = true,
+    onSaved: (conversationId: String, recordId: String) -> Unit,
+    conversationId: String?,
+    focusRecordId: String? = null,
+    onFocusHandled: () -> Unit = {},
+    onConversationEmpty: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
+    val external = LocalExternalLaunch.current
     val context = LocalContext.current
+    val drafts = remember(context) { CaptureDraftStore(context) }
     val modelEnabled = remember(context) { ModelConnectionStore(context).read().enabled }
     var saving by remember { mutableStateOf(false) }
     var saveError by rememberSaveable { mutableStateOf<String?>(null) }
     var readAttempt by remember { mutableIntStateOf(0) }
-    val notebook = rememberNotebookRecords(api, readAttempt)
+    val notebook = if (conversationId == null) NotebookRecords.Ready(emptyList())
+        else rememberNotebookRecords(api, readAttempt, conversationId)
     var menuOpen by remember { mutableStateOf(false) }
     var assist by rememberSaveable { mutableStateOf<InputAssist?>(null) }
     var assistText by rememberSaveable { mutableStateOf("") }
     val tooLong = remember(draft.text) { draft.text.codePointCount(0, draft.text.length) > 10_000 }
     val stream = rememberLazyListState()
     var scrollToId by remember { mutableStateOf<String?>(null) }
-    val pendingReplies = remember { mutableStateMapOf<String, Boolean>() }
-    val replyErrors = remember { mutableStateMapOf<String, String>() }
-
-    fun requestReply(id: String) {
-        if (pendingReplies[id] == true) return
-        pendingReplies[id] = true
-        replyErrors.remove(id)
-        scope.launch {
-            try {
-                api.requestNoteReply(id)?.let { replyErrors[id] = it }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                replyErrors[id] = "模型暂时无法回应"
-            } finally {
-                pendingReplies.remove(id)
-            }
-        }
-    }
+    var positioned by rememberSaveable(conversationId) { mutableStateOf(false) }
 
     fun editDraft(text: String) {
         if (text != draft.text) {
@@ -100,7 +80,7 @@ internal fun HomeEntryScreen(
             putExtra(RecognizerIntent.EXTRA_PROMPT, "说出要记下的内容")
         }
         try {
-            voiceLauncher.launch(intent)
+            external.launch { voiceLauncher.launch(intent) }
         } catch (_: ActivityNotFoundException) {
             assistText = ""
             assist = InputAssist.VoiceFallback
@@ -115,14 +95,19 @@ internal fun HomeEntryScreen(
         scope.launch {
             try {
                 val receipt = withContext(Dispatchers.IO) {
-                    api.recordExperience(submitted.text, submitted.captureMethod, submitted.operationId)
+                    val saved = api.recordTurn(submitted.text, submitted.captureMethod, submitted.operationId, conversationId)
+                    // Navigation may already have cancelled this screen by the time the write returns.
+                    if (saved.success && saved.recordId != null && saved.conversationId != null) {
+                        drafts.clearSubmitted(conversationId, submitted.operationId)
+                    }
+                    saved
                 }
                 val id = receipt.recordId
-                if (receipt.success && id != null) {
-                    onSaved(id)
+                val savedConversation = receipt.conversationId
+                if (receipt.success && id != null && savedConversation != null) {
+                    onSaved(savedConversation, id)
                     focus.clearFocus()
                     scrollToId = id
-                    if (modelEnabled) requestReply(id)
                 } else {
                     saveError = receipt.message.ifBlank { "保存失败，请重试" }
                 }
@@ -137,15 +122,20 @@ internal fun HomeEntryScreen(
     }
 
     val records = (notebook as? NotebookRecords.Ready)?.records.orEmpty()
-    var relatedIndex by remember(inferenceAssistEnabled, records) { mutableStateOf<RelatedNoteIndex?>(null) }
-    LaunchedEffect(inferenceAssistEnabled, records) {
-        if (inferenceAssistEnabled && records.size > 1) relatedIndex = withContext(Dispatchers.Default) { RelatedNoteIndex(records) }
-    }
-    LaunchedEffect(records.firstOrNull()?.id, scrollToId) {
-        val index = records.indexOfFirst { it.id == scrollToId }
-        if (index >= 0) {
-            stream.scrollToItem(index)
-            scrollToId = null
+    val relatedIndex = remember(records) { lazy { RelatedNoteIndex(records) } }
+    LaunchedEffect(notebook is NotebookRecords.Ready, records.size, focusRecordId, scrollToId) {
+        if (notebook !is NotebookRecords.Ready || conversationId == null) return@LaunchedEffect
+        if (records.isEmpty()) {
+            onConversationEmpty()
+            return@LaunchedEffect
+        }
+        val target = focusRecordId ?: scrollToId
+        if (target != null || !positioned) {
+            val index = records.indexOfFirst { it.id == target }
+            stream.scrollToItem(if (index >= 0) index else records.lastIndex)
+            positioned = true
+            if (focusRecordId != null) onFocusHandled()
+            if (index >= 0) scrollToId = null
         }
     }
 
@@ -156,8 +146,8 @@ internal fun HomeEntryScreen(
                     PebbleButton("重新读取", { readAttempt++ }, style = PebbleButtonStyle.Secondary)
                 }
             }
-            notebook is NotebookRecords.Ready && records.isEmpty() -> Column(
-                Modifier.weight(1f).fillMaxWidth().padding(top = 40.dp),
+            conversationId == null -> Column(
+                Modifier.weight(1f).fillMaxWidth().testTag("welcome").padding(top = 40.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val today = LocalDate.now()
@@ -165,17 +155,11 @@ internal fun HomeEntryScreen(
                 PebbleText("今天想记下什么？", style = MaterialTheme.typography.headlineSmall)
             }
             else -> LazyColumn(
-                Modifier.weight(1f).fillMaxWidth().testTag("note_stream"), state = stream, reverseLayout = true,
+                Modifier.weight(1f).fillMaxWidth().testTag("note_stream"), state = stream,
                 contentPadding = PaddingValues(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(24.dp),
             ) {
                 items(records, key = { it.id }) { record ->
-                    val index = relatedIndex
-                    var matches by remember(index, record.id) { mutableStateOf(emptyList<RelatedNote>()) }
-                    LaunchedEffect(index, record.id) {
-                        if (index != null) matches = withContext(Dispatchers.Default) { index.forRecord(record.id) }
-                    }
-                    NoteTurn(record, pendingReplies[record.id] == true, replyErrors[record.id], modelEnabled,
-                        matches, onOpenRecord, onReply = { requestReply(record.id) })
+                    NoteTurn(api, record, relatedIndex, onOpenRecord, onMessage, modelEnabled)
                 }
             }
         }
@@ -199,52 +183,6 @@ internal fun HomeEntryScreen(
         ) {
             PebbleInput(assistText, { assistText = it },
                 if (mode == InputAssist.Material) "补充材料" else "手动转写文字")
-        }
-    }
-}
-
-@Composable
-private fun NoteTurn(record: PebbleRecord, pending: Boolean, error: String?, modelEnabled: Boolean,
-                     matches: List<RelatedNote>, onOpen: (String) -> Unit, onReply: () -> Unit) {
-    val corner = 16.dp
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Column(Modifier.align(Alignment.End).testTag("note_${record.id}").fillMaxWidth(.88f).pebbleSurface(Relief.Flat, corner, PebbleVisuals.MossSoft)
-            .clip(RoundedCornerShape(corner)).clickable(role = Role.Button, onClickLabel = "打开记录", onClick = { onOpen(record.id) })
-            .padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            PebbleText(record.capturedAt.take(16).replace('T', ' '), color = PebbleVisuals.Muted,
-                style = MaterialTheme.typography.labelMedium)
-            if (record.title.isNotBlank()) PebbleText(record.title, style = MaterialTheme.typography.titleMedium)
-            PebbleText(record.rawText)
-        }
-        Column(Modifier.fillMaxWidth(.88f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            val reply = record.modelReply
-            val summary = remember(record.rawText) { NotebookIntelligence.summary(record.rawText) }
-            if (reply != null) {
-                PebbleText("模型回应 · ${reply.model}", color = PebbleVisuals.Muted, style = MaterialTheme.typography.labelMedium)
-                PebbleText(reply.text)
-            } else if (summary == record.rawText.trim().trimEnd('。', '！', '？', '!', '?').trimEnd()) {
-                val topics = record.tags.filterNot { it.excluded }.map { it.name }.distinct()
-                PebbleText((listOf("已记下") + topics).joinToString(" · "), color = PebbleVisuals.Muted,
-                    style = MaterialTheme.typography.bodyMedium)
-            } else {
-                PebbleText("本地提要", color = PebbleVisuals.Muted, style = MaterialTheme.typography.labelMedium)
-                PebbleText(summary)
-            }
-            when {
-                pending -> PebbleText("正在回应…", color = PebbleVisuals.Muted)
-                error != null -> {
-                    PebbleText(error, color = PebbleVisuals.Danger)
-                    PebbleLink("重试回应", onReply)
-                }
-                modelEnabled && record.modelReply == null -> PebbleLink("生成模型回应", onReply)
-            }
-            for (match in matches) {
-                Column {
-                    PebbleText(match.reason, style = MaterialTheme.typography.labelMedium, color = PebbleVisuals.Muted)
-                    PebbleLink(match.title.notePreview(36), { onOpen(match.recordId) },
-                        modifier = Modifier.testTag("related_${record.id}_${match.recordId}"), actionLabel = "打开相关笔记")
-                }
-            }
         }
     }
 }

@@ -41,7 +41,7 @@ class DetailIntegrityTest {
         ActivityScenario.launch<MainActivity>(intent).use { activity ->
             waitForText("确认保存")
             ui.onNodeWithText("确认保存").performSemanticsAction(SemanticsActions.OnClick)
-            waitForText("原始记录")
+            ui.expandOnlyTurn()
             ui.onNodeWithText("设为事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             ui.onNodeWithText("保存事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             waitForText("当前事项")
@@ -104,7 +104,7 @@ class DetailIntegrityTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
                 activity.setContent {
-                    PebbleComponentTheme { RecordDetailScreen(api, api.record.id, true, { _, _ -> }) }
+                    PebbleComponentTheme { ScrollableRecordMemory(api, api.record.id) }
                 }
             }
             waitForText("实际选择与结果")
@@ -184,7 +184,7 @@ class DetailIntegrityTest {
         }
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { it.setContent {
-                PebbleComponentTheme { RecordDetailScreen(controlled, recordId, true, { _, _ -> }) }
+                PebbleComponentTheme { ScrollableRecordMemory(controlled, recordId) }
             } }
             waitForText("查看原文")
             available.set(false)

@@ -30,6 +30,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.IOException
+import java.util.UUID
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -44,11 +47,11 @@ class PageRecoveryTest {
         val saved = CopyOnWriteArrayList<String>()
         val draft = CaptureDraft("同一份草稿")
         val recovering = object : CoreApi by core {
-            override suspend fun recordExperience(text: String, captureMethod: String, operationId: String,
-                recordId: String?, baseRevision: Long?): ApiReceipt {
+            override fun recordTurn(text: String, captureMethod: String, operationId: String,
+                conversationId: String?): ApiReceipt {
                 ids.add(operationId)
                 if (ids.size == 1) throw IOException("读取回执失败")
-                return ApiReceipt(true, recordId = "local-record")
+                return ApiReceipt(true, recordId = "local-record", conversationId = "conversation")
             }
         }
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
@@ -56,7 +59,7 @@ class PageRecoveryTest {
                 activity.setContent {
                     PebbleComponentTheme {
                         HomeEntryScreen(recovering, draft, {},
-                            onOpenRecord = {}, onMessage = { _, _ -> }, onSaved = { saved.add(it) })
+                            onOpenRecord = {}, onMessage = { _, _ -> }, onSaved = { _, record -> saved.add(record) }, conversationId = null)
                     }
                 }
             }
@@ -67,6 +70,58 @@ class PageRecoveryTest {
             ui.waitUntil(10_000) { saved.singleOrNull() == "local-record" }
             assertEquals(2, ids.size)
             assertEquals(ids[0], ids[1])
+        }
+    }
+
+    @Test fun lateReceiptsClearOnlyTheirSubmittedDraftAfterLeavingTheScreen() {
+        val app = ApplicationProvider.getApplicationContext<PebblePileApplication>()
+        val store = CaptureDraftStore(app)
+        for (replace in listOf(false, true)) {
+            val origin = UUID.randomUUID().toString()
+            val submitted = CaptureDraft("第一稿")
+            val newer = CaptureDraft("新草稿")
+            val started = CountDownLatch(1)
+            val finish = CountDownLatch(1)
+            val show = mutableStateOf(true)
+            val gate = object : CoreApi by core {
+                override fun recordTurn(text: String, captureMethod: String, operationId: String, conversationId: String?): ApiReceipt {
+                    started.countDown()
+                    check(finish.await(30, TimeUnit.SECONDS))
+                    return ApiReceipt(true, recordId = "saved", conversationId = origin)
+                }
+            }
+            store.save(submitted, origin)
+            try {
+                ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                    scenario.onActivity { activity -> activity.setContent {
+                        val visibleDraft = rememberCaptureDraft(store, origin)
+                        PebbleComponentTheme {
+                            if (show.value) HomeEntryScreen(gate, visibleDraft, { store.save(it, origin) }, {},
+                                { _, _ -> }, { _, _ -> error("旧页面不应导航") }, origin)
+                            else PebbleText("恢复草稿 · ${visibleDraft.text}")
+                        }
+                    } }
+                    ui.onNodeWithContentDescription("发送").performClick()
+                    ui.waitUntil(5000) { started.count == 0L }
+                    ui.runOnIdle { show.value = false }
+                    waitForText("恢复草稿 · 第一稿")
+                    if (replace) {
+                        store.save(newer, origin)
+                        waitForText("恢复草稿 · 新草稿")
+                    }
+                    finish.countDown()
+                    if (replace) {
+                        store.clearSubmitted(origin, submitted.operationId)
+                        waitForText("恢复草稿 · 新草稿")
+                    } else {
+                        waitForText("恢复草稿 · ")
+                    }
+                    assertEquals(if (replace) newer.text else "", store.load(origin).text)
+                }
+            } finally {
+                finish.countDown()
+                store.save(CaptureDraft(), origin)
+            }
         }
     }
 
@@ -85,7 +140,7 @@ class PageRecoveryTest {
                     var status by remember { mutableStateOf<ItemStatus?>(ItemStatus.WAITING) }
                     PebbleComponentTheme {
                         RecordSearchScreen(recovering, "重读", {}, emptySet(), {},
-                            null, {}, status, { status = it }, {})
+                            null, {}, status, { status = it }, { _, _ -> }, {})
                     }
                 }
             }
