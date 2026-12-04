@@ -273,6 +273,16 @@
   color: var(--color-text);
   font: inherit;
 }
+.pebblepile-theme .pp-settings-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--settings-row-inset);
+  min-height: var(--settings-row-min-height);
+  padding: var(--spacing-4) var(--settings-row-inset);
+}
+.pebblepile-theme .pp-settings-row > svg { flex: none; width: var(--container-icon); }
+.pebblepile-theme .pp-settings-row .pp-slider { width: var(--settings-slider-width); margin-inline-start: auto; }
 .pebblepile-theme .pp-record-drawer { width: var(--record-drawer-width); }
 .pebblepile-theme .pp-note-turn { max-width: var(--record-turn-width); }
 .pebblepile-theme .pp-tag-list {

@@ -856,6 +856,13 @@
         "interactiveHitArea": "var(--container-touch)",
         "usage": "状态标记；32视觉高度，可操作时由48触点容器承载"
       },
+      "settingsRow": {
+        "minHeight": "56px",
+        "horizontalPadding": "var(--spacing-16)",
+        "gap": "var(--spacing-16)",
+        "iconSize": "var(--container-icon)",
+        "sliderWidth": "112px"
+      },
       "listRow": {
         "minHeight": "64px",
         "iconSlot": "var(--container-touch)",

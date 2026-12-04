@@ -23,6 +23,8 @@ enum class PebbleGlyph(@DrawableRes val drawable: Int) {
     Search(R.drawable.pp_search),
     Add(R.drawable.pp_add),
     Edit(R.drawable.pp_edit),
+    Copy(R.drawable.pp_copy),
+    GitHub(R.drawable.pp_github),
     Back(R.drawable.pp_back),
     Close(R.drawable.pp_close),
     More(R.drawable.pp_more),

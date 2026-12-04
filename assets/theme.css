@@ -142,6 +142,9 @@
   --container-composer: 64px;
   --record-drawer-width: 75%;
   --record-turn-width: 88%;
+  --settings-row-inset: var(--spacing-16);
+  --settings-row-min-height: 56px;
+  --settings-slider-width: 112px;
   --container-dialog: 360px;
   --container-dialog-wide: 480px;
   --radius-control: 16px;

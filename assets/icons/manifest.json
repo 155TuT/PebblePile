@@ -512,6 +512,30 @@
       "upstreamFile": "icons/regular/cpu.svg",
       "upstreamUrl": "https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/cpu.svg",
       "upstreamGitBlobSha": "6888323f47e41798fece2a7c03e6c6353868e032"
+    },
+    "github": {
+      "file": "assets/icons/github.svg",
+      "label": "GitHub 项目地址",
+      "group": "settings",
+      "usage": "打开项目仓库",
+      "requirements": [],
+      "aliases": [],
+      "upstreamFile": "icons/regular/github.svg",
+      "upstreamUrl": "https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/github.svg",
+      "upstreamGitBlobSha": "ac954fb8f75207fd312d2d2bc3cbc19f793616ea"
+    },
+    "copy": {
+      "file": "assets/icons/copy.svg",
+      "label": "复制原文",
+      "group": "content",
+      "usage": "复制当前记录的 Markdown 原文",
+      "requirements": [
+        "F02"
+      ],
+      "aliases": [],
+      "upstreamFile": "icons/regular/copy.svg",
+      "upstreamUrl": "https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/copy.svg",
+      "upstreamGitBlobSha": "c9b7fdcc4a40488a2818f27501deb1c5d8a26dfb"
     }
   },
   "aliases": {

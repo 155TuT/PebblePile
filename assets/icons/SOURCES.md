@@ -1,6 +1,6 @@
 # Iconoir Regular · 正式界面图标
 
-叠石统一使用 **Iconoir Regular**。本目录包含 34 枚界面图标，覆盖产品入口、材料与记忆操作、事项进展、语义标签和系统组件。
+叠石统一使用 **Iconoir Regular**。本目录包含 36 枚界面图标，覆盖产品入口、材料与记忆操作、事项进展、语义标签和系统组件。
 
 - 官方仓库：[iconoir-icons/iconoir](https://github.com/iconoir-icons/iconoir)
 - 固定提交：[`39834e3f193bc0cca2c36bebb6a650471977433d`](https://github.com/iconoir-icons/iconoir/commit/39834e3f193bc0cca2c36bebb6a650471977433d)
@@ -24,6 +24,8 @@ SVG 保留上游几何和属性，文件按业务语义命名。下表来源链�
 
 | 语义 | 用途 | 本地文件 | 上游文件 |
 | --- | --- | --- | --- |
+| `github` | 打开项目仓库 | [github.svg](github.svg) | [github.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/github.svg) |
+| `copy` | 复制当前记录的 Markdown 原文 | [copy.svg](copy.svg) | [copy.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/copy.svg) |
 | `home` | 对话与记录首页 | [home.svg](home.svg) | [home-simple.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/home-simple.svg) |
 | `chat` | 对话入口与消息 | [chat.svg](chat.svg) | [chat-bubble.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/chat-bubble.svg) |
 | `memory` | 设置中的习惯、偏好与明确设置 | [memory.svg](memory.svg) | [book.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/book.svg) |

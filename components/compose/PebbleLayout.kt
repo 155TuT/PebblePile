@@ -128,14 +128,7 @@ fun PebbleListRow(
     label: String, modifier: Modifier = Modifier, detail: String? = null, value: String? = null,
     icon: PebbleGlyph? = null, onClick: (() -> Unit)? = null,
 ) {
-    val interactions = remember { MutableInteractionSource() }
-    val focused by interactions.collectIsFocusedAsState()
-    val pressed by interactions.collectIsPressedAsState()
-    val action = if (onClick == null) Modifier else Modifier
-        .then(if (pressed) Modifier.pebbleSurface(Relief.Inset, 12.dp) else Modifier)
-        .pebbleFocus(focused, 12.dp).clip(RoundedCornerShape(12.dp))
-        .clickable(interactions, indication = null, role = Role.Button, onClick = onClick)
-    Row(modifier.fillMaxWidth().heightIn(min = 64.dp).then(action).padding(horizontal = 12.dp, vertical = 12.dp),
+    Row(modifier.fillMaxWidth().heightIn(min = 64.dp).rowAction(onClick).padding(horizontal = 12.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         icon?.let { Box(Modifier.width(48.dp), contentAlignment = Alignment.Center) { PebbleIcon(it) } }
         Column(Modifier.weight(1f)) {
@@ -150,4 +143,36 @@ fun PebbleListRow(
             }
         }
     }
+}
+
+/** The row is the touch target. The leading glyph occupies its natural 24 dp. */
+@Composable
+fun PebbleSettingsRow(
+    label: String, icon: PebbleGlyph, detail: String? = null, onClick: (() -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    val inset = 16.dp
+    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).rowAction(onClick)
+        .padding(horizontal = inset, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(inset),
+        verticalAlignment = Alignment.CenterVertically) {
+        PebbleIcon(icon)
+        Column(Modifier.weight(1f)) {
+            PebbleText(label)
+            detail?.let { PebbleText(it, color = if (onClick != null) PebbleVisuals.Moss else PebbleVisuals.Muted,
+                style = MaterialTheme.typography.bodyMedium) }
+        }
+        if (trailing != null) trailing() else if (onClick != null) PebbleIcon(PebbleGlyph.ChevronRight)
+    }
+}
+
+@Composable
+private fun Modifier.rowAction(onClick: (() -> Unit)?): Modifier {
+    if (onClick == null) return this
+    val interactions = remember { MutableInteractionSource() }
+    val focused by interactions.collectIsFocusedAsState()
+    val pressed by interactions.collectIsPressedAsState()
+    return this
+        .then(if (pressed) Modifier.pebbleSurface(Relief.Inset, 12.dp) else Modifier)
+        .pebbleFocus(focused, 12.dp).clip(RoundedCornerShape(12.dp))
+        .clickable(interactions, indication = null, role = Role.Button, onClick = onClick)
 }

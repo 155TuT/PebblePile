@@ -12,10 +12,10 @@
 
 字体关闭合成粗体与斜体。所用 Leftist 文件的字母为比例宽度，数字宽度相同。具体角色、文件信息与加载方式见[字体资产说明](../../assets/fonts/README.md)。文楷随字体分发保留 OFL；Leftist 的嵌入与再分发授权按该说明单独管理。
 
-Iconoir 正式集合包含 30 枚 SVG，新增记录库与语义标签图标，固定到官方提交 `39834e3f193bc0cca2c36bebb6a650471977433d`，保留 MIT 许可。入口、操作与反馈按[语义清单](../../assets/icons/manifest.json)选取，原始链接与使用规则见[图标来源](../../assets/icons/SOURCES.md)。
+Iconoir 正式集合包含 36 枚 SVG。复制原文使用 copy，项目地址使用 github，固定到官方提交 `39834e3f193bc0cca2c36bebb6a650471977433d`，保留 MIT 许可。入口、操作与反馈按[语义清单](../../assets/icons/manifest.json)选取，原始链接与使用规则见[图标来源](../../assets/icons/SOURCES.md)。
 
 正式数值与组件状态以 [VI 规范](../vi-design.md)、[设计 token](../../assets/design-tokens.json)、[主题 CSS](../../assets/theme.css)和[组件配方](../../assets/components.css)为准。品牌源图见[资产说明](../../assets/README.md)。
 
 历史对照保留在 [Paper 探索页](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-3-0)：第一轮六套中英字体、文楷与四种英文的对照、新拟物与 Material 3 控件、五套图标库。本地交付集中保存当前规则、正式资产和必要快照。
 
-[Paper 正式 VI](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-1-0)维护组件样式。首页把单行胶囊留给记录，日期树和设置收在侧栏，搜索独立打开。语义标签的样式区分来源与核对状态。小屏、字号放大、长句、键盘与读屏分别在实现中复验。[信息架构](information-architecture.md)
+[Paper 正式 VI](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-1-0)维护组件样式。首页把单行胶囊留给记录，左上打开对话树，右上进入设置。侧栏的搜索图标进入独立页。设置行按同一条轴线排列图标，左边距和图文间距各 16 dp。语义标签的样式区分来源与核对状态。小屏、字号放大、长句、键盘与读屏分别在实现中复验。[信息架构](information-architecture.md)

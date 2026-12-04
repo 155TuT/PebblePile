@@ -43,6 +43,21 @@ class PebbleComponentsTest {
             scenario.onActivity { it.setContent { PebbleComponentTheme { content() } } }
         }
 
+    @Test fun settingsRowsAlignTextAfterTheIconAndEqualInsets() {
+        show {
+            Column(Modifier.padding(horizontal = 20.dp).testTag("settings_card")) {
+                PebbleSettingsRow("文字大小", PebbleGlyph.Appearance) {}
+                PebbleSettingsRow("本地数据", PebbleGlyph.Sources, onClick = {})
+            }
+        }.use {
+            val card = ui.onNodeWithTag("settings_card").getUnclippedBoundsInRoot()
+            for (label in listOf("文字大小", "本地数据")) {
+                val bounds = ui.onNodeWithText(label, useUnmergedTree = true).getUnclippedBoundsInRoot()
+                assertEquals(56f, (bounds.left - card.left).value, 1f)
+            }
+        }
+    }
+
     @Test fun editableDraftErrorAndTagStateAreAccessible() {
         var disabledClicks = 0
         show {
@@ -120,14 +135,17 @@ class PebbleComponentsTest {
         show { PebbleComponentsPreview() }.use {
             val draft = "只在工作日加班时优先省事，周末另选。".repeat(5)
             for (confirm in listOf(false, true)) {
-                ui.onNodeWithText("纠正条件").performScrollTo().performClick()
+                ui.onNode(hasText("纠正条件") and hasClickAction()).performScrollTo()
+                    .performSemanticsAction(SemanticsActions.OnClick)
                 ui.waitUntil(5_000) {
                     ui.onAllNodes(hasSetTextAction() and hasAnyAncestor(isDialog()))
                         .fetchSemanticsNodes().isNotEmpty()
                 }
                 val field = ui.onAllNodes(hasSetTextAction() and hasAnyAncestor(isDialog()))[0]
                 field.assertTextContains("加班时优先省事").performTextReplacement(draft)
-                ui.onNodeWithText(if (confirm) "确认" else "取消").performClick()
+                ui.onNode(hasText(if (confirm) "确认" else "取消") and hasAnyAncestor(isDialog()))
+                    .performSemanticsAction(SemanticsActions.OnClick)
+                ui.waitUntil(5_000) { ui.onAllNodes(isDialog()).fetchSemanticsNodes().isEmpty() }
                 ui.onNodeWithText(if (confirm) draft else "加班时优先省事").assertExists()
             }
         }
