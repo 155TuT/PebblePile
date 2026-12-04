@@ -6,274 +6,248 @@ import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.pebblepile.android.model.ApiReceipt
-import com.pebblepile.android.model.CoreTask
+import com.pebblepile.android.algorithm.NotebookIntelligence
+import com.pebblepile.android.algorithm.RelatedNote
+import com.pebblepile.android.algorithm.RelatedNoteIndex
+import com.pebblepile.android.model.PebbleRecord
 import com.pebblepile.android.service.CoreApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.UUID
+import java.time.LocalDate
 
 private enum class InputAssist { Material, VoiceFallback }
-
-private data class HomeReceipt(
-    val message: String,
-    val recordId: String,
-    val jobId: String?,
-)
 
 @Composable
 internal fun HomeEntryScreen(
     api: CoreApi,
-    draft: String,
-    onDraftChange: (String) -> Unit,
-    captureMode: PebbleCaptureMode,
-    onCaptureModeChange: (PebbleCaptureMode) -> Unit,
+    draft: CaptureDraft,
+    onDraftChange: (CaptureDraft) -> Unit,
     onOpenRecord: (String) -> Unit,
     onMessage: (String, PebbleFeedbackState) -> Unit,
     onSaved: (String) -> Unit,
+    inferenceAssistEnabled: Boolean = true,
 ) {
     val scope = rememberCoroutineScope()
+    val focus = LocalFocusManager.current
+    val context = LocalContext.current
+    val modelEnabled = remember(context) { ModelConnectionStore(context).read().enabled }
     var saving by remember { mutableStateOf(false) }
-    var operationId by rememberSaveable { mutableStateOf<String?>(null) }
     var saveError by rememberSaveable { mutableStateOf<String?>(null) }
-    var receiptMessage by rememberSaveable { mutableStateOf<String?>(null) }
-    var receiptRecordId by rememberSaveable { mutableStateOf<String?>(null) }
-    var receiptJobId by rememberSaveable { mutableStateOf<String?>(null) }
-    var currentTask by remember(receiptJobId) { mutableStateOf<CoreTask?>(null) }
-    var taskReadError by remember(receiptJobId) { mutableStateOf<String?>(null) }
-    var readAttempt by remember(receiptJobId) { mutableStateOf(0) }
+    var readAttempt by remember { mutableIntStateOf(0) }
+    val notebook = rememberNotebookRecords(api, readAttempt)
+    var menuOpen by remember { mutableStateOf(false) }
     var assist by rememberSaveable { mutableStateOf<InputAssist?>(null) }
     var assistText by rememberSaveable { mutableStateOf("") }
+    val tooLong = remember(draft.text) { draft.text.codePointCount(0, draft.text.length) > 10_000 }
+    val stream = rememberLazyListState()
+    var scrollToId by remember { mutableStateOf<String?>(null) }
+    val pendingReplies = remember { mutableStateMapOf<String, Boolean>() }
+    val replyErrors = remember { mutableStateMapOf<String, String>() }
+
+    fun requestReply(id: String) {
+        if (pendingReplies[id] == true) return
+        pendingReplies[id] = true
+        replyErrors.remove(id)
+        scope.launch {
+            try {
+                api.requestNoteReply(id)?.let { replyErrors[id] = it }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                replyErrors[id] = "模型暂时无法回应"
+            } finally {
+                pendingReplies.remove(id)
+            }
+        }
+    }
 
     fun editDraft(text: String) {
-        if (text != draft) {
-            operationId = null
+        if (text != draft.text) {
             saveError = null
-            onDraftChange(text)
+            onDraftChange(draft.edit(text))
         }
     }
 
     val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-                ?.firstOrNull()
-                ?.trim()
-                .orEmpty()
-            if (spoken.isNotBlank()) editDraft(appendDraft(draft, spoken))
+            result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+                ?.trim()?.takeIf { it.isNotEmpty() }?.let { editDraft(appendDraft(draft.text, it)) }
         }
     }
 
     fun launchVoiceInput() {
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_PROMPT, "说出要补充的原话")
+            putExtra(RecognizerIntent.EXTRA_PROMPT, "说出要记下的内容")
         }
         try {
             voiceLauncher.launch(intent)
         } catch (_: ActivityNotFoundException) {
+            assistText = ""
             assist = InputAssist.VoiceFallback
         }
     }
 
-    LaunchedEffect(receiptJobId, readAttempt) {
-        val jobId = receiptJobId ?: return@LaunchedEffect
-        taskReadError = null
-        try {
-            api.observeTasks(listOf(jobId)).collect { tasks ->
-                currentTask = tasks.singleOrNull()
-                taskReadError = if (tasks.isEmpty()) "找不到本条记录的整理任务。" else null
-            }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            taskReadError = e.message ?: "读取整理进度失败。"
-        }
-    }
-
     fun submit() {
-        if (saving || draft.isBlank()) return
+        if (saving || tooLong || draft.text.isBlank()) return
+        val submitted = draft
         saving = true
         saveError = null
-        val id = operationId ?: UUID.randomUUID().toString().also { operationId = it }
-        scope.launch(Dispatchers.Main.immediate) {
-            val receipt: ApiReceipt = try {
-                withContext(Dispatchers.IO) {
-                    api.recordExperience(
-                        text = draft,
-                        captureMethod = if (captureMode == PebbleCaptureMode.Chat) "app_home_dialog" else "app_home_record",
-                        operationId = id,
-                    )
+        scope.launch {
+            try {
+                val receipt = withContext(Dispatchers.IO) {
+                    api.recordExperience(submitted.text, submitted.captureMethod, submitted.operationId)
+                }
+                val id = receipt.recordId
+                if (receipt.success && id != null) {
+                    onSaved(id)
+                    focus.clearFocus()
+                    scrollToId = id
+                    if (modelEnabled) requestReply(id)
+                } else {
+                    saveError = receipt.message.ifBlank { "保存失败，请重试" }
                 }
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
-                saveError = e.message ?: "保存失败，请重试"
-                return@launch
+            } catch (_: Exception) {
+                saveError = "保存失败，请重试"
             } finally {
                 saving = false
             }
-            if (receipt.success && receipt.recordId != null) {
-                operationId = null
-                receiptMessage = "已保存 · ${receipt.recordId}"
-                receiptRecordId = receipt.recordId
-                receiptJobId = receipt.jobId
-                onSaved(receipt.recordId)
-            } else {
-                saveError = receipt.message.ifBlank { "保存失败，请重试" }
-                onMessage(saveError!!, PebbleFeedbackState.FAILED)
-            }
         }
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
-        // With the IME or large text, let the whole form scroll so all actions remain reachable.
-        val compact = maxHeight < 440.dp
-        val pageScroll = rememberScrollState()
-        Column(if (compact) Modifier.fillMaxSize().verticalScroll(pageScroll) else Modifier.fillMaxSize()) {
-            PebbleCaptureModeSelector(
-                mode = captureMode,
-                onModeChange = { next ->
-                    if (next != captureMode) {
-                        operationId = null
-                        saveError = null
-                        onCaptureModeChange(next)
-                    }
-                },
-                enabled = !saving,
-            )
-            Column(
-                if (compact) Modifier else Modifier.weight(1f).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+    val records = (notebook as? NotebookRecords.Ready)?.records.orEmpty()
+    var relatedIndex by remember(inferenceAssistEnabled, records) { mutableStateOf<RelatedNoteIndex?>(null) }
+    LaunchedEffect(inferenceAssistEnabled, records) {
+        if (inferenceAssistEnabled && records.size > 1) relatedIndex = withContext(Dispatchers.Default) { RelatedNoteIndex(records) }
+    }
+    LaunchedEffect(records.firstOrNull()?.id, scrollToId) {
+        val index = records.indexOfFirst { it.id == scrollToId }
+        if (index >= 0) {
+            stream.scrollToItem(index)
+            scrollToId = null
+        }
+    }
+
+    Column(Modifier.fillMaxSize().padding(horizontal = PebbleVisuals.pageMargin)) {
+        when {
+            notebook is NotebookRecords.Failed -> Box(Modifier.weight(1f)) {
+                PebbleBanner("记录读取失败", PebbleGlyph.Warning) {
+                    PebbleButton("重新读取", { readAttempt++ }, style = PebbleButtonStyle.Secondary)
+                }
+            }
+            notebook is NotebookRecords.Ready && records.isEmpty() -> Column(
+                Modifier.weight(1f).fillMaxWidth().padding(top = 40.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Spacer(Modifier.height(12.dp))
-                PebbleText("留下今天的原话", style = MaterialTheme.typography.headlineSmall)
-
-                val receipt = receiptRecordId?.let { recordId ->
-                    HomeReceipt(receiptMessage.orEmpty(), recordId, receiptJobId)
-                }
-                receipt?.let {
-                    SavedProgressCard(
-                        receipt = it,
-                        task = currentTask,
-                        readError = taskReadError,
-                        retryRead = { readAttempt++ },
-                        onOpenRecord = { onOpenRecord(it.recordId) },
-                    )
-                }
-
-                saveError?.let {
-                    PebbleFeedback(
-                        PebbleFeedbackState.FAILED,
-                        detail = "$it\n草稿仍保留，可以直接重试同一保存请求。",
-                        onRetry = ::submit,
-                    )
+                val today = LocalDate.now()
+                PebbleText("${today.monthValue} 月 ${today.dayOfMonth} 日", color = PebbleVisuals.Muted)
+                PebbleText("今天想记下什么？", style = MaterialTheme.typography.headlineSmall)
+            }
+            else -> LazyColumn(
+                Modifier.weight(1f).fillMaxWidth().testTag("note_stream"), state = stream, reverseLayout = true,
+                contentPadding = PaddingValues(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(24.dp),
+            ) {
+                items(records, key = { it.id }) { record ->
+                    val index = relatedIndex
+                    var matches by remember(index, record.id) { mutableStateOf(emptyList<RelatedNote>()) }
+                    LaunchedEffect(index, record.id) {
+                        if (index != null) matches = withContext(Dispatchers.Default) { index.forRecord(record.id) }
+                    }
+                    NoteTurn(record, pendingReplies[record.id] == true, replyErrors[record.id], modelEnabled,
+                        matches, onOpenRecord, onReply = { requestReply(record.id) })
                 }
             }
-
-            Spacer(Modifier.height(12.dp))
-            PebbleComposer(
-                value = draft,
-                onValueChange = ::editDraft,
-                mode = captureMode,
-                onSubmit = ::submit,
-                onAdd = {
-                    assistText = ""
-                    assist = InputAssist.Material
-                },
-                onVoice = ::launchVoiceInput,
-                submitting = saving,
-                enabled = !saving,
-                error = saveError,
-                canSubmit = draft.isNotBlank(),
-            )
-            Spacer(Modifier.height(16.dp))
+        }
+        saveError?.let {
+            PebbleFeedback(PebbleFeedbackState.FAILED, detail = it, onRetry = ::submit)
+        }
+        Box(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+            PebbleComposer(draft.text, ::editDraft, ::submit, onAdd = { menuOpen = true },
+                onVoice = ::launchVoiceInput, submitting = saving, enabled = !saving,
+                error = if (tooLong) "正文最多 10000 个字符" else null)
+            PebbleMenu(menuOpen, { menuOpen = false }, listOf(
+                PebbleMenuAction("添加材料", { menuOpen = false; assistText = ""; assist = InputAssist.Material }, PebbleGlyph.Sources),
+            ))
         }
     }
-
     assist?.let { mode ->
         PebbleDialog(
             title = if (mode == InputAssist.Material) "添加材料" else "语音输入不可用",
-            onDismiss = { assist = null },
-            confirmLabel = if (mode == InputAssist.Material) "添加到草稿" else "写入草稿",
-            confirmEnabled = assistText.isNotBlank(),
-            onConfirm = {
-                editDraft(appendDraft(draft, assistText.trim()))
-                assist = null
-            },
+            onDismiss = { assist = null }, confirmLabel = "添加到草稿", confirmEnabled = assistText.isNotBlank(),
+            onConfirm = { editDraft(appendDraft(draft.text, assistText.trim())); assist = null },
         ) {
-            PebbleText(
-                if (mode == InputAssist.Material) {
-                    "这段文字会追加到草稿末尾，随原话一起保存。"
-                } else {
-                    "本机暂时无法识别语音，可以手动输入这段话。"
-                },
-                color = PebbleVisuals.Muted,
-            )
-            PebbleInput(
-                value = assistText,
-                onValueChange = { assistText = it },
-                label = if (mode == InputAssist.Material) "补充材料" else "手动转写文字",
-                placeholder = if (mode == InputAssist.Material) "写下需要一起保存的材料" else "写下本应口述的内容",
-            )
+            PebbleInput(assistText, { assistText = it },
+                if (mode == InputAssist.Material) "补充材料" else "手动转写文字")
+        }
+    }
+}
+
+@Composable
+private fun NoteTurn(record: PebbleRecord, pending: Boolean, error: String?, modelEnabled: Boolean,
+                     matches: List<RelatedNote>, onOpen: (String) -> Unit, onReply: () -> Unit) {
+    val corner = 16.dp
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.align(Alignment.End).testTag("note_${record.id}").fillMaxWidth(.88f).pebbleSurface(Relief.Flat, corner, PebbleVisuals.MossSoft)
+            .clip(RoundedCornerShape(corner)).clickable(role = Role.Button, onClickLabel = "打开记录", onClick = { onOpen(record.id) })
+            .padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            PebbleText(record.capturedAt.take(16).replace('T', ' '), color = PebbleVisuals.Muted,
+                style = MaterialTheme.typography.labelMedium)
+            if (record.title.isNotBlank()) PebbleText(record.title, style = MaterialTheme.typography.titleMedium)
+            PebbleText(record.rawText)
+        }
+        Column(Modifier.fillMaxWidth(.88f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            val reply = record.modelReply
+            val summary = remember(record.rawText) { NotebookIntelligence.summary(record.rawText) }
+            if (reply != null) {
+                PebbleText("模型回应 · ${reply.model}", color = PebbleVisuals.Muted, style = MaterialTheme.typography.labelMedium)
+                PebbleText(reply.text)
+            } else if (summary == record.rawText.trim().trimEnd('。', '！', '？', '!', '?').trimEnd()) {
+                val topics = record.tags.filterNot { it.excluded }.map { it.name }.distinct()
+                PebbleText((listOf("已记下") + topics).joinToString(" · "), color = PebbleVisuals.Muted,
+                    style = MaterialTheme.typography.bodyMedium)
+            } else {
+                PebbleText("本地提要", color = PebbleVisuals.Muted, style = MaterialTheme.typography.labelMedium)
+                PebbleText(summary)
+            }
+            when {
+                pending -> PebbleText("正在回应…", color = PebbleVisuals.Muted)
+                error != null -> {
+                    PebbleText(error, color = PebbleVisuals.Danger)
+                    PebbleLink("重试回应", onReply)
+                }
+                modelEnabled && record.modelReply == null -> PebbleLink("生成模型回应", onReply)
+            }
+            for (match in matches) {
+                Column {
+                    PebbleText(match.reason, style = MaterialTheme.typography.labelMedium, color = PebbleVisuals.Muted)
+                    PebbleLink(match.title.notePreview(36), { onOpen(match.recordId) },
+                        modifier = Modifier.testTag("related_${record.id}_${match.recordId}"), actionLabel = "打开相关笔记")
+                }
+            }
         }
     }
 }
 
 private fun appendDraft(draft: String, addition: String): String =
     if (draft.isBlank()) addition else "${draft.trimEnd()}\n$addition"
-
-@Composable
-private fun SavedProgressCard(
-    receipt: HomeReceipt, task: CoreTask?, readError: String?, retryRead: () -> Unit, onOpenRecord: () -> Unit,
-) {
-    val state = task?.feedbackState() ?: PebbleFeedbackState.WAITING
-    PebbleCard {
-        PebbleStatusBadge(PebbleFeedbackState.SAVED, label = "已保存")
-        PebbleText(receipt.message, style = MaterialTheme.typography.bodyMedium)
-        PebbleStatusBadge(state, label = when {
-            receipt.jobId == null -> "未创建整理任务"
-            readError != null -> "进度暂不可用"
-            task == null -> "正在读取进度"
-            else -> task.progressLabel()
-        })
-        PebbleText(
-            when {
-                receipt.jobId == null -> "可以在设置中开启自动整理。"
-                readError != null -> readError
-                task == null -> "可在记录详情查看进度。"
-                else -> task.progressDescription()
-            },
-            color = PebbleVisuals.Muted,
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        if (readError != null) PebbleButton("重新读取进度", retryRead, style = PebbleButtonStyle.Secondary)
-        PebbleButton(
-            "查看当前记录",
-            onOpenRecord,
-            style = PebbleButtonStyle.Secondary,
-            icon = PebbleGlyph.ChevronRight,
-        )
-    }
-}

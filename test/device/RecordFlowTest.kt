@@ -58,7 +58,7 @@ class RecordFlowTest {
             activity.recreate()
             ui.onNodeWithText("确认保存").performClick()
             waitForText("原始记录")
-            waitForText("本次处理已完成。")
+            ui.onNodeWithText("整理任务").assertDoesNotExist()
             activity.recreate()
             waitForText("原始记录")
             ui.onNodeWithText("保存分享内容").assertDoesNotExist()
@@ -66,7 +66,7 @@ class RecordFlowTest {
         openShare(text).use { activity ->
             ui.onNodeWithText("取消").performClick()
             activity.recreate()
-            waitForText("留下今天的原话")
+            ui.waitUntil(10_000) { ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
             ui.onNodeWithText("保存分享内容").assertDoesNotExist()
         }
     }
@@ -100,6 +100,9 @@ class RecordFlowTest {
         openShare("Correction ${UUID.randomUUID()}").use { activity ->
             ui.onNodeWithText("确认保存").performClick()
             waitForText("原始记录")
+            ui.onNodeWithText("设为事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            ui.onNodeWithText("保存事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            waitForText("当前事项")
             ui.onNodeWithText("修改条件").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             waitForText("纠正条件")
             val field = ui.onNode(hasSetTextAction() and hasAnyAncestor(isDialog()))
@@ -122,6 +125,9 @@ class RecordFlowTest {
         openShare(text).use {
             ui.onNodeWithText("确认保存").performClick()
             waitForText("原始记录")
+            ui.onNodeWithText("设为事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            ui.onNodeWithText("保存事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            waitForText("当前事项")
             ui.onNodeWithText("修改条件").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             waitForText("纠正条件")
             val field = ui.onNode(hasSetTextAction() and hasAnyAncestor(isDialog()))

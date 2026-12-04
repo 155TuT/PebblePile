@@ -17,15 +17,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
@@ -48,7 +49,7 @@ import kotlinx.coroutines.withContext
 import java.util.UUID
 
 private const val HOME_ROUTE = "home"
-private const val LIBRARY_ROUTE = "library"
+private const val SEARCH_ROUTE = "search"
 private const val DETAIL_ROUTE = "detail/{recordId}"
 private const val SETTINGS_ROUTE = "settings"
 private const val MEMORY_ROUTE = "settings/memory"
@@ -58,7 +59,7 @@ private const val DATA_ROUTE = "settings/data"
 internal data class PendingShare(val text: String, val operationId: String)
 private data class UiToast(val message: String, val state: PebbleFeedbackState)
 
-private val StringSetSaver = Saver<Set<String>, ArrayList<String>>(
+internal val StringSetSaver = Saver<Set<String>, ArrayList<String>>(
     save = { ArrayList(it) },
     restore = { it.toSet() },
 )
@@ -153,14 +154,19 @@ private fun PebbleApp(
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route ?: HOME_ROUTE
-    var refreshKey by remember { mutableIntStateOf(0) }
-    var draft by rememberSaveable { mutableStateOf("") }
-    var captureMode by rememberSaveable { mutableStateOf(PebbleCaptureMode.Record) }
+    val context = LocalContext.current.applicationContext
+    val drafts = remember(context) { CaptureDraftStore(context) }
+    var draft by remember(drafts) { mutableStateOf(drafts.load()) }
+    fun updateDraft(next: CaptureDraft) {
+        draft = next
+        drafts.save(next)
+    }
     var toast by remember { mutableStateOf<UiToast?>(null) }
     var shareSaving by remember(pendingShare?.operationId) { mutableStateOf(false) }
     var shareFailure by remember(pendingShare?.operationId) { mutableStateOf<String?>(null) }
 
-    var libraryView by rememberSaveable { mutableStateOf(PebbleLibraryView.Timeline) }
+    var drawerOpen by rememberSaveable { mutableStateOf(false) }
+    val drawerState = rememberSaveableStateHolder()
     var libraryQuery by rememberSaveable { mutableStateOf("") }
     var libraryTags by rememberSaveable(stateSaver = StringSetSaver) { mutableStateOf(emptySet()) }
     var libraryPerson by rememberSaveable { mutableStateOf<String?>(null) }
@@ -171,7 +177,6 @@ private fun PebbleApp(
     }
 
     fun openRecord(recordId: String) {
-        refreshKey++
         navController.navigate("detail/$recordId") { launchSingleTop = true }
     }
 
@@ -186,31 +191,30 @@ private fun PebbleApp(
         Modifier.fillMaxSize().background(PebbleVisuals.Sand)
             .safeDrawingPadding().imePadding()
     ) {
-        Column(Modifier.fillMaxSize()) {
+        val coverHome = drawerOpen && currentRoute == HOME_ROUTE && pendingShare == null
+        Column(Modifier.fillMaxSize().then(if (coverHome) Modifier.clearAndSetSemantics {} else Modifier)) {
             PebbleTopBar(
                 title = when (currentRoute) {
-                    HOME_ROUTE -> homeTitle
-                    LIBRARY_ROUTE -> "记录库"
+                    HOME_ROUTE -> ""
+                    SEARCH_ROUTE -> "搜索"
                     SETTINGS_ROUTE -> "设置"
                     MEMORY_ROUTE -> "记忆与偏好"
                     RULES_ROUTE -> "标签与规则"
                     DATA_ROUTE -> "本地数据"
                     else -> "记录详情"
                 },
-                modifier = Modifier.padding(horizontal = 20.dp),
+                modifier = Modifier.padding(horizontal = PebbleVisuals.pageMargin),
                 leading = {
                     if (currentRoute == HOME_ROUTE) {
-                        PebbleIconButton(PebbleGlyph.Library, "记录库", {
-                            navController.navigate(LIBRARY_ROUTE) { launchSingleTop = true }
-                        }, tint = PebbleVisuals.Moss)
+                        PebbleIconButton(PebbleGlyph.Library, "打开记录侧栏", { drawerOpen = true }, tint = PebbleVisuals.Moss)
                     } else {
                         PebbleIconButton(PebbleGlyph.Back, "返回", { navController.popBackStack() })
                     }
                 },
                 trailing = {
-                    if (currentRoute == HOME_ROUTE) {
-                        PebbleIconButton(PebbleGlyph.Settings, "设置", {
-                            navController.navigate(SETTINGS_ROUTE) { launchSingleTop = true }
+                    if (currentRoute == HOME_ROUTE && !drawerOpen) {
+                        PebbleIconButton(PebbleGlyph.Search, "搜索记录", {
+                            navController.navigate(SEARCH_ROUTE) { launchSingleTop = true }
                         })
                     }
                 },
@@ -229,24 +233,16 @@ private fun PebbleApp(
                     HomeEntryScreen(
                         api = api,
                         draft = draft,
-                        onDraftChange = { draft = it },
-                        captureMode = captureMode,
-                        onCaptureModeChange = { captureMode = it },
+                        onDraftChange = ::updateDraft,
                         onOpenRecord = ::openRecord,
                         onMessage = ::showToast,
-                        onSaved = { recordId ->
-                            draft = ""
-                            showToast("已保存 · $recordId")
-                            openRecord(recordId)
-                        },
+                        onSaved = { updateDraft(CaptureDraft()) },
+                        inferenceAssistEnabled = settings.inferenceAssist,
                     )
                 }
-                composable(LIBRARY_ROUTE) {
-                    LibraryScreen(
+                composable(SEARCH_ROUTE) {
+                    RecordSearchScreen(
                         api = api,
-                        refreshKey = refreshKey,
-                        view = libraryView,
-                        onViewChange = { libraryView = it },
                         query = libraryQuery,
                         onQueryChange = { libraryQuery = it },
                         selectedTags = libraryTags,
@@ -256,7 +252,6 @@ private fun PebbleApp(
                         selectedStatus = libraryStatus,
                         onSelectedStatusChange = { libraryStatus = it },
                         onOpen = ::openRecord,
-                        onMessage = ::showToast,
                     )
                 }
                 composable(
@@ -267,8 +262,10 @@ private fun PebbleApp(
                         api = api,
                         recordId = entry.arguments?.getString("recordId").orEmpty(),
                         inferenceAssistEnabled = settings.inferenceAssist,
-                        onChanged = { refreshKey++ },
                         onMessage = ::showToast,
+                        onDeleted = {
+                            navController.popBackStack()
+                        },
                     )
                 }
                 composable(SETTINGS_ROUTE) {
@@ -292,13 +289,20 @@ private fun PebbleApp(
             }
         }
 
-        toast?.let {
+        toast?.takeUnless { coverHome }?.let {
             PebbleToast(
                 it.message,
                 it.state.icon,
                 Modifier.align(Alignment.BottomCenter).padding(24.dp),
                 tone = it.state.ink,
             )
+        }
+        if (coverHome) {
+            drawerState.SaveableStateProvider("record_drawer") {
+                RecordDrawer(api, homeTitle, { drawerOpen = false }, ::openRecord,
+                    onSearch = { navController.navigate(SEARCH_ROUTE) },
+                    onSettings = { navController.navigate(SETTINGS_ROUTE) })
+            }
         }
     }
 
@@ -327,8 +331,9 @@ private fun PebbleApp(
                     }
                     if (receipt.success && receipt.recordId != null) {
                         onShareConsumed(pendingShare)
-                        showToast("已保存 · ${receipt.recordId}")
+                        showToast("记录已保存")
                         openRecord(receipt.recordId)
+                        scope.launch { api.requestNoteReply(receipt.recordId)?.let { showToast(it, PebbleFeedbackState.FAILED) } }
                     } else {
                         shareFailure = receipt.message
                     }

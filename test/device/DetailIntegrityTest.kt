@@ -42,6 +42,9 @@ class DetailIntegrityTest {
             waitForText("确认保存")
             ui.onNodeWithText("确认保存").performSemanticsAction(SemanticsActions.OnClick)
             waitForText("原始记录")
+            ui.onNodeWithText("设为事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            ui.onNodeWithText("保存事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            waitForText("当前事项")
             ui.onNodeWithText("修改条件").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             val draft = ui.onNode(hasSetTextAction() and hasAnyAncestor(isDialog()))
             draft.performTextReplacement("工作日")
@@ -71,6 +74,7 @@ class DetailIntegrityTest {
         @Volatile var record = PebbleRecord("test-record", "晚饭吃什么？", "2026-11-23T20:00", "app",
             dinnerDecisions = listOf(first), suggestions = first.suggestions)
         val submittedOperations = java.util.concurrent.CopyOnWriteArrayList<String>()
+        override fun observeRecordChanges(recordId: String) = kotlinx.coroutines.flow.flowOf(Unit)
 
         private fun decision(id: String, dish: String): DinnerDecision =
             DinnerDecision(id, "job-$id", 1, 0, "snapshot-$id", null, null,
@@ -100,7 +104,7 @@ class DetailIntegrityTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
                 activity.setContent {
-                    PebbleComponentTheme { RecordDetailScreen(api, api.record.id, true, {}, { _, _ -> }) }
+                    PebbleComponentTheme { RecordDetailScreen(api, api.record.id, true, { _, _ -> }) }
                 }
             }
             waitForText("实际选择与结果")
@@ -125,6 +129,7 @@ class DetailIntegrityTest {
         withFeedbackScreen(api) {
             ui.onNodeWithTag("decision_choice_other").performScrollTo().performClick()
             ui.onNodeWithContentDescription("实际选择").performScrollTo().performTextReplacement("热汤面")
+            androidx.test.espresso.Espresso.closeSoftKeyboard()
             api.record = api.record.copy(revision = 2, dinnerDecisions = listOf(api.first, api.second),
                 suggestions = api.second.suggestions)
             ui.onNodeWithText("保存实际反馈").performScrollTo().assertIsEnabled()
@@ -179,7 +184,7 @@ class DetailIntegrityTest {
         }
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { it.setContent {
-                PebbleComponentTheme { RecordDetailScreen(controlled, recordId, true, {}, { _, _ -> }) }
+                PebbleComponentTheme { RecordDetailScreen(controlled, recordId, true, { _, _ -> }) }
             } }
             waitForText("查看原文")
             available.set(false)

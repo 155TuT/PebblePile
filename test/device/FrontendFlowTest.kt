@@ -1,8 +1,9 @@
 package com.pebblepile.android
 
 import androidx.activity.compose.setContent
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -50,18 +51,24 @@ class FrontendFlowTest {
 
     @Before
     fun resetSettings() {
+        CaptureDraftStore(context).save(CaptureDraft())
         settingsStore.save(PebbleSettings())
         api.setAutoOrganize(true)
     }
 
     @After
     fun restoreSettings() {
+        CaptureDraftStore(context).save(CaptureDraft())
         settingsStore.save(PebbleSettings())
         api.setAutoOrganize(true)
     }
 
     private fun waitForText(text: String) {
         ui.waitUntil(10_000) { ui.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    private fun waitForHome() {
+        ui.waitUntil(10_000) { ui.onAllNodesWithContentDescription("打开记录侧栏").fetchSemanticsNodes().isNotEmpty() }
     }
 
     private fun scrollLibraryTo(key: String) {
@@ -83,8 +90,9 @@ class FrontendFlowTest {
 
     @Test fun settingsPersistAndChangeTheVisibleTextScale() {
         ActivityScenario.launch(MainActivity::class.java).use { activity ->
-            waitForText("留下今天的原话")
-            ui.onNodeWithContentDescription("设置").activate()
+            waitForHome()
+            ui.onNodeWithContentDescription("打开记录侧栏").activate()
+            ui.onNodeWithText("设置").activate()
             waitForText("文字大小")
             ui.onNodeWithText("自动整理").activate()
             ui.waitUntil(5_000) { !settingsStore.load().autoOrganize }
@@ -97,38 +105,66 @@ class FrontendFlowTest {
         }
     }
 
-    @Test fun materialEntryAddsTextAndModeSwitchKeepsTheSameDraft() {
+    @Test fun materialEntryAppendsTextWithoutLeavingTheStream() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            waitForText("留下今天的原话")
+            waitForHome()
             ui.onNode(hasSetTextAction()).performTextReplacement("原始草稿")
             Espresso.closeSoftKeyboard()
-            ui.onNodeWithContentDescription("添加材料").activate()
+            ui.onNodeWithContentDescription("更多").activate()
+            ui.onNodeWithText("添加材料").activate()
             waitForText("添加到草稿")
             ui.onNode(hasSetTextAction() and hasAnyAncestor(isDialog()))
                 .performTextReplacement("补充材料")
             Espresso.closeSoftKeyboard()
             ui.onNodeWithText("添加到草稿").performScrollTo().activate()
             ui.onNode(hasSetTextAction() and hasText("原始草稿\n补充材料")).assertExists()
-            ui.onNodeWithText("对话").activate()
-            ui.onNode(hasSetTextAction() and hasText("原始草稿\n补充材料")).assertExists()
+            ui.onNodeWithContentDescription("发送").assertExists()
+            ui.onNodeWithText("对话").assertDoesNotExist()
         }
     }
 
-    @Test fun savedReceiptAndTaskProgressRemainOnHomeAfterReturningFromDetail() {
+    @Test fun savedNoteCanBeReopenedFromRecentRecords() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            waitForText("留下今天的原话")
-            ui.onNode(hasSetTextAction()).performTextReplacement("首页回执 ${UUID.randomUUID()}")
+            waitForHome()
+            val text = "下周二带上图书证"
+            ui.onNode(hasSetTextAction()).performTextReplacement(text)
             Espresso.closeSoftKeyboard()
-            ui.onNodeWithContentDescription("保存").activate()
-            waitForText("当前事项")
-            ui.onNodeWithContentDescription("返回").activate()
-            waitForText("本次处理已完成。")
-            ui.onAllNodes(hasText("已保存 ·", substring = true))[0].assertExists()
-            ui.onNodeWithText("已完成").assertExists()
+            ui.onNodeWithContentDescription("发送").activate()
+            ui.waitUntil(10_000) { api.queryRecords().records.any { it.rawText == text } }
+            val id = api.queryRecords().records.first { it.rawText == text }.id
+            ui.waitUntil(10_000) { ui.onAllNodes(hasTestTag("note_$id")).fetchSemanticsNodes().isNotEmpty() }
+            ui.onNodeWithTag("note_$id").activate()
+            waitForText("原始记录")
+            ui.onNodeWithText(text).assertExists()
         }
     }
 
-    @Test fun notebookAndCombinedFiltersSurviveOpeningTheRecord() {
+    @Test fun unfinishedNoteSurvivesClosingAndIsClearedOnlyAfterSave() {
+        val text = "周三带两本书去图书馆 " + UUID.randomUUID().toString().take(8)
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitForHome()
+            ui.onNode(hasSetTextAction()).performTextReplacement(text)
+        }
+        val requestId = CaptureDraftStore(context).load().operationId
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitForHome()
+            ui.onNode(hasSetTextAction() and hasText(text)).assertExists()
+            org.junit.Assert.assertEquals(requestId, CaptureDraftStore(context).load().operationId)
+            ui.onNodeWithContentDescription("发送").activate()
+            ui.waitUntil(10_000) { CaptureDraftStore(context).load().text.isEmpty() }
+        }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitForHome()
+            ui.onNode(hasSetTextAction() and hasText("")).assertExists()
+            val id = api.queryRecords().records.single { it.rawText == text }.id
+            ui.waitUntil(10_000) { ui.onAllNodes(hasTestTag("note_$id")).fetchSemanticsNodes().isNotEmpty() }
+            ui.onNodeWithTag("note_$id").activate()
+            waitForText("编辑记录")
+            ui.onNodeWithText(text).assertExists()
+        }
+    }
+
+    @Test fun searchAndCombinedFiltersSurviveOpeningTheRecord() {
         val suffix = UUID.randomUUID().toString().take(8)
         val person = "person$suffix"
         val title = "记录本-$suffix"
@@ -144,12 +180,11 @@ class FrontendFlowTest {
         }
 
         ActivityScenario.launch(MainActivity::class.java).use {
-            waitForText("留下今天的原话")
-            ui.onNodeWithContentDescription("记录库").activate()
+            waitForHome()
+            ui.onNodeWithContentDescription("搜索记录").activate()
             scrollLibraryTo("library_header")
-            waitForText("时间线")
-            ui.onNode(hasText("记录本") and hasClickAction()).activate()
-            ui.onNode(hasText("记录本") and isSelected()).assertExists()
+            Espresso.closeSoftKeyboard()
+            ui.onNodeWithText("筛选").activate()
             scrollLibraryTo("people_filters")
             ui.onNodeWithTag("filter_person_$person").activate()
             scrollLibraryTo("status_filters")
@@ -160,13 +195,12 @@ class FrontendFlowTest {
             val search = ui.onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag("library_search")))
             search.performTextReplacement(person)
             search.performImeAction()
-            scrollLibraryTo("notebook_$id")
-            ui.onNode(hasClickAction() and hasAnyAncestor(hasTestTag("library_record_$id"))).activate()
+            scrollLibraryTo(id)
+            ui.onNodeWithTag("library_record_$id").activate()
             waitForText("当前事项")
             ui.onNodeWithContentDescription("返回").activate()
             scrollLibraryTo("library_header")
-            waitForText("时间线")
-            ui.onNode(hasText("记录本") and isSelected()).assertExists()
+            waitForText("搜索")
             ui.onNode(
                 hasSetTextAction() and
                     hasAnyAncestor(hasTestTag("library_search")) and
@@ -191,13 +225,15 @@ class FrontendFlowTest {
         org.junit.Assert.assertEquals(receipt.source, tag.sourceRef)
 
         ActivityScenario.launch(MainActivity::class.java).use {
-            waitForText("留下今天的原话")
-            ui.onNodeWithContentDescription("记录库").activate()
-            scrollLibraryTo("timeline_$id")
-            ui.onNodeWithText(text).activate()
-            waitForText("当前事项")
+            waitForHome()
+            ui.onNodeWithContentDescription("打开记录侧栏").activate()
+            ui.waitUntil(10_000) {
+                runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(id) }.isSuccess
+            }
+            ui.onNodeWithTag("tree_record_$id").activate()
+            waitForText("原始记录")
 
-            ui.onNodeWithText("编辑事项信息").performScrollTo().activate()
+            ui.onNodeWithText("设为事项").performScrollTo().activate()
             waitForText("保存事项")
             ui.onNode(hasSetTextAction() and hasAnyAncestor(isDialog()))
                 .performTextReplacement("周末晚餐")
@@ -242,7 +278,7 @@ class FrontendFlowTest {
             scenario.onActivity { activity ->
                 activity.setContent {
                     PebbleComponentTheme {
-                        RecordDetailScreen(localApi, id, true, {}, { _, _ -> })
+                        RecordDetailScreen(localApi, id, true, { _, _ -> })
                     }
                 }
             }

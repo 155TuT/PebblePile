@@ -46,30 +46,6 @@ fun PebbleToolbar(modifier: Modifier = Modifier, content: @Composable FlowRowSco
 
 @Composable
 fun PebbleComposer(
-    value: String, onValueChange: (String) -> Unit, mode: PebbleCaptureMode, onSubmit: () -> Unit,
-    modifier: Modifier = Modifier, onAdd: (() -> Unit)? = null, onVoice: (() -> Unit)? = null,
-    submitting: Boolean = false, enabled: Boolean = true, error: String? = null,
-    placeholder: String = "记点什么，或让我帮你处理", canSubmit: Boolean = value.isNotBlank(),
-) {
-    val action = if (mode == PebbleCaptureMode.Chat) "发送" else "保存"
-    Column(modifier.fillMaxWidth().heightIn(min = 172.dp).pebbleSurface(Relief.Raised, 24.dp).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        PebbleInput(value, onValueChange, "记录原话", enabled = enabled, errorMessage = error,
-            placeholder = placeholder, showLabel = false)
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            onAdd?.let { PebbleIconButton(PebbleGlyph.Add, "添加材料", it, style = PebbleIconButtonStyle.Plain, enabled = enabled) }
-            Spacer(Modifier.weight(1f))
-            onVoice?.let { PebbleIconButton(PebbleGlyph.Voice, "语音输入", it, style = PebbleIconButtonStyle.Plain, enabled = enabled) }
-            PebbleIconButton(if (submitting) PebbleGlyph.Clock else PebbleGlyph.Send,
-                if (submitting) "正在" + action else action, onSubmit, style = PebbleIconButtonStyle.Primary,
-                enabled = enabled && !submitting && canSubmit)
-        }
-    }
-}
-
-@Composable
-fun PebbleComposer(
     value: String, onValueChange: (String) -> Unit, onSubmit: () -> Unit,
     onAdd: () -> Unit, onVoice: () -> Unit, modifier: Modifier = Modifier,
     submitting: Boolean = false, enabled: Boolean = true, error: String? = null,

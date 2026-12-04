@@ -6,8 +6,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.assertIsOn
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performScrollToNode
@@ -43,6 +41,8 @@ class PageRecoveryTest {
 
     @Test fun retryingInterruptedSaveReusesTheRequestAndDraft() {
         val ids = CopyOnWriteArrayList<String>()
+        val saved = CopyOnWriteArrayList<String>()
+        val draft = CaptureDraft("同一份草稿")
         val recovering = object : CoreApi by core {
             override suspend fun recordExperience(text: String, captureMethod: String, operationId: String,
                 recordId: String?, baseRevision: Long?): ApiReceipt {
@@ -55,16 +55,16 @@ class PageRecoveryTest {
             scenario.onActivity { activity ->
                 activity.setContent {
                     PebbleComponentTheme {
-                        HomeEntryScreen(recovering, "同一份草稿", {}, PebbleCaptureMode.Record, {},
-                            onOpenRecord = {}, onMessage = { _, _ -> }, onSaved = {})
+                        HomeEntryScreen(recovering, draft, {},
+                            onOpenRecord = {}, onMessage = { _, _ -> }, onSaved = { saved.add(it) })
                     }
                 }
             }
-            ui.onNodeWithContentDescription("保存").performClick()
+            ui.onNodeWithContentDescription("发送").performClick()
             waitForText("重试保存")
             ui.onNode(hasSetTextAction()).assertTextContains("同一份草稿")
             ui.onNodeWithText("重试保存").performSemanticsAction(SemanticsActions.OnClick)
-            waitForText("已保存 · local-record")
+            ui.waitUntil(10_000) { saved.singleOrNull() == "local-record" }
             assertEquals(2, ids.size)
             assertEquals(ids[0], ids[1])
         }
@@ -84,15 +84,15 @@ class PageRecoveryTest {
                 activity.setContent {
                     var status by remember { mutableStateOf<ItemStatus?>(ItemStatus.WAITING) }
                     PebbleComponentTheme {
-                        LibraryScreen(recovering, 0, PebbleLibraryView.Timeline, {}, "", {}, emptySet(), {},
-                            null, {}, status, { status = it }, {}, { _, _ -> })
+                        RecordSearchScreen(recovering, "重读", {}, emptySet(), {},
+                            null, {}, status, { status = it }, {})
                     }
                 }
             }
             waitForText("重新读取")
             ui.onNodeWithText("重新读取").performSemanticsAction(SemanticsActions.OnClick)
-            ui.waitUntil(10_000) { ui.onAllNodesWithText("待开始").fetchSemanticsNodes().isNotEmpty() }
-            ui.onNodeWithTag("filter_status_all").assertIsOn()
+            waitForText(record.rawText)
+            ui.onNodeWithText("待开始").assertDoesNotExist()
             ui.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(record.rawText))
             assertEquals(2, calls.get())
         }

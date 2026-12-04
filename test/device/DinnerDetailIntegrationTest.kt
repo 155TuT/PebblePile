@@ -36,12 +36,16 @@ class DinnerDetailIntegrationTest {
 
     private fun SemanticsNodeInteraction.activate() = performSemanticsAction(SemanticsActions.OnClick)
 
-    private fun submitHome(text: String, chat: Boolean = false) {
-        waitFor("留下今天的原话")
-        if (chat) ui.onNodeWithText("对话").activate()
+    private fun submitHome(text: String) {
+        ui.waitUntil(10_000) { ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        val before = api.queryRecords().records.map { it.id }.toSet()
         ui.onNode(hasSetTextAction()).performTextReplacement(text)
         Espresso.closeSoftKeyboard()
-        ui.onNodeWithContentDescription(if (chat) "发送" else "保存").activate()
+        ui.onNodeWithContentDescription("发送").activate()
+        ui.waitUntil(15_000) { api.queryRecords().records.any { it.rawText == text && it.id !in before } }
+        val id = savedRecordId(text, before)
+        ui.waitUntil(15_000) { ui.onAllNodesWithTag("note_$id").fetchSemanticsNodes().isNotEmpty() }
+        ui.onNodeWithTag("note_$id").activate()
         waitFor("原始记录")
     }
 
@@ -97,7 +101,7 @@ class DinnerDetailIntegrationTest {
                 newId(wednesday).also(::waitForWorker)
             }
             val (recordId, decisionId) = ActivityScenario.launch(MainActivity::class.java).use {
-                submitHome(query, chat = true)
+                submitHome(query)
                 val id = newId(query)
                 waitFor("首选 · 盖饭")
                 val decision = requireNotNull(api.getRecordDetail(id)?.record?.currentDinnerDecision)
@@ -157,7 +161,7 @@ class DinnerDetailIntegrationTest {
                 Triple(query, "盖饭", true),
             )) {
                 ActivityScenario.launch(MainActivity::class.java).use {
-                    submitHome(question, chat = true)
+                    submitHome(question)
                     val id = newId(question)
                     waitFor("首选 · $expectedFirst")
                     val decision = requireNotNull(api.getRecordDetail(id)?.record?.currentDinnerDecision)
@@ -169,13 +173,12 @@ class DinnerDetailIntegrationTest {
             }
 
             ActivityScenario.launch(MainActivity::class.java).use {
-                waitFor("留下今天的原话")
-                ui.onNodeWithContentDescription("记录库").activate()
-                waitFor("时间线")
+                ui.waitUntil(10_000) { ui.onAllNodesWithContentDescription("打开记录侧栏").fetchSemanticsNodes().isNotEmpty() }
+                ui.onNodeWithContentDescription("打开记录侧栏").activate()
                 ui.waitUntil(15_000) {
-                    runCatching { ui.onNode(hasScrollToIndexAction()).performScrollToKey("timeline_$recordId") }.isSuccess
+                    runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(recordId) }.isSuccess
                 }
-                ui.onNodeWithTag("library_record_$recordId").activate()
+                ui.onNodeWithTag("tree_record_$recordId").activate()
                 waitFor("当时建议：盖饭")
                 ui.onNodeWithText(query).assertExists()
                 ui.onNodeWithText("热汤面").assertExists()
