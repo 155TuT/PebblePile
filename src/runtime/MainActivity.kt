@@ -50,6 +50,8 @@ import java.util.UUID
 
 private const val HOME_ROUTE = "home"
 private const val SEARCH_ROUTE = "search"
+private const val API_ROUTE = "settings/api"
+private const val CONNECTORS_ROUTE = "settings/connectors"
 private const val DETAIL_ROUTE = "detail/{recordId}"
 private const val SETTINGS_ROUTE = "settings"
 private const val MEMORY_ROUTE = "settings/memory"
@@ -197,6 +199,8 @@ private fun PebbleApp(
                 title = when (currentRoute) {
                     HOME_ROUTE -> ""
                     SEARCH_ROUTE -> "搜索"
+                    API_ROUTE -> "API 接入"
+                    CONNECTORS_ROUTE -> "连接器"
                     SETTINGS_ROUTE -> "设置"
                     MEMORY_ROUTE -> "记忆与偏好"
                     RULES_ROUTE -> "标签与规则"
@@ -275,8 +279,12 @@ private fun PebbleApp(
                         onOpenMemory = { navController.navigate(MEMORY_ROUTE) },
                         onOpenRules = { navController.navigate(RULES_ROUTE) },
                         onOpenData = { navController.navigate(DATA_ROUTE) },
+                        onOpenApi = { navController.navigate(API_ROUTE) },
+                        onOpenConnectors = { navController.navigate(CONNECTORS_ROUTE) },
                     )
                 }
+                composable(API_ROUTE) { ModelApiSettingsScreen() }
+                composable(CONNECTORS_ROUTE) { ConnectorSettingsScreen(api) }
                 composable(MEMORY_ROUTE) {
                     MemorySettingsScreen(api, ::openRecord)
                 }

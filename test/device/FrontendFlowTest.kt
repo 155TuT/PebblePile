@@ -1,7 +1,6 @@
 package com.pebblepile.android
 
 import androidx.activity.compose.setContent
-import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.hasAnyAncestor
@@ -96,11 +95,12 @@ class FrontendFlowTest {
             waitForText("文字大小")
             ui.onNodeWithText("自动整理").activate()
             ui.waitUntil(5_000) { !settingsStore.load().autoOrganize }
-            ui.onNodeWithText("特大").performScrollTo().activate()
+            ui.onNodeWithText("文字大小").activate()
+            ui.onNodeWithTag("text_scale_slider").performSemanticsAction(SemanticsActions.SetProgress) { it(2f) }
             ui.waitUntil(5_000) { settingsStore.load().textScale == PebbleTextScale.EXTRA_LARGE }
             activity.recreate()
             waitForText("文字大小")
-            ui.onNodeWithText("特大").assertIsSelected()
+            assertTrue(settingsStore.load().textScale == PebbleTextScale.EXTRA_LARGE)
             assertFalse(settingsStore.load().autoOrganize)
         }
     }

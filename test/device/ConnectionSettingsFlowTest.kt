@@ -1,0 +1,163 @@
+package com.pebblepile.android
+
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.compose.setContent
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.core.app.ActivityOptionsCompat
+import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.pebblepile.android.db.SnapshotCoreRepository
+import com.pebblepile.android.service.LocalCoreApi
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+import java.util.UUID
+
+@RunWith(AndroidJUnit4::class)
+class ConnectionSettingsFlowTest {
+    @get:Rule val ui = createEmptyComposeRule()
+    private val app get() = ApplicationProvider.getApplicationContext<PebblePileApplication>()
+
+    private fun waitText(text: String) {
+        ui.waitUntil(10_000) { ui.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    private fun openApi() {
+        ui.onNodeWithContentDescription("打开记录侧栏").performClick()
+        ui.onNodeWithText("设置").performClick()
+        ui.onNodeWithText("API 接入").performScrollTo().performClick()
+    }
+
+    @Test fun matchingNotesOpenTheEarlierSourceFromTheCurrentTurn() {
+        var timestamp = "2026-12-01T10:00"
+        val api = LocalCoreApi(SnapshotCoreRepository(), clock = { timestamp })
+        fun note(text: String): String = runBlocking {
+            requireNotNull(api.recordExperience(text, "app_home_record", UUID.randomUUID().toString()).recordId)
+        }
+        val older = note("和 @小林 复习数学")
+        timestamp = "2026-12-02T10:00"
+        val newer = note("和 @小林 复习电路")
+        var opened: String? = null
+        val inferenceEnabled = mutableStateOf(true)
+        ActivityScenario.launch(MainActivity::class.java).use { activity ->
+            activity.onActivity {
+                it.setContent {
+                    PebbleComponentTheme {
+                        HomeEntryScreen(api, CaptureDraft(), {}, { opened = it }, { _, _ -> }, {},
+                            inferenceAssistEnabled = inferenceEnabled.value)
+                    }
+                }
+            }
+            val tag = "related_${newer}_${older}"
+            ui.waitUntil(10_000) { ui.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+            ui.onNodeWithTag(tag).performClick()
+            ui.runOnIdle { assertEquals(older, opened); inferenceEnabled.value = false }
+            ui.onNodeWithTag(tag).assertDoesNotExist()
+        }
+    }
+
+    @Test fun fontSliderExpandsToTheLeftOfItsValueAndCollapsesFromTheValue() {
+        ActivityScenario.launch(MainActivity::class.java).use { activity ->
+            activity.onActivity {
+                it.setContent {
+                    PebbleComponentTheme {
+                        var settings by remember { mutableStateOf(PebbleSettings()) }
+                        SettingsHomeScreen(settings, { settings = it }, {}, {}, {}, {}, {})
+                    }
+                }
+            }
+            ui.onNodeWithText("文字大小").performClick()
+            val slider = ui.onNodeWithTag("text_scale_slider")
+            slider.performSemanticsAction(SemanticsActions.SetProgress) { it(2f) }
+            val current = ui.onNodeWithText("特大")
+            assertTrue(slider.fetchSemanticsNode().boundsInRoot.right <= current.fetchSemanticsNode().boundsInRoot.left)
+            current.performClick()
+            slider.assertDoesNotExist()
+        }
+    }
+
+    @Test fun configuringWithoutANoteMakesNoRequestAndPersistsUntilTurnedOff() {
+        val store = ModelConnectionStore(app)
+        store.save("", "", "", false)
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use {
+                openApi()
+                ui.onNodeWithContentDescription("API 地址").performTextReplacement("https://example.invalid/v1")
+                ui.onNodeWithContentDescription("模型名称").performTextReplacement("test-notebook")
+                ui.onNodeWithText("启用模型回应").performScrollTo().performClick()
+                ui.onNodeWithText("保存接入设置").performScrollTo().performClick()
+                waitText("接入设置已保存")
+                assertTrue(store.read().enabled)
+            }
+            ActivityScenario.launch(MainActivity::class.java).use {
+                openApi()
+                ui.onNodeWithContentDescription("模型名称").assertTextContains("test-notebook")
+                ui.onNodeWithText("启用模型回应").assertIsOn().performClick()
+                ui.onNodeWithText("保存接入设置").performScrollTo().performClick()
+                waitText("接入设置已保存")
+                assertFalse(store.read().enabled)
+            }
+        } finally {
+            store.save("", "", "", false)
+        }
+    }
+
+    @Test fun connectorWritesThePreviewToTheChosenDestinationAndRefusesAChangedSnapshot() {
+        val text = "周五复习第六章 ${UUID.randomUUID()}"
+        val api = LocalCoreApi(SnapshotCoreRepository())
+        val receipt = runBlocking { api.recordExperience(text, "app_home_record", UUID.randomUUID().toString()) }
+        assertTrue(receipt.success)
+        val document = api.exportMemoryMarkdown()
+        assertTrue(document.contains(text))
+        val file = File.createTempFile("agent-memory-", ".md", app.cacheDir)
+        val owner = object : ActivityResultRegistryOwner {
+            override val activityResultRegistry = object : ActivityResultRegistry() {
+                override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>,
+                                             input: I, options: ActivityOptionsCompat?) {
+                    assertTrue(contract is ActivityResultContracts.CreateDocument)
+                    dispatchResult(requestCode, Activity.RESULT_OK, Intent().setData(Uri.fromFile(file)))
+                }
+            }
+        }
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use { activity ->
+                activity.onActivity {
+                    it.setContent {
+                        CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner) {
+                            PebbleComponentTheme { ConnectorSettingsScreen(api) }
+                        }
+                    }
+                }
+                ui.waitUntil(10_000) { ui.onAllNodesWithTag("memory_markdown").fetchSemanticsNodes().isNotEmpty() }
+                ui.onNodeWithTag("memory_markdown").assertTextContains(text, substring = true)
+                ui.onNodeWithText("导出 Markdown").performScrollTo().performClick()
+                waitText("文档已导出")
+                assertEquals(document, file.readText())
+                assertThrows(IllegalArgumentException::class.java) {
+                    writeReviewedMemory(app.contentResolver, Uri.fromFile(file), "changed", markdownDigest(document))
+                }
+                assertEquals(document, file.readText())
+            }
+        } finally {
+            file.delete()
+        }
+    }
+}

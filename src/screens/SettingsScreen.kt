@@ -1,6 +1,14 @@
 package com.pebblepile.android
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Row
+import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -37,55 +45,74 @@ internal fun SettingsHomeScreen(
     onOpenMemory: () -> Unit,
     onOpenRules: () -> Unit,
     onOpenData: () -> Unit,
+    onOpenApi: () -> Unit,
+    onOpenConnectors: () -> Unit,
 ) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
+    val context = LocalContext.current
+    var scaleExpanded by rememberSaveable { mutableStateOf(false) }
+    var licenseOpen by rememberSaveable { mutableStateOf(false) }
+    var linkError by rememberSaveable { mutableStateOf<String?>(null) }
+    fun openUrl(url: String) {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: ActivityNotFoundException) {
+            linkError = "请在浏览器打开 $url"
+        }
+    }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = PebbleVisuals.pageMargin),
+        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        SettingsGroup("外观") {
+            if (scaleExpanded) {
+                PebbleText("文字大小", style = MaterialTheme.typography.labelMedium)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    PebbleSlider("文字大小", settings.textScale.ordinal.toFloat(), {
+                        onSettingsChange(settings.copy(textScale = PebbleTextScale.entries[it.roundToInt()]))
+                    }, settings.textScale.label, Modifier.weight(1f), valueRange = 0f..2f, steps = 1,
+                        showLabel = false, sliderTag = "text_scale_slider")
+                    PebbleLink(settings.textScale.label, { scaleExpanded = false }, actionLabel = "收起文字大小")
+                }
+            } else {
+                PebbleListRow(label = "文字大小", value = settings.textScale.label, icon = PebbleGlyph.Appearance,
+                    onClick = { scaleExpanded = true })
+            }
+        }
+        SettingsGroup("记忆") {
+            PebbleSwitch("自动整理", settings.autoOrganize, { onSettingsChange(settings.copy(autoOrganize = it)) })
+            PebbleSwitch("推断辅助", settings.inferenceAssist, { onSettingsChange(settings.copy(inferenceAssist = it)) })
+            PebbleListRow("记忆与偏好", icon = PebbleGlyph.Memory, onClick = onOpenMemory)
+            PebbleListRow("标签与规则", icon = PebbleGlyph.Tag, onClick = onOpenRules)
+            PebbleListRow("本地数据", icon = PebbleGlyph.Sources, onClick = onOpenData)
+        }
+        SettingsGroup("连接") {
+            PebbleListRow("API 接入", icon = PebbleGlyph.Model, onClick = onOpenApi)
+            PebbleListRow("连接器", icon = PebbleGlyph.Connection, onClick = onOpenConnectors)
+        }
+        SettingsGroup("关于") {
+            PebbleListRow("项目地址", icon = PebbleGlyph.Connection, onClick = { openUrl(PROJECT_URL) })
+            PebbleListRow("版权与许可", icon = PebbleGlyph.Info, onClick = { licenseOpen = true })
+        }
+        linkError?.let { PebbleText(it, color = PebbleVisuals.Danger) }
         Spacer(Modifier.height(8.dp))
-        PebbleCard {
-            PebbleSwitch(
-                "自动整理",
-                settings.autoOrganize,
-                { onSettingsChange(settings.copy(autoOrganize = it)) },
-            )
-            PebbleSwitch(
-                "推断辅助",
-                settings.inferenceAssist,
-                { onSettingsChange(settings.copy(inferenceAssist = it)) },
-            )
-            PebbleText("文字大小", style = MaterialTheme.typography.labelLarge)
-            PebbleSegmented(
-                options = PebbleTextScale.entries.map { it.label },
-                selectedIndex = PebbleTextScale.entries.indexOf(settings.textScale),
-                onSelect = { index ->
-                    onSettingsChange(settings.copy(textScale = PebbleTextScale.entries[index]))
-                },
-            )
+    }
+    if (licenseOpen) {
+        PebbleSheet("版权与许可", { licenseOpen = false }) {
+            PebbleText("Copyright © 2026 155TuT")
+            PebbleLink("MIT License", { openUrl("$PROJECT_URL/blob/main/LICENSE") })
+            PebbleLink("霞鹜文楷与字体许可", { openUrl("$PROJECT_URL/blob/main/assets/fonts/README.md") })
+            PebbleLink("Iconoir 图标与许可", { openUrl("$PROJECT_URL/blob/main/assets/icons/SOURCES.md") })
         }
+    }
+}
 
-        PebbleCard {
-            PebbleListRow(
-                label = "记忆与偏好",
-                detail = "查看当前事项条件与长期条件",
-                icon = PebbleGlyph.Memory,
-                onClick = onOpenMemory,
-            )
-            PebbleListRow(
-                label = "标签与规则",
-                detail = "查看本地规则生成的有效标签和核对状态",
-                icon = PebbleGlyph.Tag,
-                onClick = onOpenRules,
-            )
-            PebbleListRow(
-                label = "本地数据",
-                detail = "查看记录和来源版本数量，分享统计摘要",
-                icon = PebbleGlyph.Export,
-                onClick = onOpenData,
-            )
-        }
+private const val PROJECT_URL = "https://github.com/155TuT/PebblePile"
 
-        Spacer(Modifier.height(24.dp))
+@Composable
+private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        PebbleText(title, color = PebbleVisuals.Muted, style = MaterialTheme.typography.labelLarge)
+        Column(Modifier.fillMaxWidth().pebbleSurface(Relief.Flat, 24.dp, PebbleVisuals.Content)
+            .padding(horizontal = 16.dp, vertical = 8.dp), content = content)
     }
 }
 
@@ -118,7 +145,7 @@ internal fun MemorySettingsScreen(api: CoreApi, onOpenRecord: (String) -> Unit) 
             }
         }
         if (memory.future == null && memory.records.isEmpty()) {
-            PebbleText("在记录详情中设置条件后，可以在这里查看。", color = PebbleVisuals.Muted)
+            PebbleText("还没有保存条件。", color = PebbleVisuals.Muted)
         }
     }
 }
@@ -152,7 +179,7 @@ internal fun DataManagementScreen(api: CoreApi) {
     SettingsContent(api, load = {
         val records = api.queryRecords().records
         DataSummary(records.size, records.sumOf { api.getRecordDetail(it.id)?.sources?.size ?: 0 },
-            records.groupingBy { it.itemStatus }.eachCount())
+            records.filter { it.isGoal }.groupingBy { it.itemStatus }.eachCount())
     }) { summary ->
         PebbleCard {
             PebbleListRow("本地记录", value = summary.records.toString(), icon = PebbleGlyph.Library)
@@ -190,7 +217,7 @@ private fun <T : Any> SettingsContent(api: CoreApi, load: () -> T, content: @Com
         }
     }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = PebbleVisuals.pageMargin),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Spacer(Modifier.height(8.dp))
