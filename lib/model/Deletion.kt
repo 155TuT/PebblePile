@@ -1,7 +1,7 @@
 package com.pebblepile.android.model
 
 enum class DeleteTargetType(val wireName: String) {
-    RECORD("record"), SOURCE("source"), KNOWLEDGE_ITEM("knowledge_item")
+    RECORD("record"), SOURCE("source"), KNOWLEDGE_ITEM("knowledge_item"), CONVERSATION("conversation")
 }
 
 data class DeleteTarget(val type: DeleteTargetType, val id: String)

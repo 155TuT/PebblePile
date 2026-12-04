@@ -1,6 +1,10 @@
 package com.pebblepile.android.service
 
 import com.pebblepile.android.algorithm.CaptureMetadata
+import com.pebblepile.android.algorithm.NotebookIntelligence
+import com.pebblepile.android.model.Conversation
+import com.pebblepile.android.model.TitleOrigin
+import com.pebblepile.android.model.TurnProcessing
 import com.pebblepile.android.model.ApiReceipt
 import com.pebblepile.android.model.CapturedSource
 import com.pebblepile.android.model.CleanupState
@@ -79,6 +83,44 @@ class LocalCoreApi(
     private val requiresBackgroundProcessing: (String) -> Boolean = { true },
 ) : CoreApi {
     private val deletionTokens by lazy { DeletionPreviewTokens() }
+
+    override fun queryConversations(): List<Conversation> = repository.read { tx ->
+        tx.conversations().asReversed().sortedByDescending { captureInstant(it.updatedAt) }
+    }
+
+    override fun conversationRecords(conversationId: String): List<PebbleRecord> = repository.read { tx ->
+        tx.conversationRecords(conversationId).sortedBy { captureInstant(it.capturedAt) }
+    }
+
+    override fun recordTurn(text: String, captureMethod: String, operationId: String, conversationId: String?): ApiReceipt =
+        write(operationId, "record_turn", text, captureMethod, conversationId) { tx ->
+            if (text.isBlank() || text.codePointCount(0, text.length) > 10_000) return@write invalid("请输入 1 至 10000 个字符的原话")
+            if (captureMethod.isBlank()) return@write invalid("缺少记录来源")
+            val now = clock()
+            val id = newId()
+            val thread = if (conversationId == null) Conversation(newId(), NotebookIntelligence.title(text), now, titleRecordId = id)
+                else tx.conversation(conversationId)?.let { it.copy(updatedAt = now, revision = it.revision + 1) }
+                    ?: return@write invalid("对话已删除，请新建对话")
+            val source = SourceRef(newId(), 1)
+            val record = PebbleRecord(id, text, now, captureMethod, bodySource = source, processing = TurnProcessing(thread.id))
+            tx.putConversation(thread)
+            tx.putRecord(record)
+            tx.putSource(CapturedSource(source, id, text, captureMethod, now))
+            saved(record, "已保存在本机").copy(source = source, conversationId = thread.id)
+        }
+
+    override fun renameConversation(conversationId: String, baseRevision: Long, title: String, operationId: String): ApiReceipt =
+        write(operationId, "rename_conversation", conversationId, baseRevision.toString(), title) { tx ->
+            val name = title.trim()
+            if (name.isEmpty() || name.codePointCount(0, name.length) > 100 || name.any(Char::isISOControl))
+                return@write invalid("请输入 1 至 100 个字符的单行名称")
+            val old = tx.conversation(conversationId) ?: return@write invalid("对话已删除")
+            if (old.revision != baseRevision) return@write ApiReceipt(false, conflict = true, currentRevision = old.revision,
+                message = "对话已更新，请重新改名", code = "REVISION_CONFLICT")
+            val updated = old.copy(title = name, revision = old.revision + 1, titleOrigin = TitleOrigin.USER, titleRecordId = null)
+            tx.putConversation(updated)
+            ApiReceipt(true, revision = updated.revision, title = name, conversationId = old.id)
+        }
 
     override fun setAutoOrganize(enabled: Boolean) {
         autoOrganize = enabled
@@ -195,11 +237,16 @@ class LocalCoreApi(
         } else 0L
         val source = CapturedSource(SourceRef(sourceId, previousVersion + 1), recordId, text,
             primary?.captureMethod ?: old.captureMethod, primary?.capturedAt ?: old.capturedAt)
-        val organize = autoOrganize
+        val managed = old.processing != null
+        val organize = !managed && autoOrganize
         val updated = revisedProjection(next, owned, primary?.ref, source.ref, organize)
+            .copy(processing = old.processing?.let { TurnProcessing(it.conversationId) })
+        tx.conversation(old.conversationId)?.takeIf { it.titleRecordId == recordId && it.titleOrigin != TitleOrigin.USER }?.let {
+            tx.putConversation(it.copy(title = NotebookIntelligence.title(text), titleOrigin = TitleOrigin.FIRST_NOTE, revision = it.revision + 1))
+        }
         tx.putRecord(updated)
         tx.putSource(source)
-        saved(updated, "记录已更新").copy(source = source.ref,
+        saved(updated, "记录已更新").copy(source = source.ref, conversationId = updated.processing?.conversationId,
             jobId = enqueue(tx, updated, TaskKind.ORGANIZE, organize && requiresBackgroundProcessing(text)))
     }
 

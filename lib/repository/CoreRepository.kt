@@ -4,6 +4,7 @@ import com.pebblepile.android.model.ApiReceipt
 import com.pebblepile.android.model.CapturedSource
 import com.pebblepile.android.model.ConditionSetting
 import com.pebblepile.android.model.CoreTask
+import com.pebblepile.android.model.Conversation
 import com.pebblepile.android.model.PebbleRecord
 
 data class OperationKey(val clientId: String, val operationId: String)
@@ -23,6 +24,9 @@ interface CoreRepository {
 }
 
 interface CoreReader {
+    fun conversation(id: String): Conversation? = conversations().find { it.id == id }
+    fun conversations(): List<Conversation> = emptyList()
+    fun conversationRecords(id: String): List<PebbleRecord> = records().filter { it.conversationId == id }
     val revision: Long
     val futureCondition: ConditionSetting?
     val deletion: DeletionReader? get() = null
@@ -35,6 +39,7 @@ interface CoreReader {
 }
 
 interface CoreWriter : CoreReader {
+    fun putConversation(conversation: Conversation) { error("当前仓储未实现对话") }
     override val deletion: DeletionWriter? get() = null
 
     fun putRecord(record: PebbleRecord)

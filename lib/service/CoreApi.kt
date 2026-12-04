@@ -20,6 +20,10 @@ import kotlinx.coroutines.flow.flowOn
  * UI-facing contract implemented by the local core. The Android assembly supplies a repository.
  */
 interface CoreApi {
+    fun queryConversations(): List<com.pebblepile.android.model.Conversation>
+    fun conversationRecords(conversationId: String): List<PebbleRecord>
+    fun recordTurn(text: String, captureMethod: String, operationId: String, conversationId: String? = null): ApiReceipt
+    fun renameConversation(conversationId: String, baseRevision: Long, title: String, operationId: String): ApiReceipt
     /** Emit the visible state of the requested jobs, including their initial state. */
     fun observeTasks(ids: List<String>): Flow<List<CoreTask>> =
         flow { emit(ids.mapNotNull(::getTask)) }.flowOn(Dispatchers.IO)

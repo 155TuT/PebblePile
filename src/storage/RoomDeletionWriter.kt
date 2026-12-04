@@ -45,6 +45,7 @@ internal class RoomDeletionWriter(
     override fun item(ref: DeletionObject): DeletionItem? {
         if (isDeleted(ref)) return null
         val revision = when (ref.type) {
+            "conversation" -> database.conversationDao().visible(ref.id)?.revision
             "record" -> database.recordDao().visible(ref.id)?.revision
             "source" -> database.sourceDao().all().filter { it.sourceId == ref.id && !isDeleted(it.versionRef) }
                 .maxOfOrNull { it.sourceVersion }
@@ -77,6 +78,9 @@ internal class RoomDeletionWriter(
             }
         }
         when (ref.type) {
+            "conversation" -> database.conversationDao().records(ref.id).forEach {
+                link(DeletionObject("record", it.id), it.revision, DeletionLinkKind.REMOVE_WITH_INPUT)
+            }
             "record" -> {
                 if (traversal == DeletionTraversal.FULL_OBJECT) {
                     database.noteResponseDao().conditionReaders(ref.id).filter { it != ref.id }.forEach(::view)
@@ -143,6 +147,10 @@ internal class RoomDeletionWriter(
 
     override fun isolate(plan: DeletionPlan, deletionRevision: Long): Boolean {
         val removed = plan.remove.map { it.ref }.toSet()
+        val titles = removed.filter { it.type == "record" }.mapNotNull { ref ->
+            database.conversationDao().membership(ref.id)?.let { database.conversationDao().visible(it.conversationId) }
+                ?.takeIf { it.titleRecordId == ref.id && it.titleOrigin != "USER" }
+        }
         for (ref in removed) {
             when (ref.type) {
                 "record" -> {
@@ -157,6 +165,13 @@ internal class RoomDeletionWriter(
             ))
         }
         val changedRecords = plan.invalidate.filter { it.ref.type == "record" }.map { it.ref.id }.toSet()
+        for (thread in titles) {
+            if (DeletionObject("conversation", thread.id) in removed) continue
+            val remaining = database.conversationDao().records(thread.id).firstOrNull()
+            val text = DbJson.decode<PebbleRecord>(remaining?.recordJson)?.rawText.orEmpty()
+            database.conversationDao().put(thread.copy(title = com.pebblepile.android.algorithm.NotebookIntelligence.title(text),
+                titleRecordId = remaining?.id, titleOrigin = "FIRST_NOTE", revision = thread.revision + 1))
+        }
         val cancelledJobs = plan.cancel.map { it.ref.id }.toSet()
         for (item in plan.cancel) {
             val row = checkNotNull(database.taskDao().get(item.ref.id))
@@ -177,7 +192,8 @@ internal class RoomDeletionWriter(
         for (row in database.receiptDao().all()) {
             val old = checkNotNull(DbJson.decode<ApiReceipt>(row.receiptJson))
             val updated = old.copy(
-                title = old.title.takeUnless { old.recordId in deletedRecords },
+                title = old.title.takeUnless { old.recordId in deletedRecords ||
+                    old.conversationId?.let { id -> DeletionObject("conversation", id) in removed } == true },
                 currentRecord = old.currentRecord?.takeUnless { it.id in deletedRecords || it.id in affectedRecords },
                 currentPreference = old.currentPreference?.takeUnless { it.recordId in deletedRecords },
                 source = old.source?.takeUnless { DeletionObject("source_version", it.sourceId, it.sourceVersion) in removed },
@@ -204,6 +220,12 @@ internal class RoomDeletionWriter(
         val losesPrimary = owned.any { it.versionRef in removed && it.text == old.rawText } &&
             surviving.none { it.text == old.rawText }
         val replacement = if (losesPrimary) surviving.firstOrNull()?.text.orEmpty() else old.rawText
+        if (losesPrimary) database.conversationDao().visible(old.conversationId)?.takeIf {
+            it.titleRecordId == id && it.titleOrigin != "USER"
+        }?.let {
+            database.conversationDao().put(it.copy(title = com.pebblepile.android.algorithm.NotebookIntelligence.title(replacement),
+                revision = it.revision + 1, titleOrigin = "FIRST_NOTE"))
+        }
         // Android's capture decorator derives the initial title and @people from the primary text.
         fun captureTitle(text: String): String = text.substring(0,
             text.offsetByCodePoints(0, minOf(18, text.codePointCount(0, text.length))))

@@ -25,6 +25,8 @@ object NotebookIntelligence {
         return head(first.ifEmpty { text.trim() }, 96)
     }
 
+    fun title(text: String): String = head(summary(text).replace(Regex("\\s+"), " ").trim(), 24).ifBlank { "新对话" }
+
     fun context(text: String, condition: ConditionSetting?): NoteContext {
         val count = text.codePointCount(0, text.length)
         val note = if (count <= 4096) text else {

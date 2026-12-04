@@ -29,10 +29,17 @@ entity "操作回执 OperationReceipt\noperation_receipts" as OperationReceipt {
   request_hash / committed_revision
 }
 
-entity "会话 InteractionSession\ninteraction_sessions" as InteractionSession {
+entity "对话 Conversation\nconversations" as Conversation {
   * id
   --
-  record_id / last_active_at
+  title / titleOrigin / titleRecordId
+  updatedAt / revision
+}
+
+entity "对话成员 ConversationTurn\nconversation_turns" as Member {
+  * recordId
+  --
+  conversationId
 }
 
 entity "记录 Record\nrecords" as Record {
@@ -41,14 +48,11 @@ entity "记录 Record\nrecords" as Record {
   notebook_id / revision
 }
 
-entity "交互 Interaction\ninteractions" as Interaction {
-  * id
+entity "模型回应 NoteReply\nnote_responses" as Reply {
+  * record_id
   --
-  sequence / role
-}
-
-entity "交互依赖 InteractionDependency\ninteraction_dependencies" as InteractionDependency {
-  * interaction_id + source_id + source_version
+  source_id / source_version
+  condition_record_id / reply_json
 }
 
 entity "来源版本 SourceVersion\nsource_versions" as SourceVersion {
@@ -65,17 +69,17 @@ Library ||--o{ Client
 Library ||--o{ DeletionMarker
 Client ||--o{ AccessGrant
 Client ||--o{ OperationReceipt
-Client ||--o{ InteractionSession
-Record ||--o{ InteractionSession
-InteractionSession ||--o{ Interaction
-SourceVersion ||--o{ Interaction : 正文
-Interaction ||--o{ InteractionDependency
-SourceVersion ||--o{ InteractionDependency : 输入依赖
+Library ||--o{ Conversation
+Conversation ||--|{ Member
+Record ||--|| Member
+Record ||--o| Reply
+Record ||--o{ SourceVersion : 原文
+SourceVersion ||--o| Reply : 回应依据
 AccessGrant -[hidden]down-> DeletionMarker
 
 legend bottom
-  交互正文保存在来源版本；生成内容登记实际输入依赖。
-  会话归属记录；记录本与标签视图复用这些内容。
+  对话包含多条记录，每条记录独立保存原文与回应。
+  回应绑定正文版本，长期条件附带来源和修订。
   同名实体跨图共用，全部业务关系限定同一资料库。
 endlegend
 @enduml

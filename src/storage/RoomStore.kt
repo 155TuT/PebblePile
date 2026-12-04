@@ -42,7 +42,10 @@ internal class MigratingRoomRepository(
                 }
                 if (database.libraryDao().get() == null) {
                     database.libraryDao().put(LibraryEntity(revision = old.revision))
-                    old.records.values.forEach(tx::putRecord)
+                    for (record in old.records.values) {
+                        tx.putConversation(record.legacyConversation())
+                        tx.putRecord(record.asMigratedTurn())
+                    }
                     old.sources.values.forEach(tx::putSource)
                     old.tasks.values.forEach(tx::putTask)
                     old.futureCondition?.let(tx::setFutureCondition)
@@ -51,7 +54,7 @@ internal class MigratingRoomRepository(
                     // A crash after import can leave both copies. Clear only a matching snapshot.
                     val alreadyImported = tx.revision == old.revision &&
                         tx.futureCondition == old.futureCondition &&
-                        old.records.all { (id, record) -> tx.record(id) == record } &&
+                        old.records.all { (id, record) -> tx.record(id)?.copy(processing = null) == record } &&
                         old.sources.values.groupBy { it.recordId }.all { (id, sources) ->
                             tx.sources(id).containsAll(sources)
                         } &&

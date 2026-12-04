@@ -26,6 +26,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         LibraryEntity::class,
         RecordEntity::class,
         NoteResponseEntity::class,
+        ConversationEntity::class,
+        ConversationTurnEntity::class,
         DinnerPublicationCount::class,
         SourceVersionEntity::class,
         OrganizedSourceEntity::class,
@@ -36,13 +38,14 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         TaskCheckpointEntity::class,
         ScheduledJobEntity::class,
     ],
-    version = 7,
+    version = 8,
     exportSchema = false,
 )
 abstract class PebbleDatabase : RoomDatabase() {
 
     abstract fun libraryDao(): LibraryDao
     abstract fun recordDao(): RecordDao
+    abstract fun conversationDao(): ConversationDao
     abstract fun noteResponseDao(): NoteResponseDao
     abstract fun sourceDao(): SourceDao
     abstract fun taskDao(): TaskDao
@@ -52,6 +55,28 @@ abstract class PebbleDatabase : RoomDatabase() {
     abstract fun checkpointDao(): CheckpointDao
 
     companion object {
+        private val addConversations = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS conversations (id TEXT NOT NULL PRIMARY KEY, title TEXT NOT NULL,
+                    updatedAt TEXT NOT NULL, revision INTEGER NOT NULL, titleOrigin TEXT NOT NULL, titleRecordId TEXT)""")
+                db.execSQL("""CREATE TABLE IF NOT EXISTS conversation_turns (recordId TEXT NOT NULL PRIMARY KEY, conversationId TEXT NOT NULL,
+                    FOREIGN KEY(conversationId) REFERENCES conversations(id) ON DELETE CASCADE,
+                    FOREIGN KEY(recordId) REFERENCES records(id) ON DELETE CASCADE)""")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_conversation_turns_conversationId ON conversation_turns(conversationId)")
+                db.query("""SELECT r.id, r.record_json, n.record_id FROM records r LEFT JOIN note_responses n ON n.record_id = r.id
+                    WHERE NOT EXISTS (SELECT 1 FROM conversation_turns t WHERE t.recordId = r.id)
+                    AND NOT EXISTS (SELECT 1 FROM deletion_markers m WHERE m.type = 'record' AND m.id = r.id)""").use { rows ->
+                    while (rows.moveToNext()) {
+                        val record = checkNotNull(DbJson.decode<com.pebblepile.android.model.PebbleRecord>(rows.getString(1)))
+                        val thread = record.legacyConversation()
+                        db.execSQL("INSERT INTO conversations VALUES(?,?,?,1,?,?)",
+                            arrayOf(thread.id, thread.title, thread.updatedAt, thread.titleOrigin.name, thread.titleRecordId))
+                        db.execSQL("INSERT INTO conversation_turns VALUES(?,?)", arrayOf(record.id, thread.id))
+                        db.execSQL("UPDATE records SET record_json = ? WHERE id = ?", arrayOf(DbJson.encode(record.asMigratedTurn(!rows.isNull(2))), record.id))
+                    }
+                }
+            }
+        }
         private val addNoteResponses = object : Migration(6, 7) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("""CREATE TABLE IF NOT EXISTS note_responses (
@@ -215,7 +240,7 @@ abstract class PebbleDatabase : RoomDatabase() {
 
         fun build(context: Context, name: String): PebbleDatabase =
             Room.databaseBuilder(context, PebbleDatabase::class.java, name)
-                .addMigrations(migrateKeys, addScheduler, indexOrganizedSources, trackDinnerPublications, migrateNotebook, addNoteResponses)
+                .addMigrations(migrateKeys, addScheduler, indexOrganizedSources, trackDinnerPublications, migrateNotebook, addNoteResponses, addConversations)
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                 .addCallback(pragmaCallback)
                 .build()

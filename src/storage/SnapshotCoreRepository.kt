@@ -3,6 +3,7 @@ package com.pebblepile.android.db
 import com.pebblepile.android.model.CapturedSource
 import com.pebblepile.android.model.ConditionSetting
 import com.pebblepile.android.model.CoreTask
+import com.pebblepile.android.model.Conversation
 import com.pebblepile.android.model.PebbleRecord
 import com.pebblepile.android.model.SourceRef
 import com.pebblepile.android.repository.CoreReader
@@ -17,7 +18,8 @@ internal data class DemoLibrary(
     val sources: MutableMap<SourceRef, CapturedSource> = linkedMapOf(),
     val tasks: MutableMap<String, CoreTask> = linkedMapOf(),
     val receipts: MutableMap<OperationKey, StoredReceipt> = linkedMapOf(),
-    var futureCondition: ConditionSetting? = null
+    var futureCondition: ConditionSetting? = null,
+    val conversations: MutableMap<String, Conversation> = linkedMapOf(),
 )
 
 /** The no-argument constructor is an isolated, in-memory repository for examples. */
@@ -39,6 +41,7 @@ class SnapshotCoreRepository internal constructor(
             records = LinkedHashMap(library.records),
             sources = LinkedHashMap(library.sources),
             tasks = LinkedHashMap(library.tasks),
+            conversations = LinkedHashMap(library.conversations),
             receipts = LinkedHashMap(library.receipts)
         )
         val result = block(LibraryTransaction(pending))
@@ -54,6 +57,8 @@ class SnapshotCoreRepository internal constructor(
         override val futureCondition get() = state.futureCondition
         override fun record(id: String) = state.records[id]
         override fun records() = state.records.values.toList()
+        override fun conversations() = state.conversations.values.toList()
+        override fun putConversation(conversation: Conversation) { state.conversations[conversation.id] = conversation }
         override fun sources(recordId: String) = state.sources.values.filter { it.recordId == recordId }
         override fun task(id: String) = state.tasks[id]
         override fun tasks(recordId: String) = state.tasks.values.filter { it.recordId == recordId }

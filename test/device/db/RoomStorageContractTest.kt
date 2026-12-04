@@ -46,7 +46,8 @@ class RoomStorageContractTest : CoreApiContractSuite() {
             "工作日优先", CorrectionScope.FUTURE, "correct-1")
         assertTrue(corrected.success)
         previous.write { tx -> tx.putTask(requireNotNull(tx.task(taskId)).copy(phase = "queued")) }
-        val before = oldApi.getRecordDetail(recordId)
+        val original = requireNotNull(oldApi.getRecordDetail(recordId))
+        val before = original.copy(record = original.record.asMigratedTurn())
         val future = previous.read { it.futureCondition }
         assertNotNull(future)
         val oldRecords = requireNotNull(preferences.getString("records", null))

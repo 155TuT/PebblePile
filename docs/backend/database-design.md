@@ -1,6 +1,6 @@
 # 你所热爱的就是软件工程_数据库设计说明书
 
-Android 当前将笔记原文与模型回应分别存储。每条回应对应一条记录、一个正文来源版本和可选的长期条件修订。模型标签保留原文摘录，人工修订仍归记录管理。个人建模文档从当前可见的记录、标签和条件生成。[落库与迁移](android-storage.md) · [回应与导出](core-api-contract.md#笔记回应与文档连接器)
+Android 把对话、笔记原文、来源版本与模型回应分别保存。一个对话收纳多条记录，每条记录可以独立编辑。回应引用当时的正文与长期条件，候选标签附上原文摘录。个人建模文档从当前可见的记录、标签和条件生成。[落库与迁移](android-storage.md) · [回应与导出](core-api-contract.md#笔记回应与文档连接器)
 
 | 文档信息 | 内容 |
 | --- | --- |
@@ -15,7 +15,7 @@ Android 当前将笔记原文与模型回应分别存储。每条回应对应一
 
 ### 1.1 目的与范围
 
-本设计把对话与记录、语义标签、事件证据、习惯偏好和事项结果组织成可追溯的本地事件数据库，供前端、核心、算法与测试成员共同实现。首页直接记录或对话；记录库以时间线、记录本和标签回查同一批内容；记忆与偏好在设置中管理，并从回答旁的依据入口就近纠正。
+首页从新对话开始，首次发送才建立对话和记录的归属。用户从抽屉续写已有对话，通过搜索找回具体记录，在设置中管理记忆和偏好。以下数据模型说明原话怎样形成标签、事件证据、偏好和事项结果。
 
 Android 0.1.0 的首页、系统分享和业务核心共用本机的 SQLite 资料库。以下章节描述产品的目标数据模型，涵盖应用私有附件目录、可重建的全文索引、备份迁移和跨端访问。当前记录、来源、任务和回执的实际表结构见 [Android 本地存储](android-storage.md)。
 
@@ -128,7 +128,7 @@ library-root/
 
 ![图 5 用户交互与访问管理 ER 图](../diagrams/database-governance.svg)
 
-[图 5 源文件](../diagrams/database-governance.puml)。会话归属记录，交互正文沿来源版本追溯。
+[图 5 源文件](../diagrams/database-governance.puml)。对话包含记录，回应依据当时的正文版本。
 
 ### 3.4 记录与语义标签
 
@@ -180,7 +180,7 @@ library-root/
 | `record_sources` | `record_id:TEXT`、`source_id:TEXT`、`source_version:INTEGER`、`role:TEXT`、`display_order:INTEGER` | PK `(record_id,source_id,source_version)`；FK 记录、精确来源版本；角色 `body/attachment/message/reference`；一条来源可在其他记录中引用 |
 | `record_events` | `record_id:TEXT`、`event_id:TEXT`、`event_version:INTEGER` | PK 三项；FK 记录、精确事件版本 |
 
-正文与附件只在来源体系保存，`sources.owner_record_id` 固定原记录，记录页通过关联读取。用户在原记录续写、编辑或对话时追加来源版本与关联，并更新记录修订；界面按来源的当前版本显示正文，历史版本在修订详情中查看。跨记录引用使用 `reference` 角色，保留原来源身份与所引版本；其他角色归属原记录。重复引用按来源、事件标识去重。一个记录可描述多个事件，一个事件可关联多份记录，实际经历仍按事件计数。
+同一对话的每次发送都新增记录与来源。编辑一条记录时，为它的主来源追加版本并更新记录修订。`sources.owner_record_id` 固定来源归属，跨记录引用使用 `reference` 角色，保留所引版本。一个记录可描述多个事件，一个事件可关联多份记录，实际经历按事件计数。
 
 记录首次保存时落库，空白编辑器只保留草稿。删除记录本可将记录移入未归类集合；删除记录则先按第 6.4 节预览内容与派生影响。移动记录本、归档及视图筛选保留原始材料和事件关系。
 
@@ -242,13 +242,14 @@ library-root/
 | `decision_evidence` | `decision_id:TEXT`、`evidence_id:TEXT`、`role:TEXT` | PK 前两项；FK 决策、证据；记录上下文使用的事实、支持与反例，补足快照之外的当次依据 |
 | `outcomes` | `goal_id:TEXT?`、`decision_id:TEXT?`、`kind:TEXT`、`initiator:TEXT`、`observation_method:TEXT`、`observed_at:T`、`status:TEXT`、`payload:J`、`action_key:TEXT?` | PK `id`；FK 可选目标、决策；二者同时存在时目标一致；`action_key` 关联执行适配器幂等标识 |
 | `outcome_events` | `outcome_id:TEXT`、`event_id:TEXT`、`event_version:INTEGER` | PK 三项；FK 结果、精确事件版本 |
-| `interaction_sessions` | `record_id:TEXT`、`client_id:TEXT`、`last_active_at:T` | PK `id`；FK 记录、客户端；会话在首次消息保存时与记录关联 |
-| `interactions` | `session_id:TEXT`、`sequence:INTEGER`、`role:TEXT`、`source_id:TEXT`、`source_version:INTEGER`、`snapshot_id:TEXT?`、`decision_id:TEXT?` | PK `id`；UQ `(session_id,sequence)`；FK 会话、正文来源版本、可选快照和决策；角色 `user/assistant/tool` |
-| `interaction_dependencies` | `interaction_id:TEXT`、`source_id:TEXT`、`source_version:INTEGER` | PK 三项；FK 交互、精确输入来源版本；记录生成交互实际使用的材料 |
+| `conversations` | `id`、`title`、`titleOrigin`、`titleRecordId`、`updatedAt`、`revision` | `id` 为主键。首条笔记创建对话，标题记录取名依据，人工改名独立于正文。 |
+| `conversation_turns` | `recordId`、`conversationId` | `recordId` 为主键，两端各有外键。一个对话收纳多条记录，每条记录在一个对话中编辑。 |
+| `note_responses` | `record_id`、`source_id`、`source_version`、`condition_record_id`、`response_id`、`reply_json` | 每条记录保留当前正文的回应。正文修订后重走回应与记忆流程。 |
+| 回应依赖 | `source_id`、`source_version`、可选的条件记录和修订 | 当前 Android 把依赖随回应保存。删除或修改相应材料时撤回旧回应。 |
 
 `outcomes.kind` 取 `user_choice/action_request/receipt/observation/user_feedback`；动作状态为 `requested/verifying/succeeded/failed/unknown`，体验以对应结果类型记录。选择项、页面变化或请求成功各有自己的结果记录。离线反馈可先关联事件，目标与决策允许为空。
 
-交互正文只保存一份，位于 `source_versions`，并登记到会话所属记录的 `record_sources`。一条记录可有多个会话，继续事项时复用记录和目标；即时建议也归入当前记录。Agent 或工具产物的 `producer` 随来源保存，进入抽取流程时沿用生成内容类别。生成交互同时登记来源依赖及所用快照，删除时能够清理受影响回答。语义标签可以定位这些来源片段，记录库仍按记录或实际进展聚合展示。
+记录保留自己的原话、来源版本和事项。对话负责收纳记录，搜索和标签视图定位到同一条原文。AI 反馈归属于对应的记录，记忆与证据按用户原话建立。
 
 ### 4.6 任务与幂等
 
@@ -302,7 +303,7 @@ library-root/
 | `tags(library_id,namespace,kind,canonical_key)`、`tag_aliases` 的主键 | 规范词和同义词查找与去重 |
 | `tag_assignments(library_id,tag_id,state,record_id)`、`tag_assignments(library_id,tag_id,state,event_id,event_version)` | 标签筛选后回查目标和有效版本；分别以 `state='active'` 对目标＋标签建唯一索引 |
 | `tag_assignment_inputs` 的来源和事件版本引用 | 修订、删除、撤权时定位失效标注 |
-| `interaction_sessions(library_id,record_id,last_active_at)`、`goals(library_id,record_id,status)` | 在原记录中继续对话并聚合事项进展 |
+| `conversation_turns(conversationId)`、`goals(library_id,record_id,status)` | 查询同一对话的记录，并按记录聚合事项进展 |
 | `event_versions(library_id,subject_id,occurred_from)` | 人物与时间线查询，连接当前版本过滤 |
 | `source_versions(library_id,content_hash)` | 重复材料提示 |
 | `knowledge_items(library_id,subject_id,kind,use_enabled)` | 读取当前人物的有效认识 |
@@ -334,7 +335,7 @@ library-root/
 | `ModelSnapshot` | `model_snapshots`、`snapshot_items`、`snapshot_evidence` | 快照聚合一次发布，读取返回固定版本集合 |
 | `Goal`、`Decision`、`DecisionOption` | `goals`、`decisions`、`decision_options`、`decision_evidence` | 候选、顺序、特征、依据和快照一并保存；选择以修订号更新 |
 | `Outcome` | `outcomes`、`outcome_events` | 独立结果实体；不同结果类别分别写入 |
-| `InteractionSession`、`Interaction` | 会话、交互及来源依赖三表 | 正文回链 `SourceVersion`，分页加载会话 |
+| `Conversation`、`PebbleRecord`、`NoteReply` | 对话、对话成员、记录、来源与回应 | 每条反馈绑定一条记录及其正文版本 |
 | `Job`、`JobStep`、`JobCall` | 任务、输入、阶段、调用四表 | 调度器通过短事务取得租约和预留预算，阶段结果按幂等键提交 |
 | `ScenePackage`、`AlgorithmManifest` | 场景包、算法清单及 `algorithm_scenes` | 版本化值对象及固定场景引用；加载后只读，启用配置单独修改 |
 | `Client`、`AccessGrant` | 客户端与授权表 | 权限服务集中校验，安全存储读取实际凭据 |
@@ -357,7 +358,7 @@ library-root/
 
 1. 验证大小、媒体类型、读取权限和目标路径，将附件复制到暂存区，计算摘要并刷盘。
 2. 将文件移入本库的稳定附件位置。此时尚未返回保存回执；中断留下的孤立文件由启动扫描回收。
-3. 开启短写事务，检查权限和操作键，创建或更新记录，写入来源、来源版本、附件与关联；对话同时写入会话和交互。按用户的自动整理设置写入首个任务及操作回执，递增资料库修订。
+3. 在写事务中校验操作键和权限，保存对话、记录、来源、成员关系与回执，递增资料库修订。提交后按记录的来源版本调度回应与记忆处理。
 4. 提交成功后返回“已保存”、记录与来源版本、可选任务标识和提交修订。仅记录无需等待模型；事务失败保留输入和错误原因，稳定目录中的孤立文件进入回收队列。
 
 附件目录与数据库采用“文件先就绪、引用后提交”的顺序，使已确认来源总能读取持久副本。文件删除采用相反的标记、解除引用、异步清理顺序，进程重启后继续执行。
@@ -426,7 +427,7 @@ library-root/
 
 | 验证项 | 关键通过条件 | PRD 对应 |
 | --- | --- | --- |
-| 记录聚合与导航 | 对话、仅记录和系统导入进入同一记录体系；记录本／时间线／标签视图回到同一内容；续写、目标和反馈关联完整 | F02—F03、F06—F07；A37 |
+| 记录聚合与导航 | 同一对话收纳多条本地记录。抽屉定位对话，搜索定位成员，事项、证据与反馈回链对应记录 | F02—F03、F06—F07；A37 |
 | 标签与规则 | 同义词归一、跨类别同名词分开、依据可追溯；人工确认／排除在重算后保留；越权、过期和待核对标签退出默认检索及规则匹配 | F03—F04、F08—F09；A38—A39 |
 | 标签修订与恢复 | 编辑、删除、合并、撤权后及时撤回失效标注，迟到结果退出提交；备份恢复保留人工决定和依赖；同一规则输入只创建一个后继任务 | F08—F12；A40 |
 | 保存与复开 | 断网记录、编辑、导出后重开完整；在文件持久化、事务提交前后中断，已确认附件可读 | F01—F03；A01、A04、A22、A24 |

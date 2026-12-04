@@ -15,6 +15,8 @@ import androidx.room.Upsert
 
 @Dao
 interface LibraryDao {
+    @Query("SELECT revision FROM libraries WHERE id = 'default'")
+    fun observeRevision(): kotlinx.coroutines.flow.Flow<Long?>
     @Query("SELECT * FROM libraries WHERE id = :id")
     fun get(id: String = LibraryEntity.DEFAULT_ID): LibraryEntity?
 

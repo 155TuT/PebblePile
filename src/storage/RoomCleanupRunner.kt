@@ -61,7 +61,7 @@ internal class RoomCleanupRunner(private val database: PebbleDatabase) {
                     }
                     // The owning record stores these links in its projection; isolation removed them.
                     "source", "record_source" -> requireMarker(ref)
-                    "record" -> Unit
+                    "record", "conversation" -> Unit
                     else -> error("Unsupported cleanup object: ${ref.type}")
                 }
             }
@@ -72,6 +72,12 @@ internal class RoomCleanupRunner(private val database: PebbleDatabase) {
                 if (ref.type == "record") {
                     requireMarker(ref)
                     database.recordDao().delete(ref.id)
+                }
+            }
+            for ((ref) in plan.remove) {
+                if (ref.type == "conversation") {
+                    requireMarker(ref)
+                    database.conversationDao().delete(ref.id)
                 }
             }
             "records_removed"

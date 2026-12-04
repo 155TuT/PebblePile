@@ -8,6 +8,7 @@ import com.pebblepile.android.model.ConditionSetting
 import com.pebblepile.android.model.CoreTask
 import com.pebblepile.android.model.PebbleRecord
 import com.pebblepile.android.model.NoteReply
+import com.pebblepile.android.model.Conversation
 import java.util.UUID
 import com.pebblepile.android.repository.CoreReader
 import com.pebblepile.android.repository.CoreRepository
@@ -44,6 +45,14 @@ class RoomCoreRepository(
             get() = DbJson.decode(database.libraryDao().get()?.futureConditionJson)
 
         override val deletion = RoomDeletionWriter(database, ::putTask)
+
+        override fun conversation(id: String) = database.conversationDao().visible(id)?.domain()
+        override fun conversations() = database.conversationDao().visible().map { it.domain() }
+        override fun conversationRecords(id: String) = database.conversationDao().records(id)
+            .map { it.readWith(database.noteResponseDao().forRecord(it.id)) }
+        override fun putConversation(conversation: Conversation) = with(conversation) {
+            database.conversationDao().put(ConversationEntity(id, title, updatedAt, revision, titleOrigin.name, titleRecordId))
+        }
 
         private fun RecordEntity.readWith(row: NoteResponseEntity?): PebbleRecord {
             val record = checkNotNull(DbJson.decode<PebbleRecord>(recordJson))
@@ -110,6 +119,13 @@ class RoomCoreRepository(
                     revision = record.revision,
                 )
             )
+            val threads = database.conversationDao()
+            if (threads.membership(record.id) == null) {
+                if (record.processing == null) {
+                    putConversation(record.legacyConversation())
+                }
+                threads.attach(ConversationTurnEntity(record.id, record.conversationId))
+            }
         }
 
         override fun putNoteReply(recordId: String, reply: NoteReply) {

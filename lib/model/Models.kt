@@ -106,7 +106,12 @@ data class PebbleRecord(
     val goalEnabled: Boolean? = null,
     // Populated from the independent response table for the current source version.
     val modelReply: NoteReply? = null,
+    val processing: TurnProcessing? = null,
 ) {
+    val conversationId get() = processing?.conversationId ?: "legacy-$id"
+    val responseStage get() = processing?.response ?: if (modelReply == null) ResponseStage.LOCAL_ONLY else ResponseStage.RECEIVED
+    val memoryStage get() = processing?.memory ?: MemoryStage.WRITTEN
+    val processingError get() = processing?.error
     val isGoal: Boolean get() = goalEnabled ?: (itemStatus != ItemStatus.OPEN || !currentGoalCondition.isNullOrBlank())
     val currentDinnerDecision: DinnerDecision? get() = dinnerDecisions?.lastOrNull()?.takeUnless {
         it.redacted || it.id == supersededDinnerDecisionId
@@ -149,6 +154,7 @@ data class ApiReceipt(
     val deletePreview: DeletePreview? = null,
     val deletion: DeletionResult? = null,
     val decisionId: String? = null,
+    val conversationId: String? = null,
 )
 
 data class SourceRef(val sourceId: String, val sourceVersion: Long)
