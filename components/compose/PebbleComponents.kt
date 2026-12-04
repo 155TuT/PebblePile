@@ -14,6 +14,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -32,7 +34,7 @@ fun PebbleTag(
     val source = remember { MutableInteractionSource() }
     val toggle = Modifier.toggleable(selected, source, indication = null, enabled = enabled,
         role = Role.Checkbox, onValueChange = onSelectedChange)
-    TagSurface(label, modifier, origin, needsReview, enabled, selected, icon, source, toggle)
+    TagSurface(label, modifier, origin, needsReview, enabled, selected, icon, source, toggle, interactive = true)
 }
 
 /** A label on a record can open its evidence sheet, or simply identify the record. */
@@ -44,13 +46,13 @@ fun PebbleTag(
     val source = remember { MutableInteractionSource() }
     val action = if (onClick == null) Modifier.semantics(mergeDescendants = true) {} else
         Modifier.clickable(source, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
-    TagSurface(label, modifier, origin, needsReview, enabled, false, icon, source, action)
+    TagSurface(label, modifier, origin, needsReview, enabled, false, icon, source, action, interactive = onClick != null)
 }
 
 @Composable
 private fun TagSurface(
     label: String, modifier: Modifier, origin: String?, needsReview: Boolean, enabled: Boolean, selected: Boolean,
-    icon: PebbleGlyph?, source: MutableInteractionSource, action: Modifier,
+    icon: PebbleGlyph?, source: MutableInteractionSource, action: Modifier, interactive: Boolean,
 ) {
     val pressed by source.collectIsPressedAsState()
     val focused by source.collectIsFocusedAsState()
@@ -63,14 +65,13 @@ private fun TagSurface(
     val surface = when {
         !enabled -> PebbleVisuals.SurfaceMuted
         needsReview -> PebbleVisuals.WarningSoft
+        selected -> PebbleVisuals.MossSoft
+        !interactive -> PebbleVisuals.SurfaceMuted
         else -> PebbleVisuals.Sand
     }
-    val relief = when {
-        !enabled || needsReview -> Relief.Flat
-        selected || pressed -> Relief.Inset
-        else -> Relief.Raised
-    }
-    Column(modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).pebbleSurface(relief, color = surface)
+    val relief = if (interactive) choiceRelief(enabled, selected, pressed, Relief.Raised) else Relief.Flat
+    val space = if (interactive) Modifier.pebbleShadowSpace() else Modifier
+    Column(modifier.then(space).sizeIn(minWidth = 48.dp, minHeight = if (interactive) 48.dp else 32.dp).pebbleSurface(relief, color = surface)
         .pebbleFocus(focused).clip(RoundedCornerShape(16.dp)).then(action)
         .padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.Center) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -109,7 +110,7 @@ fun PebbleBanner(
     label: String, icon: PebbleGlyph, modifier: Modifier = Modifier, detail: String? = null,
     tone: Color = PebbleVisuals.Info, action: (@Composable () -> Unit)? = null,
 ) {
-    Column(modifier.fillMaxWidth().pebbleSurface(Relief.Inset).padding(16.dp),
+    Column(modifier.fillMaxWidth().pebbleSurface(Relief.Flat, color = PebbleVisuals.SurfaceMuted).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
             horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -130,7 +131,7 @@ fun PebbleToast(
     label: String, icon: PebbleGlyph, modifier: Modifier = Modifier,
     tone: Color = PebbleVisuals.Success, action: (@Composable () -> Unit)? = null,
 ) {
-    FlowRow(modifier.widthIn(max = 480.dp).fillMaxWidth().heightIn(min = 48.dp).pebbleSurface(Relief.Raised)
+    FlowRow(modifier.widthIn(max = 480.dp).fillMaxWidth().pebbleShadowSpace().heightIn(min = 48.dp).pebbleSurface(Relief.Raised)
         .padding(horizontal = 16.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.align(Alignment.CenterVertically).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
@@ -175,20 +176,15 @@ fun PebbleEvidenceSource(
     sourceAvailable: Boolean = true, unavailableReason: String = "来源暂不可用",
 ) {
     val interactions = remember { MutableInteractionSource() }
-    val openSource = if (sourceAvailable) {
-        Modifier.clickable(
-            interactions,
-            indication = null,
-            onClickLabel = "查看原文，$sourceLabel",
-            role = Role.Button,
-            onClick = onOpenSource,
-        )
-    } else {
-        Modifier
-    }
-    PebbleQuote(quote, modifier = openSource, source = sourceLabel) {
+    val focused by interactions.collectIsFocusedAsState()
+    val pressed by interactions.collectIsPressedAsState()
+    val openSource = Modifier.pebbleFocus(focused).clickable(interactions, indication = null,
+        enabled = sourceAvailable, onClickLabel = "查看原文，$sourceLabel", role = Role.Button, onClick = onOpenSource)
+    QuoteSurface(AnnotatedString(quote), openSource, sourceLabel,
+        choiceRelief(sourceAvailable, false, pressed, Relief.Flat)) {
         if (!sourceAvailable) PebbleText(unavailableReason, color = PebbleVisuals.Muted)
-        PebbleLink("查看原文", onOpenSource, enabled = sourceAvailable, actionLabel = "查看原文，$sourceLabel")
+        PebbleText("查看原文", color = if (sourceAvailable) PebbleVisuals.Focus else PebbleVisuals.Outline,
+            style = MaterialTheme.typography.bodyLarge.copy(textDecoration = TextDecoration.Underline))
     }
 }
 

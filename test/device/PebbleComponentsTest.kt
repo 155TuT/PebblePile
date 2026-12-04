@@ -157,42 +157,29 @@ class PebbleComponentsTest {
         }
     }
 
-    @Test fun captureAndLibraryModesKeepTheDraftAndDispatchTheirOwnActions() {
+    @Test fun composerShowsVoiceUntilTheDraftHasTextAndKeepsBothActionsReachable() {
         var submitted = ""
-        var attachments = 0
+        var additions = 0
         var voices = 0
         componentColumn {
-            var mode by remember { mutableStateOf(PebbleCaptureMode.Record) }
-            var view by remember { mutableStateOf(PebbleLibraryView.Timeline) }
-            var text by remember { mutableStateOf("今天加班，晚饭想省事一点。") }
-            var hasMaterial by remember { mutableStateOf(false) }
-            PebbleTopBar("叠石",
-                leading = { PebbleIconButton(PebbleGlyph.Library, "记录库", {}, tint = PebbleVisuals.Moss) },
-                trailing = { PebbleIconButton(PebbleGlyph.Settings, "设置", {}) })
-            PebbleCaptureModeSelector(mode, { mode = it })
-            PebbleComposer(text, { text = it }, mode, { submitted = mode.label + text },
-                onAdd = { attachments++; hasMaterial = true }, onVoice = { voices++ },
-                canSubmit = text.isNotBlank() || hasMaterial)
-            PebbleLibraryViewSelector(view, { view = it })
+            var text by remember { mutableStateOf("") }
+            PebbleComposer(text, { text = it }, { submitted = text }, onAdd = { additions++ }, onVoice = { voices++ })
         }.use {
-            ui.onNodeWithText("记录").assertIsSelected()
-            ui.onNodeWithText("时间线").assertIsSelected()
-            saveScreen("capture")
-            ui.onNodeWithContentDescription("保存").performClick()
-            assertEquals("记录今天加班，晚饭想省事一点。", submitted)
-            ui.onNodeWithText("对话").performClick().assertIsSelected()
             val field = ui.onNode(hasSetTextAction())
-            field.assertTextContains("今天加班，晚饭想省事一点。")
-            ui.onNodeWithContentDescription("发送").performClick()
-            assertEquals("对话今天加班，晚饭想省事一点。", submitted)
+            field.performClick()
             ui.onNodeWithContentDescription("语音输入").performClick()
             assertEquals(1, voices)
-            ui.onNodeWithText("记录本").performScrollTo().performClick().assertIsSelected()
-            field.performTextReplacement(" ")
-            ui.onNodeWithContentDescription("发送").assertIsNotEnabled()
-            ui.onNodeWithContentDescription("添加材料").performClick()
-            assertEquals(1, attachments)
-            ui.onNodeWithContentDescription("发送").assertIsEnabled()
+            field.performTextReplacement("  ")
+            ui.onNodeWithContentDescription("发送").assertDoesNotExist()
+            field.performTextReplacement("周五去图书馆还书")
+            ui.onNodeWithContentDescription("语音输入").assertDoesNotExist()
+            ui.onNodeWithContentDescription("发送").assertHeightIsAtLeast(48.dp).performClick()
+            assertEquals("周五去图书馆还书", submitted)
+            ui.onNodeWithContentDescription("更多").assertWidthIsAtLeast(48.dp).performClick()
+            assertEquals(1, additions)
+            field.performTextClearance()
+            ui.onNodeWithContentDescription("语音输入").assertExists()
+            saveScreen("capture")
         }
     }
 
@@ -217,7 +204,9 @@ class PebbleComponentsTest {
             val pending = ui.onNodeWithTag("pending")
             pending.assertHasClickAction().assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ToggleableState))
             val surface = pending.captureToImage().toPixelMap()
-            assertEquals(PebbleVisuals.WarningSoft.toArgb(), surface[surface.width / 2, with(ui.density) { 4.dp.roundToPx() }].toArgb())
+            val middle = surface.width / 2
+            assertTrue("The review tag keeps its warning surface behind its label",
+                (0 until surface.height).any { y -> surface[middle, y].toArgb() == PebbleVisuals.WarningSoft.toArgb() })
             pending.performClick()
             assertEquals(1, opened)
             ui.onNodeWithText("实际经历").assertHasNoClickAction()
@@ -353,7 +342,7 @@ class PebbleComponentsTest {
             PebbleSearchField(query, { query = it }, { searches++ })
         }.use { scenario ->
             val pixels = with(ui.density) { 4.dp.roundToPx() }
-            val margin = with(ui.density) { 20.dp.roundToPx() }
+            val margin = with(ui.density) { 28.dp.roundToPx() }
             val raised = ui.onNodeWithTag("raised").captureToImage().toPixelMap()
             val x = raised.width / 2
             assertTrue("raised top must be lighter than its bottom",
@@ -380,6 +369,27 @@ class PebbleComponentsTest {
             search.performScrollTo().performClick().performTextReplacement("晚餐")
             search.performImeAction()
             assertEquals(1, searches)
+        }
+    }
+
+    @Test fun laterButtonLeavesEveryPixelOfAdjacentTextIntact() {
+        val visible = mutableStateOf(false)
+        componentColumn {
+            Column(Modifier.fillMaxWidth().background(PebbleVisuals.Sand)) {
+                PebbleText("周四晚餐 · Budget 20", Modifier.fillMaxWidth().testTag("caption"))
+                if (visible.value) PebbleButton("编辑记录", {}, Modifier.fillMaxWidth())
+            }
+        }.use {
+            val caption = ui.onNodeWithTag("caption")
+            val before = caption.captureToImage().toPixelMap()
+            ui.runOnIdle { visible.value = true }
+            val after = caption.captureToImage().toPixelMap()
+            assertEquals(before.width, after.width)
+            assertEquals(before.height, after.height)
+            for (y in 0 until before.height) for (x in 0 until before.width) {
+                assertEquals("Adjacent action changed caption pixel ($x, $y)",
+                    before[x, y].toArgb(), after[x, y].toArgb())
+            }
         }
     }
 }

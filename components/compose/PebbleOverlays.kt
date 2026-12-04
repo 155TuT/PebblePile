@@ -67,11 +67,12 @@ fun PebbleMenu(expanded: Boolean, onDismiss: () -> Unit, items: List<PebbleMenuA
                 val interactions = remember { MutableInteractionSource() }
                 val focused by interactions.collectIsFocusedAsState()
                 val hovered by interactions.collectIsHoveredAsState()
+                val pressed by interactions.collectIsPressedAsState()
                 val active = item.enabled && (item.current || focused || hovered)
                 val ink = when { !item.enabled -> PebbleVisuals.Outline; item.danger -> PebbleVisuals.Danger
                     item.current -> PebbleVisuals.Moss; else -> PebbleVisuals.Ink }
                 Row(Modifier.zIndex(if (focused) 1f else 0f).fillMaxWidth().heightIn(min = 48.dp)
-                    .pebbleSurface(if (item.enabled && item.current) Relief.Inset else Relief.Flat, 12.dp,
+                    .pebbleSurface(choiceRelief(item.enabled, item.current, pressed, Relief.Flat), 12.dp,
                         if (active) PebbleVisuals.MossSoft else PebbleVisuals.Sand)
                     .pebbleFocus(focused,12.dp).focusRequester(focus[index])
                     .onPreviewKeyEvent { event ->

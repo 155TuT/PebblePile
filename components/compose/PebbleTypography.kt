@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontSynthesis
@@ -39,15 +40,17 @@ internal val PebbleEditableText = VisualTransformation {
 fun PebbleText(
     text: String, modifier: Modifier = Modifier, color: Color = Color.Unspecified,
     style: TextStyle = LocalTextStyle.current, fontWeight: FontWeight? = null,
+    maxLines: Int = Int.MAX_VALUE, overflow: TextOverflow = TextOverflow.Clip,
 ) {
-    PebbleText(remember(text) { AnnotatedString(text) }, modifier, color, style, fontWeight)
+    PebbleText(remember(text) { AnnotatedString(text) }, modifier, color, style, fontWeight, maxLines, overflow)
 }
 
 @Composable
 fun PebbleText(
     text: AnnotatedString, modifier: Modifier = Modifier, color: Color = Color.Unspecified,
     style: TextStyle = LocalTextStyle.current, fontWeight: FontWeight? = null,
+    maxLines: Int = Int.MAX_VALUE, overflow: TextOverflow = TextOverflow.Clip,
 ) {
     Text(remember(text) { styleLatin(text) }, modifier = modifier,
-        color = color, style = style, fontWeight = fontWeight)
+        color = color, style = style, fontWeight = fontWeight, maxLines = maxLines, overflow = overflow)
 }

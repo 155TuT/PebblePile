@@ -1,4 +1,4 @@
-/* PebblePile light theme v1.3.1. Source: design-tokens.json. Components: components.css. */
+/* PebblePile light theme v1.5.0. Source: design-tokens.json. Components: components.css. */
 /* Local faces only. Sources and deployment requirements: fonts/README.md. */
 @font-face {
   font-family: "LXGW WenKai";
@@ -139,7 +139,9 @@
   --color-relief-light: #FFFFFF;
   --container-input: 64px;
   --container-topbar: 64px;
-  --container-composer: 172px;
+  --container-composer: 64px;
+  --record-drawer-width: 75%;
+  --record-turn-width: 88%;
   --container-dialog: 360px;
   --container-dialog-wide: 480px;
   --radius-control: 16px;
@@ -178,9 +180,10 @@
   --sheet-radius: var(--radius-card);
   --icon-stroke-width: 1.5px;
   --logo-clear-space: 25%;
-  --shadow-raised: 6px 6px 14px #D6D7CF, -6px -6px 14px #FFFFFF;
+  --shadow-space: var(--spacing-8);
+  --shadow-raised: 2px 2px 4px #D6D7CF, -2px -2px 4px #FFFFFF;
   --shadow-inset: inset 3px 3px 7px #D1D4C9, inset -3px -3px 7px #FFFFFF;
-  --shadow-primary: 4px 4px 10px #C6CCC0, -4px -4px 10px #FFFFFF;
+  --shadow-primary: 2px 2px 4px #C6CCC0, -2px -2px 4px #FFFFFF;
   --shadow-pressed: inset 3px 3px 6px #263F2D, inset -3px -3px 6px #58765F;
   --shadow-overlay: 12px 12px 32px #222C2433, -4px -4px 16px #FFFFFF80;
   --input-padding: var(--spacing-16);
@@ -212,6 +215,10 @@
 .pebblepile-theme :focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
+}
+
+@media (max-width: 360px) {
+  .pebblepile-theme { --page-gutter: var(--spacing-16); }
 }
 
 @media (prefers-reduced-motion: reduce) {

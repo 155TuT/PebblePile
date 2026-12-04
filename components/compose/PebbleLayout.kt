@@ -1,6 +1,13 @@
 package com.pebblepile.android
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.*
 import androidx.compose.foundation.layout.*
@@ -32,7 +39,7 @@ fun PebbleTopBar(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PebbleToolbar(modifier: Modifier = Modifier, content: @Composable FlowRowScope.() -> Unit) {
-    FlowRow(modifier.heightIn(min = 64.dp).pebbleSurface(Relief.Raised, 32.dp).padding(8.dp),
+    FlowRow(modifier.pebbleShadowSpace().heightIn(min = 64.dp).pebbleSurface(Relief.Raised, 32.dp).padding(8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
         content = content)
 }
@@ -61,10 +68,58 @@ fun PebbleComposer(
     }
 }
 
+@Composable
+fun PebbleComposer(
+    value: String, onValueChange: (String) -> Unit, onSubmit: () -> Unit,
+    onAdd: () -> Unit, onVoice: () -> Unit, modifier: Modifier = Modifier,
+    submitting: Boolean = false, enabled: Boolean = true, error: String? = null,
+) {
+    val interactions = remember { MutableInteractionSource() }
+    val focused by interactions.collectIsFocusedAsState()
+    val canSend = value.isNotBlank() && error == null && enabled && !submitting
+    Column(modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).pebbleSurface(Relief.Inset, 32.dp)
+            .pebbleFocus(focused, 32.dp).border(1.dp,
+                if (error == null) PebbleVisuals.Outline else PebbleVisuals.Danger, RoundedCornerShape(32.dp)),
+            verticalAlignment = Alignment.CenterVertically) {
+            PebbleIconButton(PebbleGlyph.Add, "更多", onAdd, enabled = enabled, round = true)
+            BasicTextField(
+                value = value, onValueChange = onValueChange, singleLine = true, enabled = enabled,
+                interactionSource = interactions, visualTransformation = PebbleEditableText,
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = PebbleVisuals.Ink),
+                cursorBrush = SolidColor(PebbleVisuals.Moss),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                keyboardActions = KeyboardActions(onSend = { if (canSend) onSubmit() }),
+                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics {
+                    contentDescription = "记录原话"
+                    if (error != null) error(error)
+                },
+                decorationBox = { inner ->
+                    Box(contentAlignment = Alignment.CenterStart) {
+                        if (value.isEmpty()) PebbleText("记点什么", color = PebbleVisuals.Muted)
+                        inner()
+                    }
+                },
+            )
+            if (value.isBlank() && !submitting) {
+                Box(Modifier.padding(8.dp)) {
+                    PebbleIconButton(PebbleGlyph.Voice, "语音输入", onVoice,
+                        style = PebbleIconButtonStyle.Plain, enabled = enabled, round = true)
+                }
+            } else {
+                PebbleIconButton(if (submitting) PebbleGlyph.Clock else PebbleGlyph.Send,
+                    if (submitting) "正在发送" else "发送", onSubmit, style = PebbleIconButtonStyle.Primary,
+                    enabled = canSend, round = true)
+            }
+        }
+        error?.let { PebbleText(it, color = PebbleVisuals.Danger, style = MaterialTheme.typography.bodyMedium) }
+    }
+}
+
 /** A shared container for record summaries, evidence, settings groups and preferences. */
 @Composable
 fun PebbleCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxWidth().pebbleSurface(Relief.Raised, 24.dp).padding(24.dp),
+    Column(modifier.fillMaxWidth().pebbleSurface(Relief.Flat, 24.dp, PebbleVisuals.Content).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
 }
 
@@ -78,7 +133,13 @@ fun PebbleQuote(text: String, modifier: Modifier = Modifier, source: String? = n
 @Composable
 fun PebbleQuote(text: AnnotatedString, modifier: Modifier = Modifier, source: String? = null,
                 actions: (@Composable ColumnScope.() -> Unit)? = null) {
-    Column(modifier.widthIn(max = 640.dp).fillMaxWidth().background(PebbleVisuals.SurfaceMuted, RoundedCornerShape(16.dp)).padding(16.dp),
+    QuoteSurface(text, modifier, source, Relief.Flat, actions)
+}
+
+@Composable
+internal fun QuoteSurface(text: AnnotatedString, modifier: Modifier, source: String?, relief: Relief,
+                          actions: (@Composable ColumnScope.() -> Unit)?) {
+    Column(modifier.widthIn(max = 640.dp).fillMaxWidth().pebbleSurface(relief, color = PebbleVisuals.SurfaceMuted).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         source?.let { PebbleText(it, color = PebbleVisuals.Muted, style = MaterialTheme.typography.bodyMedium) }
         PebbleText(text)
@@ -108,7 +169,9 @@ fun PebbleListRow(
         value?.let { PebbleText(it, Modifier.widthIn(max = 104.dp), color = PebbleVisuals.Muted,
             style = MaterialTheme.typography.bodyMedium) }
         if (onClick != null) {
-            Box(Modifier.width(48.dp), contentAlignment = Alignment.CenterEnd) { PebbleIcon(PebbleGlyph.ChevronRight) }
+            Box(Modifier.width(48.dp), contentAlignment = Alignment.CenterEnd) {
+                PebbleIcon(PebbleGlyph.ChevronRight)
+            }
         }
     }
 }

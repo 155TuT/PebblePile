@@ -7,7 +7,9 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Rect
 import android.graphics.RectF
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -25,12 +27,21 @@ import kotlin.math.roundToInt
 
 internal enum class Relief { Flat, Raised, Inset, Primary, Pressed, DangerPressed, Overlay }
 private data class Shadow(val offset: Int, val blur: Int, val color: Color)
-private val raised = listOf(Shadow(-6,14,Color.White), Shadow(6,14,Color(0xFFD6D7CF)))
+private val raised = listOf(Shadow(-2,4,Color.White), Shadow(2,4,Color(0xFFD6D7CF)))
 private val inset = listOf(Shadow(-3,7,Color.White), Shadow(3,7,Color(0xFFD1D4C9)))
-private val primary = listOf(Shadow(-4,10,Color.White), Shadow(4,10,Color(0xFFC6CCC0)))
+private val primary = listOf(Shadow(-2,4,Color.White), Shadow(2,4,Color(0xFFC6CCC0)))
 private val pressed = listOf(Shadow(-3,6,Color(0xFF58765F)), Shadow(3,6,Color(0xFF263F2D)))
 private val dangerPressed = listOf(Shadow(-3,6,Color.White.copy(alpha=.15f)), Shadow(3,6,Color.Black.copy(alpha=.15f)))
 private val overlay = listOf(Shadow(-4,16,Color.White.copy(alpha=.5f)), Shadow(12,32,Color(0x33222C24)))
+
+/** Keep the face and hit target inside their own paint slot, including when a press removes the shadow. */
+internal fun Modifier.pebbleShadowSpace(): Modifier = clipToBounds().padding(8.dp)
+
+internal fun choiceRelief(enabled: Boolean, selected: Boolean, pressed: Boolean, resting: Relief): Relief = when {
+    !enabled -> Relief.Flat
+    selected || pressed -> Relief.Inset
+    else -> resting
+}
 
 /** Render a small software mask (also works on API 26) and stretch only its straight edges and centre. */
 internal fun Modifier.pebbleSurface(

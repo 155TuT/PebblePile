@@ -5,14 +5,17 @@ import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.dp
 
 /** Android roles from assets/design-tokens.json. Ordinary controls share the page surface. */
 object PebbleVisuals {
+    val pageMargin @Composable get() = if (LocalConfiguration.current.screenWidthDp <= 360) 16.dp else 20.dp
     val Sand = Color(0xFFF5F3EB)
     val Content = Color(0xFFFFFDF7)
     val SurfaceMuted = Color(0xFFECECE3)

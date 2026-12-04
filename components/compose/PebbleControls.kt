@@ -37,8 +37,9 @@ fun PebbleButton(
     val focused by interactions.collectIsFocusedAsState()
     val shape = RoundedCornerShape(16.dp)
     val secondary = style == PebbleButtonStyle.Secondary
+    val available = enabled && !busy
     val background = when {
-        !enabled -> PebbleVisuals.SurfaceMuted
+        !available -> PebbleVisuals.SurfaceMuted
         style == PebbleButtonStyle.Danger -> PebbleVisuals.Danger
         secondary -> if (hovered && !pressed) PebbleVisuals.Hover else PebbleVisuals.Sand
         pressed -> PebbleVisuals.MossPressed
@@ -46,18 +47,18 @@ fun PebbleButton(
         else -> PebbleVisuals.Moss
     }
     val relief = when {
-        !enabled -> Relief.Flat
+        !available -> Relief.Flat
         pressed && secondary -> Relief.Inset
         pressed && style == PebbleButtonStyle.Danger -> Relief.DangerPressed
         pressed -> Relief.Pressed
         secondary -> Relief.Raised
         else -> Relief.Primary
     }
-    val ink = when { !enabled -> PebbleVisuals.Outline; secondary -> PebbleVisuals.Moss; else -> PebbleVisuals.Content }
-    Box(modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+    val ink = when { busy -> PebbleVisuals.Muted; !enabled -> PebbleVisuals.Outline; secondary -> PebbleVisuals.Moss; else -> PebbleVisuals.Content }
+    Box(modifier.pebbleShadowSpace().sizeIn(minWidth = 48.dp, minHeight = 48.dp)
         .pebbleSurface(relief, color = background).pebbleFocus(focused)
-        .then(if (enabled && secondary) Modifier.border(1.dp, PebbleVisuals.Outline, shape) else Modifier)
-        .clip(shape).clickable(interactions, indication = null, enabled = enabled && !busy,
+        .then(if (available && secondary) Modifier.border(1.dp, PebbleVisuals.Outline, shape) else Modifier)
+        .clip(shape).clickable(interactions, indication = null, enabled = available,
             role = Role.Button, onClick = onClick)
         .then(if (busy) Modifier.semantics { stateDescription = "正在处理" } else Modifier)
         .padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
@@ -83,6 +84,7 @@ fun PebbleButton(
 fun PebbleIconButton(
     icon: PebbleGlyph, label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     style: PebbleIconButtonStyle = PebbleIconButtonStyle.Raised, enabled: Boolean = true, tint: Color? = null,
+    round: Boolean = false,
 ) {
     val interactions = remember { MutableInteractionSource() }
     val pressed by interactions.collectIsPressedAsState()
@@ -94,6 +96,7 @@ fun PebbleIconButton(
         primary && pressed -> PebbleVisuals.MossPressed
         primary -> PebbleVisuals.Moss
         hovered && !pressed -> PebbleVisuals.Hover
+        style == PebbleIconButtonStyle.Plain && !pressed -> Color.Transparent
         else -> PebbleVisuals.Sand
     }
     val relief = when {
@@ -104,9 +107,11 @@ fun PebbleIconButton(
         style == PebbleIconButtonStyle.Plain -> Relief.Flat
         else -> Relief.Raised
     }
-    Box(modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-        .pebbleSurface(relief, color = background).pebbleFocus(focused)
-        .clip(RoundedCornerShape(16.dp))
+    val space = if (style == PebbleIconButtonStyle.Plain) Modifier else Modifier.pebbleShadowSpace()
+    val radius = if (round) 24.dp else 16.dp
+    Box(modifier.then(space).sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+        .pebbleSurface(relief, radius, background).pebbleFocus(focused, radius)
+        .clip(RoundedCornerShape(radius))
         .clickable(interactions, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
         .semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         val ink = when {
@@ -125,7 +130,10 @@ fun PebbleLink(label: String, onClick: () -> Unit, modifier: Modifier = Modifier
                enabled: Boolean = true, actionLabel: String = label) {
     val interactions = remember { MutableInteractionSource() }
     val focused by interactions.collectIsFocusedAsState()
-    Box(modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).pebbleFocus(focused, 8.dp)
+    val pressed by interactions.collectIsPressedAsState()
+    Box(modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+        .then(if (enabled && pressed) Modifier.pebbleSurface(Relief.Inset, 8.dp) else Modifier)
+        .pebbleFocus(focused, 8.dp)
         .clickable(interactions, indication = null, enabled = enabled, onClickLabel = actionLabel,
             role = Role.Button, onClick = onClick), contentAlignment = Alignment.CenterStart) {
         PebbleText(label, color = if (enabled) PebbleVisuals.Focus else PebbleVisuals.Outline,
