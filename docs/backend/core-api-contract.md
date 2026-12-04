@@ -1,12 +1,15 @@
 # Android 本地业务接口
 
-首页、记录库、详情和系统分享通过 `PebblePileApplication.coreApi` 访问同一份本地资料库。页面调用 Kotlin 接口，`LocalCoreApi` 负责输入校验、修订冲突和回执。`AndroidCoreApi` 接入 Room 和后台任务。保存原话后即可打开详情，整理和发布建议可稍后完成。[CoreApi](../../lib/service/CoreApi.kt) · [业务实现](../../lib/service/LocalCoreApi.kt) · [Android 装配](../../src/runtime/AndroidCoreApi.kt)
+首页、对话抽屉和搜索页通过 `PebblePileApplication.coreApi` 访问本地资料库。`LocalCoreApi` 校验输入和修订，`AndroidCoreApi` 接入 Room 和 WorkManager。[CoreApi](../../lib/service/CoreApi.kt) · [业务实现](../../lib/service/LocalCoreApi.kt) · [Android 装配](../../src/runtime/AndroidCoreApi.kt)
 
 ## 调用入口
 
 | 操作 | Kotlin 接口 | 数据和结果 |
 | --- | --- | --- |
-| 保存原话 | `recordExperience` | 提交正文、采集方式和 `operationId`，可指定采集时间。新记录省略基准修订，追加材料带原 `recordId` 和 `baseRevision`。回执给出记录编号、记录修订、精确来源版本及适用的任务编号。 |
+| 发送记录 | `recordTurn` | 传正文、采集方式和 `operationId`。首次发送同时创建对话，以后传回 `conversationId`。回执给出对话、记录及正文来源版本。 |
+| 浏览对话 | `queryConversations`、`conversationRecords` | 对话按最近活动时间倒序，成员按采集时间正序。同一时间内按写入顺序排列。 |
+| 改对话名 | `renameConversation` | 传对话编号、基准修订和单行名称。人工名称优先，保留原文和回应。 |
+| 追加材料 | `recordExperience` | 可指定采集时间。给已有记录追加来源时带上 `recordId` 和 `baseRevision`。 |
 | 查记录 | `queryRecords`、`getRecordDetail` | 列表按采集时间倒序，传入的标签须全部命中，排除项退出筛选。详情返回记录、可见来源、任务编号、长期条件和资料库修订。传 `SourceRef` 可只读某一版来源，版本失效时返回 `null`。搜索、人物和事项状态由记录库页面筛选。 |
 | 查条件 | `queryContext` | 按记录编号返回本次条件、长期条件、由修订生成的 `snapshotId` 和资料库修订。 |
 | 编辑笔记 | `editRecord` | 同一事务中按 `recordId`、`baseRevision` 和 `operationId` 保存标题与正文。普通笔记标题选填，事项名称必填。正文非空且最多 10,000 个 Unicode 码点。记录编号、采集时间和采集方式保留。仅改标题时沿用当前来源版本，改正文时为主来源写入下一版本。 |
@@ -20,11 +23,13 @@
 
 ### 笔记回应与文档连接器
 
-首页先保存原话，再为这条笔记显示本地提要。用户启用 API 接入后，`requestNoteReply(recordId)` 可以向指定模型请求回应。请求携带当前正文和用户设为长期有效的条件。模型端口接收系统提示与有长度上限的材料，返回回应和带引文的候选标签。请求期间更换服务或模型、撤销授权，都会让在途的结果作废。已保存的回应保留当时使用的模型名。网络失败时原笔记和本地提要仍可阅读，用户可以重试。
+首页先保存原话，后台按正文版本处理。接入模型时先请求回应，再整理记忆。本机模式直接整理。`responseStage` 区分等待、发送中、收到回应、仅本机和失败。`memoryStage` 区分等待、处理中、已写入和失败。用户可在记录下通过 `requestNoteReply(recordId)` 重试。重启后从已提交的阶段继续。
 
-回应单独保存，引用正文的来源版本及长期条件的修订。修改正文或删除来源会撤回旧回应。改名保留回应。用户在设置里预览 `exportMemoryMarkdown()` 生成的文档，再选择保存位置。其他 Agent 可读取这份 Markdown，区分用户设置的长期条件、确认过的标签和算法整理的线索。导出时读取同一份可见资料快照，文件内容以预览时为准。
+回应引用当时的正文版本和长期条件。编辑正文会撤回旧回应，清除自动生成的旧标签，再处理新版。新对话取首条笔记的开头作名称，收到回应后再请命名模型拟题。命名模型留空时沿用回应模型。用户改过的名称始终保留。
 
-文件还列出最近 12 条笔记的原文摘录，并按主题统计涉及多少条记录。每条引文注明记录编号、来源编号和版本。重新导出会采用用户最新的编辑和删除结果，已保存的文件由用户管理。模型接口地址使用 HTTPS，密钥经 Android Keystore 加密后保存在应用私有目录。停用 API 后，后续输入继续使用本地提要。
+设置中的 `exportMemoryMarkdown()` 按当前可见资料生成文档。用户先预览，再选择保存位置。其他 Agent 可根据引文核对用户设置的长期条件、已确认的标签和待核对的线索。
+
+文件还列出最近 12 条笔记的摘录与各主题涉及的记录数。每条引文注明记录编号、来源编号和版本。再次导出时使用最新资料，已保存的文件由用户管理。模型接口使用 HTTPS，密钥经 Android Keystore 加密后保存在应用私有目录。
 
 每份仓储绑定一个资料库。`CoreRepository.read` 提供一致的读视图，`write` 在一个事务内检查请求、更新数据、递增资料库修订并保存回执。首次保存一起写入记录、来源和适用的整理任务。提交成功后才通知调度器。[仓储契约](../../lib/repository/CoreRepository.kt) · [SQLite 存储](android-storage.md)
 
@@ -45,7 +50,7 @@
 
 ## 删除契约
 
-在笔记详情中，用户先预览整条记录的删除影响，再确认移除。预览过期后，页面重新展示当前影响，等待再次确认。核心还支持按来源删除以及解除跨记录引用。解除引用时，来源所属的原记录仍保留，引用方的读视图及受影响的标签、建议随之更新。Room 以当前设备上的资料库所有者执行这些操作。接口中的独立认识实体 `KNOWLEDGE_ITEM` 见[数据库设计](database-design.md#64-纠正停用与删除)。
+在抽屉长按对话，预览影响后确认删除。`CONVERSATION` 的范围包含容器、成员记录和各自拥有的来源。预览和确认之间资料发生变化时，用户按新范围确认。`RECORD` 和 `SOURCE` 仍可单独删除。解除跨记录引用时，原记录保留自己的材料。[数据库设计](database-design.md#64-纠正停用与删除)
 
 | 入口 | 请求和结果 |
 | --- | --- |
@@ -61,6 +66,6 @@
 
 ## 契约验证
 
-[六步回执样例](core-api-receipt-examples.json)从开启自动整理的空库开始，让整理任务保持排队，依次保存原话、改名、原样重发、更换载荷重发、按旧修订纠正和按版本回查。JSON 中的 `expectedResponse.revision` 对应 Kotlin 的 `libraryRevision`，`data.recordRevision` 对应记录回执的 `revision`。样例使用固定编号，执行时按首次回执绑定实际生成的标识。[共享契约用例](../../test/shared/service/CoreApiContractSuite.kt)
+[六步回执样例](core-api-receipt-examples.json)使用旧版 `recordExperience` 来源接口，覆盖保存、改名、重发、冲突和按版本回查。样例从空库开始，整理任务在测试中保持排队。`expectedResponse.revision` 对应资料库修订 `libraryRevision`，`data.recordRevision` 对应记录修订 `revision`。执行时按首次回执绑定实际编号。[共享契约用例](../../test/shared/service/CoreApiContractSuite.kt)
 
 事务回归还覆盖并发重发、写入中断回滚以及数据库重开后读取原回执。删除回归分别检查预览失效、跨记录引用、旧任务输入和保留材料。[Room 事务测试](../../test/unit/db/RoomCoreContractTest.kt) · [设备删除回归](../../test/device/db/RoomDeletionReviewTest.kt) · [测试与验收](../../test/README.md)

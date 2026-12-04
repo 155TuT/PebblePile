@@ -8,6 +8,7 @@ import com.pebblepile.android.algorithm.NoteContext
 import com.pebblepile.android.service.ModelRequestException
 import com.pebblepile.android.service.NotebookModel
 import java.net.URI
+import java.net.URL
 import java.security.KeyStore
 import java.util.UUID
 import javax.crypto.Cipher
@@ -15,29 +16,32 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-data class ModelConnection(val endpoint: String, val model: String, val enabled: Boolean, val hasKey: Boolean)
+data class ModelConnection(val endpoint: String, val model: String, val enabled: Boolean, val hasKey: Boolean, val titleModel: String = "")
 
 class ModelConnectionStore(context: Context) {
     private val preferences = context.applicationContext.getSharedPreferences("pebblepile_model", Context.MODE_PRIVATE)
 
     fun read(): ModelConnection = synchronized(lock) {
         ModelConnection(preferences.getString("endpoint", "").orEmpty(), preferences.getString("model", "").orEmpty(),
-            preferences.getBoolean("enabled", false), preferences.contains("secret"))
+            preferences.getBoolean("enabled", false), preferences.contains("secret"), preferences.getString("title_model", "").orEmpty())
     }
 
     /** A null key preserves the existing credential only for the same destination. */
-    fun save(endpoint: String, model: String, apiKey: String?, enabled: Boolean) = synchronized(lock) {
+    fun save(endpoint: String, model: String, apiKey: String?, enabled: Boolean, titleModel: String = "") = synchronized(lock) {
         val address = endpoint.trim()
         val name = model.trim()
         val uri = if (address.isNotEmpty() || enabled) endpointUri(address) else null
         require(!enabled || name.isNotEmpty()) { "请填写模型名称" }
         require(name.length <= 200 && name.none(Char::isISOControl)) { "请核对模型名称" }
+        val titleName = titleModel.trim()
+        require(titleName.length <= 200 && titleName.none(Char::isISOControl)) { "请核对命名模型名称" }
         val key = apiKey?.trim()
         require(key == null || key.length <= 8192 && key.none(Char::isISOControl)) { "请核对 API 密钥" }
         val old = read()
         val changedDestination = old.endpoint != address && old.endpoint.isNotBlank() &&
             endpointUri(old.endpoint).authority != uri?.authority
         val edit = preferences.edit().putString("endpoint", address).putString("model", name).putBoolean("enabled", enabled)
+            .putString("title_model", titleName)
             .putString("configuration_id", UUID.randomUUID().toString())
         when {
             !key.isNullOrEmpty() -> edit.putString("secret", try { seal(key) } catch (_: Exception) {
@@ -48,17 +52,21 @@ class ModelConnectionStore(context: Context) {
         check(edit.commit()) { "接入设置暂时无法保存" }
     }
 
-    internal fun session(): NotebookModel? = synchronized(lock) {
+    internal fun session(): NotebookModel? = session(URI::toURL)
+
+    internal fun session(resolveEndpoint: (URI) -> URL): NotebookModel? = synchronized(lock) {
         val config = read()
         if (!config.enabled) return@synchronized null
         val version = preferences.getString("configuration_id", null)
-        val address = endpointUri(config.endpoint).toURL()
+        val address = resolveEndpoint(endpointUri(config.endpoint))
         val key = preferences.getString("secret", null)?.let {
             try { unseal(it) } catch (_: Exception) { throw ModelRequestException("设备密钥无法读取，请重新填写 API 密钥") }
         }
         object : NotebookModel {
             override val model = config.model
             override fun complete(context: NoteContext) = if (current()) NoteHttpClient.complete(address, model, key, context)
+                else throw ModelRequestException("模型接入已更改，请重新请求")
+            override fun title(note: String) = if (current()) NoteHttpClient.title(address, config.titleModel.ifBlank { model }, key, note)
                 else throw ModelRequestException("模型接入已更改，请重新请求")
 
             private fun current() = preferences.getString("configuration_id", null) == version

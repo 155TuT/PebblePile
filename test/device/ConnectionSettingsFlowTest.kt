@@ -101,15 +101,18 @@ class ConnectionSettingsFlowTest {
             ActivityScenario.launch(MainActivity::class.java).use {
                 openApi()
                 ui.onNodeWithContentDescription("API 地址").performTextReplacement("https://example.invalid/v1")
-                ui.onNodeWithContentDescription("模型名称").performTextReplacement("test-notebook")
+                ui.onNodeWithContentDescription("回应模型").performScrollTo().performTextReplacement("test-notebook")
+                ui.onNodeWithContentDescription("标题模型").performScrollTo().performTextReplacement("test-titles")
                 ui.onNodeWithText("启用模型回应").performScrollTo().performClick()
                 ui.onNodeWithText("保存接入设置").performScrollTo().performClick()
                 waitText("接入设置已保存")
                 assertTrue(store.read().enabled)
+                assertEquals("test-titles", store.read().titleModel)
             }
             ActivityScenario.launch(MainActivity::class.java).use {
                 openApi()
-                ui.onNodeWithContentDescription("模型名称").assertTextContains("test-notebook")
+                ui.onNodeWithContentDescription("回应模型").assertTextContains("test-notebook")
+                ui.onNodeWithContentDescription("标题模型").assertTextContains("test-titles")
                 ui.onNodeWithText("启用模型回应").assertIsOn().performClick()
                 ui.onNodeWithText("保存接入设置").performScrollTo().performClick()
                 waitText("接入设置已保存")

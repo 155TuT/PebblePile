@@ -33,6 +33,7 @@ internal fun ModelApiSettingsScreen() {
     var saved by remember(store) { mutableStateOf(store.read()) }
     var endpoint by rememberSaveable { mutableStateOf(saved.endpoint) }
     var model by rememberSaveable { mutableStateOf(saved.model) }
+    var titleModel by rememberSaveable { mutableStateOf(saved.titleModel) }
     var enabled by rememberSaveable { mutableStateOf(saved.enabled) }
     var secret by remember { mutableStateOf("") }
     var clearing by remember { mutableStateOf(false) }
@@ -43,11 +44,13 @@ internal fun ModelApiSettingsScreen() {
 
     ConnectionColumn {
         PebbleSwitch("启用模型回应", enabled, { enabled = it; message = null }, enabled = !saving)
-        PebbleText("启用后，本条笔记和你明确保存的长期条件会发送到这里填写的服务。", color = PebbleVisuals.Muted)
+        PebbleText("回应模型读取本条笔记和已保存的长期条件。标题模型根据首条笔记为对话命名。", color = PebbleVisuals.Muted)
         PebbleInput(endpoint, { endpoint = it; message = null }, "API 地址",
             kind = PebbleFieldKind.SingleLine, enabled = !saving, placeholder = "https://…/v1",
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
-        PebbleInput(model, { model = it; message = null }, "模型名称", kind = PebbleFieldKind.SingleLine, enabled = !saving)
+        PebbleInput(model, { model = it; message = null }, "回应模型", kind = PebbleFieldKind.SingleLine, enabled = !saving)
+        PebbleInput(titleModel, { titleModel = it; message = null }, "标题模型", kind = PebbleFieldKind.SingleLine,
+            enabled = !saving, placeholder = "默认使用回应模型")
         PebbleInput(secret, { secret = it; clearing = false; message = null }, "API 密钥",
             kind = PebbleFieldKind.SingleLine, enabled = !saving,
             placeholder = if (saved.hasKey && !clearing) "已保存密钥" else "可选",
@@ -65,7 +68,7 @@ internal fun ModelApiSettingsScreen() {
             scope.launch {
                 try {
                     saved = withContext(Dispatchers.IO) {
-                        store.save(endpoint, model, newSecret, enabled)
+                        store.save(endpoint, model, newSecret, enabled, titleModel = titleModel)
                         store.read()
                     }
                     secret = ""; clearing = false

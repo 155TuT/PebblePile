@@ -14,13 +14,23 @@ import javax.net.ssl.HttpsURLConnection
 internal object NoteHttpClient {
     internal fun payload(model: String, context: NoteContext): JSONObject {
         val material = JSONObject().put("note", context.note).put("confirmed_condition", context.condition ?: JSONObject.NULL)
+        return messages(model, NotebookIntelligence.SYSTEM_PROMPT, material)
+    }
+
+    private fun messages(model: String, instruction: String, data: JSONObject): JSONObject {
         val messages = JSONArray()
-            .put(JSONObject().put("role", "system").put("content", NotebookIntelligence.SYSTEM_PROMPT))
-            .put(JSONObject().put("role", "user").put("content", material.toString()))
+            .put(JSONObject().put("role", "system").put("content", instruction))
+            .put(JSONObject().put("role", "user").put("content", data.toString()))
         return JSONObject().put("model", model).put("messages", messages).put("stream", false)
     }
 
-    fun complete(address: URL, model: String, key: String?, context: NoteContext): NoteAnswer {
+    fun complete(address: URL, model: String, key: String?, context: NoteContext): NoteAnswer =
+        parse(post(address, key, payload(model, context)))
+
+    fun title(address: URL, model: String, key: String?, note: String): String =
+        content(post(address, key, messages(model, NotebookIntelligence.TITLE_PROMPT, JSONObject().put("note", note))))
+
+    private fun post(address: URL, key: String?, payload: JSONObject): String {
         val request = address.openConnection() as HttpsURLConnection
         try {
             request.requestMethod = "POST"
@@ -32,7 +42,7 @@ internal object NoteHttpClient {
             request.setRequestProperty("Content-Type", "application/json; charset=utf-8")
             request.setRequestProperty("Accept", "application/json")
             if (key != null) request.setRequestProperty("Authorization", "Bearer $key")
-            val body = payload(model, context).toString().toByteArray(Charsets.UTF_8)
+            val body = payload.toString().toByteArray(Charsets.UTF_8)
             request.setFixedLengthStreamingMode(body.size)
             request.outputStream.use { it.write(body) }
             val code = request.responseCode
@@ -53,19 +63,22 @@ internal object NoteHttpClient {
                     }
                 }
             }
-            return parse(bodyText)
+            return bodyText
         } finally {
             request.disconnect()
         }
     }
 
+    private fun content(body: String): String = try {
+        val value = JSONObject(body).getJSONArray("choices").getJSONObject(0).getJSONObject("message").opt("content")
+        (value as? String ?: throw JSONException("content")).trim()
+    } catch (_: JSONException) { throw ModelRequestException("模型服务返回的格式无法读取，请核对接口") }
+
     internal fun parse(body: String): NoteAnswer {
         try {
-            val content = JSONObject(body).getJSONArray("choices").getJSONObject(0)
-                .getJSONObject("message").opt("content") as? String ?: throw JSONException("content")
-            val raw = content.trim()
-            val text = raw.removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
-            if (!text.startsWith('{')) return NoteAnswer(text)
+            val raw = content(body)
+            val text = if (raw.startsWith("```json") && raw.endsWith("```")) raw.removePrefix("```json").removeSuffix("```").trim() else raw
+            if (!text.startsWith('{')) return NoteAnswer(raw)
             val answer = JSONObject(text)
             val reply = answer.opt("reply") as? String ?: throw JSONException("reply")
             val tags = answer.optJSONArray("tags")
