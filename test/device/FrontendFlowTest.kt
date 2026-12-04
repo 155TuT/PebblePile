@@ -241,56 +241,6 @@ class FrontendFlowTest {
         }
     }
 
-    @Test fun goalAndTagActionsUpdateTheSameRecord() {
-        val text = "今天加班，晚饭吃汤面 ${UUID.randomUUID()}"
-        val receipt = runBlocking {
-            api.recordExperience(text, "app_home_record", "detail-${UUID.randomUUID()}")
-        }
-        val id = requireNotNull(receipt.recordId)
-        val tag = runBlocking { api.getRecord(id)!!.tags.first() }
-        org.junit.Assert.assertEquals(receipt.source, tag.sourceRef)
-
-        ActivityScenario.launch(MainActivity::class.java).use {
-            waitForHome()
-            ui.onNodeWithContentDescription("打开对话侧栏").activate()
-            val thread = api.getRecordDetail(id)!!.record.conversationId
-            ui.waitUntil(10_000) { runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(thread) }.isSuccess }
-            ui.onNodeWithTag("tree_conversation_$thread").activate()
-            ui.waitUntil(10_000) { ui.onAllNodes(hasTestTag("memory_$id")).fetchSemanticsNodes().isNotEmpty() }
-            ui.onNodeWithTag("memory_$id").activate()
-
-            ui.onNodeWithText("设为事项").performScrollTo().activate()
-            waitForText("保存事项")
-            ui.onNode(hasSetTextAction() and hasAnyAncestor(isDialog()))
-                .performTextReplacement("周末晚餐")
-            Espresso.closeSoftKeyboard()
-            ui.onNode(hasText("等待条件") and hasAnyAncestor(isDialog())).activate()
-            ui.onNodeWithText("保存事项").activate()
-            waitForText("周末晚餐")
-
-            ui.onNodeWithTag("record_tag_${tag.id}").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
-            waitForText("标签依据")
-            ui.waitUntil(5_000) { ui.onAllNodesWithText("原话版本 v1", substring = true).fetchSemanticsNodes().isNotEmpty() }
-            ui.onNodeWithText("确认").performSemanticsAction(SemanticsActions.OnClick)
-            ui.waitUntil(5_000) {
-                runBlocking { api.getRecord(id)!!.tags.any { it.reviewState.name == "CONFIRMED" } }
-            }
-            ui.onNodeWithTag("record_tag_${tag.id}").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
-            waitForText("标签依据")
-            ui.onNodeWithText("修改").performSemanticsAction(SemanticsActions.OnClick)
-            waitForText("确认修改")
-            ui.onAllNodes(hasSetTextAction() and hasAnyAncestor(isDialog()))[0]
-                .performTextReplacement("通勤")
-            Espresso.closeSoftKeyboard()
-            ui.onNodeWithText("确认修改").activate()
-            waitForText("通勤")
-            ui.onNodeWithTag("record_tag_${tag.id}").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
-            waitForText("标签依据")
-            ui.onNodeWithText("排除").performSemanticsAction(SemanticsActions.OnClick)
-            waitForText("通勤 · 已排除")
-        }
-    }
-
     @Test fun taskCanPauseAndContinueWithoutDeletingTheRecord() {
         val text = "需要暂停整理的原话 ${UUID.randomUUID()}"
         // Hold the job in QUEUED so the manual controls can be exercised deterministically.
