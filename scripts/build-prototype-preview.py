@@ -414,6 +414,9 @@ def build(manifests: list[Path], output: Path, start: str | None, check: bool):
                 action_ids.add(action["nodeId"])
                 if not action.get("label"):
                     raise SourceError(f"{sid}: action requires a visible-purpose label")
+            for slider in screen.get("sliders", []):
+                if slider.get("nodeId") not in ids or not slider.get("stateKey") or not slider.get("values"):
+                    raise SourceError(f"{sid}: slider requires a node, state key and values")
             for field in screen.get("fields", []):
                 if field.get("nodeId") not in ids or not field.get("stateKey") or not field.get("label"):
                     raise SourceError(f"{sid}: field requires an exported node, stateKey and label")
@@ -440,6 +443,7 @@ def build(manifests: list[Path], output: Path, start: str | None, check: bool):
             if not action.get("label"):
                 raise SourceError(f"{screen['id']}: every action or demo transition needs a label")
             targets = [action.get("target")] + list(action.get("targetByState", {}).get("cases", {}).values())
+            targets += [action.get("longPressTarget"), action.get("composer", {}).get("send")]
             for target in filter(None, targets):
                 if target != "back" and not target.startswith("return:") and target not in known:
                     raise SourceError(f"{screen['id']}: unknown target {target}")
@@ -465,7 +469,8 @@ def build(manifests: list[Path], output: Path, start: str | None, check: bool):
     theme = Path(os.path.relpath(REPO / "assets/theme.css", output)).as_posix()
     components = Path(os.path.relpath(REPO / "assets/components.css", output)).as_posix()
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
-    page = TEMPLATE.replace("__THEME__", html.escape(theme, quote=True)).replace("__COMPONENTS__", html.escape(components, quote=True)).replace("__DATA__", payload)
+    icon_dir = Path(os.path.relpath(REPO / "assets/icons", output)).as_posix()
+    page = TEMPLATE.replace("__THEME__", html.escape(theme, quote=True)).replace("__COMPONENTS__", html.escape(components, quote=True)).replace("__ICONS__", html.escape(icon_dir, quote=True)).replace("__DATA__", payload)
     (output / "index.html").write_text(page, encoding="utf-8")
     return data
 
@@ -486,10 +491,11 @@ button:focus-visible,select:focus-visible,[data-prototype-action]:focus-visible,
 .guide-note{max-width:460px;margin:0;color:var(--color-text-secondary);font-size:var(--text-sm);line-height:1.6}.guide-dialog{border:0;border-radius:var(--radius-card);padding:var(--spacing-24);max-width:min(360px,calc(100vw - 32px));background:var(--color-bg);box-shadow:var(--shadow-overlay)}.guide-dialog::backdrop{background:#222c2452}.guide-dialog h2{font-size:var(--text-xl);font-weight:var(--font-weight-medium);margin:0 0 16px}.guide-dialog p{line-height:1.7;margin:0 0 20px;white-space:pre-line}.guide-dialog button{width:100%}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:760px){.guide-header{padding:16px}.guide-layout{grid-template-columns:1fr;padding:0 16px 24px;gap:20px}.guide-list{display:none}.guide-sidebar{gap:8px}.guide-detail{font-size:14px}.guide-tools button{flex:1}.guide-stage{gap:12px}.guide-note{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+[contenteditable][data-placeholder]:empty:before{content:attr(data-placeholder);color:var(--color-text-secondary);pointer-events:none}
 </style></head><body class="pebblepile-theme">
 <header class="guide-header"><h1><span class="pp-latin">PebblePile</span> · 叠石交互原型</h1><p>跟随首页、记录库和记忆纠正流程，或选择任意样张查看。操作只模拟界面状态。</p></header>
 <main class="guide-layout"><aside class="guide-sidebar" aria-label="原型导览"><label for="screen-select">选择样张</label><select id="screen-select"></select><div class="guide-tools"><button id="guide-back" type="button">返回</button><button id="guide-reset" type="button">重新开始</button><button id="guide-hotspots" type="button" aria-pressed="false">可点区域</button></div><p id="guide-description" class="guide-detail"></p><div id="guide-transitions" class="guide-transitions"></div><ul id="screen-list" class="guide-list"></ul></aside>
-<section class="guide-stage" aria-label="手机原型"><h2 id="screen-title" class="guide-current" tabindex="-1"></h2><div id="device-stage" class="device-stage"><div id="device" class="device"><div id="screen-root"></div></div></div><p class="guide-note">Paper 静态源同步；示例内容为虚构资料。导览在本机运行，不连接模型或保存生活材料。字体优先使用本机已安装的霞鹜文楷与 Leftist；缺失时使用系统回退。</p></section></main>
+<section class="guide-stage" aria-label="手机原型"><h2 id="screen-title" class="guide-current" tabindex="-1"></h2><div id="device-stage" class="device-stage"><div id="device" class="device"><div id="screen-root"></div></div></div><p class="guide-note">示例使用虚构笔记。导览在本机模拟操作，重新开始会恢复样例。</p></section></main>
 <div id="announcer" class="sr-only" role="status" aria-live="polite"></div><dialog id="guide-dialog" class="guide-dialog" aria-labelledby="dialog-title"><h2 id="dialog-title">演示说明</h2><p id="dialog-message"></p><label id="prompt-label" for="dialog-input" hidden>标签名称</label><input id="dialog-input" class="guide-prompt" type="text" maxlength="64" hidden><div id="dialog-options" class="guide-dialog-options"></div><button id="dialog-close" type="button">知道了</button></dialog>
 <script id="prototype-data" type="application/json">__DATA__</script>
 <script>
@@ -510,7 +516,7 @@ function choose(a){
  document.getElementById('dialog-options').firstElementChild?.focus();
 }
 function promptAction(a){
- const spec=a.prompt;openDialog('',spec.title||a.label);const input=document.getElementById('dialog-input');input.hidden=false;document.getElementById('prompt-label').hidden=false;const before=String(state[spec.stateKey]??spec.initialValue??'');input.value=before;const confirm=document.createElement('button');confirm.type='button';confirm.textContent=spec.confirmLabel||'保存';const submit=()=>{const value=input.value.trim();if(!value){document.getElementById('dialog-message').textContent='请输入标签名称。';input.focus();return}if(value===before.trim()){dialog.close();announce('内容未改变');return}dialog.close();act({...a,prompt:null,setState:{...a.setState,[spec.stateKey]:value}})};confirm.onclick=submit;input.onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();submit()}};document.getElementById('dialog-options').append(confirm);document.getElementById('dialog-close').textContent='取消';input.focus();input.select();
+ const spec=a.prompt;openDialog('',spec.title||a.label);const input=document.getElementById('dialog-input');document.getElementById('prompt-label').textContent=spec.label||'名称';input.hidden=false;document.getElementById('prompt-label').hidden=false;const before=String(state[spec.stateKey]??spec.initialValue??'');input.value=before;const confirm=document.createElement('button');confirm.type='button';confirm.textContent=spec.confirmLabel||'保存';const submit=()=>{const value=input.value.trim();if(!value){document.getElementById('dialog-message').textContent='请填写'+(spec.label||'名称')+'。';input.focus();return}if(value===before.trim()){dialog.close();announce('内容未改变');return}dialog.close();act({...a,prompt:null,setState:{...a.setState,[spec.stateKey]:value}})};confirm.onclick=submit;input.onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();submit()}};document.getElementById('dialog-options').append(confirm);document.getElementById('dialog-close').textContent='取消';input.focus();input.select();
 }
 function format(text){return String(text).replace(/\{([\w]+)\}/g,(_,key)=>String(state[key]??''))}
 function refreshState(){
@@ -520,10 +526,18 @@ function refreshState(){
   else if(b.textFromState){el.textContent=(b.prefix||'')+String(state[b.textFromState]??'')+(b.suffix||'')}
   else if(b.key&&!b.visibleByValue&&!b.styleByValue){el.textContent=state[b.key]===undefined?base.text:String(state[b.key])}
   if(b.visibleByValue)el.hidden=Object.hasOwn(b.visibleByValue,key)?!b.visibleByValue[key]:base.hidden;
+  if(b.showRecord){const q=String(state[b.searchKey]||'').trim().toLowerCase();el.hidden=!state.hasNote||!!(b.group&&!state[b.group])||!!(q&&![state.title,state.note].some(t=>String(t||'').toLowerCase().includes(q)))}
   if(b.styleByValue){const values=b.styleByValue[key]||{};for(const property of Object.keys(base.styles)){const value=values[property]??base.styles[property];property.startsWith('--')?el.style.setProperty(property,value):el.style[property]=value}}
  }
  for(const a of s.actions){const el=byId(a.nodeId);if(a.choice){const chosen=state[a.choice.key]===a.choice.value,visual=choiceBases.get(a.choice.key)?.[chosen?'on':'off'];el.setAttribute('aria-pressed',String(chosen));if(visual){Object.assign(el.style,visual.styles);for(const child of el.children)child.style.color=visual.color}}if(a.toggle)el.setAttribute('aria-checked',String(!!state[a.toggle.key]));else if(a.toggleState)el.setAttribute('aria-expanded',String(!!state[a.toggleState]));if(a.requiresText){const enabled=String(state[a.requiresText]??'').trim().length>0;el.setAttribute('aria-disabled',String(!enabled));el.tabIndex=enabled?0:-1;if(el.tagName==='BUTTON')el.disabled=!enabled;const base=actionBases.get(a),values=enabled?(a.enabledStyles||base):(a.disabledStyles||{opacity:'0.48',boxShadow:'none'});for(const key of Object.keys(base))el.style[key]=values[key]??base[key]}}
- const large=state.textSize==='large';for(const item of fontBases){item.el.style.fontSize=large?'18px':item.fontSize;item.el.style.lineHeight=large?'28px':item.lineHeight}
+ for(const a of s.actions.filter(item=>item.composer)) {
+  const el=byId(a.nodeId),ready=!!String(state[a.composer.key]||'').trim(),name=ready?'发送':'语音输入';
+  if(el.getAttribute('aria-label')!==name||!el.querySelector('img')){
+   el.setAttribute('aria-label',name);
+   const icon=document.createElement('img');icon.alt='';icon.width=24;icon.height=24;icon.src='__ICONS__/'+(ready?'send':'voice')+'.svg';el.replaceChildren(icon);
+  }
+ }
+ const large=state.textSize==='large'||state.textScale==='大号'||state.textScale==='特大';for(const item of fontBases){item.el.style.fontSize=large?'18px':item.fontSize;item.el.style.lineHeight=large?'28px':item.lineHeight}
  if(rootBase){const source=root.firstElementChild;source.style.height=large?'auto':rootBase.height;source.style.minHeight=large?Math.max(s.height,s.viewportHeight||0)+'px':rootBase.minHeight;source.style.overflow=large?'visible':rootBase.overflow}
  for(const field of s.fields||[]){const el=byId(field.nodeId),value=String(state[field.stateKey]??'');if(el.textContent!==value)el.textContent=value;const lineHeight=parseFloat(getComputedStyle(el).lineHeight)||26;el.style.maxHeight=(field.maxHeight||lineHeight*(field.maxLines||4))+'px'}
 }
@@ -542,6 +556,16 @@ function visitHistory(destination,note){
 }
 function back(){if(!trail.length){if(current!==data.start)navigate(data.start,{push:false});return}visitHistory(trail[trail.length-1])}
 function act(a){
+ if(a.composer){
+  const c=a.composer, value=String(state[c.key]||'').trim();
+  if(!value){message('系统听写会先把文字放进输入框，供你核对。','语音输入');return}
+  state[c.bodyKey]=value;state[c.titleKey]=value;state[c.visibleKey]=true;state[c.key]='';navigate(c.send);return;
+ }
+ if(a.downloadPreview){
+  const contents='# 个人记忆与偏好\n\n'+byId(a.downloadPreview).innerText.split('\n').filter(Boolean).join('\n\n')+'\n';
+  const url=URL.createObjectURL(new Blob([contents],{type:'text/markdown;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='叠石-虚构资料示例.md';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
+ }
  if(a.requiresText&&!String(state[a.requiresText]??'').trim())return;
  if(a.choices){choose(a);return}if(a.prompt){promptAction(a);return}
  if(a.setState)Object.assign(state,a.setState);for(const [target,source] of Object.entries(a.setStateFrom||{}))state[target]=state[source];const toggleKey=a.toggle?.key||a.toggleState;if(toggleKey)state[toggleKey]=!state[toggleKey];if(a.choice)state[a.choice.key]=a.choice.value;refreshState();
@@ -557,8 +581,20 @@ function render(focusId){
  for(const button of document.querySelectorAll('[data-screen-id]'))button.setAttribute('aria-current',button.dataset.screenId===current?'page':'false');backButton.disabled=!trail.length&&current===data.start;
  choiceBases=new Map();for(const a of s.actions.filter(a=>a.choice)){const key=a.choice.key,initial=s.onEnterState?.[key]??data.defaultState[key],el=byId(a.nodeId),group=choiceBases.get(key)||{};group[a.choice.value===initial?'on':'off']={styles:Object.fromEntries(['backgroundColor','borderColor','borderWidth','borderStyle','boxShadow'].map(p=>[p,el.style[p]])),color:el.firstElementChild?.style.color||''};choiceBases.set(key,group)}
  actionBases=new Map();for(const a of s.actions){const el=byId(a.nodeId);el.dataset.prototypeAction='';el.setAttribute('aria-label',a.label);if(a.requiresText){const keys=[...new Set(['opacity','boxShadow',...Object.keys(a.enabledStyles||{}),...Object.keys(a.disabledStyles||{})])];actionBases.set(a,Object.fromEntries(keys.map(key=>[key,el.style[key]])))}if(!['BUTTON','A','INPUT','SELECT','TEXTAREA'].includes(el.tagName)){el.setAttribute('role',a.role||(a.toggle?'switch':'button'));el.tabIndex=0;el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();act(a)}})}el.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();act(a)})}
+ for(const a of s.actions.filter(item=>item.longPressTarget)){
+  const el=byId(a.nodeId);let timer;
+  const stop=()=>clearTimeout(timer),open=()=>{stop();navigate(a.longPressTarget,{focus:a.nodeId})};
+  el.addEventListener('pointerdown',e=>{if(e.button===0)timer=setTimeout(open,500)});
+  for(const event of ['pointerup','pointercancel','pointerleave'])el.addEventListener(event,stop);
+  el.addEventListener('contextmenu',e=>{e.preventDefault();open()});
+  el.addEventListener('keydown',e=>{if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){e.preventDefault();open()}});
+ }
+ for(const spec of s.sliders||[]){
+  const track=byId(spec.nodeId),input=document.createElement('input');input.type='range';input.min=0;input.max=spec.values.length-1;input.step=1;input.value=Math.max(0,spec.values.indexOf(state[spec.stateKey]));input.setAttribute('aria-label',spec.label);input.setAttribute('aria-valuetext',spec.values[input.value]);input.style.cssText='width:100%;height:36px;margin:0;accent-color:var(--color-primary)';
+  input.oninput=()=>{state[spec.stateKey]=spec.values[input.value];input.setAttribute('aria-valuetext',spec.values[input.value]);refreshState()};track.style.cssText+=';height:40px;background:transparent;align-items:center';track.replaceChildren(input);
+ }
  bindingBases=new Map();for(const b of s.bindings||[]){const el=byId(b.nodeId),properties=[...new Set(Object.values(b.styleByValue||{}).flatMap(x=>Object.keys(x)))];bindingBases.set(b,{text:el.textContent,hidden:el.hidden,styles:Object.fromEntries(properties.map(p=>[p,p.startsWith('--')?el.style.getPropertyValue(p):el.style[p]]))})}
- for(const field of s.fields||[]){const el=byId(field.nodeId);el.contentEditable='plaintext-only';el.classList.add('prototype-field');el.dataset.placeholder=field.placeholder||'';el.setAttribute('role','textbox');el.setAttribute('aria-label',field.label);el.setAttribute('aria-multiline','true');el.tabIndex=0;const lineHeight=parseFloat(getComputedStyle(el).lineHeight)||26;el.style.maxHeight=(field.maxHeight||lineHeight*(field.maxLines||4))+'px';el.style.overflowY='auto';if(state[field.stateKey]===undefined)state[field.stateKey]=field.initialValue??el.textContent;el.textContent=state[field.stateKey];el.addEventListener('input',()=>{state[field.stateKey]=el.textContent;refreshState()})}
+ for(const field of s.fields||[]){const el=byId(field.nodeId);el.contentEditable='plaintext-only';el.classList.add('prototype-field');el.dataset.placeholder=field.placeholder||'';el.setAttribute('role','textbox');el.setAttribute('aria-label',field.label);el.setAttribute('aria-multiline',String(!field.singleLine));if(field.placeholder)el.dataset.placeholder=field.placeholder;if(field.singleLine){el.style.whiteSpace='nowrap';el.addEventListener('beforeinput',e=>{if(['insertParagraph','insertLineBreak'].includes(e.inputType))e.preventDefault()})};el.tabIndex=0;const lineHeight=parseFloat(getComputedStyle(el).lineHeight)||26;el.style.maxHeight=(field.maxHeight||lineHeight*(field.maxLines||4))+'px';el.style.overflowY='auto';if(state[field.stateKey]===undefined)state[field.stateKey]=field.initialValue??el.textContent;el.textContent=state[field.stateKey];el.addEventListener('input',()=>{state[field.stateKey]=el.textContent;refreshState()})}
  const transitions=document.getElementById('guide-transitions');transitions.replaceChildren();if(s.demoTransitions?.length){const label=document.createElement('p');label.textContent='模拟状态变化';transitions.append(label);for(const a of s.demoTransitions){const button=document.createElement('button');button.type='button';button.textContent=a.label;button.dataset.demoTransition='';button.onclick=()=>act(a);transitions.append(button)}}
  refreshState();fit();root.scrollTop=scrollPositions[current]||0;announce(s.title);if(!dialog.open)(focusId&&byId(focusId)||title).focus({preventScroll:true});
 }

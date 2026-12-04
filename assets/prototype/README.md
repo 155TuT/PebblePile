@@ -1,17 +1,17 @@
 # 原型导览
 
-用浏览器直接打开 [index.html](index.html)。导览读取 Paper 导出的静态 JSX，模拟页面跳转、选择、输入和反馈；示例内容为虚构资料。导览使用本地文件，无需服务器。
+用浏览器打开 [index.html](index.html)。写一条笔记，点左上角打开日期树。长按一行或按 Shift + F10 展开改名、删除菜单。从设置进入连接器，可以下载虚构资料的 Markdown 示例。导览在本机运行，重开页面可从样例重新开始。
 
-[source/manifest.json](source/manifest.json) 保存画板、动作、状态与返回关系，同目录保留带节点标识的 Paper JSX。样式复用 [theme.css](../theme.css) 和 [components.css](../components.css)。字体优先使用本机安装的霞鹜文楷与 Leftist，缺失时回退；字体来源和授权见[字体说明](../fonts/README.md)。
+[当前动作清单](source/manifest.json)和同目录的 JSX 对应十张现行画板。此前的建议、反馈与纠正保存在[历史场景清单](source/legacy-scenes.json)。两套画板分别生成导览，历史场景沿用原始虚构资料。字体沿用[仓库许可](../fonts/README.md)。
 
-在仓库根目录重新生成：
+在仓库根目录生成当前导览。
 
 ```powershell
 python scripts/build-prototype-preview.py
 ```
 
-更新 Paper 后，以 `inline-styles`、`includeNodeIds: true`、`includeRootPositioning: false` 导出 JSX，并更新相应动作清单。可通过多次 `--manifest` 合并临时导出；`--check` 只检查节点、目标和静态语法。
+更新 Paper 后，以 inline-styles 导出含节点编号的 JSX。保留画板宽高，去掉画布上的绝对定位。动作清单给每个图标、输入框、字号滑杆和返回路径绑定行为。用 `--check` 核对节点与目标。
 
-长页通过 `viewportHeight` 指定手机视窗，保留源画板高度并滚动查看。`actions` 绑定导出节点，`bindings` 表达状态变化；模拟处理完成等演示动作放在画面外的 `demoTransitions`。输入限制、键盘焦点和临时状态用于原型体验，实际数据处理按 PRD 与系统设计实现。
+要查看历史设计，可运行 `python scripts/build-prototype-preview.py --manifest assets/prototype/source/legacy-scenes.json --output .build/prototype/legacy`，然后打开生成的 index.html。
 
 截图和验证报告保存在忽略目录 `.build/prototype/`。
