@@ -3,7 +3,9 @@ package com.pebblepile.android
 import android.content.Context
 import com.pebblepile.android.algorithm.CaptureMetadata
 import com.pebblepile.android.db.RoomStore
+import com.pebblepile.android.model.ApiReceipt
 import com.pebblepile.android.model.CoreTask
+import com.pebblepile.android.model.DeleteRequest
 import com.pebblepile.android.model.SourceRef
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -43,6 +45,10 @@ class AndroidCoreApi internal constructor(
 
     override suspend fun requestNoteReply(recordId: String): String? = responder?.respond(recordId)
     internal suspend fun resumeTurn(id: String, source: SourceRef) = responder?.respond(id, source)
+
+    override fun deleteMemory(request: DeleteRequest): ApiReceipt = local.deleteMemory(request).also {
+        if (it.success || it.reason == "TARGET_DELETED") RecordEditDrafts.forget(request.target)
+    }
 
     override fun observeRecordChanges(recordId: String): Flow<Unit> = detailChanges?.invoke(recordId) ?: flowOf(Unit)
 
