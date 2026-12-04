@@ -30,6 +30,17 @@ data class RecordEntity(
     val revision: Long,
 )
 
+@Entity(tableName = "note_responses", foreignKeys = [ForeignKey(entity = RecordEntity::class,
+    parentColumns = ["id"], childColumns = ["record_id"], onDelete = ForeignKey.CASCADE)])
+data class NoteResponseEntity(
+    @PrimaryKey @ColumnInfo(name = "record_id") val recordId: String,
+    @ColumnInfo(name = "response_id") val responseId: String,
+    @ColumnInfo(name = "source_id") val sourceId: String,
+    @ColumnInfo(name = "source_version") val sourceVersion: Long,
+    @ColumnInfo(name = "condition_record_id") val conditionRecordId: String?,
+    @ColumnInfo(name = "reply_json") val replyJson: String,
+)
+
 /** Publishing a decision changes its record for readers, while the algorithm inputs stay the same. */
 @Entity(tableName = "dinner_publication_counts", foreignKeys = [ForeignKey(entity = RecordEntity::class,
     parentColumns = ["id"], childColumns = ["record_id"], onDelete = ForeignKey.CASCADE)])

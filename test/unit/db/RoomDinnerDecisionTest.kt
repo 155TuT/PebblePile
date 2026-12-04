@@ -195,6 +195,32 @@ class RoomDinnerDecisionTest {
         assertEquals(TaskState.STALE, api.getTask(requireNotNull(receipt.jobId))?.state)
     }
 
+    @Test fun deletingAnUnquotedConditionOwnerWithdrawsHistoryAfterCheckpointCleanup() = runBlocking {
+        val settingsNote = save("这周的安排", "settings-note")
+        val owner = requireNotNull(settingsNote.recordId)
+        assertTrue(api.reviseMemory(owner, requireNotNull(settingsNote.revision),
+            "以后只在工作日加班时，优先给我推荐省事的晚饭。", CorrectionScope.FUTURE, "set-condition").success)
+        save(monday, "monday")
+        save(wednesday, "wednesday")
+        val question = save(query, "query")
+        assertEquals(TaskRunOutcome.COMPLETED, run(question))
+        val record = detail(question).record
+        val decision = requireNotNull(record.currentDinnerDecision)
+        assertEquals(owner, decision.conditionRecordId)
+        assertTrue(decision.suggestions.flatMap { it.evidence }.none { it.sourceRecordId == owner })
+        store.purgeIsolatedInputs(record.id, record.revision)
+        assertTrue(requireNotNull(store.get(requireNotNull(question.jobId))).checkpoints.isEmpty())
+        val target = DeleteTarget(DeleteTargetType.RECORD, owner)
+        val preview = requireNotNull(api.previewDeleteMemory(target).deletePreview)
+        assertTrue(record.id in preview.impact.affectedRecordIds)
+        assertTrue(api.deleteMemory(DeleteRequest(target, preview.previewId, preview.baseRevision, "delete-settings-note")).success)
+        val historical = requireNotNull(api.getDinnerDecision(record.id, decision.id))
+        assertTrue(historical.redacted)
+        assertNull(historical.rankingBasis)
+        assertNull(api.queryContext(record.id)?.futureCondition)
+        assertEquals(query, detail(question).record.rawText)
+    }
+
     @Test fun correctionsRetireCurrentSuggestionsAndKeepHistoricalDecisionsForFeedback() = runBlocking {
         val owner = save(monday, "monday")
         save(wednesday, "wednesday")

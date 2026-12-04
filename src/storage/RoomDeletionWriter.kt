@@ -23,6 +23,7 @@ internal class RoomDeletionWriter(
     private val database: PebbleDatabase,
     private val saveTask: (CoreTask) -> Unit,
 ) : DeletionWriter {
+    private val checkpointInputs by lazy { checkpointDependencies(database) }
 
     override fun authority(clientId: String): DeletionAuthority = DeletionAuthority(
         authorityInstanceId = "local-demo",
@@ -59,10 +60,14 @@ internal class RoomDeletionWriter(
 
     private fun PebbleRecord.references(source: SourceRef) =
         tags.any { it.sourceRef == source } ||
+            dinnerDecisions.orEmpty().any { source in it.inputSources.orEmpty() } ||
             (suggestions + dinnerDecisions.orEmpty().flatMap { it.suggestions })
                 .any { entry -> entry.evidence.any { it.sourceRef == source } }
 
     override fun dependents(ref: DeletionObject, traversal: DeletionTraversal): List<DeletionLink> = buildList {
+        if (traversal == DeletionTraversal.FULL_OBJECT && ref.type in setOf("record", "source_version", "record_source")) {
+            checkpointInputs[ref].orEmpty().forEach { add(DeletionLink(it, DeletionLinkKind.DERIVED)) }
+        }
         fun link(target: DeletionObject, revision: Long, kind: DeletionLinkKind) {
             if (!isDeleted(target)) add(DeletionLink(DeletionItem(target, revision), kind))
         }
@@ -74,6 +79,15 @@ internal class RoomDeletionWriter(
         when (ref.type) {
             "record" -> {
                 if (traversal == DeletionTraversal.FULL_OBJECT) {
+                    database.noteResponseDao().conditionReaders(ref.id).filter { it != ref.id }.forEach(::view)
+                    for (row in database.recordDao().visibleRecords()) {
+                        if (row.id != ref.id && DbJson.decode<PebbleRecord>(row.recordJson)?.dinnerDecisions.orEmpty()
+                                .any { it.conditionRecordId == ref.id }) view(row.id)
+                    }
+                    val condition = DbJson.decode<ConditionSetting>(database.libraryDao().get()?.futureConditionJson)
+                    if (condition?.recordId == ref.id) {
+                        link(DeletionObject("future_condition", ref.id), condition.revision, DeletionLinkKind.DERIVED)
+                    }
                     val versions = database.sourceDao().visibleSources(ref.id)
                     for (source in versions) {
                         link(source.versionRef, source.sourceVersion, DeletionLinkKind.REMOVE_WITH_INPUT)
@@ -130,6 +144,13 @@ internal class RoomDeletionWriter(
     override fun isolate(plan: DeletionPlan, deletionRevision: Long): Boolean {
         val removed = plan.remove.map { it.ref }.toSet()
         for (ref in removed) {
+            when (ref.type) {
+                "record" -> {
+                    database.noteResponseDao().remove(ref.id)
+                    database.noteResponseDao().removeCondition(ref.id)
+                }
+                "source_version" -> database.noteResponseDao().removeSource(ref.id, requireNotNull(ref.version))
+            }
             database.deletionDao().putMarker(DeletionMarkerEntity(
                 key = DeletionKeys.of(ref), type = ref.type, id = ref.id, version = ref.version,
                 relatedId = ref.relatedId, deletedRevision = deletionRevision,
@@ -144,7 +165,7 @@ internal class RoomDeletionWriter(
             database.taskDao().put(row.copy(taskJson = DbJson.encode(cancelled), state = cancelled.state.name,
                 revision = cancelled.revision))
         }
-        val invalidatedJobs = invalidateDietCheckpoints(database, removed)
+        val invalidatedJobs = invalidateDietCheckpoints(database, plan.invalidate)
         val decisionRecords = invalidatedJobs.mapNotNull { database.taskDao().get(it)?.recordId }
         val affectedRecords = changedRecords + decisionRecords
         for (id in affectedRecords) redactRecord(id, removed, invalidatedJobs, id in changedRecords)
@@ -187,9 +208,11 @@ internal class RoomDeletionWriter(
         fun captureTitle(text: String): String = text.substring(0,
             text.offsetByCodePoints(0, minOf(18, text.codePointCount(0, text.length))))
         val decisions = old.dinnerDecisions?.map { decision ->
-            if (decision.jobId in invalidatedJobs || decision.suggestions.any { suggestion ->
+            val losesCondition = decision.conditionRecordId?.let { DeletionObject("record", it) in removed } == true
+            if (decision.jobId in invalidatedJobs || losesCondition || decision.inputSources.orEmpty().any(::loses) || decision.suggestions.any { suggestion ->
                     suggestion.evidence.any { loses(it.sourceRef) }
-                }) decision.copy(snapshotId = null, manifest = null, constraint = null, suggestions = emptyList(), rankingBasis = null)
+                }) decision.copy(snapshotId = null, manifest = null, constraint = null, suggestions = emptyList(), rankingBasis = null,
+                    inputSources = null, conditionRecordId = null)
             else decision
         }
         if (!invalidateRecord && decisions == old.dinnerDecisions) return
@@ -201,6 +224,9 @@ internal class RoomDeletionWriter(
                     .any { it.groupValues[1] == person } }
             } else old.people,
             rawText = replacement,
+            bodySource = if (loses(old.bodySource)) surviving.firstOrNull { it.text == replacement }?.let {
+                SourceRef(it.sourceId, it.sourceVersion)
+            } else old.bodySource,
             tags = old.tags.filterNot { loses(it.sourceRef) || (losesPrimary && it.sourceRef == null) },
             // The title and reason of a suggestion can repeat a removed quote.
             suggestions = old.suggestions.filterNot { suggestion ->

@@ -39,6 +39,10 @@ interface CoreWriter : CoreReader {
 
     fun putRecord(record: PebbleRecord)
 
+    fun putNoteReply(recordId: String, reply: com.pebblepile.android.model.NoteReply) {
+        throw UnsupportedOperationException("此仓储尚未接入模型回应")
+    }
+
     /** Insert an exact source version, keeping previously stored versions available. */
     fun putSource(source: CapturedSource)
 

@@ -3,8 +3,11 @@ package com.pebblepile.android.db
 import android.content.Context
 import com.pebblepile.android.model.ApiReceipt
 import com.pebblepile.android.model.CoreTask
+import com.pebblepile.android.model.retireLegacyFollowUp
+import org.json.JSONObject
 import com.pebblepile.android.model.TaskState
 import com.pebblepile.scheduler.TaskJob
+import com.pebblepile.scheduler.TaskStage
 import com.pebblepile.scheduler.TaskStatus
 import androidx.room.Database
 import androidx.room.Room
@@ -15,13 +18,14 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 /**
  * Room database for PebblePile Issue #7. One instance is bound to one library.
  *
- * WAL and synchronous=FULL are applied on open to match docs/database-design.md §5.1.
+ * WAL and synchronous=FULL are applied on open to match docs/backend/database-design.md §5.1.
  * Room enables foreign_keys=ON by default.
  */
 @Database(
     entities = [
         LibraryEntity::class,
         RecordEntity::class,
+        NoteResponseEntity::class,
         DinnerPublicationCount::class,
         SourceVersionEntity::class,
         OrganizedSourceEntity::class,
@@ -32,13 +36,14 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         TaskCheckpointEntity::class,
         ScheduledJobEntity::class,
     ],
-    version = 5,
+    version = 7,
     exportSchema = false,
 )
 abstract class PebbleDatabase : RoomDatabase() {
 
     abstract fun libraryDao(): LibraryDao
     abstract fun recordDao(): RecordDao
+    abstract fun noteResponseDao(): NoteResponseDao
     abstract fun sourceDao(): SourceDao
     abstract fun taskDao(): TaskDao
     abstract fun receiptDao(): ReceiptDao
@@ -47,6 +52,14 @@ abstract class PebbleDatabase : RoomDatabase() {
     abstract fun checkpointDao(): CheckpointDao
 
     companion object {
+        private val addNoteResponses = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS note_responses (
+                    record_id TEXT NOT NULL PRIMARY KEY, response_id TEXT NOT NULL,
+                    source_id TEXT NOT NULL, source_version INTEGER NOT NULL, condition_record_id TEXT, reply_json TEXT NOT NULL,
+                    FOREIGN KEY(record_id) REFERENCES records(id) ON DELETE CASCADE)""")
+            }
+        }
         private val migrateKeys = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("""CREATE TABLE operation_receipts_v2 (
@@ -134,6 +147,65 @@ abstract class PebbleDatabase : RoomDatabase() {
             if (ids.isNotEmpty()) db.execSQL("UPDATE libraries SET revision = revision + 1")
         }
 
+        private val migrateNotebook = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // OPEN was also the default for ordinary notes. A prior explicit goal edit distinguishes them.
+                val ids = db.query("SELECT receipt_json FROM operation_receipts WHERE receipt_json LIKE '%事项信息已更新%'").use { rows ->
+                    buildSet<String> {
+                        while (rows.moveToNext()) {
+                            val receipt = DbJson.decode<ApiReceipt>(rows.getString(0)) ?: continue
+                            if (receipt.success && receipt.message == "事项信息已更新") receipt.recordId?.let(::add)
+                        }
+                    }
+                }
+                db.query("SELECT id, record_json FROM records ORDER BY id").use { rows ->
+                    while (rows.moveToNext()) {
+                        val id = rows.getString(0)
+                        val json = JSONObject(rows.getString(1))
+                        var changed = false
+                        if (id in ids) { json.put("goalEnabled", true); changed = true }
+                        if (json.isNull("itemStatus")) { json.put("itemStatus", "OPEN"); changed = true }
+                        val tags = json.optJSONArray("tags")
+                        if (tags != null) for (i in tags.length() - 1 downTo 0) {
+                            val tag = tags.getJSONObject(i)
+                            if (tag.optString("name") == "待整理" && tag.optString("algorithmVersion") == "local-rules-0.1" &&
+                                tag.optString("id") == "$id:rule-0" && !tag.optBoolean("excluded") && !tag.optBoolean("userReviewed") &&
+                                tag.optString("reviewState") == "NEEDS_REVIEW") {
+                                tags.remove(i)
+                                changed = true
+                            }
+                        }
+                        val decisions = json.optJSONArray("dinnerDecisions")
+                        if (decisions != null) for (i in 0 until decisions.length()) {
+                            val decision = decisions.getJSONObject(i)
+                            if (decision.isNull("snapshotId") || !decision.isNull("inputSources")) continue
+                            val rank = db.query("SELECT snapshot_json FROM scheduler_jobs WHERE job_id = ?",
+                                arrayOf(decision.getString("jobId"))).use { jobs ->
+                                if (jobs.moveToFirst()) DbJson.decode<TaskJob>(jobs.getString(0))?.checkpoints?.get(TaskStage.RANK) else null
+                            } ?: continue
+                            val sources = org.json.JSONArray()
+                            for (source in rank.inputSources.orEmpty()) {
+                                sources.put(JSONObject().put("sourceId", source.sourceId).put("sourceVersion", source.sourceVersion))
+                            }
+                            decision.put("inputSources", sources).put("conditionRecordId", rank.conditionRecordId)
+                            changed = true
+                        }
+                        if (changed) db.execSQL("UPDATE records SET record_json = ? WHERE id = ?", arrayOf(json.toString(), id))
+                    }
+                }
+                db.query("SELECT task_json FROM tasks WHERE kind IN ('APPLY_FEEDBACK', 'REBUILD_CONTEXT') ORDER BY id").use { rows ->
+                    while (rows.moveToNext()) {
+                        val task = checkNotNull(DbJson.decode<CoreTask>(rows.getString(0)))
+                        val retired = task.retireLegacyFollowUp()
+                        if (retired == task) continue
+                        db.execSQL("UPDATE tasks SET task_json = ?, state = ?, revision = ? WHERE id = ?",
+                            arrayOf(DbJson.encode(retired), retired.state.name, retired.revision, retired.id))
+                        db.execSQL("DELETE FROM task_checkpoints WHERE task_id = ?", arrayOf(retired.id))
+                    }
+                }
+            }
+        }
+
         private val pragmaCallback = object : Callback() {
             override fun onOpen(db: SupportSQLiteDatabase) {
                 db.execSQL("PRAGMA synchronous=FULL")
@@ -143,7 +215,7 @@ abstract class PebbleDatabase : RoomDatabase() {
 
         fun build(context: Context, name: String): PebbleDatabase =
             Room.databaseBuilder(context, PebbleDatabase::class.java, name)
-                .addMigrations(migrateKeys, addScheduler, indexOrganizedSources, trackDinnerPublications)
+                .addMigrations(migrateKeys, addScheduler, indexOrganizedSources, trackDinnerPublications, migrateNotebook, addNoteResponses)
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                 .addCallback(pragmaCallback)
                 .build()

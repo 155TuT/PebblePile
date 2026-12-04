@@ -74,7 +74,13 @@ internal fun DeletionPlan.impact() = DeletionImpact(
     invalidate = invalidate.countByType(),
     cancel = cancel.countByType(),
     rebuild = rebuild.countByType(),
-    affectedRecordIds = invalidate.filter { it.ref.type == "record" }.map { it.ref.id }.distinct().sorted()
+    affectedRecordIds = (invalidate.mapNotNull {
+        when (it.ref.type) {
+            "record" -> it.ref.id
+            "task_result" -> it.ref.relatedId
+            else -> null
+        }
+    }.toSet() - remove.filter { it.ref.type == "record" }.map { it.ref.id }.toSet()).sorted()
 )
 
 private fun Set<DeletionItem>.countByType() = groupingBy { it.ref.type }.eachCount().toSortedMap()

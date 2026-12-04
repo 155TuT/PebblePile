@@ -28,12 +28,35 @@ interface LibraryDao {
 private const val VISIBLE_RECORDS = "SELECT r.* FROM records r WHERE NOT EXISTS " +
     "(SELECT 1 FROM deletion_markers m WHERE m.type = 'record' AND m.id = r.id)"
 
-data class DetailRevision(val revision: Long, val preference: String?)
+data class DetailRevision(val revision: Long, val preference: String?, val responseId: String? = null)
+data class RecordRevision(val id: String, val revision: Long, val responseId: String? = null)
+
+@Dao
+interface NoteResponseDao {
+    @Query("SELECT * FROM note_responses WHERE record_id = :id")
+    fun forRecord(id: String): NoteResponseEntity?
+    @Query("SELECT * FROM note_responses")
+    fun all(): List<NoteResponseEntity>
+    @Upsert
+    fun put(row: NoteResponseEntity)
+    @Query("DELETE FROM note_responses WHERE record_id = :id")
+    fun remove(id: String)
+    @Query("DELETE FROM note_responses WHERE source_id = :id AND source_version = :version")
+    fun removeSource(id: String, version: Long)
+    @Query("SELECT record_id FROM note_responses WHERE condition_record_id = :id")
+    fun conditionReaders(id: String): List<String>
+    @Query("DELETE FROM note_responses WHERE condition_record_id = :id")
+    fun removeCondition(id: String)
+}
 
 @Dao
 interface RecordDao {
-    @Query("""SELECT r.revision, (SELECT future_condition_json FROM libraries WHERE id = :libraryId) AS preference
-        FROM records r WHERE r.id = :recordId AND NOT EXISTS
+    @Query("SELECT r.id, r.revision, n.response_id AS responseId FROM records r LEFT JOIN note_responses n ON r.id = n.record_id WHERE NOT EXISTS " +
+        "(SELECT 1 FROM deletion_markers m WHERE m.type = 'record' AND m.id = r.id) ORDER BY r.id")
+    fun observeVisibleRevisions(): kotlinx.coroutines.flow.Flow<List<RecordRevision>>
+
+    @Query("""SELECT r.revision, (SELECT future_condition_json FROM libraries WHERE id = :libraryId) AS preference, n.response_id AS responseId
+        FROM records r LEFT JOIN note_responses n ON r.id = n.record_id WHERE r.id = :recordId AND NOT EXISTS
         (SELECT 1 FROM deletion_markers m WHERE m.type = 'record' AND m.id = r.id)""")
     fun observeDetailRevision(recordId: String, libraryId: String = LibraryEntity.DEFAULT_ID):
         kotlinx.coroutines.flow.Flow<DetailRevision?>

@@ -7,6 +7,8 @@ import com.pebblepile.android.model.CapturedSource
 import com.pebblepile.android.model.ConditionSetting
 import com.pebblepile.android.model.CoreTask
 import com.pebblepile.android.model.PebbleRecord
+import com.pebblepile.android.model.NoteReply
+import java.util.UUID
 import com.pebblepile.android.repository.CoreReader
 import com.pebblepile.android.repository.CoreRepository
 import com.pebblepile.android.repository.CoreWriter
@@ -43,11 +45,20 @@ class RoomCoreRepository(
 
         override val deletion = RoomDeletionWriter(database, ::putTask)
 
-        override fun record(id: String): PebbleRecord? =
-            database.recordDao().visible(id)?.let { DbJson.decode(it.recordJson) }
+        private fun RecordEntity.readWith(row: NoteResponseEntity?): PebbleRecord {
+            val record = checkNotNull(DbJson.decode<PebbleRecord>(recordJson))
+            val reply = DbJson.decode<NoteReply>(row?.replyJson) ?: return record
+            val tags = reply.tags.filter { candidate -> record.tags.none { it.id == candidate.id || it.name == candidate.name } }
+            return record.copy(modelReply = reply, tags = record.tags + tags)
+        }
 
-        override fun records(): List<PebbleRecord> =
-            database.recordDao().visibleRecords().mapNotNull { DbJson.decode(it.recordJson) }
+        override fun record(id: String): PebbleRecord? =
+            database.recordDao().visible(id)?.readWith(database.noteResponseDao().forRecord(id))
+
+        override fun records(): List<PebbleRecord> {
+            val responses = database.noteResponseDao().all().associateBy { it.recordId }
+            return database.recordDao().visibleRecords().map { it.readWith(responses[it.id]) }
+        }
 
         override fun sources(recordId: String): List<CapturedSource> {
             val record = record(recordId) ?: return emptyList()
@@ -82,16 +93,28 @@ class RoomCoreRepository(
             }
 
         override fun putRecord(record: PebbleRecord) {
+            val reply = record.modelReply
+            val tags = if (reply == null) record.tags else record.tags.filter { tag ->
+                tag.userReviewed || reply.tags.none { it.id == tag.id }
+            }
+            if (reply != null && record.bodySource != null && record.bodySource != reply.source) {
+                database.noteResponseDao().remove(record.id)
+            }
             database.recordDao().put(
                 RecordEntity(
                     id = record.id,
-                    recordJson = DbJson.encode(record),
+                    recordJson = DbJson.encode(record.copy(modelReply = null, tags = tags)),
                     capturedAt = record.capturedAt,
                     status = record.status,
                     title = record.title,
                     revision = record.revision,
                 )
             )
+        }
+
+        override fun putNoteReply(recordId: String, reply: NoteReply) {
+            database.noteResponseDao().put(NoteResponseEntity(recordId, UUID.randomUUID().toString(),
+                reply.source.sourceId, reply.source.sourceVersion, reply.conditionRecordId, DbJson.encode(reply)))
         }
 
         override fun putSource(source: CapturedSource) {
@@ -153,6 +176,9 @@ class RoomCoreRepository(
 
         override fun setFutureCondition(condition: ConditionSetting) {
             val library = database.libraryDao().get() ?: LibraryEntity()
+            DbJson.decode<ConditionSetting>(library.futureConditionJson)?.let { previous ->
+                if (previous != condition) database.noteResponseDao().removeCondition(previous.recordId)
+            }
             database.libraryDao().put(library.copy(futureConditionJson = DbJson.encode(condition)))
         }
 

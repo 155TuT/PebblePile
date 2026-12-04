@@ -65,7 +65,8 @@ internal fun prepareDinnerDecision(
     val filteredNames = result.filteredOut.mapNotNull { id -> menu[id]?.let { id to it.name } }.toMap()
     return DinnerDecision(decisionId, job.jobId, job.inputRevision, job.preferenceRevision, context.contextKey,
         checkpoint.manifest, checkpoint.constraint, suggestions,
-        DinnerRankingBasis(result.appliedPreferences, result.unmatchedPreferences, result.filteredOut, descriptions, filteredNames))
+        DinnerRankingBasis(result.appliedPreferences, result.unmatchedPreferences, result.filteredOut, descriptions, filteredNames),
+        usedSources.map { SourceRef(it.sourceId, it.sourceVersion) }, rank.conditionRecordId)
 }
 
 internal fun RecordDao.publishDinnerDecision(recordId: String, decision: DinnerDecision) {

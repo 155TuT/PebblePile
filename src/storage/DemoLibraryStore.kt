@@ -13,6 +13,7 @@ import com.pebblepile.android.model.DeletionImpact
 import com.pebblepile.android.model.DeletionResult
 import com.pebblepile.android.model.EvidenceItem
 import com.pebblepile.android.model.ItemStatus
+import com.pebblepile.android.model.retireLegacyFollowUp
 import com.pebblepile.android.model.OutcomeItem
 import com.pebblepile.android.model.PebbleRecord
 import com.pebblepile.android.model.RecordTag
@@ -72,7 +73,7 @@ internal class DemoLibraryStore(private val preferences: SharedPreferences) {
                 sources = initialSources.associateByTo(linkedMapOf()) { it.ref }
             )
         }
-        val tasks = state.objects("tasks").map(::decodeTask).associateByTo(linkedMapOf()) { it.id }
+        val tasks = state.objects("tasks").map { decodeTask(it).retireLegacyFollowUp() }.associateByTo(linkedMapOf()) { it.id }
         val receipts = state.objects("receipts").associateTo(linkedMapOf()) { stored ->
             val key = OperationKey(stored.getString("clientId"), stored.getString("operationId"))
             val scope = stored.objects("deletionScope").mapTo(mutableSetOf()) { ref ->
@@ -82,6 +83,13 @@ internal class DemoLibraryStore(private val preferences: SharedPreferences) {
         }
         val condition = state.optJSONObject("futureCondition")?.let {
             ConditionSetting(it.getString("text"), it.getString("recordId"), it.getLong("revision"))
+        }
+        for ((_, stored) in receipts) {
+            val receipt = stored.receipt
+            val id = receipt.recordId ?: continue
+            if (receipt.success && receipt.message == "事项信息已更新") {
+                records[id]?.let { records[id] = it.copy(goalEnabled = true) }
+            }
         }
         return DemoLibrary(state.getLong("revision"), records, sources, tasks, receipts, condition)
     }
@@ -134,7 +142,11 @@ internal class DemoLibraryStore(private val preferences: SharedPreferences) {
                     TagReviewState.entries.firstOrNull { state -> state.name == it.optString("reviewState") }
                         ?: TagReviewState.AUTO,
                     it.optJSONObject("sourceRef")?.sourceRef(),
+                    it.optBoolean("userReviewed"),
                 )
+            }.filterNot { tag ->
+                tag.id == "$id:rule-0" && tag.algorithmVersion == "local-rules-0.1" && tag.name == "待整理" &&
+                    tag.reviewState == TagReviewState.NEEDS_REVIEW && !tag.excluded && !tag.userReviewed
             },
             suggestions = obj.objects("suggestions").map { suggestion ->
                 SuggestionItem(
@@ -175,6 +187,8 @@ internal class DemoLibraryStore(private val preferences: SharedPreferences) {
             }.orEmpty(),
             itemStatus = ItemStatus.entries.firstOrNull { it.name == obj.optString("itemStatus") }
                 ?: ItemStatus.OPEN,
+            goalEnabled = if (obj.has("goalEnabled")) obj.getBoolean("goalEnabled") else null,
+            bodySource = obj.optJSONObject("bodySource")?.sourceRef(),
         )
     }
 
@@ -184,10 +198,15 @@ internal class DemoLibraryStore(private val preferences: SharedPreferences) {
         .put("condition", record.currentCondition).put("status", record.status)
         .put("conditionScope", record.conditionScope?.name).put("currentGoalCondition", record.currentGoalCondition)
         .put("people", JSONArray(record.people)).put("itemStatus", record.itemStatus.name)
+        .put("goalEnabled", record.goalEnabled)
+        .put("bodySource", record.bodySource?.let {
+            JSONObject().put("sourceId", it.sourceId).put("sourceVersion", it.sourceVersion)
+        })
         .put("tags", record.tags.jsonArray {
             JSONObject().put("id", it.id).put("name", it.name).put("quote", it.sourceQuote)
                 .put("algorithm", it.algorithmVersion).put("excluded", it.excluded)
                 .put("reviewState", it.reviewState.name)
+                .put("userReviewed", it.userReviewed)
                 .put("sourceRef", it.sourceRef?.let { ref ->
                     JSONObject().put("sourceId", ref.sourceId).put("sourceVersion", ref.sourceVersion)
                 })
