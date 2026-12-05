@@ -16,14 +16,16 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-data class ModelConnection(val endpoint: String, val model: String, val enabled: Boolean, val hasKey: Boolean, val titleModel: String = "")
+data class ModelConnection(val endpoint: String, val model: String, val enabled: Boolean, val hasKey: Boolean,
+    val titleModel: String = "", val includeHistory: Boolean = false, val includeTentative: Boolean = false)
 
 class ModelConnectionStore(context: Context) {
     private val preferences = context.applicationContext.getSharedPreferences("pebblepile_model", Context.MODE_PRIVATE)
 
     fun read(): ModelConnection = synchronized(lock) {
         ModelConnection(preferences.getString("endpoint", "").orEmpty(), preferences.getString("model", "").orEmpty(),
-            preferences.getBoolean("enabled", false), preferences.contains("secret"), preferences.getString("title_model", "").orEmpty())
+            preferences.getBoolean("enabled", false), preferences.contains("secret"), preferences.getString("title_model", "").orEmpty(),
+            preferences.getBoolean("profile_context_v1", false), preferences.getBoolean("tentative_context_v1", false))
     }
 
     /** A null key preserves the existing credential only for the same destination. */
@@ -41,6 +43,8 @@ class ModelConnectionStore(context: Context) {
         val changedDestination = old.endpoint != address && old.endpoint.isNotBlank() &&
             endpointUri(old.endpoint).authority != uri?.authority
         val edit = preferences.edit().putString("endpoint", address).putString("model", name).putBoolean("enabled", enabled)
+            .putBoolean("profile_context_v1", enabled)
+            .putBoolean("tentative_context_v1", enabled)
             .putString("title_model", titleName)
             .putString("configuration_id", UUID.randomUUID().toString())
         when {
@@ -64,6 +68,8 @@ class ModelConnectionStore(context: Context) {
         }
         object : NotebookModel {
             override val model = config.model
+            override val includeHistory = config.includeHistory
+            override val includeTentative = config.includeHistory && config.includeTentative
             override fun complete(context: NoteContext) = if (current()) NoteHttpClient.complete(address, model, key, context)
                 else throw ModelRequestException("模型接入已更改，请重新请求")
             override fun title(note: String) = if (current()) NoteHttpClient.title(address, config.titleModel.ifBlank { model }, key, note)

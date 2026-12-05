@@ -44,7 +44,12 @@ internal fun ModelApiSettingsScreen() {
 
     ConnectionColumn {
         PebbleSwitch("启用模型回应", enabled, { enabled = it; message = null }, enabled = !saving)
-        PebbleText("回应模型读取本条笔记和已保存的长期条件。标题模型根据首条笔记为对话命名。", color = PebbleVisuals.Muted)
+        if (saved.enabled && !saved.includeHistory) {
+            PebbleText("当前接入仅发送本条笔记和长期条件。重新保存可启用下述范围。", color = PebbleVisuals.Muted)
+        } else if (saved.enabled && !saved.includeTentative) {
+            PebbleText("当前接入已可使用历史笔记和可复用画像。重新保存后才会发送待核实线索。", color = PebbleVisuals.Muted)
+        }
+        PebbleText("启用并保存后，回应模型可使用本条笔记、较早的本人笔记、已确认或高置信的画像判断及其适用条件、最近仍待核实的跨笔记线索，以及长期条件。标题模型只读取首条笔记拟名。", color = PebbleVisuals.Muted)
         PebbleInput(endpoint, { endpoint = it; message = null }, "API 地址",
             kind = PebbleFieldKind.SingleLine, enabled = !saving, placeholder = "https://…/v1",
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
