@@ -144,15 +144,20 @@ internal fun DataManagementScreen(
     api: CoreApi, focusedRecordId: String? = null, onOpenRecord: (String, String) -> Unit = { _, _ -> },
     onMessage: (String, PebbleFeedbackState) -> Unit = { _, _ -> },
 ) {
+    val export = rememberNoteExport(api, onMessage)
     var focus by rememberSaveable(focusedRecordId) { mutableStateOf(focusedRecordId) }
     val selected = focus
     if (selected != null) {
-        RecordManagementPane(api, selected, NotebookPanel.Data, onOpenRecord, onMessage) { focus = null }
+        RecordManagementPane(api, selected, NotebookPanel.Data, onOpenRecord, onMessage, onExport = export) { focus = null }
     } else Dashboard(api, focus, load = api::queryNotebookData) { data ->
         val records = data.records
         item("totals") {
             PebbleCard {
-                MetricRow("本地笔记", records.size)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { MetricRow("本地笔记", records.size) }
+                    PebbleIconButton(PebbleGlyph.Export, "导出全部笔记", { export(null) }, style = PebbleIconButtonStyle.Plain,
+                        enabled = records.isNotEmpty())
+                }
                 val imported = records.count { ProfileMemory.foreign(it.captureMethod) }
                 CountBar("直接记录", records.size - imported, records.size, PebbleVisuals.Moss)
                 CountBar("外部材料", imported, records.size, PebbleVisuals.Info)
@@ -171,13 +176,13 @@ internal fun DataManagementScreen(
 @Composable
 private fun RecordManagementPane(
     api: CoreApi, recordId: String, panel: NotebookPanel, onOpenRecord: (String, String) -> Unit,
-    onMessage: (String, PebbleFeedbackState) -> Unit, onClear: () -> Unit,
+    onMessage: (String, PebbleFeedbackState) -> Unit, onExport: ((PebbleRecord) -> Unit)? = null, onClear: () -> Unit,
 ) {
     key(recordId) {
         Column(Modifier.fillMaxSize().testTag("notebook_dashboard").verticalScroll(rememberScrollState())
             .padding(horizontal = PebbleVisuals.pageMargin, vertical = 8.dp)) {
             RecordMemoryContent(api, recordId, onMessage, panel, onDeleted = onClear) { record ->
-                FocusedRecord(record, onOpenRecord, onClear)
+                FocusedRecord(record, onOpenRecord, onClear, onExport?.let { action -> { action(record) } })
                 Spacer(Modifier.height(12.dp))
             }
         }
@@ -208,6 +213,7 @@ private fun CountBar(label: String, value: Int, total: Int, ink: Color, suffix: 
 
 @Composable
 private fun FocusedRecord(record: PebbleRecord, onOpenRecord: (String, String) -> Unit, onClear: () -> Unit,
+    onExport: (() -> Unit)? = null,
 ) {
     PebbleCard(Modifier.testTag("focused_${record.id}")) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -215,6 +221,7 @@ private fun FocusedRecord(record: PebbleRecord, onOpenRecord: (String, String) -
                 PebbleText(record.heading(), style = MaterialTheme.typography.titleMedium)
                 PebbleText(record.capturedAt.take(10), color = PebbleVisuals.Muted)
             }
+            if (onExport != null) PebbleIconButton(PebbleGlyph.Export, "导出这条笔记", onExport, style = PebbleIconButtonStyle.Plain)
             PebbleIconButton(PebbleGlyph.Chat, "回到原话", { onOpenRecord(record.conversationId, record.id) },
                 style = PebbleIconButtonStyle.Plain)
             PebbleIconButton(PebbleGlyph.Close, "查看全部笔记", onClear, style = PebbleIconButtonStyle.Plain)

@@ -388,7 +388,7 @@ private fun PebbleApp(
                         )
                     }
                     Page.Api -> { ModelApiSettingsScreen() }
-                    Page.Connectors -> { ConnectorSettingsScreen(api) }
+                    Page.Connectors -> ConnectorSettingsScreen(api)
                     Page.Memory -> {
                         MemorySettingsScreen(api, ::openConversation, memoryRecord, onOpenTags = { openPanel(NotebookPanel.Tags, it) })
                     }

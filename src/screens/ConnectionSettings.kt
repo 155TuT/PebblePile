@@ -36,7 +36,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.IOException
 import java.security.MessageDigest
 
 @Composable
@@ -208,8 +207,7 @@ private fun BrandRow(provider: ModelProvider, onClick: () -> Unit, selected: Boo
 /** The export is the reviewed snapshot. Rebuild it after the picker to catch edits and deletions. */
 internal fun writeReviewedMemory(resolver: ContentResolver, uri: Uri, markdown: String, expected: String) {
     require(markdownDigest(markdown) == expected) { "笔记已有更新，请核对新预览后再次导出" }
-    val file = resolver.openOutputStream(uri, "wt") ?: throw IOException("无法写入所选文件")
-    file.use { it.write(markdown.toByteArray(Charsets.UTF_8)) }
+    writeMarkdownFile(resolver, uri, markdown)
 }
 
 internal fun markdownDigest(markdown: String): String =
@@ -264,9 +262,19 @@ internal fun ConnectorSettingsScreen(api: CoreApi) {
     }
 
     ConnectionColumn {
-        PebbleText("个人建模文档", style = MaterialTheme.typography.titleMedium)
-        PebbleText("预览要交给其他 Agent 的内容，再保存为 Markdown 文件。", color = PebbleVisuals.Muted)
         val document = preview
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            PebbleIcon(PebbleGlyph.Sources)
+            Column(Modifier.weight(1f)) {
+                PebbleText("个人记忆与偏好", style = MaterialTheme.typography.titleMedium)
+                PebbleText("Markdown · 供其他 Agent 使用", color = PebbleVisuals.Muted,
+                    style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        if (document != null) DocumentPreview(document)
+        else if (failed) PebbleButton("重新读取", { refresh++ }, style = PebbleButtonStyle.Secondary, icon = PebbleGlyph.Retry)
+        else PebbleText("正在读取…", color = PebbleVisuals.Muted)
         PebbleButton("导出 Markdown", {
             if (document != null) {
                 pendingDigest = markdownDigest(document)
@@ -276,17 +284,40 @@ internal fun ConnectorSettingsScreen(api: CoreApi) {
                     pendingDigest = null; message = "本机没有可用的文件选择器"; failed = true
                 }
             }
-        }, icon = PebbleGlyph.Export, enabled = document != null && pendingDigest == null,
+        }, modifier = Modifier.fillMaxWidth(), icon = PebbleGlyph.Export,
+            enabled = document != null && pendingDigest == null,
             busy = writing, busyLabel = "正在导出")
         message?.let { PebbleText(it, color = if (failed) PebbleVisuals.Danger else PebbleVisuals.Moss) }
-        if (document != null) {
-            SelectionContainer {
-                PebbleText(document, Modifier.testTag("memory_markdown"), style = MaterialTheme.typography.bodyMedium)
+
+    }
+}
+
+private data class DocumentSection(val label: String, val body: String, val count: Int)
+
+@Composable
+private fun DocumentPreview(document: String) {
+    val sections = remember(document) {
+        document.split("\n## ").drop(1).map { section ->
+            val title = section.substringBefore('\n')
+            val body = section.substringAfter('\n', "").trim()
+            DocumentSection(title, body, body.lineSequence().count { it.startsWith("- ") })
+        }
+    }
+    var expanded by rememberSaveable { mutableStateOf<String?>(null) }
+    Column(Modifier.fillMaxWidth().pebbleSurface(Relief.Flat, 24.dp, PebbleVisuals.Content).testTag("memory_preview")) {
+        for (section in sections) {
+            val open = expanded == section.label
+            PebbleSettingsRow(section.label, when (section.label) {
+                "用户设置的长期条件", "可用于后续互动的画像", "待核实的画像提议" -> PebbleGlyph.Memory
+                "最近笔记的原文摘录" -> PebbleGlyph.Sources
+                else -> PebbleGlyph.Tag
+            }, onClick = { expanded = if (open) null else section.label }) {
+                PebbleText(section.count.toString(), color = PebbleVisuals.Muted)
+                PebbleIcon(if (open) PebbleGlyph.ChevronDown else PebbleGlyph.ChevronRight)
             }
-        } else if (failed) {
-            PebbleLink("重新读取", { refresh++ })
-        } else {
-            PebbleText("正在读取…", color = PebbleVisuals.Muted)
+            if (open) SelectionContainer(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                PebbleText(section.body, Modifier.testTag("memory_markdown"), style = MaterialTheme.typography.bodyMedium)
+            }
         }
     }
 }

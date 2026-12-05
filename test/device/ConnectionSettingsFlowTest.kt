@@ -163,7 +163,8 @@ class ConnectionSettingsFlowTest {
                         }
                     }
                 }
-                ui.waitUntil(10_000) { ui.onAllNodesWithTag("memory_markdown").fetchSemanticsNodes().isNotEmpty() }
+                ui.waitUntil(10_000) { ui.onAllNodesWithTag("memory_preview").fetchSemanticsNodes().isNotEmpty() }
+                ui.onNodeWithText("最近笔记的原文摘录").performScrollTo().performClick()
                 ui.onNodeWithTag("memory_markdown").assertTextContains(text, substring = true)
                 ui.onNodeWithText("导出 Markdown").performScrollTo().performClick()
                 waitText("文档已导出")

@@ -50,6 +50,22 @@ interface CoreApi {
     }
     suspend fun requestNoteReply(recordId: String): String? = null
     fun exportMemoryMarkdown(): String
+    /** Export visible source text. A null id selects the whole notebook in capture order. */
+    fun exportNotesMarkdown(recordId: String? = null): String? {
+        val records = if (recordId == null) queryRecords().records.asReversed() else
+            listOfNotNull(getRecordDetail(recordId)?.record)
+        if (records.isEmpty()) return null
+        return buildString {
+            if (recordId == null) append("# 叠石笔记\n\n")
+            records.forEachIndexed { index, record ->
+                if (index > 0) append("\n\n")
+                append(if (recordId == null) "## " else "# ")
+                append(record.capturedAt)
+                if (record.title.isNotBlank()) append(" · ").append(record.title.lineSequence().joinToString(" "))
+                append("\n\n").append(record.rawText)
+            }
+        }
+    }
     fun queryContext(recordId: String): LocalContext?
     fun updateRecordTitle(recordId: String, baseRevision: Long, title: String, operationId: String): ApiReceipt
     fun editRecord(recordId: String, baseRevision: Long, title: String, text: String, operationId: String): ApiReceipt
