@@ -6,7 +6,7 @@
 <p align="center">移动端本地优先的个人记忆与偏好建模服务</p>
 
 <p align="center">
-  <a href="https://github.com/155TuT/PebblePile/releases/tag/v0.1.0">下载 Android 版</a> ·
+  <a href="https://github.com/155TuT/PebblePile/releases/latest">下载 Android 版</a> ·
   <a href="#本地开发">本地开发</a> ·
   <a href="docs/README.md">项目文档</a> ·
   <a href="LICENSE">MIT License</a>
@@ -16,7 +16,7 @@
 
 ## 体验叠石
 
-当前开发版支持 Android 8.0 及以上设备。可以用一条自己的笔记试一遍。
+Android 版支持 Android 8.0 及以上设备。可以用一条自己的笔记试一遍。
 
 1. 首次打开时可以先选使用目的，再接入模型。每一步都可以跳过。点欢迎页的问题卡可先改提示词再发送，或自己写下「周三去图书馆还书」，再补一条书名。两条笔记收在同一段对话里，各自保留时间、回应和记忆处理状态。左下加号可以附上图片、PDF 或 Word 文档。发送前可点开预览或移除；发送后，原件随笔记保存在本机，已接入的回应模型读取本条材料。
 2. 点左上角找回这段对话，也可以用侧栏的搜索图标查「图书馆」。点结果回到原话，长按把周三改成周四。
@@ -26,7 +26,7 @@
 
 如果两条记录里的行为可能出于同一种考虑，叠石可以猜出这个原因。点开判断能看到本次和上次各自的原话，以及还有什么别的解释。下一条记录换了场景，也可以检验这条认识是否适用。[跨记录推断与前后对照](docs/algorithm/cross-record-inference.md)
 
-已发布的 [0.1.0 稳定版](https://github.com/155TuT/PebblePile/releases/tag/v0.1.0)提供当时的记录、回查和饮食建议体验。[0.1.0 版本说明](docs/releases/0.1.0.md)
+各版体验步骤见 [0.2.0 对话笔记、附件与画像核对](docs/releases/0.2.0.md)和 [0.1.0 记录与饮食建议](docs/releases/0.1.0.md)。
 
 页面设计见 [Paper 移动端原型](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-5-0)。下载仓库后可在浏览器打开[本地点击导览](assets/prototype/index.html)。
 
