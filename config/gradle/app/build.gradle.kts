@@ -68,6 +68,8 @@ android {
     sourceSets {
         getByName("main").manifest.srcFile(clientRoot.resolve("src/runtime/AndroidManifest.xml"))
         getByName("debug").java.srcDir(clientRoot.resolve("components/preview"))
+        getByName("debug").manifest.srcFile(clientRoot.resolve("config/gradle/app/debug/AndroidManifest.xml"))
+        getByName("debug").res.srcDir(clientRoot.resolve("config/gradle/app/debug/res"))
         for ((name, directory) in mapOf("test" to "unit", "androidTest" to "device")) {
             getByName(name).apply {
                 java.setSrcDirs(listOf(clientRoot.resolve("test/$directory"), clientRoot.resolve("test/shared")))

@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-05",
+  "android_api": 36,
+  "device_timezone": "GMT",
+  "debug_apk_sha256": "3df4cfb63c7987c1e016cde3e31a0cf2af5d57b8d711b2db837f3eb45fd5445a",
+  "cli": "0.173.0-alpha.4.1",
+  "reasoning_effort": "low",
+  "http_requests": [
+    {
+      "request": "note",
+      "http": 200,
+      "history": 0,
+      "profile": 0,
+      "tentative": 0
+    },
+    {
+      "request": "title",
+      "http": 200,
+      "history": 0,
+      "profile": 0,
+      "tentative": 0
+    },
+    {
+      "request": "note",
+      "http": 200,
+      "history": 1,
+      "profile": 0,
+      "tentative": 0
+    },
+    {
+      "request": "note",
+      "http": 200,
+      "history": 2,
+      "profile": 0,
+      "tentative": 1
+    }
+  ],
+  "turns": [
+    {
+      "source": "95db5b62-27bf-49a5-ba83-1a1834a407c6",
+      "version": 1,
+      "note": "我在纸坊把两张纸各印了一次。我把两张印样并排放好，选了笔画更清楚的那张。",
+      "reply": "你把两种纸各试印一次，并排比较后选了笔画更清楚的那张。如果接下来要批量印，可以留一张做样张，方便核对细笔画是否依然清楚。",
+      "model": "gpt-6.2-sol",
+      "prompt": "interactive-profile-4",
+      "candidates": []
+    },
+    {
+      "source": "25fc9716-a74a-4de6-ab44-171b26af65f7",
+      "version": 1,
+      "note": "我在装帧课把两块封面布各试了一次。我把两本做好的样册放在一起，选了翻开时更平整的那本。",
+      "reply": "这次可以把选中的封面布和理由一起记下来：“样册翻开时更平整。”这跟你在纸坊并排看两张印样、选笔画更清楚的那张很像。你可能习惯把材料先做成样，再按实际使用时最在意的表现来选。下次如果样册主要用来陈列，封面布的取舍也可能跟着变。",
+      "model": "gpt-6.2-sol",
+      "prompt": "interactive-profile-4",
+      "candidates": [
+        {
+          "name": "选材料时倾向并排比较样品，按实际用途决定",
+          "state": "NEEDS_REVIEW",
+          "quote": "我把两本做好的样册放在一起，选了翻开时更平整的那本。",
+          "mechanism": "成样后并排观察，可能是为了减少只看原材料时对成品表现的误判。若用途改变，预计会保留实样比较，但改用与新用途相关的指标。",
+          "alternative": "也可能是两次各自只有一个明显的质量差异，样品在手边便顺势比较，未必会主动为别的选材决定打样。",
+          "earlier": [
+            {
+              "source": "95db5b62-27bf-49a5-ba83-1a1834a407c6",
+              "version": 1,
+              "quote": "我把两张印样并排放好，选了笔画更清楚的那张。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "89bd6fc8-ceab-4d4c-943a-b917614cb1dc",
+      "version": 1,
+      "note": "要给路线图挑字体，印厂明天只送一页。要他们寄两段风格说明，还是用同一排站名印出两种字样？帮我选一个，说说缘由。",
+      "reply": "选同一排站名印两种字样。请印厂按路线图上的实际字号和底色，把两款字并排印在同一页，站名里带上笔画密的字。就像你上次在纸坊把两张印样并排看一样，这次也可以直接看印出来的笔画是否清楚，再扫一眼哪款更容易认出站名。这些差别靠风格说明很难判断。",
+      "model": "gpt-6.2-sol",
+      "prompt": "interactive-profile-4",
+      "candidates": []
+    }
+  ]
+}

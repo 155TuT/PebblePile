@@ -11,6 +11,37 @@ import java.util.UUID
 
 @RunWith(AndroidJUnit4::class)
 class ModelConnectionDeviceTest {
+    @Test fun pairingAndUnpairingRevokeInFlightSessionsAndKeepTheApiCredential() {
+        val base = ApplicationProvider.getApplicationContext<Context>()
+        val namespace = "codex-config-test-" + UUID.randomUUID()
+        val isolated = object : ContextWrapper(base) {
+            override fun getApplicationContext(): Context = this
+            override fun getSharedPreferences(name: String, mode: Int) = base.getSharedPreferences(namespace, mode)
+        }
+        try {
+            val store = ModelConnectionStore(isolated)
+            store.save("https://example.invalid/v1", "original-api", "api-device-fixture", true)
+            val api = requireNotNull(store.session())
+            assertThrows(IllegalArgumentException::class.java) { store.setDebugPair("short") }
+            assertTrue(api.ifCurrent {})
+            store.setDebugPair("synthetic-pair-012345")
+            val debug = requireNotNull(ModelConnectionStore(isolated).session())
+            assertEquals("gpt-6.2-sol", debug.model)
+            assertTrue(debug.includeHistory && debug.includeTentative && store.responseEnabled())
+            assertFalse(api.ifCurrent {})
+            val values = base.getSharedPreferences(namespace, Context.MODE_PRIVATE).all.values
+            assertFalse(values.contains("synthetic-pair-012345"))
+            assertFalse(values.contains("api-device-fixture"))
+            store.setDebugPair(null)
+            assertFalse(store.debugPaired())
+            assertFalse(debug.ifCurrent {})
+            assertTrue(store.read().hasKey)
+            assertEquals("original-api", store.session()?.model)
+        } finally {
+            base.deleteSharedPreferences(namespace)
+        }
+    }
+
     @Test fun keyCanBeReopenedAndStaysWithItsAuthorizedDestination() {
         val base = ApplicationProvider.getApplicationContext<Context>()
         val namespace = "model-config-test-" + UUID.randomUUID()

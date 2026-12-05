@@ -8,6 +8,11 @@ android.sourceSets.main {
     assets.srcDir new File(clientRoot, 'assets/android/assets')
 }
 
+// Both hosts select the debug transport at build time.
+['debug', 'release'].each { variant ->
+    android.sourceSets.getByName(variant).java.srcDir new File(clientRoot, "src/connection/${variant}")
+}
+
 dependencies {
     implementation 'androidx.core:core-ktx:1.15.0'
     implementation 'androidx.activity:activity-compose:1.9.3'

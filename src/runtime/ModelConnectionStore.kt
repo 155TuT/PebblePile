@@ -4,6 +4,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import com.pebblepile.android.algorithm.NoteAnswer
 import com.pebblepile.android.algorithm.NoteContext
 import com.pebblepile.android.service.ModelRequestException
 import com.pebblepile.android.service.NotebookModel
@@ -19,6 +20,11 @@ import javax.crypto.spec.GCMParameterSpec
 data class ModelConnection(val endpoint: String, val model: String, val enabled: Boolean, val hasKey: Boolean,
     val titleModel: String = "", val includeHistory: Boolean = false, val includeTentative: Boolean = false)
 
+internal data class ModelCalls(
+    val model: String, val includeHistory: Boolean, val includeTentative: Boolean,
+    val complete: (NoteContext) -> NoteAnswer, val title: (String) -> String,
+)
+
 class ModelConnectionStore(context: Context) {
     private val preferences = context.applicationContext.getSharedPreferences("pebblepile_model", Context.MODE_PRIVATE)
 
@@ -26,6 +32,23 @@ class ModelConnectionStore(context: Context) {
         ModelConnection(preferences.getString("endpoint", "").orEmpty(), preferences.getString("model", "").orEmpty(),
             preferences.getBoolean("enabled", false), preferences.contains("secret"), preferences.getString("title_model", "").orEmpty(),
             preferences.getBoolean("profile_context_v1", false), preferences.getBoolean("tentative_context_v1", false))
+    }
+
+    internal fun debugPaired(): Boolean = debugConnectionAvailable && preferences.contains(DEBUG_PAIR)
+    internal fun responseEnabled(): Boolean = if (preferences.contains(DEBUG_PAIR)) debugPaired() else read().enabled
+
+    /** Pairing is a separate grant. Preserve the previous API configuration and its credential. */
+    internal fun setDebugPair(token: String?) = synchronized(lock) {
+        check(debugConnectionAvailable)
+        val edit = preferences.edit().putString("configuration_id", UUID.randomUUID().toString())
+        if (token == null) edit.remove(DEBUG_PAIR) else {
+            require(Regex("[A-Za-z0-9_-]{16,128}").matches(token)) { "请填写调试桥显示的完整配对口令" }
+            val encrypted = try { seal(token) } catch (_: Exception) {
+                throw IllegalStateException("设备密钥暂时不可用，请重试")
+            }
+            edit.putString(DEBUG_PAIR, encrypted)
+        }
+        check(edit.commit()) { "接入设置暂时无法保存" }
     }
 
     /** A null key preserves the existing credential only for the same destination. */
@@ -46,6 +69,7 @@ class ModelConnectionStore(context: Context) {
             .putBoolean("profile_context_v1", enabled)
             .putBoolean("tentative_context_v1", enabled)
             .putString("title_model", titleName)
+            .remove(DEBUG_PAIR)
             .putString("configuration_id", UUID.randomUUID().toString())
         when {
             !key.isNullOrEmpty() -> edit.putString("secret", try { seal(key) } catch (_: Exception) {
@@ -59,20 +83,21 @@ class ModelConnectionStore(context: Context) {
     internal fun session(): NotebookModel? = session(URI::toURL)
 
     internal fun session(resolveEndpoint: (URI) -> URL): NotebookModel? = synchronized(lock) {
-        val config = read()
-        if (!config.enabled) return@synchronized null
         val version = preferences.getString("configuration_id", null)
-        val address = resolveEndpoint(endpointUri(config.endpoint))
-        val key = preferences.getString("secret", null)?.let {
-            try { unseal(it) } catch (_: Exception) { throw ModelRequestException("设备密钥无法读取，请重新填写 API 密钥") }
-        }
+        val encryptedPair = preferences.getString(DEBUG_PAIR, null)
+        val calls = if (encryptedPair != null) {
+            debugModelCalls {
+                try { unseal(encryptedPair) } catch (_: Exception) { throw ModelRequestException("配对口令无法读取，请重新配对") }
+            }
+        } else apiCalls(resolveEndpoint)
+        if (calls == null) return@synchronized null
         object : NotebookModel {
-            override val model = config.model
-            override val includeHistory = config.includeHistory
-            override val includeTentative = config.includeHistory && config.includeTentative
-            override fun complete(context: NoteContext) = if (current()) NoteHttpClient.complete(address, model, key, context)
+            override val model = calls.model
+            override val includeHistory = calls.includeHistory
+            override val includeTentative = calls.includeTentative
+            override fun complete(context: NoteContext) = if (current()) calls.complete(context)
                 else throw ModelRequestException("模型接入已更改，请重新请求")
-            override fun title(note: String) = if (current()) NoteHttpClient.title(address, config.titleModel.ifBlank { model }, key, note)
+            override fun title(note: String) = if (current()) calls.title(note)
                 else throw ModelRequestException("模型接入已更改，请重新请求")
 
             private fun current() = preferences.getString("configuration_id", null) == version
@@ -80,6 +105,18 @@ class ModelConnectionStore(context: Context) {
                 if (!current()) false else { block(); true }
             }
         }
+    }
+
+    private fun apiCalls(resolveEndpoint: (URI) -> URL): ModelCalls? {
+        val config = read()
+        if (!config.enabled) return null
+        val address = resolveEndpoint(endpointUri(config.endpoint))
+        val key = preferences.getString("secret", null)?.let {
+            try { unseal(it) } catch (_: Exception) { throw ModelRequestException("设备密钥无法读取，请重新填写 API 密钥") }
+        }
+        return ModelCalls(config.model, config.includeHistory, config.includeHistory && config.includeTentative,
+            { NoteHttpClient.complete(address, config.model, key, it) },
+            { NoteHttpClient.title(address, config.titleModel.ifBlank { config.model }, key, it) })
     }
 
     private fun secretKey(): SecretKey {
@@ -107,6 +144,7 @@ class ModelConnectionStore(context: Context) {
     companion object {
         private val lock = Any()
         private const val ALIAS = "pebblepile_model_api"
+        private const val DEBUG_PAIR = "local_debug_pair_v1"
 
         internal fun endpointUri(value: String): URI {
             val uri = runCatching { URI(value) }.getOrNull()
