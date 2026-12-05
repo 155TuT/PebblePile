@@ -1,5 +1,9 @@
 # Android 回归测试
 
+[当前互动画像 benchmark](interactive_profile_benchmark/README.md)固定为 `interactive-profile-4`，对照八位人物换场景前后的选择、依据与认识的写入。仓库根目录运行 `python -B test/interactive_profile_benchmark` 校验版本与结果，加 `replay` 可离线重建 40 份请求及写入回执。[跨轮提交与删除测试](unit/db/ProfileTurnContractTest.kt) · [设备核实流程](device/ProfileReviewFlowTest.kt)
+
+早期研究另有 Python 标准库的[配对回放](memory_benchmark/README.md)，保留全量原文与紧凑上下文的历史比较。
+
 从欢迎页连续写两条笔记，再建一段对话。核对侧栏里有两个名称，搜索能定位到具体原话，改名与删除作用于所选对话。草稿恢复、Markdown 原地编辑、回应与记忆的状态见[设备复验](../docs/frontend/android-record-flow.md#在设备上复验)。
 
 晚餐样例单独验证推荐、纠正与反馈。按 `recordId` 找回记录，按 `sourceId` 和来源版本找回引文，再按 `decisionId` 核对反馈对应的建议。[逐字输入与预期](fixtures/issue10/README.md) · [业务接口与回执](../docs/backend/core-api-contract.md)
@@ -26,6 +30,18 @@ python scripts/gradle.py :app:connectedDebugAndroidTest
 | 模型与连接器 | [笔记上下文](unit/algorithm/NotebookContextTest.kt)、[回应与来源](unit/db/NoteResponderTest.kt)、[密钥与服务地址](device/ModelConnectionDeviceTest.kt)、[设置与文档导出](device/ConnectionSettingsFlowTest.kt) | 用测试模型检查提示词、材料预算、来源修订和授权变更。用设备密钥库保存接入设置，核对导出文件与预览的内容 |
 
 Android CI 按提交保存 JVM 测试报告。发布工作流在 API 35 模拟器上运行调试版本的设备测试，再安装签名候选 APK，检查应用能否启动并保持运行。真机操作记录需注明所测 APK 的 SHA-256、机型、系统版本和操作结果。[Android CI](../.github/workflows/android-ci.yml) · [候选包检查脚本](release/android-candidate-smoke.sh)
+
+## 12 月 5 日互动画像复验
+
+固定第四版后，另用 Android 16 开发包和已登录的本机 Codex 跑通三轮首页点击。两份原话生成的判断保持待核实，第三轮桥端记录了两条历史及一条待核实认识。此次验证还修复了记录已保存后偶发的界面误报。[配对、截图、实际输入输出与最终包摘要](../docs/engineering/codex-android-debug.md#2026-12-05-模拟器实测)
+
+第四版通过 159 项应用 JVM 测试及 21 项调度测试。新增覆盖完整分句、主语承接、重复来源、混入无效引文及删除历史来源后的回查。Android 16（API 36）另外通过首页核实、Room 重开后核实与改写、旧新版 JSON 回读 3 项设备用例。模拟器内安装包与本地最终 APK 的 SHA-256 一致，均为 `992edad6cd3d61f132c3401814780e3361075ce4049a46028d9725310013f711`。[跨记录与来源失效测试](unit/db/ProfileTurnContractTest.kt) · [第二批留出集与预注册](interactive_profile_benchmark/v3/followup/preregistration.json)
+
+第三版跨记录推断通过 155 项应用 JVM 测试及 21 项调度测试。另在 Android 16 模拟器上通过 3 项设备用例，核对两处引文的查看、Room 重开后的确认与人工改写、旧 JSON 与新 JSON 回读。第三版调试 APK 的 SHA-256 为 `7101b5bf1e4002d52ad8f4c5181c92a39897ca3f4fce8e7ce5dccd49c1120636`。[首批新人物对照](interactive_profile_benchmark/v3/report.md)
+
+此前第二版通过 Android 应用 147 项 JVM 测试、调度核心 19 项和 Android 调度 2 项。Android 16 模拟器另外通过[画像核实设备用例](device/ProfileReviewFlowTest.kt)，覆盖从首页发送，到确认、改条件、排除、恢复、自定义和从设置回查来源。该版调试包 SHA-256 为 `80d66913353013404446c4399e5b77664425379c718b3c98156f68c564417cf6`。
+
+独立模型实验使用虚构人物和生产 Kotlin 上下文。第二版 100 份实际请求和各轮写入回执经离线重建逐项匹配。设备用例验证操作；模型用量、画像分与事实题分数见[五组报告](interactive_profile_benchmark/v2/report.md)，人工核实对下一轮建议的作用见[配对实验](interactive_profile_benchmark/review-feedback/report.md)。
 
 ## 12 月 4 日对话与记录复验
 

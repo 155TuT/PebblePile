@@ -10,6 +10,10 @@
 
 ## 迭代记录
 
+2026-12-05 的第二轮将主要考察对象调整为对人的理解、情境适配和纠错。短记录保留原文；评估压缩时另计事实损失。[互动画像规则](../algorithm/interactive-profile.md) · [多轮 Agent 消融实验](../../test/interactive_profile_benchmark/)
+
+2026-12-05 的[Agent 记忆专项调研](../algorithm/agent-memory-research.md)补充了公开实现与评测方法，并把 R02、R03 落到[条件画像参考规则](../algorithm/notebook-memory-rules.md)和[逐题配对基准](../../test/memory_benchmark/README.md)。
+
 | 版本 | 日期 | 调整 |
 | --- | --- | --- |
 | v1.0 | 2026-11-07 | 从菜谱流程转向个人偏好的形成与复用 |
@@ -260,7 +264,7 @@ flowchart LR
 | 外部 Agent | 保留工具契约与可移植数据 | 在可运行宿主上验证 MCP／HTTP；连续服务优先自管主机 |
 | 连续监测与执行 | 保存目标、期限和最近有效结果 | 由具备持续运行条件的宿主承担调度 |
 
-远程 API 负责读懂当前笔记并回应，用户的个人资料和依据由本地核心维护。上下文组装先注入总结与回应的系统提示，再纳入本条记录和用户明确保存的适用条件。跨 Agent 复用先走 Markdown 文件，用户预览后自行交付。持续在线的接口另行验证授权和运行条件。
+远程 API 负责读懂当前笔记并回应，用户的个人资料和依据由本地核心维护。当前 Android 把回应附在原记录上，按用户启用的范围将此前本人原文、适用画像与长期条件交给模型。跨记录猜测可以保留为什么这样选、是哪两次经历启发了猜测，并在下一次互动中按条件试用。跨 Agent 复用先走 Markdown 文件，用户预览后自行交付。[跨记录判断](../algorithm/cross-record-inference.md)
 
 手机对外服务还要验证对方支持的协议、身份授权、地址可达和服务在线窗口。消费端 AI 应用的模型 API、系统应用权限及外部工具入口分别登记。MCP 支持 stdio 与 Streamable HTTP，实际连接取决于宿主环境。[MCP 规范](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)
 

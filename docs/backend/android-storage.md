@@ -11,7 +11,7 @@
 | 表 | 保存的内容 |
 | --- | --- |
 | `conversations`、`conversation_turns` | 对话名称、名称来源、最近活动时间和修订。每条记录归属一个对话，成员关系同时引用对话和记录。 |
-| `note_responses` | 模型、系统提示版本、回应、候选标签、正文版本和长期条件来源。发布回应与记忆递增资料库修订，编辑正文单独校验记录修订。 |
+| `note_responses` | 模型、提示词版本、回应、候选标签、正文版本、长期条件及历史依赖。JSON 中 `historySources` 列出进入上下文的较早原文、画像支持和影响判定的来源版本。旧回应按空依赖读取。 |
 | `libraries` | 资料库修订和以后生效的偏好条件。 |
 | `records`、`source_versions` | 记录及其每一版来源。场景决定保存当次候选、证据、参与计算的来源版本和条件所属记录。引文按来源 ID、版本和原文区间回查。 |
 | `organized_sources` | 允许后台场景任务处理的确切来源版本。 |
@@ -19,6 +19,12 @@
 | `dinner_publication_counts` | 每条记录发布晚餐决定的次数，用于区分发布结果和修改算法输入引起的修订变化。 |
 | `operation_receipts` | 以客户端 ID 和操作 ID 为主键，保存请求摘要、首次成功的回执和删除范围。 |
 | `deletion_markers`、`deletion_jobs` | 已隔离的对象和后台清理计划。删除确认后，查询即按隔离标记决定可见范围。 |
+
+画像附在 `RecordTag.profile`，含维度、条件、方向和证据类型。旧记录缺少此字段时按主题读取。API 候选随回应落盘，记忆阶段完成后在记录上可见；用户核实后的副本保存在记录 JSON，覆盖模型建议。新字段使用已有 JSON 列。读取画像时核对正文的当前版本与引文，编辑后保留的历史核对可回查。
+
+跨记录解释另有 `mechanism`、`alternative` 和逐条列明 `SourceRef` 的 `historyEvidence`。本人本轮原句与较早原句各归自己的来源，`getRecordDetail` 可同时返回这些可见版本。修改或删除被引用的历史正文，会撤下依赖旧版本的解释，包括已经点确认的模型提案；用户另行重写并绑定自己原话的判断有独立依据。解除某条笔记上的外部来源引用，只移除这条关联及下游派生成果，来源笔记仍在。[跨记录解释](../algorithm/cross-record-inference.md)
+
+编辑原话、修改画像时，写事务按来源版本查找直接使用过它的回应，从这些回应继续追踪下游，撤回受影响的模型回应与自动候选。删除预览将受影响的其他笔记列为需更新的记录；确认删除仅撤回其中的派生内容。用户在其他记录上依据自己原话手工核实的判断仍归该条记录。初版在事务中遍历回应依赖，适合本地小型笔记库。扩大历史库前应测扫描耗时并评估反向索引。[依赖追踪](../../lib/repository/ReplyDependencies.kt)
 
 相同操作重发时返回原回执。沿用操作 ID 更改内容时，错误码为 `INVALID_INPUT`，原因为 `OPERATION_ID_REUSED`，提交依赖的修订已变化时会收到 `REVISION_CONFLICT`。文件库启用 WAL、`synchronous=FULL` 和外键约束。[Room 实体](../../src/storage/DatabaseEntities.kt) · [仓储读写](../../src/storage/RoomCoreRepository.kt)
 

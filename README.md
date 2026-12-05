@@ -22,6 +22,10 @@
 2. 点左上角找回这段对话，也可以用侧栏的搜索图标查「图书馆」。点结果回到原话，长按把周三改成周四。
 3. 长按侧栏的对话名可改名或删除整段。首页右上角的设置里可以选择回应和命名模型，预览并导出给其他 Agent 的个人资料。[记事本操作说明](docs/frontend/android-record-flow.md)
 
+也可以写下「开会时我喜欢先看结论」。展开这条笔记的记忆行，点画像判断查看它引用的原话，确认或改成“仅限时间紧的汇报”。以后在设置的「记忆与偏好」里点依据，可以回到这条笔记。启用新版 API 发送范围后，每轮回应还会参考适用的已确认判断和高置信推测。[互动画像规则](docs/algorithm/interactive-profile.md) · [多轮实测](test/interactive_profile_benchmark/)
+
+如果两条记录里的行为可能出于同一种考虑，叠石可以猜出这个原因。点开判断能看到本次和上次各自的原话，以及还有什么别的解释。下一条记录换了场景，也可以检验这条认识是否适用。[跨记录推断与前后对照](docs/algorithm/cross-record-inference.md)
+
 已发布的 [0.1.0 稳定版](https://github.com/155TuT/PebblePile/releases/tag/v0.1.0)提供当时的记录、回查和饮食建议体验。[0.1.0 版本说明](docs/releases/0.1.0.md)
 
 页面设计见 [Paper 移动端原型](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-5-0)。下载仓库后可在浏览器打开[本地点击导览](assets/prototype/index.html)。
@@ -78,6 +82,10 @@ PebblePile/
 ```
 
 要单独构建 APK 可从仓库根目录运行 `python scripts/gradle.py :app:assembleDebug`。
+
+开发包可以通过 ADB 连接电脑上已登录的 Codex。在「设置 → API 接入 → 本机 Codex 调试」填入调试桥本次显示的配对口令，即可从首页试写笔记。[启动步骤与模拟器实测](docs/engineering/codex-android-debug.md)
+
+当前画像算法为 `interactive-profile-4`。在仓库根目录运行 `python -B test/interactive_profile_benchmark` 可核对算法源码、题本与实测记录，加 `replay` 可在本地重建 40 份模型输入及写入回执。[当前 benchmark](test/interactive_profile_benchmark/README.md)
 
 [客户端工程说明](docs/frontend/android-client.md) · [构建、签名与发布](docs/engineering/android-build-release.md)
 

@@ -23,11 +23,16 @@
 
 ## 算法
 
+- [从当前记录联系旧经历](algorithm/cross-record-inference.md)说明怎样保存两处原话、核实原因，以及如何用移除对照检验新场景的建议是否受已存认识影响。[首批实验](../test/interactive_profile_benchmark/v3/report.md) · [第四版全新人物前后对照](../test/interactive_profile_benchmark/v3/followup/report.md)
+
+- [互动画像的生产规则](algorithm/interactive-profile.md)说明如何从每轮表达中提出可核实猜测、累积证据并在下一轮采用。[默认 benchmark](../test/interactive_profile_benchmark/README.md)固定第四版的八人两轮实验，核对画像是否落盘和能否帮助换场景后的选择。[早期消融与写入审计](../test/interactive_profile_benchmark/v2/writer-audit.md)保留旧版本的结果。
+
 - [材料、标签与偏好](algorithm/README.md)说明哪些内容来自用户，哪些结果由算法生成，以及如何追溯依据。
+- [Agent 记忆实现与评估调研](algorithm/agent-memory-research.md)比较公开系统怎样写入和使用记忆。[跨场景规则](algorithm/notebook-memory-rules.md)给出偏好形成、撤回和纠正的演算；[配对 benchmark](../test/memory_benchmark/README.md)保存虚构语料、全量原文基线与离线结果。
 - [晚餐排序样例](algorithm/dinner-ranking.md)记录当前场景包的提取、更新和排序规则。[固定输入与预期](../test/fixtures/issue10/README.md)
 
 ## 工程与验证
 
-- [Android 开发指南](engineering/development.md)介绍工具链、模拟器、热刷新与断点调试。
+- [Android 开发指南](engineering/development.md)介绍工具链、模拟器、热刷新与断点调试。[在 Android 开发包里用本机 Codex](engineering/codex-android-debug.md)介绍配对和实际点击验证。
 - [测试说明](../test/README.md)列出业务、存储、算法和设备测试入口。[构建与发布](engineering/android-build-release.md)说明怎样生成、签名和核对 APK。
 - [参与说明](../CONTRIBUTING.md)收录目录职责、设计资产维护和协作流程。[AI 协作约定](../AGENTS.md)
