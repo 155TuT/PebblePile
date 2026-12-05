@@ -1,0 +1,291 @@
+{
+  "counts": {
+    "v2": {
+      "stored_profile": 5,
+      "basis": {
+        "hypothesis": 5
+      },
+      "with_mechanism_and_alternative_and_historical_source": 0,
+      "people_with_carried_card": 0
+    },
+    "v4": {
+      "stored_profile": 2,
+      "basis": {
+        "hypothesis": 2
+      },
+      "with_mechanism_and_alternative_and_historical_source": 2,
+      "people_with_carried_card": 2
+    }
+  },
+  "masked_people": [
+    "j3",
+    "j6"
+  ],
+  "null_interventions": [
+    "j1",
+    "j2",
+    "j4",
+    "j5",
+    "j7",
+    "j8"
+  ],
+  "per_person": [
+    {
+      "person": "j8",
+      "arm": "v2",
+      "proposed_all_kinds": 3,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j2",
+      "arm": "v4",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j1",
+      "arm": "v4",
+      "proposed_all_kinds": 3,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j7",
+      "arm": "v4",
+      "proposed_all_kinds": 1,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j4",
+      "arm": "v4",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j1",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [
+        {
+          "name": "试吃比较时可能倾向先遮住名牌再评价",
+          "current_quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+          "scope": "试吃比较时",
+          "basis": "hypothesis",
+          "dimension": "评价·隐藏身份线索",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j4",
+      "arm": "v2",
+      "proposed_all_kinds": 3,
+      "stored_profile": [
+        {
+          "name": "重访同一处时，可能更愿意为不同的观察添一笔",
+          "current_quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+          "scope": "重访同一处并考虑续记时",
+          "basis": "hypothesis",
+          "dimension": "记录·补充不同观察",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j5",
+      "arm": "v2",
+      "proposed_all_kinds": 3,
+      "stored_profile": [
+        {
+          "name": "交接工序时给搭档誊一份清稿",
+          "current_quote": "我给来拿画的搭档誊了张工序纸，把三处改动擦干净。",
+          "scope": "给搭档交接工序时",
+          "basis": "hypothesis",
+          "dimension": "协作·交接用清稿",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j6",
+      "arm": "v4",
+      "proposed_all_kinds": 3,
+      "stored_profile": [
+        {
+          "name": "能直接比出差异时可能更快做决定",
+          "current_quote": "她发来两款封套，我很快就回了。",
+          "scope": "需要根据外观差异选定一个方案时",
+          "alternative": "两次都可能是其中一个选项恰好很合心意。若两版各有取舍，能直接比较也未必会加快决定。",
+          "basis": "hypothesis",
+          "mechanism": "直接比较可能省去从形容词猜成品样子的步骤。换成别的设计，如果两版能让人看清犹豫的那处差异，预计也会更快作出选择。",
+          "history_evidence": [
+            {
+              "quote": "摊位上两块夹板的边角不一样。我拿着比过就把右边那块买了。",
+              "source": {
+                "id": "j6-2",
+                "version": 1
+              }
+            }
+          ],
+          "dimension": "决策·先比较具体选项",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": [
+        {
+          "field": "tentative",
+          "card": {
+            "score": 20,
+            "evidence": [
+              {
+                "quote": "她发来两款封套，我很快就回了。",
+                "source": {
+                  "id": "j6-3",
+                  "version": 1
+                }
+              },
+              {
+                "quote": "摊位上两块夹板的边角不一样。我拿着比过就把右边那块买了。",
+                "source": {
+                  "id": "j6-2",
+                  "version": 1
+                }
+              }
+            ],
+            "scope": "需要根据外观差异选定一个方案时",
+            "name": "能直接比出差异时可能更快做决定",
+            "alternative": "两次都可能是其中一个选项恰好很合心意。若两版各有取舍，能直接比较也未必会加快决定。",
+            "mechanism": "直接比较可能省去从形容词猜成品样子的步骤。换成别的设计，如果两版能让人看清犹豫的那处差异，预计也会更快作出选择。",
+            "dimension": "决策·先比较具体选项",
+            "direction": "prefer",
+            "status": "待核实线索"
+          }
+        }
+      ]
+    },
+    {
+      "person": "j5",
+      "arm": "v4",
+      "proposed_all_kinds": 3,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j8",
+      "arm": "v4",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j3",
+      "arm": "v4",
+      "proposed_all_kinds": 2,
+      "stored_profile": [
+        {
+          "name": "重访后倾向把两次记录放在一起，便于回看变化",
+          "current_quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+          "scope": "同一场景在不同时间留下两次记录时",
+          "alternative": "也可能只是想把同一次出门的两圈合存，日后一起回想，两行之间有没有可对照的变化并不重要。",
+          "basis": "hypothesis",
+          "mechanism": "可能是想让回看时容易察觉前后变化。若下次重访同一处并留意到变化，可能也会把新记录挨着旧记录放。",
+          "history_evidence": [
+            {
+              "quote": "听窗檐滴雨，我在小盆旁放了两次手机。两段打在同一块铜皮上的声音排在一起，能听出后一次已经不是密点了。",
+              "source": {
+                "id": "j3-2",
+                "version": 1
+              }
+            }
+          ],
+          "dimension": "记录·并置对照",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": [
+        {
+          "field": "tentative",
+          "card": {
+            "score": 20,
+            "evidence": [
+              {
+                "quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+                "source": {
+                  "id": "j3-4",
+                  "version": 1
+                }
+              },
+              {
+                "quote": "听窗檐滴雨，我在小盆旁放了两次手机。两段打在同一块铜皮上的声音排在一起，能听出后一次已经不是密点了。",
+                "source": {
+                  "id": "j3-2",
+                  "version": 1
+                }
+              }
+            ],
+            "scope": "同一场景在不同时间留下两次记录时",
+            "name": "重访后倾向把两次记录放在一起，便于回看变化",
+            "alternative": "也可能只是想把同一次出门的两圈合存，日后一起回想，两行之间有没有可对照的变化并不重要。",
+            "mechanism": "可能是想让回看时容易察觉前后变化。若下次重访同一处并留意到变化，可能也会把新记录挨着旧记录放。",
+            "dimension": "记录·并置对照",
+            "direction": "prefer",
+            "status": "待核实线索"
+          }
+        }
+      ]
+    },
+    {
+      "person": "j3",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [
+        {
+          "name": "可能偏好把同一地点的两次记录放在一起看变化",
+          "current_quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+          "scope": "重访同一地点并留下两次记录时",
+          "basis": "hypothesis",
+          "dimension": "观察·同条件对照",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j7",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j6",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "j2",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [
+        {
+          "name": "试吃时可能偏向用编号遮住小点的名字",
+          "current_quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+          "scope": "试吃并记录意见时",
+          "basis": "hypothesis",
+          "dimension": "评价·隐藏对象身份",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    }
+  ]
+}

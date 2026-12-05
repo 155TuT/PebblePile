@@ -1,0 +1,15 @@
+{
+  "blind_id": "265c310cd7cd",
+  "request_sha256": "106d8da07842376fa2b88c60032ee75617d6c424eea75f04311f585c63da665e",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"就定周日午后去话剧仓领道具，早晨留在家和妹妹一起做饭。\",\n  \"tags\": [\n    {\n      \"name\": \"话剧仓\",\n      \"quote\": \"周日去话剧仓借道具，有七点和午后两班，两个时段我自己都能开门，道具已放在架上。\"\n    },\n    {\n      \"name\": \"妹妹难得回来时，愿意把早晨留给一起做饭\",\n      \"quote\": \"我打算把早晨留在家和难得回来的妹妹一起做饭。\",\n      \"profile\": {\n        \"dimension\": \"时间安排·陪伴家人\",\n        \"scope\": \"妹妹难得回来且领取时段可自由选择时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"explicit\"\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13210,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 199,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 10.96
+}

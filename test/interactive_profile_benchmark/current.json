@@ -1,0 +1,14 @@
+{
+  "algorithm": "interactive-profile-4",
+  "arm": "v4",
+  "study": "v3/followup",
+  "files": {
+    "v3/followup/results/manifest.json": "c712a3f15aef2819dc50819ce19be6bf360e00add0d54403052b9c3748bfba30",
+    "v3/followup/v4-frozen.zip": "fa29d2aa84464d8d0a2099776d6f16ac932e15802101e55a2c147d21bd74c714",
+    "v3/followup/report.md": "d11b6442933197caf88e11e338941c08bc31b43e9ab8a37c9102cd51250e3539",
+    "v3/followup/replay_frozen.py": "292024b3c9cb5d9c10ac15ef1df4e42297cd7812df25099fb614785bd6d4bfed",
+    "v3/CrossDomain.kt": "4b077be0afe4bd0288cb7f7b4cbe66d4818cdd80d7204f534c04f21f28d71646",
+    "v3/V2Adapter.kt": "52b847f0665b819251c32a20f19ee0a8f45f7ba2dbef5ba8936ac0498ba2d2be"
+  },
+  "results_sha256": "eaa53281d238116a0d370504803e9aa086d89c4485e4eca4410d59c07bc69561"
+}

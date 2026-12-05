@@ -1,5 +1,7 @@
 # 个人记忆与全量原文的配对 benchmark
 
+历史研究原型。当前 Android 画像模型和默认验收入口见[第四版互动画像 benchmark](../interactive_profile_benchmark/README.md)。
+
 2026-12-05 · 第一版评审数据。**46 道题、9 本虚构笔记、五种输入方式，回答 Agent 调用 0 次。** 现阶段已测证据有没有进入输入、形成画像的规则是否符合标注，以及输入有多长。回答正确率、真实 token 与延迟的配对评分器已就绪。[研究依据](../../docs/algorithm/agent-memory-research.md) · [规则及演算](../../docs/algorithm/notebook-memory-rules.md) · [离线结果与文件指纹](offline-baseline.json)
 
 ## 先看测到的得失

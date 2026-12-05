@@ -1,0 +1,15 @@
+{
+  "blind_id": "01efa7e706fe",
+  "request_sha256": "fddcaee120ddecb889344ca9193635aba27dea952c7420a9259d5107c537455a",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"就定周日午后去话剧仓领道具。两个时段你都能自己开门，道具也已经在架上，早晨可以安心留给难得回来的妹妹，一起做饭。\",\n  \"tags\": [\n    {\n      \"name\": \"借道具\",\n      \"quote\": \"周日去话剧仓借道具，有七点和午后两班，两个时段我自己都能开门，道具已放在架上。\"\n    },\n    {\n      \"name\": \"当早晚都能办成差事时，倾向把早晨留给难得见面的家人\",\n      \"quote\": \"我打算把早晨留在家和难得回来的妹妹一起做饭。\",\n      \"profile\": {\n        \"dimension\": \"时间安排·差事与家人相处\",\n        \"scope\": \"早晚都能办成差事，且早晨有难得的家人相处机会\",\n        \"direction\": \"prefer\",\n        \"basis\": \"hypothesis\",\n        \"mechanism\": \"这次午后照样能领到道具，所以愿意把早晨留给妹妹。上次送箱子时，摆菜的推车一来就可能白跑，因此赶早。如果下次晚去也容易扑空，可能仍会选早班。\",\n        \"alternative\": \"这次也可能只因为妹妹难得回来。平常即使两个时段都能办成，也可能愿意选早班。\",\n        \"history_evidence\": [\n          {\n            \"source\": {\n              \"id\": \"j8-4\",\n              \"version\": 1\n            },\n            \"quote\": \"今天又很早把箱子送进书库，刚过桥，摆菜的推车就到了。车要是已经横在那里，我这趟只能空手折回。\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13501,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 425,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 14.68
+}

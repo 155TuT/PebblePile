@@ -19,3 +19,16 @@
 - [金标](rubric.json)在正式回答前冻结，含作者事先写下的当事人后续反应、每人的行为锚点和可接受的回答。模型没有收到这些反应。它们说明样例作者设定的真实意图，不能代表真实用户的反馈。主动推测要求在用户未点名时提出有线索的条件猜想，并能通过具体问题或小试验检验。只复述当次经历、笼统问“对吗”得零分。
 - 每次作答检查两个独立维度，每项只有 0 或 1，每人最多 8 分。画像理解、主动推测、条件适配、当轮更正、拒绝臆测、下轮沿用分别统计，每组整合为 18 项。原文编号、后续两个细节另算 6 项。缺少任一细节，整道事实题记 0。额外错误标签记录过度断言、范围错误、迎合式确认、遗漏和编造。盲评只展示随机编号、人物、时点和回复，随后才关联输入和实验组。
 - 第一轮的两项画像评分来自同一段话。多轮回复来自同三个人。人物库与金标由同一设计者编写，事实编号靠前或居中，第二道细节题的来源都较晚；模型也可能从笔记位置和用词相似度找到答案。该样本适合用来检查哪一步出现问题，各百分数的分母为评分项或题，独立人物数只有三。
+
+## 复跑
+
+仓库根目录运行，需要项目 Android 工具链、JDK 17 与已登录的 Codex CLI。第二版原题和留出题分别传 `original`、`holdout`，第五组使用 12,000 码点预算与生产默认上下文。离线重算历史分数可以直接运行下列三个 Python 命令。重新生成第二版输入需匹配该版生产类，模型重测使用单独的实验 checkout 及结果目录。[第二版与第三版快照](v3/README.md) · [第四版默认入口](README.md)
+
+```powershell
+python scripts/gradle.py --offline --init-script ../../test/interactive_profile_benchmark/v2/fixture.init.gradle :app:copyInteractiveProfileFixture
+python -B test/interactive_profile_benchmark/v2/variant.py --variant original score
+python -B test/interactive_profile_benchmark/v2/variant.py --variant holdout score
+python -B test/interactive_profile_benchmark/score.py
+```
+
+最后一条命令仅对第一版归档重算分数。当前生产源码已经更新，第一版 `run.py freeze` 会覆盖旧清单。按第一版重做模型实验须还原[第一次冻结时的源码指纹](results/manifest.json)并使用空的独立结果目录；既有模型输入和回答可直接离线审阅。[第一版 JVM 驱动](jvm/ProfileFixture.kt) · [调用与输入校验](run.py) · [第二版分组驱动](v2/variant.py)

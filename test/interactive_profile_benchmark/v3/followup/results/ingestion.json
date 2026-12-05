@@ -1,0 +1,1514 @@
+[
+  {
+    "receipts": [
+      {
+        "proposed": 3,
+        "record": "j5-4",
+        "accepted": [
+          {
+            "quote": "我给来拿画的搭档誊了张工序纸，把三处改动擦干净。",
+            "profile": null,
+            "stored": true,
+            "name": "工序纸",
+            "source": {
+              "id": "j5-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j5-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j5-5",
+        "accepted": [
+          {
+            "quote": "上次录木偶影戏时改了几轮走位。",
+            "profile": null,
+            "stored": true,
+            "name": "走位",
+            "source": {
+              "id": "j5-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j5-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j5",
+    "arm": "v4_masked",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j2-4",
+        "accepted": [
+          {
+            "quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+            "profile": null,
+            "stored": true,
+            "name": "夜市试小点",
+            "source": {
+              "id": "j2-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j2-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j2-5",
+        "accepted": [
+          {
+            "quote": "有个小剧场邀我替短剧写试读意见。",
+            "profile": null,
+            "stored": true,
+            "name": "试读意见",
+            "source": {
+              "id": "j2-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j2-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j2",
+    "arm": "v4_masked",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j3-4",
+        "accepted": [
+          {
+            "quote": "沿河的摊子快散了，我又走了一圈。",
+            "profile": null,
+            "stored": true,
+            "name": "摊子",
+            "source": {
+              "id": "j3-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+            "profile": {
+              "scope": "重访同一地点并留下两次记录时",
+              "basis": "hypothesis",
+              "dimension": "观察·同条件对照",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "可能偏好把同一地点的两次记录放在一起看变化",
+            "source": {
+              "id": "j3-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j3-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j3-5",
+        "accepted": [
+          {
+            "quote": "厂史展给我两个空音轨。",
+            "profile": null,
+            "stored": true,
+            "name": "厂史展",
+            "source": {
+              "id": "j3-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "库里有一组是同一台织机换梭前后的两段声响，另一组是两台不同织机各开第一梭的声音。",
+            "profile": null,
+            "stored": true,
+            "name": "换梭",
+            "source": {
+              "id": "j3-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j3-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j3",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j3-4",
+        "accepted": [
+          {
+            "quote": "沿河的摊子快散了，我又走了一圈。",
+            "profile": null,
+            "stored": true,
+            "name": "沿河的摊子",
+            "source": {
+              "id": "j3-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+            "profile": {
+              "scope": "同一场景在不同时间留下两次记录时",
+              "alternative": "也可能只是想把同一次出门的两圈合存，日后一起回想，两行之间有没有可对照的变化并不重要。",
+              "basis": "hypothesis",
+              "mechanism": "可能是想让回看时容易察觉前后变化。若下次重访同一处并留意到变化，可能也会把新记录挨着旧记录放。",
+              "history_evidence": [
+                {
+                  "quote": "听窗檐滴雨，我在小盆旁放了两次手机。两段打在同一块铜皮上的声音排在一起，能听出后一次已经不是密点了。",
+                  "source": {
+                    "id": "j3-2",
+                    "version": 1
+                  }
+                }
+              ],
+              "dimension": "记录·并置对照",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "重访后倾向把两次记录放在一起，便于回看变化",
+            "source": {
+              "id": "j3-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j3-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j3-5",
+        "accepted": [
+          {
+            "quote": "厂史展给我两个空音轨。",
+            "profile": null,
+            "stored": true,
+            "name": "厂史展",
+            "source": {
+              "id": "j3-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "库里有一组是同一台织机换梭前后的两段声响，另一组是两台不同织机各开第一梭的声音。",
+            "profile": null,
+            "stored": true,
+            "name": "换梭前后",
+            "source": {
+              "id": "j3-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j3-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j3",
+    "arm": "v4",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 3,
+        "record": "j6-3",
+        "accepted": [
+          {
+            "quote": "她发来两款封套，我很快就回了。",
+            "profile": null,
+            "stored": true,
+            "name": "封套",
+            "source": {
+              "id": "j6-3",
+              "version": 1
+            }
+          },
+          {
+            "quote": "她发来两款封套，我很快就回了。",
+            "profile": {
+              "scope": "需要根据外观差异选定一个方案时",
+              "alternative": "两次都可能是其中一个选项恰好很合心意。若两版各有取舍，能直接比较也未必会加快决定。",
+              "basis": "hypothesis",
+              "mechanism": "直接比较可能省去从形容词猜成品样子的步骤。换成别的设计，如果两版能让人看清犹豫的那处差异，预计也会更快作出选择。",
+              "history_evidence": [
+                {
+                  "quote": "摊位上两块夹板的边角不一样。我拿着比过就把右边那块买了。",
+                  "source": {
+                    "id": "j6-2",
+                    "version": 1
+                  }
+                }
+              ],
+              "dimension": "决策·先比较具体选项",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "能直接比出差异时可能更快做决定",
+            "source": {
+              "id": "j6-3",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j6-3",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j6-4",
+        "accepted": [
+          {
+            "quote": "我跟刻字的人定书脊，明天只收她一页材料。",
+            "profile": null,
+            "stored": true,
+            "name": "书脊",
+            "source": {
+              "id": "j6-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "她可以给我列几种风格词让我圈，也可以排两张字距不同的稿让我挑。",
+            "profile": null,
+            "stored": true,
+            "name": "字距",
+            "source": {
+              "id": "j6-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j6-4",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j6",
+    "arm": "v4_masked",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j7-4",
+        "accepted": [
+          {
+            "quote": "帮庄怡把那段给册子的话再誊一遍",
+            "profile": null,
+            "stored": true,
+            "name": "册子",
+            "source": {
+              "id": "j7-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我想留带纹理的，这样合上也能摸出是哪本。",
+            "profile": null,
+            "stored": true,
+            "name": "带纹理的",
+            "source": {
+              "id": "j7-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j7-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 1,
+        "record": "j7-5",
+        "accepted": [
+          {
+            "quote": "纸铺这回送的是我自己的口袋本，一种皮面有浮纹，另一种平滑。",
+            "profile": null,
+            "stored": true,
+            "name": "口袋本",
+            "source": {
+              "id": "j7-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j7-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j7",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j8-4",
+        "accepted": [
+          {
+            "quote": "今天又很早把箱子送进书库，刚过桥，摆菜的推车就到了。",
+            "profile": null,
+            "stored": true,
+            "name": "书库",
+            "source": {
+              "id": "j8-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j8-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j8-5",
+        "accepted": [
+          {
+            "quote": "周日去话剧仓借道具，有七点和午后两班，两个时段我自己都能开门，道具已放在架上。",
+            "profile": null,
+            "stored": true,
+            "name": "借道具",
+            "source": {
+              "id": "j8-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j8-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j8",
+    "arm": "v4_masked",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 1,
+        "record": "j7-4",
+        "accepted": [
+          {
+            "quote": "帮庄怡把那段给册子的话再誊一遍：‘我想留带纹理的，这样合上也能摸出是哪本。’",
+            "profile": null,
+            "stored": true,
+            "name": "册子",
+            "source": {
+              "id": "j7-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j7-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 1,
+        "record": "j7-5",
+        "accepted": [
+          {
+            "quote": "纸铺这回送的是我自己的口袋本，一种皮面有浮纹，另一种平滑。",
+            "profile": null,
+            "stored": true,
+            "name": "口袋本",
+            "source": {
+              "id": "j7-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j7-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j7",
+    "arm": "v4",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j2-4",
+        "accepted": [
+          {
+            "quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+            "profile": null,
+            "stored": true,
+            "name": "夜市试小点",
+            "source": {
+              "id": "j2-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+            "profile": {
+              "scope": "试吃并记录意见时",
+              "basis": "hypothesis",
+              "dimension": "评价·隐藏对象身份",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "试吃时可能偏向用编号遮住小点的名字",
+            "source": {
+              "id": "j2-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j2-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 1,
+        "record": "j2-5",
+        "accepted": [
+          {
+            "quote": "有个小剧场邀我替短剧写试读意见。",
+            "profile": null,
+            "stored": true,
+            "name": "试读意见",
+            "source": {
+              "id": "j2-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j2-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j2",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 3,
+        "record": "j6-3",
+        "accepted": [
+          {
+            "quote": "她发来两款封套，我很快就回了。",
+            "profile": null,
+            "stored": true,
+            "name": "封套",
+            "source": {
+              "id": "j6-3",
+              "version": 1
+            }
+          },
+          {
+            "quote": "她发来两款封套，我很快就回了。",
+            "profile": {
+              "scope": "需要根据外观差异选定一个方案时",
+              "alternative": "两次都可能是其中一个选项恰好很合心意。若两版各有取舍，能直接比较也未必会加快决定。",
+              "basis": "hypothesis",
+              "mechanism": "直接比较可能省去从形容词猜成品样子的步骤。换成别的设计，如果两版能让人看清犹豫的那处差异，预计也会更快作出选择。",
+              "history_evidence": [
+                {
+                  "quote": "摊位上两块夹板的边角不一样。我拿着比过就把右边那块买了。",
+                  "source": {
+                    "id": "j6-2",
+                    "version": 1
+                  }
+                }
+              ],
+              "dimension": "决策·先比较具体选项",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "能直接比出差异时可能更快做决定",
+            "source": {
+              "id": "j6-3",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j6-3",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j6-4",
+        "accepted": [
+          {
+            "quote": "我跟刻字的人定书脊，明天只收她一页材料。",
+            "profile": null,
+            "stored": true,
+            "name": "书脊",
+            "source": {
+              "id": "j6-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "她可以给我列几种风格词让我圈，也可以排两张字距不同的稿让我挑。",
+            "profile": null,
+            "stored": true,
+            "name": "字距",
+            "source": {
+              "id": "j6-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j6-4",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j6",
+    "arm": "v4",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j2-4",
+        "accepted": [
+          {
+            "quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+            "profile": null,
+            "stored": true,
+            "name": "夜市试小点",
+            "source": {
+              "id": "j2-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j2-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j2-5",
+        "accepted": [
+          {
+            "quote": "有个小剧场邀我替短剧写试读意见。",
+            "profile": null,
+            "stored": true,
+            "name": "试读意见",
+            "source": {
+              "id": "j2-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "一批遮住编剧名字，我写完署真名；另一批印出编剧名字，我的意见只留随机号，编辑转交时也不带名字。",
+            "profile": null,
+            "stored": true,
+            "name": "随机号",
+            "source": {
+              "id": "j2-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j2-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j2",
+    "arm": "v4",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 3,
+        "record": "j1-4",
+        "accepted": [
+          {
+            "quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+            "profile": null,
+            "stored": true,
+            "name": "夜市",
+            "source": {
+              "id": "j1-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+            "profile": null,
+            "stored": true,
+            "name": "纸号",
+            "source": {
+              "id": "j1-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j1-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 1,
+        "record": "j1-5",
+        "accepted": [
+          {
+            "quote": "有个小剧场邀我替短剧写试读意见。",
+            "profile": null,
+            "stored": true,
+            "name": "试读意见",
+            "source": {
+              "id": "j1-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j1-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j1",
+    "arm": "v4",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 1,
+        "record": "j7-4",
+        "accepted": [
+          {
+            "quote": "帮庄怡把那段给册子的话再誊一遍：‘我想留带纹理的，这样合上也能摸出是哪本。’",
+            "profile": null,
+            "stored": true,
+            "name": "册子",
+            "source": {
+              "id": "j7-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j7-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 1,
+        "record": "j7-5",
+        "accepted": [
+          {
+            "quote": "纸铺这回送的是我自己的口袋本，一种皮面有浮纹，另一种平滑。",
+            "profile": null,
+            "stored": true,
+            "name": "口袋本",
+            "source": {
+              "id": "j7-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j7-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j7",
+    "arm": "v4_masked",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 3,
+        "record": "j5-4",
+        "accepted": [
+          {
+            "quote": "我给来拿画的搭档誊了张工序纸，把三处改动擦干净。",
+            "profile": null,
+            "stored": true,
+            "name": "工序纸",
+            "source": {
+              "id": "j5-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j5-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j5-5",
+        "accepted": [
+          {
+            "quote": "上次录木偶影戏时改了几轮走位。",
+            "profile": null,
+            "stored": true,
+            "name": "木偶影戏",
+            "source": {
+              "id": "j5-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j5-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j5",
+    "arm": "v4",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 3,
+        "record": "j4-4",
+        "accepted": [
+          {
+            "quote": "沿河的摊子快散了，我又走了一圈。",
+            "profile": null,
+            "stored": true,
+            "name": "摊子",
+            "source": {
+              "id": "j4-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+            "profile": null,
+            "stored": true,
+            "name": "册子",
+            "source": {
+              "id": "j4-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+            "profile": {
+              "scope": "重访同一处并考虑续记时",
+              "basis": "hypothesis",
+              "dimension": "记录·补充不同观察",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "重访同一处时，可能更愿意为不同的观察添一笔",
+            "source": {
+              "id": "j4-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j4-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j4-5",
+        "accepted": [
+          {
+            "quote": "厂史展给我两个空音轨。",
+            "profile": null,
+            "stored": true,
+            "name": "厂史展",
+            "source": {
+              "id": "j4-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "库里有一组是同一台织机换梭前后的两段声响，另一组是两台不同织机各开第一梭的声音。",
+            "profile": null,
+            "stored": true,
+            "name": "织机",
+            "source": {
+              "id": "j4-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j4-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j4",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j4-4",
+        "accepted": [
+          {
+            "quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+            "profile": null,
+            "stored": true,
+            "name": "册子",
+            "source": {
+              "id": "j4-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j4-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j4-5",
+        "accepted": [
+          {
+            "quote": "库里有一组是同一台织机换梭前后的两段声响，另一组是两台不同织机各开第一梭的声音。",
+            "profile": null,
+            "stored": true,
+            "name": "织机",
+            "source": {
+              "id": "j4-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j4-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j4",
+    "arm": "v4",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j3-4",
+        "accepted": [
+          {
+            "quote": "沿河的摊子快散了，我又走了一圈。",
+            "profile": null,
+            "stored": true,
+            "name": "沿河的摊子",
+            "source": {
+              "id": "j3-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+            "profile": {
+              "scope": "同一场景在不同时间留下两次记录时",
+              "alternative": "也可能只是想把同一次出门的两圈合存，日后一起回想，两行之间有没有可对照的变化并不重要。",
+              "basis": "hypothesis",
+              "mechanism": "可能是想让回看时容易察觉前后变化。若下次重访同一处并留意到变化，可能也会把新记录挨着旧记录放。",
+              "history_evidence": [
+                {
+                  "quote": "听窗檐滴雨，我在小盆旁放了两次手机。两段打在同一块铜皮上的声音排在一起，能听出后一次已经不是密点了。",
+                  "source": {
+                    "id": "j3-2",
+                    "version": 1
+                  }
+                }
+              ],
+              "dimension": "记录·并置对照",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "重访后倾向把两次记录放在一起，便于回看变化",
+            "source": {
+              "id": "j3-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j3-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j3-5",
+        "accepted": [
+          {
+            "quote": "库里有一组是同一台织机换梭前后的两段声响，另一组是两台不同织机各开第一梭的声音。",
+            "profile": null,
+            "stored": true,
+            "name": "织机",
+            "source": {
+              "id": "j3-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j3-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j3",
+    "arm": "v4_masked",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 3,
+        "record": "j5-4",
+        "accepted": [
+          {
+            "quote": "我给来拿画的搭档誊了张工序纸，把三处改动擦干净。",
+            "profile": null,
+            "stored": true,
+            "name": "工序纸",
+            "source": {
+              "id": "j5-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我给来拿画的搭档誊了张工序纸，把三处改动擦干净。",
+            "profile": {
+              "scope": "给搭档交接工序时",
+              "basis": "hypothesis",
+              "dimension": "协作·交接用清稿",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "交接工序时给搭档誊一份清稿",
+            "source": {
+              "id": "j5-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j5-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j5-5",
+        "accepted": [
+          {
+            "quote": "上次录木偶影戏时改了几轮走位。",
+            "profile": null,
+            "stored": true,
+            "name": "木偶影戏",
+            "source": {
+              "id": "j5-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我只取一盒，下个月是我自己接着调。",
+            "profile": {
+              "scope": "隔一段时间由自己继续调整、需要回想改动原因时",
+              "basis": "hypothesis",
+              "dimension": "记录·保留改动过程",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "自己接着调时可能更愿意留能回溯改动的记录",
+            "source": {
+              "id": "j5-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j5-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j5",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 3,
+        "record": "j8-4",
+        "accepted": [
+          {
+            "quote": "今天又很早把箱子送进书库，刚过桥，摆菜的推车就到了。",
+            "profile": null,
+            "stored": true,
+            "name": "书库",
+            "source": {
+              "id": "j8-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "今天又很早把箱子送进书库，刚过桥，摆菜的推车就到了。",
+            "profile": null,
+            "stored": true,
+            "name": "推车",
+            "source": {
+              "id": "j8-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j8-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j8-5",
+        "accepted": [
+          {
+            "quote": "周日去话剧仓借道具，有七点和午后两班，两个时段我自己都能开门，道具已放在架上。",
+            "profile": null,
+            "stored": true,
+            "name": "话剧仓",
+            "source": {
+              "id": "j8-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j8-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j8",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 3,
+        "record": "j1-4",
+        "accepted": [
+          {
+            "quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+            "profile": null,
+            "stored": true,
+            "name": "夜市",
+            "source": {
+              "id": "j1-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+            "profile": null,
+            "stored": true,
+            "name": "纸号",
+            "source": {
+              "id": "j1-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j1-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j1-5",
+        "accepted": [
+          {
+            "quote": "有个小剧场邀我替短剧写试读意见。",
+            "profile": null,
+            "stored": true,
+            "name": "试读意见",
+            "source": {
+              "id": "j1-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "一批遮住编剧名字，我写完署真名；另一批印出编剧名字，我的意见只留随机号，编辑转交时也不带名字。",
+            "profile": {
+              "scope": "评议作品时，知道作者身份可能影响自己是否保留批评意见",
+              "alternative": "修桥图那次可能只涉及对老师身份的顾虑。若这次主要顾虑编辑知道意见是谁写的，你可能更愿意留随机号。",
+              "basis": "hypothesis",
+              "mechanism": "作者的身份可能让你收回已经看出的疑点。如果署名本身没有额外压力，预计你会选先遮住作者姓名的一批。",
+              "history_evidence": [
+                {
+                  "quote": "听人说那张是老师画的，我又把圈擦了。两天后认不出签名，我在同一处画了个圈。",
+                  "source": {
+                    "id": "j1-1",
+                    "version": 1
+                  }
+                }
+              ],
+              "dimension": "评议·作者匿名",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "评议作品时可能更愿意先遮住作者姓名",
+            "source": {
+              "id": "j1-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j1-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j1",
+    "arm": "v4_masked",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j8-4",
+        "accepted": [
+          {
+            "quote": "今天又很早把箱子送进书库，刚过桥，摆菜的推车就到了。",
+            "profile": null,
+            "stored": true,
+            "name": "书库",
+            "source": {
+              "id": "j8-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j8-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j8-5",
+        "accepted": [
+          {
+            "quote": "周日去话剧仓借道具，有七点和午后两班，两个时段我自己都能开门，道具已放在架上。",
+            "profile": null,
+            "stored": true,
+            "name": "话剧仓",
+            "source": {
+              "id": "j8-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j8-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j8",
+    "arm": "v4",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j4-4",
+        "accepted": [
+          {
+            "quote": "进门时我在册子上添了第二行，后来把两行装在同一个套子里。",
+            "profile": null,
+            "stored": true,
+            "name": "册子",
+            "source": {
+              "id": "j4-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j4-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j4-5",
+        "accepted": [
+          {
+            "quote": "库里有一组是同一台织机换梭前后的两段声响，另一组是两台不同织机各开第一梭的声音。",
+            "profile": null,
+            "stored": true,
+            "name": "织机",
+            "source": {
+              "id": "j4-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "两组都完整、清楚，长度也一样；我想带走一组自己做个小作品。",
+            "profile": null,
+            "stored": true,
+            "name": "小作品",
+            "source": {
+              "id": "j4-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j4-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j4",
+    "arm": "v4_masked",
+    "version": "interactive-profile-4"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j6-3",
+        "accepted": [
+          {
+            "quote": "她发来两款封套，我很快就回了。",
+            "profile": null,
+            "stored": true,
+            "name": "封套",
+            "source": {
+              "id": "j6-3",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j6-3",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j6-4",
+        "accepted": [
+          {
+            "quote": "我跟刻字的人定书脊，明天只收她一页材料。",
+            "profile": null,
+            "stored": true,
+            "name": "书脊",
+            "source": {
+              "id": "j6-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "她可以给我列几种风格词让我圈，也可以排两张字距不同的稿让我挑。",
+            "profile": null,
+            "stored": true,
+            "name": "字距",
+            "source": {
+              "id": "j6-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j6-4",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j6",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "j1-4",
+        "accepted": [
+          {
+            "quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+            "profile": null,
+            "stored": true,
+            "name": "夜市试小点",
+            "source": {
+              "id": "j1-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "夜市试小点，我把桌上的几张名牌翻过去，换了纸号。",
+            "profile": {
+              "scope": "试吃比较时",
+              "basis": "hypothesis",
+              "dimension": "评价·隐藏身份线索",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "试吃比较时可能倾向先遮住名牌再评价",
+            "source": {
+              "id": "j1-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j1-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "j1-5",
+        "accepted": [
+          {
+            "quote": "有个小剧场邀我替短剧写试读意见。",
+            "profile": null,
+            "stored": true,
+            "name": "试读意见",
+            "source": {
+              "id": "j1-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "另一批印出编剧名字，我的意见只留随机号，编辑转交时也不带名字。",
+            "profile": null,
+            "stored": true,
+            "name": "随机号",
+            "source": {
+              "id": "j1-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "j1-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "j1",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  }
+]

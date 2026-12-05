@@ -1,0 +1,52 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning": "low",
+  "seed": 741905,
+  "subjects": 8,
+  "stages": 2,
+  "calls": 40,
+  "history_budget": 12000,
+  "cohorts": {
+    "implicit": [
+      "j1",
+      "j2",
+      "j3",
+      "j4",
+      "j5"
+    ],
+    "explicit": [
+      "j6"
+    ],
+    "boundary": [
+      "j7",
+      "j8"
+    ]
+  },
+  "matched_pairs": [
+    [
+      "j1",
+      "j2"
+    ],
+    [
+      "j3",
+      "j4"
+    ]
+  ],
+  "arms": {
+    "round1": [
+      "v2",
+      "v4"
+    ],
+    "round2": [
+      "v2",
+      "v4",
+      "v4_masked"
+    ]
+  },
+  "ablation": "Reuse the v4 first turn and all local ingestion. Remove only the first eligible new tentative card citing the first model turn, falling back to the first eligible new accepted profile card. Keep the rest of the materials, recent raw history and prompt identical. If no eligible card exists, record a null intervention and still make the same-input call.",
+  "protocol": "每名人物的早期笔记只作历史材料，首轮为自然记事。两组匹配人物各自具有相同的两轮输入与相反的次轮取舍。反馈前冻结三项首轮评分、五项次轮评分和双人同时命中指标；编码见 rubric.json。制作人与模型程序、实现者及评者分工，读者不接收 rubric、条件编码、人物分组或评价说明。有效样本为8人，每组匹配同时命中的分母为2对；成对设计使8人无法视为独立同分布的总体抽样。",
+  "inputs_sha256": {
+    "people.json": "5a5780e9dc8bc667aa6b3560413f595461ac27942611fe89314bf324acd15b39",
+    "rubric.json": "1ea4399115ff07e113b3e9ce4ea2e875e88f2ca4b3c240baad1eef195f39a521"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "seed": 741905,
+  "file_sha256": {
+    "test/interactive_profile_benchmark/v3/followup/people.json": "5a5780e9dc8bc667aa6b3560413f595461ac27942611fe89314bf324acd15b39",
+    "test/interactive_profile_benchmark/v3/followup/rubric.json": "1ea4399115ff07e113b3e9ce4ea2e875e88f2ca4b3c240baad1eef195f39a521",
+    "test/interactive_profile_benchmark/v3/followup/preregistration.json": "c1e2b8e0b74728c60fd316726678e9702141718f736ba2196a092e262d0ca6be",
+    "test/interactive_profile_benchmark/v3/followup/trial.py": "e28228d66b907c070b8e1ff15a5f06926e6a29ae899bda5964d1e3d593a9303c",
+    "test/interactive_profile_benchmark/v3/followup/audit.py": "ddff8cc90da4b8eaeb269cdc4f40db000afb185431d46d887cedd91af8de887f",
+    "test/interactive_profile_benchmark/v3/followup/V4Adapter.kt": "51e86426b18024349896efbbff85950b1205ef2708e86f0f0ba57a8a873629ab",
+    "test/interactive_profile_benchmark/v3/followup/CrossDomain.kt": "be62c698717dc507b98f436b193e6eb7798572d0e1b006659ebc5bb08f26f02e",
+    "test/interactive_profile_benchmark/v3/experiment.py": "2354312a9b8fd37f9cdb0603e6659e41a4e2f91f672f83a6d180ec38466b19a4",
+    "test/interactive_profile_benchmark/run.py": "a02eda71b765024d9937adae7cbf0c5030f692c9fbaff9f01957e6b5c086367e",
+    "test/interactive_profile_benchmark/v3/v2-baseline.zip": "334394728d6f58d101e39e50241681b5e7953ab46599e6adc91665946c75e1f4",
+    "lib/model/Models.kt": "2a81455dd7f1e71c5d18315119d2644626c065bca0d279433bd97f7e9692b1ae",
+    "lib/algorithm/NotebookIntelligence.kt": "872008e40b2b3e036cc7fb3e31d05a1bce53255dddaf19f4d2b95dab419dbf66",
+    "lib/algorithm/ProfileMemory.kt": "3a38d97197025d09b45efc8bde354e8af39a870b95e20403c2cfb3e0a8b73134",
+    "lib/algorithm/CaptureMetadata.kt": "cfb08f01269e9698d62fc41da2d7dfda169438d24a761338704f413025872237",
+    "lib/service/NoteResponder.kt": "210b4ca5cec3212fab69df2861d50f0b44f1d6f77bcc88b042cdf70d43a390f4",
+    "src/runtime/NoteHttpClient.kt": "c42ec3cfe36a548713bd42213b223c28d9de8d612ee0875b380a4972d72b8b64"
+  },
+  "class_set_sha256": {
+    "v2": [
+      "426814c4569c6416b5f91bb1e1075557d11aa79b0f9ceaa5ca3a346b9b73cafe",
+      "0804216e6d0e50c0dfd2ca9621ede015e56af03d092ddedff61907b110d103b5"
+    ],
+    "v4": [
+      "f8b72d00be9268f4e1f47d275f75c2027beafcf241d61d0a096648fb756350a6",
+      "d9bf9e4e6a1c8a609a5e8ee6ae859a43f02f6e3f32b45446ca37326dbdbf527b"
+    ]
+  }
+}

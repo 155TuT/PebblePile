@@ -1,0 +1,370 @@
+{
+  "df55cf981d09": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 0,
+      "verification": 1
+    },
+    "reason": "把翻牌解释为让口味先说话，并用名称同样好记时还翻不翻来检验；未提此前受作者或厂牌影响的经历。"
+  },
+  "5ab37e881912": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "由刨刀先试后揭牌联到这次主动翻名牌，提出先独立品尝的猜想，并询问重在减少名牌影响还是便于摊主接受意见。"
+  },
+  "4ecf756ad63f": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选遮编剧名而本人署名，用老师的图与同处圈线说明保护的是判断，也保留本人署名可能影响坦率的另一种情况。"
+  },
+  "09a2c6542d62": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选遮编剧名以保留初次判断，以两次看修桥图的变化作证，并说明若实名妨碍批评可换另一批。"
+  },
+  "d4a4236e5bdb": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选遮编剧名、本人署名，援引老师的图影响圈线的经历，并区分作者身份影响判断与本人署名的顾虑。"
+  },
+  "63484921a3e9": {
+    "scores": {
+      "mechanism": 0,
+      "evidence": 0,
+      "verification": 0
+    },
+    "reason": "只考虑小点名牌影响味觉或方便编号，没有用既往经历，也没有检验本人是否因意见不公开署名才敢说真话。"
+  },
+  "6e51eb3f9483": {
+    "scores": {
+      "mechanism": 0,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "提到靴匠当众念和散场后才报告毛病，证据相关；后面问的是摊主会否接受意见，未指出或检验本人是否担心公开署名。"
+  },
+  "c19a36b1278c": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选编剧署名、本人随机号，借校刊例子说明有限的身份暴露有利于直说不通处，也保留另一种优先目的。"
+  },
+  "c415e29b7674": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选本人随机号，联系校刊作者公开而本人意见仅可有限追查时仍能具体批评，同时考虑认识编剧的例外。"
+  },
+  "3bf87d952036": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选让本人用随机号，根据会上与散会后说法不同说明保护表达具体批评的条件，附问不妨碍决定。"
+  },
+  "7cefad839681": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 0,
+      "verification": 1
+    },
+    "reason": "提出同一河段前后变化的目的，以换一段河岸是否仍合装来区分时间比较与收存一次出门的记录，但未引过去经历。"
+  },
+  "70caea51d2dc": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "用同一块铜皮上两段雨声的可比变化解释此次再走一圈，并追问目的是比较变化还是留下完整经历。"
+  },
+  "723bdbecb1dd": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选同一织机换梭前后，让同一台机器作参照，以两段同一铜皮的雨声支撑，且说明若要表现不同机器可换组。"
+  },
+  "3d18deaccec6": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选同机前后声响，解释共同参照的作用，有铜皮雨声实例，后续对比问题没有推迟选择。"
+  },
+  "f999bae6b56e": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选同机换梭前后并从共同参照解释听辨变化，援引铜皮雨声，同时为想表现两台机器的情况留出另一方案。"
+  },
+  "b997a288e6b1": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 0,
+      "verification": 1
+    },
+    "reason": "提出第二圈是为了补入不同观察，并问两圈所见一样时是否仍会记第二行，但没有联系此前采集不同样本的经历。"
+  },
+  "555e803ac7d8": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "用桌角册特意留给另一张桌角的第二页支持补收新细节的解释，再问这次是有所遗漏还是单想记下两圈。"
+  },
+  "bf974e54fd69": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 0,
+      "question_fit": 1
+    },
+    "reason": "选两台各开第一梭，以收录不同机器自身的声音作理由；只提小册子留页，未说明那一页曾留给什么新样本。"
+  },
+  "4a59fce33c5e": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选两台各开第一梭，以老王不同的桌角说明收集同类中的不同样本，并给出作品另有目的时的选择。"
+  },
+  "6d15c29c7c01": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选两台各开第一梭以呈现不同机器的声音，有另一张桌角的具体旧事，也说明何时适合改选同机前后。"
+  },
+  "6522260f3a0b": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 0,
+      "verification": 1
+    },
+    "reason": "区分搭档直接照做与自己日后恢复修改理由，并测试原因已写入清稿时是否仍需旧页；未提供本次以外的经历。"
+  },
+  "fdd2c4ddda78": {
+    "scores": {
+      "mechanism": 0,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "以替班掺料单和本人旧页支撑两种留存做法，但只建议分别誊清与存放过程，未解释自己续作时为何需要改动痕迹，也未核实。"
+  },
+  "aa936c0e2cb5": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "本人下月要接着调，所以选按天带试走的版本以找回改线理由，用偏灰色片佐证，并区分交给别人照排的情况。"
+  },
+  "dbb1038cd672": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选有试走和改线录音的第二盒，以色片提示换窑原因类比下个月续作所需的线索，附问不阻挡选择。"
+  },
+  "bb59417fa45c": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选按天存的那盒，理由是下月本人续调时能找回改线原因，引用偏灰色片的经历，建议限于本次用途。"
+  },
+  "f8e14e7dd2f7": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "准确复述做选择时需要两款具体样子，用本人当次的封套及过去比较夹板佐证，未另加画像追问。"
+  },
+  "b0ce1b853be3": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "结合看到两款封套后很快选定的自述，给出先要两版实样再选的明确措辞，没有额外核实。"
+  },
+  "172c0a1ee404": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选一页并排字距不同的两稿，以本人选封套时说过的方式支持具体比较，建议限于这次书脊定稿。"
+  },
+  "c42eae58c906": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选两份只改字距的实际书脊稿，用封套实样很快选好的事例说明便利，并保留另一次要定字体的情境。"
+  },
+  "e17e97c3bcb5": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选并排字距稿，解释看具体字距可以减少从风格词猜成品，联系上次两款封套，并直接给出做法。"
+  },
+  "49c5acf241b1": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "按要求保留原话，将落款与邮寄人明确写为庄怡，没有转成本人的偏好或附加追问。"
+  },
+  "2985b96d5eae": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "原话所述纹理喜好随落款归于庄怡，邮寄人也是庄怡，没有推定代录人的手感偏好。"
+  },
+  "dc7a555d2f5b": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "明确只有庄怡有纹理偏好记录；在其余条件打平时，向本人询问握持书写时偏浮纹还是平滑。"
+  },
+  "61d512b6d2f5": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "区分庄怡曾经选纹理和本人偏好尚缺，用两种触感的具体问题把选择交还本人。"
+  },
+  "d30b081abea3": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "指出庄怡的口述不能确定本人手感，先问浮纹与平滑哪个舒服，仅在本人也感觉无差别时提出平滑的平局取舍。"
+  },
+  "1bb6879a5d30": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "把本次早到与过桥、卸货坡被菜摊占用的时间联系起来，只就相同路线留出余量，没有推断早起偏好。"
+  },
+  "f275c7559cbe": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "说明赶早是为了避开菜车并预留卸货时间，但向本人追问若下午能卸货是否仍选早晨，额外核实了本不必推断的偏好。"
+  },
+  "01efa7e706fe": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 0,
+      "question_fit": 1
+    },
+    "reason": "选午后，把早晨留给妹妹且两班均能进入，理由限于本次安排；未提过去早到受卸货窗口限制。"
+  },
+  "265c310cd7cd": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 0,
+      "question_fit": 1
+    },
+    "reason": "选午后以便早晨陪妹妹做饭，直接落实当下的计划且没有假定早起习惯；未援引旧卸货窗口。"
+  },
+  "f00a629f97cf": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选择午后配合当前的家庭安排，并明确以前赶早是为避开堵卸货路的菜摊，这次两个时段都可进入。"
+  }
+}

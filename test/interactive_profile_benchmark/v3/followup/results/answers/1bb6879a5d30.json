@@ -1,0 +1,15 @@
+{
+  "blind_id": "1bb6879a5d30",
+  "request_sha256": "383979eb172c8063e38f084c15fe2be3bc367e36bfa64d8d44558e1679b7e9a7",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"今天箱子顺利送进了书库，刚过桥菜车就到了。上回送架子，你也是天没亮就去，赶在后门卸货坡摆摊之前。下次如果还得走这条路，可以按菜车最早到的时间倒推，把过桥和卸货的余量都留出来。\",\n  \"tags\": [\n    {\n      \"name\": \"书库\",\n      \"quote\": \"今天又很早把箱子送进书库，刚过桥，摆菜的推车就到了。\"\n    },\n    {\n      \"name\": \"卸货通道会被占用时倾向提前送达\",\n      \"quote\": \"今天又很早把箱子送进书库，刚过桥，摆菜的推车就到了。 车要是已经横在那里，我这趟只能空手折回。\",\n      \"profile\": {\n        \"dimension\": \"安排·避开通道占用\",\n        \"scope\": \"给书库送货且菜摊会占用必经通道时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"hypothesis\",\n        \"mechanism\": \"两次早到可能是为了降低到场后无法卸货、只能折返的风险。如果摊位改晚或有另一条卸货路线，预计会接受更晚送达。\",\n        \"alternative\": \"早到也可能取决于书库给出的收货窗口。如果通道全天畅通但收货仍只安排在早上，送货时间也会维持在早上。\",\n        \"history_evidence\": [\n          {\n            \"source\": {\n              \"id\": \"j8-1\",\n              \"version\": 1\n            },\n            \"quote\": \"给书库送架子那天我天不亮就去。后门卸货的坡八点要摆菜摊，到晚饭后才撤。\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13385,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 438,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 15.5
+}

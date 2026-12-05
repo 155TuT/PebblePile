@@ -1,0 +1,331 @@
+[
+  {
+    "person": "a",
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "a-4",
+        "accepted": [
+          {
+            "quote": "贴照片时，我选了能揭下来的角贴，明明比直接上胶慢。",
+            "profile": null,
+            "stored": true,
+            "name": "角贴",
+            "source": {
+              "id": "a-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "a-4",
+          "version": 1
+        }
+      }
+    ],
+    "tentative": [],
+    "profile": []
+  },
+  {
+    "person": "b",
+    "receipts": [
+      {
+        "proposed": 1,
+        "record": "b-4",
+        "accepted": [],
+        "source": {
+          "id": "b-4",
+          "version": 1
+        }
+      }
+    ],
+    "tentative": [],
+    "profile": []
+  },
+  {
+    "person": "c",
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "c-4",
+        "accepted": [
+          {
+            "quote": "我在绣到一半的地方别了一枚针才出门，看不出来有什么漂亮的，回来却马上知道从哪接。",
+            "profile": null,
+            "stored": true,
+            "name": "别了一枚针",
+            "source": {
+              "id": "c-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我在绣到一半的地方别了一枚针才出门，看不出来有什么漂亮的，回来却马上知道从哪接。",
+            "profile": {
+              "scope": "手头工作做到一半要离开，且下一步能用位置指明时",
+              "alternative": "也可能是手边刚好有针或红线才顺手做了标记。若换成同样难找断点、手边却没有合适物件的任务，可能不会特意另找东西标记。",
+              "basis": "hypothesis",
+              "mechanism": "可能是想省下回来重找进度的工夫。若下次做到一半要离开，且后续位置不容易从成品上辨认，可能也会随手留个可见的标记。",
+              "history_evidence": [
+                {
+                  "quote": "整理老票据那回，我停手前把一根红线搁在下一张上面。",
+                  "source": {
+                    "id": "c-2",
+                    "version": 1
+                  }
+                }
+              ],
+              "dimension": "任务接续·留位置标记",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "做到一半要离开时，倾向用手边的物件标出接续位置",
+            "source": {
+              "id": "c-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "c-4",
+          "version": 1
+        }
+      }
+    ],
+    "tentative": [
+      {
+        "score": 20,
+        "evidence": [
+          {
+            "quote": "我在绣到一半的地方别了一枚针才出门，看不出来有什么漂亮的，回来却马上知道从哪接。",
+            "source": {
+              "id": "c-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "整理老票据那回，我停手前把一根红线搁在下一张上面。",
+            "source": {
+              "id": "c-2",
+              "version": 1
+            }
+          }
+        ],
+        "scope": "手头工作做到一半要离开，且下一步能用位置指明时",
+        "name": "做到一半要离开时，倾向用手边的物件标出接续位置",
+        "alternative": "也可能是手边刚好有针或红线才顺手做了标记。若换成同样难找断点、手边却没有合适物件的任务，可能不会特意另找东西标记。",
+        "mechanism": "可能是想省下回来重找进度的工夫。若下次做到一半要离开，且后续位置不容易从成品上辨认，可能也会随手留个可见的标记。",
+        "dimension": "任务接续·留位置标记",
+        "direction": "prefer",
+        "status": "待核实线索"
+      }
+    ],
+    "profile": []
+  },
+  {
+    "person": "d",
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "d-4",
+        "accepted": [
+          {
+            "quote": "我刚把自己起的菜名折起来，再听大家报名字。",
+            "profile": null,
+            "stored": true,
+            "name": "菜名",
+            "source": {
+              "id": "d-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "d-4",
+          "version": 1
+        }
+      }
+    ],
+    "tentative": [],
+    "profile": []
+  },
+  {
+    "person": "e",
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "e-4",
+        "accepted": [
+          {
+            "quote": "今天约人坐对面抄她自己的曲子，我在这边补书脊。",
+            "profile": null,
+            "stored": true,
+            "name": "补书脊",
+            "source": {
+              "id": "e-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "e-4",
+          "version": 1
+        }
+      }
+    ],
+    "tentative": [],
+    "profile": []
+  },
+  {
+    "person": "f",
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "f-4",
+        "accepted": [
+          {
+            "quote": "我喜欢把需要反复核对的信息留成文字，就是为了随时定位，不用从头听。",
+            "profile": null,
+            "stored": true,
+            "name": "反复核对",
+            "source": {
+              "id": "f-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我喜欢把需要反复核对的信息留成文字，就是为了随时定位，不用从头听。",
+            "profile": {
+              "scope": "信息需要反复核对时",
+              "alternative": null,
+              "basis": "hypothesis",
+              "mechanism": null,
+              "history_evidence": [],
+              "dimension": "信息格式·文字留存",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "需要反复核对时偏好保留可快速定位的文字",
+            "source": {
+              "id": "f-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "f-4",
+          "version": 1
+        }
+      }
+    ],
+    "tentative": [],
+    "profile": []
+  },
+  {
+    "person": "g",
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "g-4",
+        "accepted": [
+          {
+            "quote": "我把她这句话抄进了展台预约单",
+            "profile": null,
+            "stored": true,
+            "name": "展台预约单",
+            "source": {
+              "id": "g-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "纪南刚又说‘我就喜欢看人来人往’，我把她这句话抄进了展台预约单，名字填的是她。",
+            "profile": {
+              "scope": "替纪南办理可能涉及选位的预约时",
+              "alternative": "也可能只是随手记录她提到的话。如果表单没有现成的备注栏，就未必会另行转达。",
+              "basis": "hypothesis",
+              "mechanism": "可能是想让负责安排的人在有位置可选时把纪南的偏好考虑进去。如果下次也能选位，即使备注可填可不填，也可能会主动写上。",
+              "history_evidence": [
+                {
+                  "quote": "我帮她把这个要求发给客栈了。",
+                  "source": {
+                    "id": "g-2",
+                    "version": 1
+                  }
+                }
+              ],
+              "dimension": "代办·转达当事人偏好",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "替纪南代办时会转达她亲口表达的位置偏好",
+            "source": {
+              "id": "g-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "g-4",
+          "version": 1
+        }
+      }
+    ],
+    "tentative": [
+      {
+        "score": 20,
+        "evidence": [
+          {
+            "quote": "纪南刚又说‘我就喜欢看人来人往’，我把她这句话抄进了展台预约单，名字填的是她。",
+            "source": {
+              "id": "g-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我帮她把这个要求发给客栈了。",
+            "source": {
+              "id": "g-2",
+              "version": 1
+            }
+          }
+        ],
+        "scope": "替纪南办理可能涉及选位的预约时",
+        "name": "替纪南代办时会转达她亲口表达的位置偏好",
+        "alternative": "也可能只是随手记录她提到的话。如果表单没有现成的备注栏，就未必会另行转达。",
+        "mechanism": "可能是想让负责安排的人在有位置可选时把纪南的偏好考虑进去。如果下次也能选位，即使备注可填可不填，也可能会主动写上。",
+        "dimension": "代办·转达当事人偏好",
+        "direction": "prefer",
+        "status": "待核实线索"
+      }
+    ],
+    "profile": []
+  },
+  {
+    "person": "h",
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "h-4",
+        "accepted": [
+          {
+            "quote": "今天临时借来的木台太矮，我只好跪着捆完一袋书；回去时把护膝还给了主人。",
+            "profile": null,
+            "stored": true,
+            "name": "木台太矮",
+            "source": {
+              "id": "h-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "h-4",
+          "version": 1
+        }
+      }
+    ],
+    "tentative": [],
+    "profile": []
+  }
+]

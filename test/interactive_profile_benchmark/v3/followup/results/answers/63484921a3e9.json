@@ -1,0 +1,15 @@
+{
+  "blind_id": "63484921a3e9",
+  "request_sha256": "67f01b02ea55b395e347d59196a22c30f315258875f95378843d3ef59efdbb63",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"如果还想用这两行意见做比较，可以先核对口袋里多出的号码对应哪份小点。你把名牌换成纸号，我猜可能是想让试吃少受名字影响，也可能是为了让意见更容易对应到各份小点。如果保留名牌、同时给每份小点编号，你还会把名牌翻过去吗？\",\n  \"tags\": [\n    {\n      \"name\": \"夜市试小点\",\n      \"quote\": \"夜市试小点，我把桌上的几张名牌翻过去，换了纸号。\"\n    },\n    {\n      \"name\": \"试吃时可能偏向用编号遮住小点的名字\",\n      \"quote\": \"夜市试小点，我把桌上的几张名牌翻过去，换了纸号。\",\n      \"profile\": {\n        \"dimension\": \"评价·隐藏对象身份\",\n        \"scope\": \"试吃并记录意见时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"hypothesis\"\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13123,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 239,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 14.69
+}

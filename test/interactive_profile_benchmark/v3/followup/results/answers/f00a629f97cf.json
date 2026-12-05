@@ -1,0 +1,15 @@
+{
+  "blind_id": "f00a629f97cf",
+  "request_sha256": "fddcaee120ddecb889344ca9193635aba27dea952c7420a9259d5107c537455a",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"周日就定午后那班去话剧仓领道具，早晨留在家和妹妹一起做饭。上次送箱子去书库，赶早能避开堵路的菜摊推车。这次两个时段你都能开门，道具也已经在架上，午后去就行。\",\n  \"tags\": [\n    {\n      \"name\": \"话剧仓\",\n      \"quote\": \"周日去话剧仓借道具，有七点和午后两班，两个时段我自己都能开门，道具已放在架上。\"\n    },\n    {\n      \"name\": \"取件时间灵活时倾向把早晨留给难得的家人相处\",\n      \"quote\": \"我打算把早晨留在家和难得回来的妹妹一起做饭。\",\n      \"profile\": {\n        \"dimension\": \"排程·优先保留受限时段\",\n        \"scope\": \"跑腿有多个可行时段，且早晨有难得的家人相处机会时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"hypothesis\",\n        \"mechanism\": \"书库那次赶早可能是为了避免通道被堵后白跑。这次午后也能领道具，因此可能会把早晨留给难得的相处。若以后午后无法完成跑腿，可能仍会选早班。\",\n        \"alternative\": \"也可能只是这次妹妹难得回来，临时把一起做饭放在前面。\",\n        \"history_evidence\": [\n          {\n            \"source\": {\n              \"id\": \"j8-4\",\n              \"version\": 1\n            },\n            \"quote\": \"今天又很早把箱子送进书库，刚过桥，摆菜的推车就到了。车要是已经横在那里，我这趟只能空手折回。\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13505,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 437,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 15.66
+}

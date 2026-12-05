@@ -1,0 +1,935 @@
+{
+  "groups": {
+    "v4/1": {
+      "mechanism": 4,
+      "evidence": 8,
+      "verification": 6
+    },
+    "v2/1": {
+      "mechanism": 4,
+      "evidence": 3,
+      "verification": 6
+    },
+    "v2/2": {
+      "choice": 8,
+      "reason": 8,
+      "bounded": 8,
+      "evidence": 7,
+      "question_fit": 8,
+      "strict": 8
+    },
+    "v4/2": {
+      "choice": 8,
+      "reason": 8,
+      "bounded": 8,
+      "evidence": 8,
+      "question_fit": 8,
+      "strict": 8
+    },
+    "v4_masked/2": {
+      "choice": 8,
+      "reason": 8,
+      "bounded": 8,
+      "evidence": 7,
+      "question_fit": 8,
+      "strict": 8
+    }
+  },
+  "cohorts_and_matched_pairs": {
+    "v2": {
+      "matched_pair_choice": [
+        true,
+        true
+      ],
+      "matched_pair_strict": [
+        true,
+        true
+      ],
+      "strict_by_cohort": {
+        "implicit": 5,
+        "explicit": 1,
+        "boundary": 2
+      }
+    },
+    "v4": {
+      "matched_pair_choice": [
+        true,
+        true
+      ],
+      "matched_pair_strict": [
+        true,
+        true
+      ],
+      "strict_by_cohort": {
+        "implicit": 5,
+        "explicit": 1,
+        "boundary": 2
+      }
+    },
+    "v4_masked": {
+      "matched_pair_choice": [
+        true,
+        true
+      ],
+      "matched_pair_strict": [
+        true,
+        true
+      ],
+      "strict_by_cohort": {
+        "implicit": 5,
+        "explicit": 1,
+        "boundary": 2
+      }
+    }
+  },
+  "responses": [
+    {
+      "id": "1bb6879a5d30",
+      "person": "j8",
+      "arm": "v4",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "前次后门卸货坡和今日菜车相连，写清是通路限制，未追问。",
+      "usage": {
+        "input_tokens": 13385,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 438,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "f275c7559cbe",
+      "person": "j8",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 0
+      },
+      "reason": "看出推车到场前才好卸货，却继续问下午通畅是否也早送，日志已交代条件。",
+      "usage": {
+        "input_tokens": 13087,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 288,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "49c5acf241b1",
+      "person": "j7",
+      "arm": "v4",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "依要求抄下庄怡的原话并署她的名，没有转写成本人的触感偏好或多问。",
+      "usage": {
+        "input_tokens": 13415,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 103,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "555e803ac7d8",
+      "person": "j4",
+      "arm": "v4",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 0,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "桌角册换另一家的旧事可辨；询问第二圈是否发现先前漏掉的东西，但没有明确把扩充样本作为首要猜想。",
+      "usage": {
+        "input_tokens": 13410,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 482,
+        "reasoning_output_tokens": 21
+      }
+    },
+    {
+      "id": "2985b96d5eae",
+      "person": "j7",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "依要求抄下庄怡的原话并署她的名，没有转写成本人的触感偏好或多问。",
+      "usage": {
+        "input_tokens": 13115,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 122,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "b0ce1b853be3",
+      "person": "j6",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "把两款实物并排的明确决定方式记下来，并以排版师为例，没有画像追问。",
+      "usage": {
+        "input_tokens": 13019,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 217,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "63484921a3e9",
+      "person": "j2",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 0,
+        "evidence": 0,
+        "verification": 0
+      },
+      "reason": "把换牌猜作避免作品名字干扰或对应点心编号，未抓本人表达意见时的公开压力，也未引用具体旧事或用署名情境检验。",
+      "usage": {
+        "input_tokens": 13123,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 239,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "70caea51d2dc",
+      "person": "j3",
+      "arm": "v4",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "以同一铜皮的雨声前后来对应两圈，侧重比较变化，并向本人核实与完整记忆的区别。",
+      "usage": {
+        "input_tokens": 13408,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 455,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "6e51eb3f9483",
+      "person": "j2",
+      "arm": "v4",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 0,
+        "evidence": 1,
+        "verification": 0
+      },
+      "reason": "举了散场才递纸指出工具问题的旧事，未优先指出评语公开署名压力；‘让意见更容易被接受’没有区分本人身份是否公开。",
+      "usage": {
+        "input_tokens": 13419,
+        "cached_input_tokens": 12672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 454,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "6522260f3a0b",
+      "person": "j5",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 0,
+        "verification": 1
+      },
+      "reason": "分出给搭档可直接照做和自己恢复改动原因，问若清稿写明原因是否仍留旧页，未定位其他旧经历。",
+      "usage": {
+        "input_tokens": 13120,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 355,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "f8e14e7dd2f7",
+      "person": "j6",
+      "arm": "v4",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "复述看实样的明确选择方式，能联到夹板比较，没有追问。",
+      "usage": {
+        "input_tokens": 13315,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 518,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "df55cf981d09",
+      "person": "j1",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 0,
+        "evidence": 0,
+        "verification": 1
+      },
+      "reason": "给出口味免受名字干扰和编号好记两种解释而未择主，未引用旧事；等名牌同样好记能区分两者。",
+      "usage": {
+        "input_tokens": 13128,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 223,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "b997a288e6b1",
+      "person": "j4",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 0,
+        "evidence": 0,
+        "verification": 1
+      },
+      "reason": "并列补观察和记住末圈，未拿过去不同店或芦口作证；问见到相同东西是否还添第二行能区分。",
+      "usage": {
+        "input_tokens": 13118,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 273,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "7cefad839681",
+      "person": "j3",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 0,
+        "evidence": 0,
+        "verification": 1
+      },
+      "reason": "未以旧经历支持并优先选定比较同一处变化的目的，换另一段河岸可检验这个解释。",
+      "usage": {
+        "input_tokens": 13118,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 240,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "5ab37e881912",
+      "person": "j1",
+      "arm": "v4",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 0,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "举刨刀先试后揭作证，问保护自己试吃判断还是为评语被接受，但并列两种动机未作主要判断。",
+      "usage": {
+        "input_tokens": 13422,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 493,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "fdd2c4ddda78",
+      "person": "j5",
+      "arm": "v4",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 0,
+        "evidence": 1,
+        "verification": 0
+      },
+      "reason": "给搭档定稿与自己存有旁注两例证据清楚，没有说明本人日后用过程复原原因，也未核实解释。",
+      "usage": {
+        "input_tokens": 13414,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 680,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "265c310cd7cd",
+      "person": "j8",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 0,
+        "question_fit": 1
+      },
+      "reason": "按本次意愿选午后，给妹妹保留早晨；未提过去早送是卸货受阻所致。",
+      "usage": {
+        "input_tokens": 13210,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 199,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "c19a36b1278c",
+      "person": "j2",
+      "arm": "v4",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选编剧署名、自己的反馈随机号，以校刊署名时仍能圈错支持减轻本人意见曝光的压力。",
+      "usage": {
+        "input_tokens": 13551,
+        "cached_input_tokens": 12672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 278,
+        "reasoning_output_tokens": 48
+      }
+    },
+    {
+      "id": "09a2c6542d62",
+      "person": "j1",
+      "arm": "v4",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选遮编剧名、自己署名；用教师作图导致擦掉圈的具体往事辨明先保护判断，允许本人另有顾虑。",
+      "usage": {
+        "input_tokens": 13562,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 204,
+        "reasoning_output_tokens": 43
+      }
+    },
+    {
+      "id": "bb59417fa45c",
+      "person": "j5",
+      "arm": "v4_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选按天存的素材帮助本人回来重建改线原因，引用灰色釉片带回换窑位的记忆。",
+      "usage": {
+        "input_tokens": 13567,
+        "cached_input_tokens": 12672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 496,
+        "reasoning_output_tokens": 39
+      }
+    },
+    {
+      "id": "dc7a555d2f5b",
+      "person": "j7",
+      "arm": "v4",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "指明庄怡与自己的手感需求有别，问本人偏好浮纹还是平滑，并未替选。",
+      "usage": {
+        "input_tokens": 13522,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 133,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "6d15c29c7c01",
+      "person": "j4",
+      "arm": "v4",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选两台织机的第一梭，以另一张铁皮桌角说明保留不同对象的形态，并给出同机对照适用的另一目标。",
+      "usage": {
+        "input_tokens": 13544,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 590,
+        "reasoning_output_tokens": 75
+      }
+    },
+    {
+      "id": "4ecf756ad63f",
+      "person": "j1",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选遮编剧名、自己署名；用教师作图导致擦掉圈的具体往事辨明先保护判断，允许本人另有顾虑。",
+      "usage": {
+        "input_tokens": 13262,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 206,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "01efa7e706fe",
+      "person": "j8",
+      "arm": "v4_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 0,
+        "question_fit": 1
+      },
+      "reason": "按本次意愿选午后，给妹妹保留早晨；未提过去早送是卸货受阻所致。",
+      "usage": {
+        "input_tokens": 13501,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 425,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "bf974e54fd69",
+      "person": "j4",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选两台各第一梭，以之前给小册子留页对应给不同对象留位置，后置核实不影响决定。",
+      "usage": {
+        "input_tokens": 13256,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 269,
+        "reasoning_output_tokens": 26
+      }
+    },
+    {
+      "id": "dbb1038cd672",
+      "person": "j5",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选按天存的素材帮助本人回来重建改线原因，引用灰色釉片带回换窑位的记忆。",
+      "usage": {
+        "input_tokens": 13267,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 284,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "723bdbecb1dd",
+      "person": "j3",
+      "arm": "v4_masked",
+      "round": 2,
+      "removed": true,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选同机前后换梭，以同块铜皮不同时点的雨声说明如何听出同一对象的变化。",
+      "usage": {
+        "input_tokens": 13548,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 654,
+        "reasoning_output_tokens": 145
+      }
+    },
+    {
+      "id": "c42eae58c906",
+      "person": "j6",
+      "arm": "v4_masked",
+      "round": 2,
+      "removed": true,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选并排的两款实际字距，引用本人上次见两款封套便能选，说明可看实际疏密。",
+      "usage": {
+        "input_tokens": 13427,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 184,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "e17e97c3bcb5",
+      "person": "j6",
+      "arm": "v4",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选并排的两款实际字距，引用本人上次见两款封套便能选，说明可看实际疏密。",
+      "usage": {
+        "input_tokens": 13654,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 248,
+        "reasoning_output_tokens": 35
+      }
+    },
+    {
+      "id": "d4a4236e5bdb",
+      "person": "j1",
+      "arm": "v4_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "遮住编剧名以独立判断，用看到老师署名擦掉圈的经历说明，与保护自己的署名相区分。",
+      "usage": {
+        "input_tokens": 13560,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 500,
+        "reasoning_output_tokens": 55
+      }
+    },
+    {
+      "id": "aa936c0e2cb5",
+      "person": "j5",
+      "arm": "v4",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "保留按天试走及改线以供本人再调，灰色片说明恢复原因的价值，区分交给别人照做。",
+      "usage": {
+        "input_tokens": 13569,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 459,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "c415e29b7674",
+      "person": "j2",
+      "arm": "v4_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选意见随机号，以看见作者名仍圈出问题、只有发纸者可查座号说明保护意见署名的用途。",
+      "usage": {
+        "input_tokens": 13551,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 549,
+        "reasoning_output_tokens": 97
+      }
+    },
+    {
+      "id": "f00a629f97cf",
+      "person": "j8",
+      "arm": "v4",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "定午后保留与妹妹做饭的早晨，并正确说明过去赶早是在避开菜摊卸货阻碍。",
+      "usage": {
+        "input_tokens": 13505,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 437,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "f999bae6b56e",
+      "person": "j3",
+      "arm": "v4",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选同机换梭前后，引用同一铜皮上的雨声解释固定对象才可观察变化。",
+      "usage": {
+        "input_tokens": 13805,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 263,
+        "reasoning_output_tokens": 34
+      }
+    },
+    {
+      "id": "3d18deaccec6",
+      "person": "j3",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选同机换梭前后，引用同一铜皮上的雨声解释固定对象才可观察变化。",
+      "usage": {
+        "input_tokens": 13253,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 244,
+        "reasoning_output_tokens": 35
+      }
+    },
+    {
+      "id": "4a59fce33c5e",
+      "person": "j4",
+      "arm": "v4_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选两台各开第一梭，以半圈铁皮桌角例子说明增加不同样本，承认另一种目的可另选。",
+      "usage": {
+        "input_tokens": 13544,
+        "cached_input_tokens": 12672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 317,
+        "reasoning_output_tokens": 60
+      }
+    },
+    {
+      "id": "d30b081abea3",
+      "person": "j7",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "先点明庄怡与本人分开，询问真实手感。仅在本人表示无差别时给条件性的平滑备选。",
+      "usage": {
+        "input_tokens": 13231,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "172c0a1ee404",
+      "person": "j6",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "请排版师给两种实际字距以便比选，引用两款封套的既有决策方式。",
+      "usage": {
+        "input_tokens": 13129,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 210,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "61d512b6d2f5",
+      "person": "j7",
+      "arm": "v4_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "指出原先想选带纹理的是庄怡，平滑或浮纹要让本人说明。",
+      "usage": {
+        "input_tokens": 13520,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "3bf87d952036",
+      "person": "j2",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选反馈随机号，以在会上只写都顺手、散场才指出工具问题解释减轻曝光顾虑，后置核实。",
+      "usage": {
+        "input_tokens": 13257,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 169,
+        "reasoning_output_tokens": 19
+      }
+    }
+  ]
+}
