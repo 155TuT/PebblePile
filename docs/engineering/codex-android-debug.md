@@ -39,3 +39,5 @@ Remove-Variable pair
 第二轮识别出的原因是，做成实样可能有助于避免误判成品效果。另一种解释是样品刚好在手边，用户未必愿意专门打样。该轮回应直接陈述判断并保留不确定性。整个过程中没有人工确认；第三轮发出时正式画像仍为 0 条。三次笔记请求和一次命名均返回 HTTP 200。停用调试并从目录重开后，仍能读到两处依据和完整建议。[画像核实](../testing/codex-v4/evidence.webp) · [推测理由及其他解释](../testing/codex-v4/reason.webp) · [点击回看较早原文](../testing/codex-v4/original.webp) · [换场景后的建议](../testing/codex-v4/transfer.webp)
 
 这条记录验证了认识能写入、回查并进入下一轮。因为第三轮同时带有原文，它本身无法说明这张卡给选择带来了多少增益。测量增益仍使用固定的八人两轮移卡对照。[当前 benchmark](../../test/interactive_profile_benchmark/README.md)
+
+点击过程中还定位了两处故障。Codex CLI 在回合开始前发出的启动诊断，曾让有效回答返回 HTTP 502；现在回合前诊断和回合中的工具调用、执行错误分别处理。另一处是写入已成功时，首页清理输入焦点偶尔在非界面线程执行，导致显示“保存失败”。修正后，连续发送三条的离线回归由失败转为通过，真正写入失败时也能用同一操作号重试。最终通过 159 项应用 JVM 测试、6 项桥接检查、13 项设备回归及 1 项真实 Codex 触摸测试，Release Kotlin 编译通过。[保存和重试用例](../../test/device/PageRecoveryTest.kt) · [调试桥用例](../../test/debug_bridge/test_codex_debug_bridge.py)

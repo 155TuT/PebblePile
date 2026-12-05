@@ -92,29 +92,41 @@ internal fun HomeEntryScreen(
         val submitted = draft
         saving = true
         saveError = null
-        scope.launch {
+        scope.launch(Dispatchers.Main.immediate) {
             try {
+                var draftRetained = false
                 val receipt = withContext(Dispatchers.IO) {
-                    val saved = api.recordTurn(submitted.text, submitted.captureMethod, submitted.operationId, conversationId)
+                    val saved = try {
+                        api.recordTurn(submitted.text, submitted.captureMethod, submitted.operationId, conversationId)
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (failure: Exception) {
+                        if (debugConnectionAvailable) android.util.Log.w("PebblePileHome",
+                            "Save receipt unavailable (${failure.javaClass.simpleName})")
+                        return@withContext null
+                    }
                     // Navigation may already have cancelled this screen by the time the write returns.
                     if (saved.success && saved.recordId != null && saved.conversationId != null) {
-                        drafts.clearSubmitted(conversationId, submitted.operationId)
+                        try {
+                            drafts.clearSubmitted(conversationId, submitted.operationId)
+                        } catch (failure: RuntimeException) {
+                            draftRetained = true
+                            if (debugConnectionAvailable) android.util.Log.w("PebblePileHome",
+                                "Submitted draft retained (${failure.javaClass.simpleName})")
+                        }
                     }
                     saved
                 }
-                val id = receipt.recordId
-                val savedConversation = receipt.conversationId
-                if (receipt.success && id != null && savedConversation != null) {
+                val id = receipt?.recordId
+                val savedConversation = receipt?.conversationId
+                if (receipt?.success == true && id != null && savedConversation != null) {
                     onSaved(savedConversation, id)
                     focus.clearFocus()
                     scrollToId = id
+                    if (draftRetained) onMessage("记录已保存，原草稿暂未清除", PebbleFeedbackState.REVIEW)
                 } else {
-                    saveError = receipt.message.ifBlank { "保存失败，请重试" }
+                    saveError = receipt?.message.orEmpty().ifBlank { "保存失败，请重试" }
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                saveError = "保存失败，请重试"
             } finally {
                 saving = false
             }

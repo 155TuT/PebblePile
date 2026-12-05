@@ -15,11 +15,15 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.assertTextContains
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.espresso.Espresso
 import com.pebblepile.android.model.ApiReceipt
 import com.pebblepile.android.model.ItemStatus
 import com.pebblepile.android.model.PebbleRecord
@@ -41,6 +45,27 @@ class PageRecoveryTest {
     @get:Rule val ui = createEmptyComposeRule()
 
     private val core get() = ApplicationProvider.getApplicationContext<PebblePileApplication>().coreApi
+
+    @Test fun successfulConsecutiveSendsOpenTheRecordedTurnWithoutASaveRetry() {
+        val app = ApplicationProvider.getApplicationContext<PebblePileApplication>()
+        org.junit.Assume.assumeFalse("Local-only device regression", ModelConnectionStore(app).responseEnabled())
+        val run = UUID.randomUUID().toString().take(8)
+        val texts = listOf("在纸坊印了样张", "带了两张布样", "比较后选定字样").map { "$it · $run" }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            for (text in texts) {
+                ui.onNode(hasSetTextAction()).performTextReplacement(text)
+                Espresso.closeSoftKeyboard()
+                ui.onNodeWithContentDescription("发送").performTouchInput { click() }
+                ui.waitUntil(10_000) { core.queryRecords().records.count { it.rawText == text } == 1 }
+                waitForText(text)
+                ui.onNode(hasSetTextAction()).assertTextContains("")
+                ui.onNodeWithText("重试保存").assertDoesNotExist()
+            }
+            val saved = core.queryRecords().records.filter { it.rawText in texts }
+            assertEquals(3, saved.size)
+            assertEquals(1, saved.map { it.conversationId }.distinct().size)
+        }
+    }
 
     @Test fun retryingInterruptedSaveReusesTheRequestAndDraft() {
         val ids = CopyOnWriteArrayList<String>()
