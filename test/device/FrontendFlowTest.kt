@@ -1,5 +1,6 @@
 package com.pebblepile.android
 
+import android.view.KeyEvent
 import androidx.activity.compose.setContent
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsOn
@@ -31,6 +32,7 @@ import androidx.test.espresso.Espresso
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import com.pebblepile.android.db.SnapshotCoreRepository
 import com.pebblepile.android.model.ItemStatus
 import com.pebblepile.android.service.LocalCoreApi
@@ -132,8 +134,11 @@ class FrontendFlowTest {
             Espresso.closeSoftKeyboard()
             assertEquals(five.height, capsule.fetchSemanticsNode().boundsInRoot.height, 1f)
             field.assertTextContains("庚", substring = true)
-            field.activate()
-            field.performKeyInput { pressKey(androidx.compose.ui.input.key.Key.Tab) }
+            val keyboard = InstrumentationRegistry.getInstrumentation()
+            // Enter Android's keyboard navigation mode before setting the starting focus.
+            keyboard.sendKeyDownUpSync(KeyEvent.KEYCODE_TAB)
+            field.performSemanticsAction(SemanticsActions.RequestFocus).assertIsFocused()
+            keyboard.sendKeyDownUpSync(KeyEvent.KEYCODE_TAB)
             send.assertIsFocused()
             field.assertTextEquals("甲\n乙\n丙\n丁\n戊\n己\n庚")
         }

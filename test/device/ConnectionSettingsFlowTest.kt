@@ -81,7 +81,7 @@ class ConnectionSettingsFlowTest {
         }
     }
 
-    @Test fun fontSliderStaysToTheRightOfTheLabelAndAboutShowsProjectAndLicenses() {
+    @Test fun fontSliderFollowsTheAppearanceLayoutAndAboutShowsProjectAndLicenses() {
         ActivityScenario.launch(MainActivity::class.java).use { activity ->
             activity.onActivity {
                 it.setContent {
@@ -94,8 +94,18 @@ class ConnectionSettingsFlowTest {
             val slider = ui.onNodeWithTag("text_scale_slider")
             slider.performSemanticsAction(SemanticsActions.SetProgress) { it(2f) }
             slider.assert(SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.StateDescription, "特大"))
-            val label = ui.onNodeWithText("文字大小")
-            assertTrue(label.fetchSemanticsNode().boundsInRoot.right <= slider.fetchSemanticsNode().boundsInRoot.left)
+            val label = ui.onNodeWithText("文字大小").fetchSemanticsNode().boundsInRoot
+            val track = ui.onNodeWithTag("text_scale_slider_track", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+            val modeLabel = ui.onNodeWithText("颜色模式").fetchSemanticsNode().boundsInRoot
+            val modeTrack = ui.onNodeWithTag("color_mode_track", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+            assertEquals("两条轨道的左端", modeTrack.left, track.left, 1f)
+            assertEquals("两条轨道的右端", modeTrack.right, track.right, 1f)
+            if (modeLabel.bottom <= modeTrack.top) {
+                assertTrue("窄屏滑杆排在标题下方", label.bottom <= track.top)
+            } else {
+                assertTrue("同一行的滑杆排在标题右侧", label.right <= track.left &&
+                    label.top < track.bottom && track.top < label.bottom)
+            }
             ui.onNodeWithText("自动整理").assertDoesNotExist()
             ui.onNodeWithText("推断辅助").assertDoesNotExist()
             ui.onNodeWithText("https://github.com/155TuT/PebblePile").performScrollTo().assertHasClickAction()
