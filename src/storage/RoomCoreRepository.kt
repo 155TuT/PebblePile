@@ -11,6 +11,7 @@ import com.pebblepile.android.model.NoteReply
 import com.pebblepile.android.model.Conversation
 import com.pebblepile.android.model.MemoryStage
 import com.pebblepile.android.model.ResponseStage
+import com.pebblepile.android.model.SourceRef
 import java.util.UUID
 import com.pebblepile.android.repository.CoreReader
 import com.pebblepile.android.repository.CoreRepository
@@ -63,7 +64,8 @@ class RoomCoreRepository(
                     error = "回应引用的原文或长期条件已更新，可以重新回应"))
             } else record
             val tags = if (record.memoryStage != MemoryStage.WRITTEN) emptyList() else
-                reply.tags.filter { candidate -> record.tags.none { it.id == candidate.id || it.name == candidate.name } }
+                reply.tags.filter { candidate -> record.tags.none { it.id == candidate.id ||
+                    (it.name == candidate.name && it.profile == candidate.profile && it.sourceRef == candidate.sourceRef) } }
             return record.copy(modelReply = reply, tags = record.tags + tags)
         }
 
@@ -81,6 +83,7 @@ class RoomCoreRepository(
                 checkNotNull(DbJson.decode<CapturedSource>(row.sourceJson))
             }
             val references = record.tags.mapNotNull { it.sourceRef } +
+                record.tags.flatMap { tag -> tag.profile?.historyEvidence.orEmpty().map { it.source } } +
                 (record.suggestions + record.dinnerDecisions.orEmpty().flatMap { it.suggestions })
                     .flatMap { suggestion -> suggestion.evidence.map { it.sourceRef } }
             val external = (references.toSet() - owned.map { it.ref }.toSet()).mapNotNull { ref ->
@@ -91,6 +94,9 @@ class RoomCoreRepository(
             }
             return owned + external
         }
+
+        override fun detachedSources(recordId: String) = database.deletionDao().detachedSources(recordId)
+            .mapNotNull { row -> row.version?.let { SourceRef(row.id, it) } }.toSet()
 
         override fun task(id: String): CoreTask? =
             database.taskDao().get(id)?.let { DbJson.decode(it.taskJson) }
@@ -137,6 +143,11 @@ class RoomCoreRepository(
         override fun putNoteReply(recordId: String, reply: NoteReply) {
             database.noteResponseDao().put(NoteResponseEntity(recordId, UUID.randomUUID().toString(),
                 reply.source.sourceId, reply.source.sourceVersion, reply.conditionRecordId, DbJson.encode(reply)))
+        }
+        override fun removeNoteReply(recordId: String) = database.noteResponseDao().remove(recordId)
+
+        override fun invalidateProfileReaders(source: com.pebblepile.android.model.SourceRef) {
+            database.noteResponseDao().dependencies().downstream(listOf(source)).forEach(::removeNoteReply)
         }
 
         override fun putSource(source: CapturedSource) {
@@ -203,7 +214,13 @@ class RoomCoreRepository(
         override fun setFutureCondition(condition: ConditionSetting) {
             val library = database.libraryDao().get() ?: LibraryEntity()
             DbJson.decode<ConditionSetting>(library.futureConditionJson)?.let { previous ->
-                if (previous != condition) database.noteResponseDao().removeCondition(previous.recordId)
+                if (previous != condition) {
+                    val dao = database.noteResponseDao()
+                    val direct = dao.conditionReaders(previous.recordId)
+                    val roots = direct.mapNotNull { dao.forRecord(it) }.map { com.pebblepile.android.model.SourceRef(it.sourceId, it.sourceVersion) }
+                    dao.dependencies().downstream(roots).forEach(::removeNoteReply)
+                    dao.removeCondition(previous.recordId)
+                }
             }
             database.libraryDao().put(library.copy(futureConditionJson = DbJson.encode(condition)))
         }

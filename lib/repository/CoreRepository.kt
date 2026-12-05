@@ -6,6 +6,7 @@ import com.pebblepile.android.model.ConditionSetting
 import com.pebblepile.android.model.CoreTask
 import com.pebblepile.android.model.Conversation
 import com.pebblepile.android.model.PebbleRecord
+import com.pebblepile.android.model.SourceRef
 
 data class OperationKey(val clientId: String, val operationId: String)
 data class StoredReceipt(
@@ -31,8 +32,11 @@ interface CoreReader {
     val futureCondition: ConditionSetting?
     val deletion: DeletionReader? get() = null
     fun record(id: String): PebbleRecord?
+    /** Visible records in first-write order, stable across title, text and tag edits. */
     fun records(): List<PebbleRecord>
     fun sources(recordId: String): List<CapturedSource>
+    /** Exact earlier source versions explicitly unlinked from this record. */
+    fun detachedSources(recordId: String): Set<SourceRef> = emptySet()
     fun task(id: String): CoreTask?
     fun tasks(recordId: String): List<CoreTask>
     fun receipt(key: OperationKey): StoredReceipt?
@@ -46,6 +50,13 @@ interface CoreWriter : CoreReader {
 
     fun putNoteReply(recordId: String, reply: com.pebblepile.android.model.NoteReply) {
         throw UnsupportedOperationException("此仓储尚未接入模型回应")
+    }
+
+    fun removeNoteReply(recordId: String)
+
+    fun invalidateProfileReaders(source: SourceRef) {
+        val dependencies = ReplyDependencies(records().mapNotNull { r -> r.modelReply?.let { r.id to it } }.toMap())
+        dependencies.downstream(listOf(source)).forEach(::removeNoteReply)
     }
 
     /** Insert an exact source version, keeping previously stored versions available. */

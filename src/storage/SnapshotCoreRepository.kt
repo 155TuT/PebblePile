@@ -63,7 +63,20 @@ class SnapshotCoreRepository internal constructor(
             val record = requireNotNull(record(recordId))
             putRecord(record.copy(modelReply = reply))
         }
-        override fun sources(recordId: String) = state.sources.values.filter { it.recordId == recordId }
+        override fun removeNoteReply(recordId: String) {
+            val record = record(recordId) ?: return
+            val reply = record.modelReply ?: return
+            putRecord(record.copy(modelReply = null,
+                processing = record.processing?.copy(response = com.pebblepile.android.model.ResponseStage.FAILED,
+                    memory = com.pebblepile.android.model.MemoryStage.WAITING, error = "回应依据已更新，可以重新回应"),
+                tags = record.tags.filter { tag -> tag.userReviewed || reply.tags.none { it.id == tag.id } }))
+        }
+        override fun sources(recordId: String): List<CapturedSource> {
+            val refs = record(recordId)?.tags.orEmpty().flatMap { tag ->
+                tag.profile?.historyEvidence.orEmpty().map { it.source }
+            }.toSet()
+            return state.sources.values.filter { it.recordId == recordId || it.ref in refs }
+        }
         override fun task(id: String) = state.tasks[id]
         override fun tasks(recordId: String) = state.tasks.values.filter { it.recordId == recordId }
         override fun receipt(key: OperationKey) = state.receipts[key]
@@ -72,7 +85,13 @@ class SnapshotCoreRepository internal constructor(
         override fun putSource(source: CapturedSource) { state.sources[source.ref] = source }
         override fun putTask(task: CoreTask) { state.tasks[task.id] = task }
         override fun putReceipt(key: OperationKey, receipt: StoredReceipt) { state.receipts[key] = receipt }
-        override fun setFutureCondition(condition: ConditionSetting) { state.futureCondition = condition }
+        override fun setFutureCondition(condition: ConditionSetting) {
+            state.futureCondition?.takeIf { it != condition }?.let { previous ->
+                val direct = records().filter { it.modelReply?.conditionRecordId == previous.recordId }
+                direct.forEach { it.bodySource?.let(::invalidateProfileReaders); removeNoteReply(it.id) }
+            }
+            state.futureCondition = condition
+        }
         override fun advanceRevision(): Long { return ++state.revision }
     }
 }

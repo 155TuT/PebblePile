@@ -241,10 +241,20 @@ class LocalCoreApi(
         val managed = old.processing != null
         val organize = !managed && autoOrganize
         val updated = revisedProjection(next, owned, primary?.ref, source.ref, organize)
-            .copy(processing = old.processing?.let { TurnProcessing(it.conversationId) })
+            .copy(modelReply = null, processing = old.processing?.let { TurnProcessing(it.conversationId) })
         tx.conversation(old.conversationId)?.takeIf { it.titleRecordId == recordId && it.titleOrigin != TitleOrigin.USER }?.let {
             tx.putConversation(it.copy(title = NotebookIntelligence.title(text), titleOrigin = TitleOrigin.FIRST_NOTE, revision = it.revision + 1))
         }
+        primary?.ref?.let { previous ->
+            tx.invalidateProfileReaders(previous)
+            // Reviewed proposals can outlive their model reply. Retract a cross-record
+            // inference when a cited version changes, including copies kept for review.
+            for (reader in tx.records()) {
+                val tags = reader.tags.filterNot { tag -> tag.profile?.historyEvidence.orEmpty().any { it.source == previous } }
+                if (tags.size != reader.tags.size) tx.putRecord(reader.copy(tags = tags, revision = reader.revision + 1))
+            }
+        }
+        if (old.modelReply != null) tx.removeNoteReply(recordId)
         tx.putRecord(updated)
         tx.putSource(source)
         saved(updated, "记录已更新").copy(source = source.ref, conversationId = updated.processing?.conversationId,
@@ -258,7 +268,8 @@ class LocalCoreApi(
             tag.userReviewed || tag.excluded || tag.reviewState == TagReviewState.CONFIRMED ||
                 (tag.sourceRef != null && tag.sourceRef.sourceId != previous?.sourceId)
         }
-        val generated = if (organize) decorateCreatedRecord(record.copy(people = emptyList(), tags = emptyList()), source) else null
+        val generated = if (organize) decorateCreatedRecord(record.copy(bodySource = source, people = emptyList(),
+            tags = emptyList(), modelReply = null), source) else null
         // 0.1.0 assigned positional IDs to two rules. Recover the original topic even when a user renamed it.
         val reviewedTopics = retained.mapNotNull { tag ->
             val index = tag.id.removePrefix("${record.id}:rule-").toIntOrNull()
@@ -384,19 +395,30 @@ class LocalCoreApi(
         if (action == TagAction.EXCLUDE) "revise_tags" else "revise_tag",
         *(if (action == TagAction.EXCLUDE) arrayOf(tagId) else arrayOf(tagId, action.name, name.orEmpty())),
     ) { tx, record ->
-        if (record.tags.none { it.id == tagId }) return@changeRecord invalid("标签不存在")
+        val target = record.tags.find { it.id == tagId } ?: return@changeRecord invalid("标签不存在")
+        if (target.profile != null && action != TagAction.EXCLUDE && target.sourceRef != record.bodySource)
+            return@changeRecord invalid("原文已更新，请用当前版本重新核实判断")
+        if (action == TagAction.CONFIRM && !target.profile?.historyEvidence.isNullOrEmpty()) {
+            val available = tx.sources(recordId).associateBy { it.ref }
+            if (target.sourceQuote !in record.rawText || target.profile!!.historyEvidence.orEmpty().any { link ->
+                    val cited = available[link.source]
+                    cited == null || link.quote !in cited.text || tx.record(cited.recordId)?.bodySource != link.source
+                }) return@changeRecord invalid("较早的引文已更新，请用当前来源重新核实判断")
+        }
         if (action == TagAction.MODIFY && name.isNullOrBlank()) return@changeRecord invalid("修改后的标签不能为空")
         val updated = record.copy(
             revision = record.revision + 1,
             tags = record.tags.map { tag ->
                 if (tag.id != tagId) tag else when (action) {
                     TagAction.CONFIRM -> tag.copy(excluded = false, reviewState = TagReviewState.CONFIRMED)
-                    TagAction.MODIFY -> tag.copy(name = name!!.trim(), excluded = false, reviewState = TagReviewState.CONFIRMED)
+                    TagAction.MODIFY -> tag.copy(name = name!!.trim(), excluded = false, reviewState = TagReviewState.CONFIRMED,
+                        profile = tag.profile?.copy(mechanism = null, alternative = null, historyEvidence = null))
                     TagAction.EXCLUDE -> tag.copy(excluded = true, reviewState = TagReviewState.CONFIRMED)
                     TagAction.REVIEW -> tag.copy(excluded = false, reviewState = TagReviewState.NEEDS_REVIEW)
                 }.copy(userReviewed = true)
             },
         )
+        target.sourceRef?.let(tx::invalidateProfileReaders)
         tx.putRecord(updated)
         val message = when (action) {
             TagAction.CONFIRM -> if (record.tags.single { it.id == tagId }.excluded) "标签已恢复" else "标签已确认"

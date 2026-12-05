@@ -14,6 +14,16 @@ enum class TagReviewState(val label: String) {
 
 enum class TagAction { CONFIRM, MODIFY, EXCLUDE, REVIEW }
 
+/** The dimension names one proposition. Opposite directions for the same proposition can conflict. */
+data class ProfileClaim(
+    val dimension: String, val scope: String, val direction: String, val basis: String,
+    val mechanism: String? = null, val alternative: String? = null,
+    val historyEvidence: List<ClaimEvidence>? = null,
+)
+
+/** A second, separately versioned piece of the writer's material supporting a tentative explanation. */
+data class ClaimEvidence(val source: SourceRef, val quote: String)
+
 data class RecordTag(
     val id: String,
     val name: String,
@@ -23,6 +33,7 @@ data class RecordTag(
     val reviewState: TagReviewState = TagReviewState.AUTO,
     val sourceRef: SourceRef? = null,
     val userReviewed: Boolean = false,
+    val profile: ProfileClaim? = null,
 )
 
 data class EvidenceItem(
@@ -126,6 +137,8 @@ data class NoteReply(
     val tags: List<RecordTag>,
     val conditionRecordId: String?,
     val conditionRevision: Long?,
+    /** Exact upstream versions sent to the responder. Absent in pre-profile replies. */
+    val historySources: List<SourceRef>? = null,
 )
 
 enum class CorrectionScope(val label: String) {

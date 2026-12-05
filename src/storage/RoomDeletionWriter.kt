@@ -17,6 +17,12 @@ import com.pebblepile.android.repository.DeletionPermission
 import com.pebblepile.android.repository.DeletionPlan
 import com.pebblepile.android.repository.DeletionTraversal
 import com.pebblepile.android.repository.DeletionWriter
+import com.pebblepile.android.repository.ReplyDependencies
+import com.pebblepile.android.model.NoteReply
+
+internal fun NoteResponseDao.dependencies() = ReplyDependencies(all().mapNotNull { row ->
+    DbJson.decode<NoteReply>(row.replyJson)?.let { row.recordId to it }
+}.toMap())
 
 /** Dependency traversal and projection changes share the enclosing SQLite transaction. */
 internal class RoomDeletionWriter(
@@ -24,6 +30,26 @@ internal class RoomDeletionWriter(
     private val saveTask: (CoreTask) -> Unit,
 ) : DeletionWriter {
     private val checkpointInputs by lazy { checkpointDependencies(database) }
+    private val replies by lazy { database.noteResponseDao().all().mapNotNull { row ->
+        DbJson.decode<NoteReply>(row.replyJson)?.let { row.recordId to it }
+    }.toMap() }
+    private val replyDependencies by lazy { ReplyDependencies(replies) }
+
+    private fun detachedProfileOwner(ref: DeletionObject): String? {
+        if (ref.type != "record_source") return null
+        val owner = ref.relatedId ?: return null
+        val source = SourceRef(ref.id, ref.version ?: return null)
+        if (source in replies[owner]?.historySources.orEmpty()) return owner
+        val record = DbJson.decode<PebbleRecord>(database.recordDao().visible(owner)?.recordJson)
+        return owner.takeIf { record?.tags.orEmpty().any { tag -> tag.profile?.historyEvidence.orEmpty().any { it.source == source } } }
+    }
+
+    private fun conditionDescendants(owner: String): Set<String> {
+        val dao = database.noteResponseDao()
+        val direct = dao.conditionReaders(owner)
+        val roots = direct.mapNotNull(dao::forRecord).map { SourceRef(it.sourceId, it.sourceVersion) }
+        return direct.toSet() + replyDependencies.downstream(roots)
+    }
 
     override fun authority(clientId: String): DeletionAuthority = DeletionAuthority(
         authorityInstanceId = "local-demo",
@@ -60,7 +86,8 @@ internal class RoomDeletionWriter(
         get() = DeletionObject("source_version", sourceId, sourceVersion)
 
     private fun PebbleRecord.references(source: SourceRef) =
-        tags.any { it.sourceRef == source } ||
+        tags.any { it.sourceRef == source || it.profile?.historyEvidence.orEmpty().any { ref -> ref.source == source } } ||
+            replies[id]?.tags.orEmpty().any { it.profile?.historyEvidence.orEmpty().any { ref -> ref.source == source } } ||
             dinnerDecisions.orEmpty().any { source in it.inputSources.orEmpty() } ||
             (suggestions + dinnerDecisions.orEmpty().flatMap { it.suggestions })
                 .any { entry -> entry.evidence.any { it.sourceRef == source } }
@@ -83,7 +110,7 @@ internal class RoomDeletionWriter(
             }
             "record" -> {
                 if (traversal == DeletionTraversal.FULL_OBJECT) {
-                    database.noteResponseDao().conditionReaders(ref.id).filter { it != ref.id }.forEach(::view)
+                    conditionDescendants(ref.id).filter { it != ref.id }.forEach(::view)
                     for (row in database.recordDao().visibleRecords()) {
                         if (row.id != ref.id && DbJson.decode<PebbleRecord>(row.recordJson)?.dinnerDecisions.orEmpty()
                                 .any { it.conditionRecordId == ref.id }) view(row.id)
@@ -115,6 +142,7 @@ internal class RoomDeletionWriter(
             }
             "source_version" -> {
                 val source = SourceRef(ref.id, requireNotNull(ref.version))
+                replyDependencies.downstream(listOf(source)).forEach(::view)
                 val owner = database.sourceDao().get(source.sourceId, source.sourceVersion)?.recordId
                 if (owner != null) view(owner)
                 for (row in database.recordDao().visibleRecords()) {
@@ -125,7 +153,13 @@ internal class RoomDeletionWriter(
                     }
                 }
             }
-            "record_source" -> ref.relatedId?.let(::view)
+            "record_source" -> ref.relatedId?.let { owner ->
+                view(owner)
+                val readerSource = detachedProfileOwner(ref)?.let {
+                    DbJson.decode<PebbleRecord>(database.recordDao().visible(it)?.recordJson)?.bodySource
+                }
+                if (readerSource != null) replyDependencies.downstream(listOf(readerSource)).forEach(::view)
+            }
         }
     }
 
@@ -147,6 +181,12 @@ internal class RoomDeletionWriter(
 
     override fun isolate(plan: DeletionPlan, deletionRevision: Long): Boolean {
         val removed = plan.remove.map { it.ref }.toSet()
+        val versions = removed.filter { it.type == "source_version" }.map { SourceRef(it.id, requireNotNull(it.version)) }
+        val detachedReaders = removed.mapNotNull(::detachedProfileOwner)
+        val detachedInputs = detachedReaders.mapNotNull { DbJson.decode<PebbleRecord>(database.recordDao().visible(it)?.recordJson)?.bodySource }
+        val derived = replyDependencies.downstream(versions + detachedInputs) + detachedReaders +
+            removed.filter { it.type == "record" }.flatMap { conditionDescendants(it.id) }
+        derived.forEach(database.noteResponseDao()::remove)
         val titles = removed.filter { it.type == "record" }.mapNotNull { ref ->
             database.conversationDao().membership(ref.id)?.let { database.conversationDao().visible(it.conversationId) }
                 ?.takeIf { it.titleRecordId == ref.id && it.titleOrigin != "USER" }
@@ -249,7 +289,8 @@ internal class RoomDeletionWriter(
             bodySource = if (loses(old.bodySource)) surviving.firstOrNull { it.text == replacement }?.let {
                 SourceRef(it.sourceId, it.sourceVersion)
             } else old.bodySource,
-            tags = old.tags.filterNot { loses(it.sourceRef) || (losesPrimary && it.sourceRef == null) },
+            tags = old.tags.filterNot { tag -> loses(tag.sourceRef) || (losesPrimary && tag.sourceRef == null) ||
+                tag.profile?.historyEvidence.orEmpty().any { loses(it.source) } },
             // The title and reason of a suggestion can repeat a removed quote.
             suggestions = old.suggestions.filterNot { suggestion ->
                 suggestion.evidence.any { loses(it.sourceRef) } || (losesPrimary && suggestion.evidence.isEmpty())

@@ -212,6 +212,9 @@ interface DeletionDao {
     @Query("SELECT * FROM deletion_markers")
     fun markers(): List<DeletionMarkerEntity>
 
+    @Query("SELECT * FROM deletion_markers WHERE type = 'record_source' AND related_id = :recordId")
+    fun detachedSources(recordId: String): List<DeletionMarkerEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun putMarker(marker: DeletionMarkerEntity)
 

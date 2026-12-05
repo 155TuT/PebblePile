@@ -3,6 +3,7 @@ package com.pebblepile.android.db
 import android.content.SharedPreferences
 import com.pebblepile.android.model.ApiReceipt
 import com.pebblepile.android.model.CapturedSource
+import com.pebblepile.android.model.ClaimEvidence
 import com.pebblepile.android.model.CleanupState
 import com.pebblepile.android.model.ConditionSetting
 import com.pebblepile.android.model.CoreTask
@@ -16,6 +17,7 @@ import com.pebblepile.android.model.ItemStatus
 import com.pebblepile.android.model.retireLegacyFollowUp
 import com.pebblepile.android.model.OutcomeItem
 import com.pebblepile.android.model.PebbleRecord
+import com.pebblepile.android.model.ProfileClaim
 import com.pebblepile.android.model.RecordTag
 import com.pebblepile.android.model.SourceRef
 import com.pebblepile.android.model.SuggestionItem
@@ -143,6 +145,16 @@ internal class DemoLibraryStore(private val preferences: SharedPreferences) {
                         ?: TagReviewState.AUTO,
                     it.optJSONObject("sourceRef")?.sourceRef(),
                     it.optBoolean("userReviewed"),
+                    it.optJSONObject("profile")?.let { profile ->
+                        ProfileClaim(
+                            profile.getString("dimension"), profile.getString("scope"),
+                            profile.getString("direction"), profile.getString("basis"),
+                            profile.optionalString("mechanism"), profile.optionalString("alternative"),
+                            profile.optJSONArray("historyEvidence")?.objects()?.map { evidence ->
+                                ClaimEvidence(evidence.getJSONObject("source").sourceRef(), evidence.getString("quote"))
+                            },
+                        )
+                    },
                 )
             }.filterNot { tag ->
                 tag.id == "$id:rule-0" && tag.algorithmVersion == "local-rules-0.1" && tag.name == "待整理" &&
@@ -207,6 +219,15 @@ internal class DemoLibraryStore(private val preferences: SharedPreferences) {
                 .put("algorithm", it.algorithmVersion).put("excluded", it.excluded)
                 .put("reviewState", it.reviewState.name)
                 .put("userReviewed", it.userReviewed)
+                .put("profile", it.profile?.let { claim ->
+                    JSONObject().put("dimension", claim.dimension).put("scope", claim.scope)
+                        .put("direction", claim.direction).put("basis", claim.basis)
+                        .put("mechanism", claim.mechanism).put("alternative", claim.alternative)
+                        .put("historyEvidence", claim.historyEvidence?.jsonArray { evidence ->
+                            JSONObject().put("quote", evidence.quote).put("source", JSONObject()
+                                .put("sourceId", evidence.source.sourceId).put("sourceVersion", evidence.source.sourceVersion))
+                        })
+                })
                 .put("sourceRef", it.sourceRef?.let { ref ->
                     JSONObject().put("sourceId", ref.sourceId).put("sourceVersion", ref.sourceVersion)
                 })
