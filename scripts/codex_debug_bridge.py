@@ -1,15 +1,16 @@
 """Pair a debug Android build with the developer's locally signed-in Codex CLI."""
 
 import argparse
+import getpass
 import hashlib
 import hmac
 import json
 import os
+from pathlib import Path
 import re
 import secrets
 import shutil
 import subprocess
-import sys
 import tempfile
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -18,6 +19,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HOST, PORT = "127.0.0.1", 8765
 ENDPOINT = "/v1/chat/completions"
 MODEL = "gpt-6.2-sol"
+PACKAGES = ("com.pebblepile.android", "com.pebblepile.mobile.dev")
 MAX_BODY_BYTES = 256 * 1024
 CODEX_TIMEOUT = 110
 # Only the two built-in app prompts may become CLI developer instructions.
@@ -167,29 +169,102 @@ class Handler(BaseHTTPRequestHandler):
             self.server.available.release()
 
 
+def adb_prefix(serial):
+    executable = shutil.which("adb")
+    if not executable:
+        sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
+        if sdk:
+            path = Path(sdk, "platform-tools", "adb.exe" if os.name == "nt" else "adb")
+            if path.is_file():
+                executable = str(path)
+    if not executable:
+        raise SystemExit("ADB unavailable. Set ANDROID_HOME or add platform-tools to PATH.")
+    return [executable, "-s", serial] if serial else [executable]
+
+
+def checked_code(code):
+    if not code or not re.fullmatch(r"[A-Za-z0-9_-]{16,128}", code):
+        raise ValueError("Pairing code must contain 16–128 ASCII letters, digits, _ or -.")
+    return code
+
+
+def device_command(adb, method, pairing=None, package=PACKAGES[0]):
+    if method not in ("pair", "unpair", "status") or package not in PACKAGES:
+        raise ValueError("Unknown pairing command")
+    command = f"content call --uri content://{package}.debug-pair --method {method}"
+    if method == "pair":
+        command += " --arg " + checked_code(pairing)
+    # Send the ephemeral code through stdin; keep it out of host process arguments and output.
+    result = subprocess.run([*adb, "shell", "-T", "sh"], input=(command + "\n").encode("ascii"),
+                            capture_output=True, timeout=15)
+    match = re.search(rb"\bpaired=(true|false)\b", result.stdout)
+    if result.returncode or not match:
+        raise RuntimeError("ADB pairing unavailable. Check the selected device and install the debug build.")
+    active = match[1] == b"true"
+    if method != "status" and active != (method == "pair"):
+        raise RuntimeError("Device did not confirm the pairing change.")
+    return active
+
+
+def pair_device(adb, code, package=PACKAGES[0]):
+    checked_code(code)
+    device_command(adb, "status", package=package)
+    subprocess.run([*adb, "reverse", f"tcp:{PORT}", f"tcp:{PORT}"], check=True, timeout=15,
+                   stdout=subprocess.DEVNULL)
+    try:
+        device_command(adb, "pair", code, package)
+    except Exception:
+        remove_forward(adb)
+        raise
+
+
+def remove_forward(adb):
+    result = subprocess.run([*adb, "reverse", "--remove", f"tcp:{PORT}"], capture_output=True, timeout=15)
+    if result.returncode:
+        listing = subprocess.run([*adb, "reverse", "--list"], capture_output=True, timeout=15, check=True)
+        if any(line.split()[1:2] == [f"tcp:{PORT}".encode()] for line in listing.stdout.splitlines()):
+            raise RuntimeError("Device is unpaired, but ADB still reports the reverse mapping.")
+
+
+def unpair_device(adb, package=PACKAGES[0]):
+    device_command(adb, "unpair", package=package)
+    remove_forward(adb)
+
+
 def main():
-    argparse.ArgumentParser(description=__doc__, epilog=(
-        "Run codex login first. For unattended startup, set PEBBLEPILE_CODEX_PAIRING to a fresh "
-        "16–128 character code (ASCII letters, digits, _ or -). Stop the bridge with Ctrl+C."
-    )).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["serve", "pair", "unpair", "status"], default="serve", nargs="?")
+    parser.add_argument("--serial", help="ADB device serial (required when multiple devices are attached)")
+    parser.add_argument("--package", choices=PACKAGES, default=PACKAGES[0], help="standalone or Expo debug host")
+    options = parser.parse_args()
+    adb = adb_prefix(options.serial)
+    if options.command == "status":
+        print("paired" if device_command(adb, "status", package=options.package) else "unpaired")
+        return
+    if options.command == "unpair":
+        unpair_device(adb, options.package)
+        print("unpaired")
+        return
+    supplied = os.environ.get("PEBBLEPILE_CODEX_PAIRING")
+    if options.command == "pair":
+        pair_device(adb, supplied or getpass.getpass("Bridge pairing code: "), options.package)
+        print("paired")
+        return
     executable = shutil.which("codex")
     if not executable:
         raise SystemExit("Install Codex CLI, sign in with codex login, and start the bridge again.")
-    supplied = os.environ.get("PEBBLEPILE_CODEX_PAIRING")
-    if supplied is None and not sys.stdout.isatty():
-        raise SystemExit("Set a fresh PEBBLEPILE_CODEX_PAIRING when redirecting output.")
     pairing = secrets.token_urlsafe(18) if supplied is None else supplied
-    if not re.fullmatch(r"[A-Za-z0-9_-]{16,128}", pairing):
-        raise SystemExit("PEBBLEPILE_CODEX_PAIRING must contain 16-128 ASCII letters, digits, _ or -.")
+    checked_code(pairing)
     with Bridge(PORT, pairing, lambda instruction, material: complete(executable, instruction, material)) as server:
         print(f"Codex debug bridge http://{HOST}:{PORT}{ENDPOINT}  model={MODEL}", flush=True)
-        print(f"adb reverse tcp:{PORT} tcp:{PORT}", flush=True)
-        if supplied is None:
-            print(f"Pair this session in the debug app: {pairing}", flush=True)
+        pair_device(adb, pairing, options.package)
+        print("paired (Ctrl+C to disconnect)", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            unpair_device(adb, options.package)
 
 
 if __name__ == "__main__":

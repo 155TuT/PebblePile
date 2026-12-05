@@ -28,6 +28,26 @@ def request_body(instruction=TITLE, material=None):
     ]}, ensure_ascii=False).encode()
 
 
+class AdbTests(unittest.TestCase):
+    @patch.object(subprocess, "run")
+    def test_pair_sends_code_on_stdin_and_requires_a_confirmed_status(self, run):
+        run.return_value = subprocess.CompletedProcess([], 0, stdout=b"Result: Bundle[{paired=true}]")
+        code = "synthetic-test-code-012345"
+        self.assertTrue(bridge.device_command(["adb", "-s", "fixture"], "pair", code))
+        args, kwargs = run.call_args
+        self.assertNotIn(code, str(args))
+        self.assertIn(code.encode("ascii"), kwargs["input"])
+        run.return_value = subprocess.CompletedProcess([], 0, stdout=b"Provider unavailable")
+        with self.assertRaises(RuntimeError):
+            bridge.device_command(["adb"], "status")
+
+    def test_invalid_codes_are_rejected_before_invoking_shell(self):
+        with patch.object(subprocess, "run") as run:
+            with self.assertRaises(ValueError):
+                bridge.device_command(["adb"], "pair", "bad input")
+            run.assert_not_called()
+
+
 class HttpTests(unittest.TestCase):
     def setUp(self):
         self.calls = []

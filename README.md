@@ -83,7 +83,7 @@ PebblePile/
 
 要单独构建 APK 可从仓库根目录运行 `python scripts/gradle.py :app:assembleDebug`。
 
-开发包可以通过 ADB 连接电脑上已登录的 Codex。在「设置 → API 接入 → 本机 Codex 调试」填入调试桥本次显示的配对口令，即可从首页试写笔记。[启动步骤与模拟器实测](docs/engineering/codex-android-debug.md)
+开发者可以从电脑命令行通过 ADB 将调试包配对到本机 Codex，再从首页写一条测试笔记。[启动步骤与模拟器实测](docs/engineering/codex-android-debug.md)
 
 当前画像算法为 `interactive-profile-4`。在仓库根目录运行 `python -B test/interactive_profile_benchmark` 可核对算法源码、题本与实测记录，加 `replay` 可在本地重建 40 份模型输入及写入回执。[当前 benchmark](test/interactive_profile_benchmark/README.md)
 

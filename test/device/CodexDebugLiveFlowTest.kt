@@ -89,20 +89,10 @@ class CodexDebugLiveFlowTest {
     }
 
     @Test fun recordReviewAndTransferUsingPairedCodex() {
-        val pairing = InstrumentationRegistry.getArguments().getString("pebbleDebugPair").orEmpty()
-        assumeTrue("Only run with a paired Codex debug bridge", pairing.isNotBlank())
+        assumeTrue("Opt in to the live bridge test", InstrumentationRegistry.getArguments().getString("pebbleLiveCodex") == "true")
+        check(ModelConnectionStore(app).debugPaired()) { "Pair the selected emulator with the ADB CLI first." }
         check(app.coreApi.queryRecords().records.isEmpty()) { "Use an empty, disposable emulator notebook." }
         ActivityScenario.launch(MainActivity::class.java).use {
-            touch(ui.onNodeWithContentDescription("设置"))
-            touch(ui.onNodeWithText("API 接入"))
-            touch(ui.onNodeWithText("本机 Codex 调试"))
-            val field = ui.onNodeWithContentDescription("配对口令")
-            field.performScrollTo().performTextReplacement(pairing)
-            Espresso.closeSoftKeyboard()
-            touch(ui.onNodeWithText("启用 Codex 调试"))
-            ui.waitUntil(10_000) { ui.onAllNodesWithText("已启用本机 Codex 调试").fetchSemanticsNodes().isNotEmpty() }
-            touch(ui.onNodeWithContentDescription("返回"))
-            touch(ui.onNodeWithContentDescription("返回"))
 
             val journal = JSONArray()
             fun submit(raw: String): PebbleRecord = send(raw).also { record ->

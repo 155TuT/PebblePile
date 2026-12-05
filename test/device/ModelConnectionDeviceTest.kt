@@ -11,6 +11,12 @@ import java.util.UUID
 
 @RunWith(AndroidJUnit4::class)
 class ModelConnectionDeviceTest {
+    @Test fun appProcessCannotInvokeTheAdbPairingInterface() {
+        val app = ApplicationProvider.getApplicationContext<Context>()
+        val uri = android.net.Uri.parse("content://${app.packageName}.debug-pair")
+        assertThrows(SecurityException::class.java) { app.contentResolver.call(uri, "status", null, null) }
+    }
+
     @Test fun pairingAndUnpairingRevokeInFlightSessionsAndKeepTheApiCredential() {
         val base = ApplicationProvider.getApplicationContext<Context>()
         val namespace = "codex-config-test-" + UUID.randomUUID()

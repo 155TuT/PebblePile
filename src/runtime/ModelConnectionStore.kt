@@ -35,7 +35,7 @@ class ModelConnectionStore(context: Context) {
     }
 
     internal fun debugPaired(): Boolean = debugConnectionAvailable && preferences.contains(DEBUG_PAIR)
-    internal fun responseEnabled(): Boolean = if (preferences.contains(DEBUG_PAIR)) debugPaired() else read().enabled
+    internal fun responseEnabled(): Boolean = debugPaired() || read().enabled
 
     /** Pairing is a separate grant. Preserve the previous API configuration and its credential. */
     internal fun setDebugPair(token: String?) = synchronized(lock) {
@@ -69,7 +69,6 @@ class ModelConnectionStore(context: Context) {
             .putBoolean("profile_context_v1", enabled)
             .putBoolean("tentative_context_v1", enabled)
             .putString("title_model", titleName)
-            .remove(DEBUG_PAIR)
             .putString("configuration_id", UUID.randomUUID().toString())
         when {
             !key.isNullOrEmpty() -> edit.putString("secret", try { seal(key) } catch (_: Exception) {
@@ -84,7 +83,7 @@ class ModelConnectionStore(context: Context) {
 
     internal fun session(resolveEndpoint: (URI) -> URL): NotebookModel? = synchronized(lock) {
         val version = preferences.getString("configuration_id", null)
-        val encryptedPair = preferences.getString(DEBUG_PAIR, null)
+        val encryptedPair = if (debugConnectionAvailable) preferences.getString(DEBUG_PAIR, null) else null
         val calls = if (encryptedPair != null) {
             debugModelCalls {
                 try { unseal(encryptedPair) } catch (_: Exception) { throw ModelRequestException("配对口令无法读取，请重新配对") }

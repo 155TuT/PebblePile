@@ -1,29 +1,26 @@
 # 在 Android 开发包里用本机 Codex 回应笔记
 
-调试桥让手机或模拟器上的开发包使用电脑上已登录的 Codex CLI，无需填写模型 API Key。配对后，首页仍然先写入笔记，再生成回应和整理记忆。笔记的提示词、发送材料结构、回应解析、画像规则与核实入口与 API 模式相同。电脑将已授权的材料转给 Codex 在线服务，使用当前账号的额度。发布包使用原有的 HTTPS 接入。
+调试包通过 ADB 使用电脑上已登录的 Codex CLI。手机先保存笔记，再生成回应和整理记忆。两种接入共用提示词、回应材料、解析和画像规则。电脑将本机为这一轮选出的材料交给 Codex 在线服务，使用当前账号的额度。发布包使用设置中保存的 HTTPS 接口。
 
-## 配对一次开发会话
+## 在终端配对
 
-1. 在电脑上确认 `codex login status` 显示已登录，当前账号可使用 `gpt-6.2-sol`。从仓库根目录运行 `python scripts/gradle.py :app:assembleDebug`，将开发包装到目标设备。
-2. 在终端运行 `python scripts/codex_debug_bridge.py`，保持窗口打开，记下本次临时配对口令。
-3. 运行 `adb devices -l` 找到目标设备，执行 `adb -s <设备编号> reverse tcp:8765 tcp:8765`。
-4. 打开「设置 → API 接入 → 本机 Codex 调试」，阅读发送范围，输入口令，点「启用 Codex 调试」。页面显示「已启用本机 Codex 调试」后，返回首页发送笔记。首条笔记也会触发对话命名。
-5. 结束时在同一页面停用调试，取回之前保存的 API 设置。在终端按 Ctrl+C 停止桥，运行 `adb -s <设备编号> reverse --remove tcp:8765` 撤销转发。下次用桥重新生成的口令配对。
-
-桥只监听电脑的 `127.0.0.1:8765`，开发包仅向设备本机的固定路径发送调试请求。配对口令与 API 密钥分开保存，设备用 Android Keystore 中的密钥加密。授权范围包括本条记录、较早的本人笔记、适用画像和待核实线索。桥在空的临时目录中启动 Codex，逐条处理，终端显示 HTTP 状态与各类材料的条数。标题请求仅带首条笔记，标题与回应使用同一模型。[Android 调试连接](../../src/connection/debug/CodexConnection.kt) · [主机调试桥](../../scripts/codex_debug_bridge.py)
-
-## 复跑真实点击
-
-用空的测试模拟器安装独立开发包和设备测试包。启动桥并完成 ADB 转发后，在 PowerShell 执行以下命令。测试会自己点开设置配对，在首页发送三条虚构记录；若第二条形成跨笔记认识，还会打开核实面板和较早原文。设备上的结果位于应用私有目录 `files/codex-live-evidence/`。常规设备回归会跳过这项需要真实模型的测试。[触摸用例](../../test/device/CodexDebugLiveFlowTest.kt)
+用 `adb devices -l` 找到已授权的测试设备，安装 Android 开发包。在电脑上用 `codex login status` 核对登录状态，确认账号可以使用 `gpt-6.2-sol`。将下面的设备编号换成实际值。
 
 ```powershell
-$serial = Read-Host 'adb devices 中的测试设备编号'
-python scripts/gradle.py :app:assembleDebug :app:assembleDebugAndroidTest
-adb -s $serial install -r build/native/app/outputs/apk/debug/app-debug.apk
-adb -s $serial install -r -t build/native/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-$pair = Read-Host '调试桥本次配对口令'
-adb -s $serial shell am instrument -w -e class com.pebblepile.android.CodexDebugLiveFlowTest -e pebbleDebugPair $pair com.pebblepile.android.test/androidx.test.runner.AndroidJUnitRunner
-Remove-Variable pair
+$serial = 'emulator-5554'
+python scripts/codex_debug_bridge.py serve --serial $serial
+```
+
+终端显示 `paired` 后，在设备上写一条测试笔记。脚本会生成临时口令，在设备和电脑间转发本机 8765 端口，并通过开发包专用的 ADB 接口配对。Expo 开发宿主在相同命令后加 `--package com.pebblepile.mobile.dev`。电脑只监听回环地址。调试回应读取本条文字、长期条件，以及本机选出的本人历史、可复用画像和待核实线索。带附件的笔记保存在手机。解除调试配对并配置能读取该格式的 API 后，可在笔记中重试。命名只读取首条笔记。[开发包连接](../../src/connection/debug/CodexConnection.kt) · [调试桥](../../scripts/codex_debug_bridge.py)
+
+按 Ctrl+C 结束后，脚本会解除配对、撤销转发并恢复之前的 API 设置。可以在另一终端用 `status` 核对设备状态。桥意外退出后，用 `unpair` 完成清理。对接已有的本地桥时，用 `pair` 在终端输入它的口令。命令接受同一个 `--serial` 参数。开发包仅接受 ADB shell 的配对请求，口令加密保存在设备上。
+
+## 验证三轮真实回应
+
+在空的测试模拟器上安装开发包和设备测试包，启动桥，再从另一终端运行下面的用例。测试通过已配对的连接发送三条虚构记录。若第二条形成跨笔记认识，会打开核实面板和较早的原文。测试结果在应用私有目录 `files/codex-live-evidence`。
+
+```powershell
+adb -s $serial shell am instrument -w -e listener com.pebblepile.android.NotebookTestSession -e class com.pebblepile.android.CodexDebugLiveFlowTest -e pebbleLiveCodex true com.pebblepile.android.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 ## 2026-12-05 模拟器实测

@@ -43,7 +43,6 @@ internal fun ModelApiSettingsScreen() {
     val scope = rememberCoroutineScope()
 
     ConnectionColumn {
-        if (CodexConnectionSettings(store)) return@ConnectionColumn
         PebbleSwitch("启用模型回应", enabled, { enabled = it; message = null }, enabled = !saving)
         if (saved.enabled && !saved.includeHistory) {
             PebbleText("当前接入仅发送本条笔记和长期条件。重新保存可启用下述范围。", color = PebbleVisuals.Muted)
