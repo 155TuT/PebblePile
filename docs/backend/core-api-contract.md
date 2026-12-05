@@ -37,9 +37,29 @@
 
 自定义供应商可填写 HTTPS 基础地址或完整接口地址。OpenAI 格式使用 Chat Completions，系统提示和笔记分别放入 system、user 消息。Claude 格式使用 Messages，系统提示放在顶层 `system`，笔记放入 user 消息，并设置 `max_tokens`。回应只取可见文本。两种格式共用引文、来源版本和候选标签的校验逻辑。
 
+#### 回应模型怎样读取附件
+
+发送前，应用核对整批附件的格式、顺序和本机可读性。回应请求附上本条的原件或原文，模型根据正文的问题作答。只有附件时，模型可以简述材料要点。画像判断仍须引用用户亲自写下的正文或历史笔记。命名模型仅读取用来拟名的正文。
+
+| 接入 | 附件进入回应的方式 |
+| --- | --- |
+| DeepSeek · `deepseek-flash` | 上传到 Files API。PDF、Word、PowerPoint 使用图文解析，图片、文本、表格和电子书使用 `user_data`。OpenAI 消息引用 `file_id`，Claude 消息用 `image` 或 `document` 引用同一文件。[文件接口](https://api-docs.deepseek.com/guides/files_api/) · [文档解析](https://api-docs.deepseek.com/guides/document_parsing/) |
+| 千问 | OpenAI 格式的 `qwen-long` 用 `file-extract` 上传 DOCX、PDF、XLSX、文本、电子书和支持的图片，按选择顺序在第二条系统消息中引用文件。百炼仍在解析时，客户端等待后复用同一组文件编号。其他视觉模型可通过图片内容块读取原图。[Qwen-Long](https://help.aliyun.com/zh/model-studio/long-context-qwen-long) · [视觉理解](https://help.aliyun.com/zh/model-studio/vision) |
+| 智谱 | 支持视觉输入的模型读取图片。OpenAI 格式通过 `image_url` 传原图的 Base64，Claude 格式使用 `image` 块。glm-4.7 读取纯文本，图片可选 glm-4.6v 等视觉模型。[GLM 视觉模型](https://docs.bigmodel.cn/cn/guide/models/vlm/glm-4.6v) |
+| MiniMax | 多模态模型通过 OpenAI 或 Claude 格式读取 JPEG、PNG、GIF、WebP 及 MP4、AVI、MOV、MKV。UTF-8 文档用文本块传入。[OpenAI 格式](https://platform.minimax.cn/docs/api-reference/text-openai-api) · [Claude 格式](https://platform.minimax.cn/docs/api-reference/text-anthropic-api) |
+| 自定义 HTTPS | OpenAI 格式用 `image_url` 传图片，用 `file.file_data` 传 PDF。Claude 格式用 `image`、`document` 传 Base64 原件。两者均可直接传 UTF-8 文本，实际支持情况由所选端点和模型决定。[Chat Completions 文件输入](https://developers.openai.com/api/docs/guides/file-inputs) · [Claude PDF](https://platform.claude.com/docs/en/build-with-claude/pdf-support) |
+
+临时上传与回应使用同一供应商的 HTTPS 主机。应用在请求结束后逐份删除已上传的文件，删除失败时再试一次。DeepSeek 同时设置一小时到期。两次清理均失败时，记录会提示用户到供应商文件列表核对，并保留本机原件供重试。格式、大小或模型权限不符时，当前记录显示原因。开发包的 Codex 配对通道处理纯文本，带附件的记录可切换到 API 接入后重试。
+
 #### 笔记与导出
 
+带附件的新笔记和正文编辑在提交时读取已启用的模型配置版本，将它与该次回应处理一起持久化。自动唤醒和进程重启只能继续发送给这次选定的接入。用户关闭接入后转为仅本机；排队期间更换接入会提示确认。用户从原记录点重试，才会采用此时选中的模型重新读取附件。
+
 `recordTurn(text, captureMethod, operationId, conversationId, attachments)` 接收当前草稿按选择顺序保存的附件清单，每项含 `id`、`name`、`mimeType` 与 `sizeBytes`。正文和附件至少有一项，正文最多 10,000 个码点。附件须已完成本机导入，归属随记录在同一事务提交。相同操作 ID 和输入返回首次回执，替换或调整附件顺序须使用新的操作 ID。纯文字调用沿用原签名。
+
+记录通过 `noteAttachments` 读取有序清单。只有附件的记录保存空正文。回应模型接收 `complete(context, attachments)`，其中附件限于本条已保存的记录。启用接入时请求可读回应，未配置时记为仅本机。格式或接入不支持时保留笔记，回应进入失败状态，可更换模型并从本条重试。回应另存本次附件编号，文件内文字和模型解读不会写回本人原话；标签引文须能定位到用户输入的正文。
+
+编辑可给纯附件笔记补正文，也可清空带附件笔记的正文。正文变更后保留文件，按新来源版本重新回应。提交结果前复核当前正文、附件顺序、发送时选定的接入、历史依据和连接版本。删除后本机停止后续取件与结果写入，已经发给第三方服务的内容按该供应商的数据条款处理。命名请求只接收首条有正文笔记的文字，纯附件笔记使用本地文件名作为初始对话名。
 
 首页先保存原话，后台按正文版本处理。接入模型时先请求回应，再整理记忆。本机模式直接整理。`responseStage` 区分等待、发送中、收到回应、仅本机和失败。`memoryStage` 区分等待、处理中、已写入和失败。用户可在记录下通过 `requestNoteReply(recordId)` 重试。重启后从已提交的阶段继续。
 

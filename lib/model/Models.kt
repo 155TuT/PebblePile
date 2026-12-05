@@ -143,6 +143,8 @@ data class NoteReply(
     val conditionRevision: Long?,
     /** Exact upstream versions sent to the responder. Absent in pre-profile replies. */
     val historySources: List<SourceRef>? = null,
+    /** Files from this note that accompanied this response. */
+    val inputAttachmentIds: List<String>? = null,
 )
 
 enum class CorrectionScope(val label: String) {

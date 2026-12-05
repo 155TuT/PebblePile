@@ -7,6 +7,7 @@ import android.security.keystore.KeyProperties
 import android.util.Base64
 import com.pebblepile.android.algorithm.NoteAnswer
 import com.pebblepile.android.algorithm.NoteContext
+import com.pebblepile.android.model.NoteAttachment
 import com.pebblepile.android.service.ModelRequestException
 import com.pebblepile.android.service.NotebookModel
 import java.net.URI
@@ -45,9 +46,11 @@ data class ModelConnection(val endpoint: String, val model: String, val enabled:
 internal data class ModelCalls(
     val model: String,
     val complete: (NoteContext) -> NoteAnswer, val title: (String) -> String,
+    val completeAttachments: ((NoteContext, List<NoteAttachment>) -> NoteAnswer)? = null,
 )
 
 class ModelConnectionStore(context: Context) {
+    private val files = NoteAttachmentFiles(context.applicationContext)
     private val preferences = context.applicationContext.getSharedPreferences("pebblepile_model", Context.MODE_PRIVATE)
 
     init {
@@ -145,14 +148,21 @@ class ModelConnectionStore(context: Context) {
             debugModelCalls {
                 try { unseal(encryptedPair) } catch (_: Exception) { throw ModelRequestException("配对口令无法读取，请重新配对") }
             }
-        } else apiCalls(resolveEndpoint)
+        } else apiCalls(resolveEndpoint) { preferences.getString("configuration_id", null) == version }
         if (calls == null) return@synchronized null
         object : NotebookModel {
             override val model = calls.model
+            override val attachmentDestination = version ?: "legacy-connection"
             override val includeHistory = true
             override val includeTentative = true
             override fun complete(context: NoteContext) = if (current()) calls.complete(context)
                 else throw ModelRequestException("模型接入已更改，请重新请求")
+            override fun complete(context: NoteContext, attachments: List<NoteAttachment>): NoteAnswer {
+                if (attachments.isEmpty()) return complete(context)
+                if (!current()) throw ModelRequestException("模型接入已更改，请重新请求")
+                return calls.completeAttachments?.invoke(context, attachments)
+                    ?: throw ModelRequestException("调试配对仅读取文本，请在 API 接入选择支持附件的模型并解除配对后重试")
+            }
             override fun title(note: String) = if (current()) calls.title(note)
                 else throw ModelRequestException("模型接入已更改，请重新请求")
 
@@ -163,7 +173,7 @@ class ModelConnectionStore(context: Context) {
         }
     }
 
-    private fun apiCalls(resolveEndpoint: (URI) -> URL): ModelCalls? {
+    private fun apiCalls(resolveEndpoint: (URI) -> URL, stillCurrent: () -> Boolean): ModelCalls? {
         val config = read()
         if (!config.enabled) return null
         val address = resolveEndpoint(endpointUri(config.endpoint, config.protocol, config.legacyPath))
@@ -171,14 +181,15 @@ class ModelConnectionStore(context: Context) {
             try { unseal(it) } catch (_: Exception) { throw ModelRequestException("设备密钥无法读取，请重新填写 API 密钥") }
         }
         val titleModel = config.titleModel.ifBlank { config.model }
+        val attachments = ModelAttachmentTransport(config, address, key, files::openForModel, stillCurrent)
         if (config.protocol == ModelProtocol.CLAUDE) {
             val client = ClaudeMessagesClient(address, key, useBearer = config.provider == ModelProvider.ZHIPU)
             return ModelCalls(config.model,
-                { client.complete(config.model, it) }, { client.title(titleModel, it) })
+                { client.complete(config.model, it) }, { client.title(titleModel, it) }, attachments::complete)
         }
         return ModelCalls(config.model,
             { NoteHttpClient.complete(address, config.model, key, it) },
-            { NoteHttpClient.title(address, titleModel, key, it) })
+            { NoteHttpClient.title(address, titleModel, key, it) }, attachments::complete)
     }
 
     private fun secretKey(): SecretKey {

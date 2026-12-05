@@ -5,6 +5,7 @@ import com.pebblepile.android.algorithm.CaptureMetadata
 import com.pebblepile.android.algorithm.NoteContext
 import com.pebblepile.android.algorithm.NotebookIntelligence
 import com.pebblepile.android.model.NoteReply
+import com.pebblepile.android.model.NoteAttachment
 import com.pebblepile.android.model.MemoryStage
 import com.pebblepile.android.model.ResponseStage
 import com.pebblepile.android.model.PebbleRecord
@@ -25,9 +26,14 @@ import java.io.IOException
 
 internal interface NotebookModel {
     val model: String
+    val attachmentDestination: String? get() = model
     val includeHistory: Boolean get() = false
     val includeTentative: Boolean get() = false
     fun complete(context: NoteContext): NoteAnswer
+    fun complete(context: NoteContext, attachments: List<NoteAttachment>): NoteAnswer {
+        if (attachments.isNotEmpty()) throw ModelRequestException("当前接入无法读取附件，请更换支持的模型后重试")
+        return complete(context)
+    }
     fun title(note: String): String? = null
     /** The Android connection holds its configuration lock through this short local commit. */
     fun ifCurrent(block: () -> Unit): Boolean
@@ -62,7 +68,7 @@ internal class NoteResponder(
         } ?: return "这条记录的原文已移除"
         fun update(after: (CoreWriter, PebbleRecord) -> Unit = { _, _ -> }, block: (PebbleRecord) -> PebbleRecord): Boolean = repository.write { tx ->
             val current = tx.record(record.id) ?: return@write false
-            if (current.bodySource != record.bodySource || current.rawText != record.rawText ||
+            if (current.bodySource != record.bodySource || current.rawText != record.rawText || current.noteAttachments != record.noteAttachments ||
                 tx.sources(record.id).none { it.ref == source }) return@write false
             val updated = block(current)
             if (updated != current) { tx.putRecord(updated); after(tx, updated); tx.advanceRevision() }
@@ -86,7 +92,11 @@ internal class NoteResponder(
                 if (client == null) {
                     if (!update { it.copy(processing = it.processing!!.copy(response = ResponseStage.LOCAL_ONLY, error = null)) }) return null
                 } else {
-                    if (!update { it.copy(processing = it.processing!!.copy(response = ResponseStage.SENDING, memory = MemoryStage.WAITING, error = null)) }) return null
+                    val target = client.attachmentDestination.takeIf { record.noteAttachments.isNotEmpty() }
+                    if (record.noteAttachments.isNotEmpty() && (target == null || !explicit && record.processing?.attachmentDestination != target))
+                        return failure("附件的模型接入已更改，请确认后重试回应", false)
+                    if (!update { it.copy(processing = it.processing!!.copy(response = ResponseStage.SENDING,
+                            memory = MemoryStage.WAITING, error = null, attachmentDestination = target)) }) return null
                     val (condition, prior) = repository.read { reader ->
                         reader.futureCondition to earlierNotes(reader, record.id, client.includeHistory)
                     }
@@ -101,19 +111,33 @@ internal class NoteResponder(
                         })
                     }
                     val input = contextFor(record, prior)
-                    val answer = client.complete(input)
+                    fun inputsCurrent(reader: CoreReader, current: PebbleRecord): Boolean =
+                        current.bodySource == record.bodySource && current.rawText == record.rawText &&
+                            current.noteAttachments == record.noteAttachments &&
+                            (current.noteAttachments.isEmpty() || current.processing?.attachmentDestination == target) &&
+                            reader.sources(record.id).any { it.ref == source } && reader.futureCondition == condition &&
+                            contextFor(current, earlierNotes(reader, current.id, client.includeHistory)) == input
+                    if (record.noteAttachments.isNotEmpty()) {
+                        var ready = false
+                        client.ifCurrent {
+                            ready = repository.read { reader -> reader.record(record.id)?.let { inputsCurrent(reader, it) } == true }
+                        }
+                        if (!ready) return failure("笔记、画像依据或模型接入已更新，可以重新回应", false)
+                    }
+                    val answer = client.complete(input, record.noteAttachments)
                     if (answer.text.isBlank()) return failure("模型返回了空回应，可以重试", false)
                     val reply = NoteReply(NotebookIntelligence.head(answer.text.trim(), 10_000), client.model, source,
-                        NotebookIntelligence.PROMPT_VERSION, NotebookIntelligence.groundedTags(record.id, source, record.rawText,
-                            client.model, answer, record.captureMethod, input, prior).filter { it.sourceQuote in input.note },
-                        condition?.recordId, condition?.revision, input.usedSources)
+                        NotebookIntelligence.PROMPT_VERSION, if (record.rawText.isBlank()) emptyList() else
+                            NotebookIntelligence.groundedTags(record.id, source, record.rawText,
+                                client.model, answer, record.captureMethod, input, prior)
+                                .filter { it.sourceQuote.isNotBlank() && it.sourceQuote in input.note },
+                        condition?.recordId, condition?.revision, input.usedSources,
+                        record.noteAttachments.map { it.id }.ifEmpty { null })
                     var published = false
                     client.ifCurrent {
                         repository.write { tx ->
                             val current = tx.record(record.id) ?: return@write
-                            if (current.bodySource != record.bodySource || current.rawText != record.rawText ||
-                                tx.sources(record.id).none { it.ref == source } || tx.futureCondition != condition ||
-                                contextFor(current, earlierNotes(tx, current.id, client.includeHistory)) != input) return@write
+                            if (!inputsCurrent(tx, current)) return@write
                             tx.putRecord(current.copy(processing = current.processing!!.copy(response = ResponseStage.RECEIVED, memory = MemoryStage.WAITING)))
                             tx.putNoteReply(current.id, reply)
                             tx.advanceRevision()
@@ -169,6 +193,7 @@ internal class NoteResponder(
     }
 
     private fun nameConversation(record: PebbleRecord, source: SourceRef) {
+        if (record.rawText.isBlank()) return
         val eligible = repository.read { tx -> tx.conversation(record.conversationId)?.let {
             it.titleOrigin == TitleOrigin.FIRST_NOTE && it.titleRecordId == record.id && tx.record(record.id)?.modelReply?.source == source
         } } == true
