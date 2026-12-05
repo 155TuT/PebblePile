@@ -43,6 +43,20 @@ Android CI 按提交保存 JVM 测试报告。发布工作流在 API 35 模拟�
 
 独立模型实验使用虚构人物和生产 Kotlin 上下文。第二版 100 份实际请求和各轮写入回执经离线重建逐项匹配。设备用例验证操作；模型用量、画像分与事实题分数见[五组报告](interactive_profile_benchmark/v2/report.md)，人工核实对下一轮建议的作用见[配对实验](interactive_profile_benchmark/review-feedback/report.md)。
 
+### 首页与附件
+
+Android 设备从系统文件选择器同时加入图片和文档，移除一份后关闭应用。再次打开草稿，核对正文、附件顺序和图片预览，再发送纯附件笔记。PDF 与 DOCX 按各自 MIME 交给系统，接收方能读取原始字节。触屏、硬件 Tab、五行滚动和小屏键盘各自覆盖。[附件设备用例](device/NoteAttachmentFlowTest.kt) · [输入交互用例](device/FrontendFlowTest.kt)
+
+模型协议测试用合成文件核对 HTTPS 请求中的原件、文件编号、顺序和清理。事务用例覆盖离线保存、更换供应商后重试，以及上传中删除笔记。[模型附件协议](unit/algorithm/ModelAttachmentTransportTest.kt) · [附件事务](unit/db/NoteAttachmentContractTest.kt)
+
+2026-12-05 的回归通过了 194 项 JVM 用例。Android 16 模拟器通过 121 项设备用例，另 1 项需要电脑端 Codex 配对，本轮跳过。独立 APK 与 Expo 开发包均已构建，debug、release Lint 错误数均为 0。供应商请求由模拟 HTTPS 服务接收，逐字节核对上传文件。
+
+### 附件改动后的封存复核
+
+在仓库根目录运行 `python -B test/interactive_profile_benchmark/v3/followup/replay_frozen.py`，从封存的 v2、v4 二进制重新生成 40 份请求和写入回执。本轮离线回放全部相符。另用当前 App 的 debug 类替代封存 v4 类，在临时目录编译同一驱动，逐轮核对了同样的 40 份文本请求与写入回执。
+
+默认命令 `python -B test/interactive_profile_benchmark` 同时核对当时的生产源码指纹，当前会报告 `Frozen file changed: lib/model/Models.kt`。六个受检文件中，`Models.kt` 增加了记录及回应的附件字段，`NoteResponder.kt` 增加当条附件的权限复核、模型调用和结果写入。三个算法文件和 `NoteHttpClient.kt` 的封存指纹相符。
+
 ## 12 月 4 日对话与记录复验
 
 在 Android 16 模拟器上将屏宽设为 360 dp，开启飞行模式。冷启动和从桌面重开都进入欢迎页。连续写下两条笔记后，再建一段对话。侧栏宽 270 dp，按对话列出两个名称。改名后仍能用原词找到第一条笔记，在首页就地修改 Markdown。删除预览列出同段的两条记录和三个来源版本。取消后仍可编辑，确认并重开后可以继续读写另一段对话。

@@ -20,4 +20,4 @@ Iconoir 正式集合包含 37 枚 SVG。复制原文使用 copy，项目地址�
 
 历史对照保留在 [Paper 探索页](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-3-0)：第一轮六套中英字体、文楷与四种英文的对照、新拟物与 Material 3 控件、五套图标库。本地交付集中保存当前规则、正式资产和必要快照。
 
-[Paper 正式 VI](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-1-0)维护组件样式。首页把单行胶囊留给记录，左上打开对话树，右上进入设置。侧栏的搜索图标进入独立页。设置行按同一条轴线排列图标，左边距和图文间距各 16 dp。语义标签的样式区分来源与核对状态。小屏、字号放大、长句、键盘与读屏分别在实现中复验。[信息架构](information-architecture.md)
+[Paper 正式 VI](https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-1-0)维护组件样式。首页用底部输入框写笔记、选附件，左上打开对话树，右上进入设置。侧栏的搜索图标进入独立页。设置行按图标、标题、控件排列。图标左边距和图文间距各 16 dp，三档开关与字号滑轴的可见轨道两端对齐，跳转箭头沿用右侧控件栏。语义标签的样式区分来源与核对状态。小屏、字号放大、长句、键盘与读屏分别在实现中复验。[信息架构](information-architecture.md)

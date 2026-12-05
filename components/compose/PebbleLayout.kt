@@ -2,9 +2,6 @@ package com.pebblepile.android
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
@@ -20,6 +17,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.key.*
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 
@@ -49,43 +57,72 @@ fun PebbleComposer(
     value: String, onValueChange: (String) -> Unit, onSubmit: () -> Unit,
     onAdd: () -> Unit, onVoice: () -> Unit, modifier: Modifier = Modifier,
     submitting: Boolean = false, enabled: Boolean = true, error: String? = null,
+    hasAttachments: Boolean = false, focusAtEndRequest: Int = 0,
+    attachmentContent: (@Composable () -> Unit)? = null,
 ) {
     val interactions = remember { MutableInteractionSource() }
     val focused by interactions.collectIsFocusedAsState()
-    val canSend = value.isNotBlank() && error == null && enabled && !submitting
+    val hasContent = value.isNotBlank() || hasAttachments
+    val canSend = hasContent && error == null && enabled && !submitting
+    val requester = remember { FocusRequester() }
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    var editor by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
+    val displayed = if (editor.text == value) editor else TextFieldValue(value, TextRange(value.length))
+    SideEffect { if (editor.text != value) editor = displayed }
+    LaunchedEffect(focusAtEndRequest) {
+        if (focusAtEndRequest > 0) {
+            editor = TextFieldValue(value, TextRange(value.length))
+            requester.requestFocus()
+            keyboard?.show()
+        }
+    }
     Column(modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).pebbleSurface(Relief.Inset, 32.dp)
-            .pebbleFocus(focused, 32.dp).border(1.dp,
-                if (error == null) PebbleVisuals.Outline else PebbleVisuals.Danger, RoundedCornerShape(32.dp)),
-            verticalAlignment = Alignment.CenterVertically) {
-            PebbleIconButton(PebbleGlyph.Add, "更多", onAdd, enabled = enabled, round = true)
-            BasicTextField(
-                value = value, onValueChange = onValueChange, singleLine = true, enabled = enabled,
-                interactionSource = interactions, visualTransformation = PebbleEditableText,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = PebbleVisuals.Ink),
-                cursorBrush = SolidColor(PebbleVisuals.Moss),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                keyboardActions = KeyboardActions(onSend = { if (canSend) onSubmit() }),
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics {
-                    contentDescription = "记录原话"
-                    if (error != null) error(error)
-                },
-                decorationBox = { inner ->
-                    Box(contentAlignment = Alignment.CenterStart) {
-                        if (value.isEmpty()) PebbleText("记点什么", color = PebbleVisuals.Muted)
-                        inner()
+        val keyboardFocus = focused && LocalInputModeManager.current.inputMode == InputMode.Keyboard
+        Column(Modifier.fillMaxWidth().testTag("note_composer")
+            .pebbleSurface(Relief.Inset, 32.dp).pebbleFocus(keyboardFocus, 32.dp)
+            .then(if (error == null) Modifier else Modifier.border(1.dp, PebbleVisuals.Danger, RoundedCornerShape(32.dp)))) {
+            if (hasAttachments && attachmentContent != null) {
+                Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp)) { attachmentContent() }
+            }
+            Row(Modifier.fillMaxWidth().heightIn(min = 64.dp), verticalAlignment = Alignment.Bottom) {
+                PebbleIconButton(PebbleGlyph.Add, "添加材料", onAdd, enabled = enabled, round = true)
+                BasicTextField(
+                    value = displayed, onValueChange = { next ->
+                        editor = next
+                        if (next.text != value) onValueChange(next.text)
+                    },
+                    minLines = 1, maxLines = 5, enabled = enabled,
+                    interactionSource = interactions, visualTransformation = PebbleEditableText,
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = PebbleVisuals.Ink),
+                    cursorBrush = SolidColor(PebbleVisuals.Moss),
+                    modifier = Modifier.weight(1f).padding(vertical = 8.dp).focusRequester(requester)
+                        .onPreviewKeyEvent { event ->
+                            if (event.key != Key.Tab) return@onPreviewKeyEvent false
+                            if (event.type == KeyEventType.KeyDown)
+                                focus.moveFocus(if (event.isShiftPressed) FocusDirection.Previous else FocusDirection.Next)
+                            true
+                        }.semantics {
+                            contentDescription = "记录原话"
+                            if (error != null) error(error)
+                        },
+                    decorationBox = { inner ->
+                        Box(Modifier.heightIn(min = 48.dp).padding(vertical = 12.dp), contentAlignment = Alignment.CenterStart) {
+                            if (value.isEmpty()) PebbleText("记点什么", color = PebbleVisuals.Muted)
+                            inner()
+                        }
+                    },
+                )
+                if (!hasContent && !submitting) {
+                    Box(Modifier.padding(8.dp)) {
+                        PebbleIconButton(PebbleGlyph.Voice, "语音输入", onVoice,
+                            style = PebbleIconButtonStyle.Plain, enabled = enabled, round = true)
                     }
-                },
-            )
-            if (value.isBlank() && !submitting) {
-                Box(Modifier.padding(8.dp)) {
-                    PebbleIconButton(PebbleGlyph.Voice, "语音输入", onVoice,
-                        style = PebbleIconButtonStyle.Plain, enabled = enabled, round = true)
+                } else {
+                    PebbleIconButton(if (submitting) PebbleGlyph.Clock else PebbleGlyph.Send,
+                        if (submitting) "正在发送" else "发送", onSubmit, style = PebbleIconButtonStyle.Primary,
+                        enabled = canSend, round = true)
                 }
-            } else {
-                PebbleIconButton(if (submitting) PebbleGlyph.Clock else PebbleGlyph.Send,
-                    if (submitting) "正在发送" else "发送", onSubmit, style = PebbleIconButtonStyle.Primary,
-                    enabled = canSend, round = true)
             }
         }
         error?.let { PebbleText(it, color = PebbleVisuals.Danger, style = MaterialTheme.typography.bodyMedium) }

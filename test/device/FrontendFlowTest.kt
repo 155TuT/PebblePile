@@ -1,7 +1,9 @@
 package com.pebblepile.android
 
 import androidx.activity.compose.setContent
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
@@ -9,7 +11,6 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -21,6 +22,9 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performScrollToKey
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.test.espresso.Espresso
@@ -32,6 +36,7 @@ import com.pebblepile.android.model.ItemStatus
 import com.pebblepile.android.service.LocalCoreApi
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -101,21 +106,36 @@ class FrontendFlowTest {
         }
     }
 
-    @Test fun materialEntryAppendsTextWithoutLeavingTheStream() {
+    @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
+    @Test fun composerGrowsToFiveLinesAndLeavesActionsAtTheBottom() {
         ActivityScenario.launch(MainActivity::class.java).use {
             waitForHome()
-            ui.onNode(hasSetTextAction()).performTextReplacement("原始草稿")
+            val field = ui.onNode(hasSetTextAction())
+            val capsule = ui.onNodeWithTag("note_composer")
+            val more = ui.onNodeWithContentDescription("添加材料")
+            field.performTextReplacement("首行")
             Espresso.closeSoftKeyboard()
-            ui.onNodeWithContentDescription("更多").activate()
-            ui.onNodeWithText("添加材料").activate()
-            waitForText("添加到草稿")
-            ui.onNode(hasSetTextAction() and hasAnyAncestor(isDialog()))
-                .performTextReplacement("补充材料")
+            val first = capsule.fetchSemanticsNode().boundsInRoot
+            val firstGap = first.bottom - more.fetchSemanticsNode().boundsInRoot.bottom
+            field.activate()
+            field.performKeyInput { pressKey(androidx.compose.ui.input.key.Key.Enter) }
+            field.assertTextContains("\n", substring = true)
+            ui.onNodeWithTag("welcome").assertExists()
+            field.performTextReplacement("甲\n乙\n丙\n丁\n戊")
             Espresso.closeSoftKeyboard()
-            ui.onNodeWithText("添加到草稿").performScrollTo().activate()
-            ui.onNode(hasSetTextAction() and hasText("原始草稿\n补充材料")).assertExists()
-            ui.onNodeWithContentDescription("发送").assertExists()
-            ui.onNodeWithText("对话").assertDoesNotExist()
+            val five = capsule.fetchSemanticsNode().boundsInRoot
+            assertTrue(five.height > first.height)
+            assertEquals(firstGap, five.bottom - more.fetchSemanticsNode().boundsInRoot.bottom, 1f)
+            val send = ui.onNodeWithContentDescription("发送")
+            assertEquals(more.fetchSemanticsNode().boundsInRoot.bottom, send.fetchSemanticsNode().boundsInRoot.bottom, 1f)
+            field.performTextReplacement("甲\n乙\n丙\n丁\n戊\n己\n庚")
+            Espresso.closeSoftKeyboard()
+            assertEquals(five.height, capsule.fetchSemanticsNode().boundsInRoot.height, 1f)
+            field.assertTextContains("庚", substring = true)
+            field.activate()
+            field.performKeyInput { pressKey(androidx.compose.ui.input.key.Key.Tab) }
+            send.assertIsFocused()
+            field.assertTextEquals("甲\n乙\n丙\n丁\n戊\n己\n庚")
         }
     }
 

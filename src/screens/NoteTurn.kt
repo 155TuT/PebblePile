@@ -75,6 +75,7 @@ internal fun NoteTurn(
                 InlineRecordEditor(api, record, activeEdit, onSaved = {
                     onMessage("记录已更新", PebbleFeedbackState.UPDATED)
                 })
+                if (record.noteAttachments.isNotEmpty()) NoteAttachmentStrip(record.noteAttachments, onMessage)
             } else {
                 Column(Modifier.fillMaxWidth().testTag("note_${record.id}")
                     .pebbleSurface(Relief.Flat, 16.dp, PebbleVisuals.MossSoft)
@@ -82,17 +83,22 @@ internal fun NoteTurn(
                     .semantics { onLongClick("编辑记录") { RecordEditDrafts.begin(record); true } }
                     .padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (record.title.isNotBlank()) PebbleText(record.title, style = MaterialTheme.typography.titleMedium)
-                    NoteMarkdown(record.rawText) { onMessage("找不到能打开链接的应用", PebbleFeedbackState.FAILED) }
+                    if (record.rawText.isNotBlank()) NoteMarkdown(record.rawText) { onMessage("找不到能打开链接的应用", PebbleFeedbackState.FAILED) }
+                    if (record.noteAttachments.isNotEmpty()) NoteAttachmentStrip(record.noteAttachments, onMessage)
                 }
             }
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-                val source = if (record.captureMethod == "android_share") "分享导入" else "已存本机"
+                val source = when {
+                    record.captureMethod in setOf("android_share", "share", "分享导入") -> "分享导入"
+                    ProfileMemory.foreign(record.captureMethod) -> "外部材料"
+                    else -> "已存本机"
+                }
                 PebbleText("$time · $source", Modifier.weight(1f), color = PebbleVisuals.Muted,
                     style = MaterialTheme.typography.labelMedium)
                 if (editDraft == null) {
                     PebbleIconButton(PebbleGlyph.Edit, "编辑记录", { RecordEditDrafts.begin(record) },
                         Modifier.testTag("edit_${record.id}"), style = PebbleIconButtonStyle.Plain)
-                    PebbleIconButton(PebbleGlyph.Copy, "复制原文", { copyOriginal(record.rawText) },
+                    if (record.rawText.isNotBlank()) PebbleIconButton(PebbleGlyph.Copy, "复制原文", { copyOriginal(record.rawText) },
                         Modifier.testTag("copy_${record.id}"), style = PebbleIconButtonStyle.Plain)
                 }
             }

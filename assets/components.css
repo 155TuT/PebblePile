@@ -253,7 +253,7 @@
 .pebblepile-theme .pp-composer {
   box-sizing: border-box;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   min-height: var(--composer-min-height);
   border: 0;
   border-radius: var(--radius-toolbar);
@@ -265,7 +265,11 @@
   margin: var(--spacing-8);
   border-radius: 50%;
 }
-.pebblepile-theme .pp-composer > input {
+.pebblepile-theme .pp-composer > :is(input, textarea) {
+  align-self: center;
+  max-height: 5lh;
+  overflow-y: auto;
+  resize: none;
   flex: 1;
   min-width: 0;
   min-height: var(--container-touch);

@@ -78,3 +78,5 @@ python scripts/gradle.py :app:connectedDebugAndroidTest
 ```
 
 `RoomCoreContractTest` 检查并发重发、事务回滚、来源版本、时间线顺序和文件重开。`RoomStorageContractTest` 在设备上检查旧资料导入、迁移失败后的原件，以及文件库的 WAL、同步级别和外键约束。
+
+附件回归覆盖 8 → 9 升级、半批失败回滚、断点回收、纯附件发送、离线与切换模型后的重试，以及模型请求途中删除笔记。设备用例经系统文件选择器读取合成图片与文档，关闭后恢复草稿，再核对系统能够通过只读 URI 取回原件。[附件存储与回应契约](../../test/unit/db/NoteAttachmentContractTest.kt) · [设备附件流程](../../test/device/NoteAttachmentFlowTest.kt)

@@ -43,8 +43,9 @@ internal fun InlineRecordEditor(
     var error by remember { mutableStateOf<String?>(null) }
     var conflict by remember { mutableStateOf<PebbleRecord?>(null) }
     val length = text.codePointCount(0, text.length)
+    val hasContent = text.isNotBlank() || record.noteAttachments.isNotEmpty()
     fun save() {
-        if (busy || conflict != null || text.isBlank() || length > 10_000) return
+        if (busy || conflict != null || !hasContent || length > 10_000) return
         busy = true
         scope.launch {
             val result = noteOperation {
@@ -74,7 +75,7 @@ internal fun InlineRecordEditor(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PebbleLink("取消", { RecordEditDrafts.finish(record.id, draft.operationId) }, enabled = !busy)
             PebbleLink(if (busy) "保存中…" else "保存修改", ::save,
-                enabled = !busy && conflict == null && text.isNotBlank() && text != record.rawText && length <= 10_000)
+                enabled = !busy && conflict == null && hasContent && text != record.rawText && length <= 10_000)
         }
     }
 }
@@ -130,7 +131,9 @@ internal fun DeleteNotebookItemDialog(
             val versions = impact.remove["source_version"] ?: 0
             val subject = if (target.type == DeleteTargetType.CONVERSATION)
                 "这段对话中的 ${impact.remove["record"] ?: 0} 条记录" else "这条记录"
-            PebbleText("${subject}和 ${versions} 个来源版本将从本机永久删除。")
+            val attachments = impact.remove["attachment"] ?: 0
+            val attachmentText = if (attachments > 0) "、${attachments} 个附件" else ""
+            PebbleText("${subject}${attachmentText}和 ${versions} 个来源版本将从本机永久删除。")
             val related = impact.affectedRecordIds.size
             if (related > 0) PebbleText("另有 ${related} 条记录使用了这些材料，相关依据或整理结果将撤回。")
             if (impact.invalidate.containsKey("future_condition")) PebbleText("由这条记录设置的长期条件也将移除。")

@@ -26,8 +26,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
-private enum class InputAssist { Material, VoiceFallback }
-
 @Composable
 internal fun HomeEntryScreen(
     api: CoreApi,
@@ -54,8 +52,10 @@ internal fun HomeEntryScreen(
     var readAttempt by remember { mutableIntStateOf(0) }
     val notebook = if (conversationId == null) NotebookRecords.Ready(emptyList())
         else rememberNotebookRecords(api, readAttempt, conversationId)
-    var menuOpen by remember { mutableStateOf(false) }
-    var assist by rememberSaveable { mutableStateOf<InputAssist?>(null) }
+    var picking by rememberSaveable { mutableStateOf(false) }
+    var importing by remember { mutableStateOf(false) }
+    var pickingConversation by rememberSaveable { mutableStateOf<String?>(null) }
+    var voiceFallback by rememberSaveable { mutableStateOf(false) }
     var assistText by rememberSaveable { mutableStateOf("") }
     val tooLong = remember(draft.text) { draft.text.codePointCount(0, draft.text.length) > 10_000 }
     val stream = rememberLazyListState()
@@ -85,12 +85,43 @@ internal fun HomeEntryScreen(
             external.launch { voiceLauncher.launch(intent) }
         } catch (_: ActivityNotFoundException) {
             assistText = ""
-            assist = InputAssist.VoiceFallback
+            voiceFallback = true
+        }
+    }
+
+    val documents = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        val target = pickingConversation
+        picking = false
+        if (uris.isNotEmpty()) {
+            importing = true
+            scope.launch {
+                try {
+                    withContext(Dispatchers.IO) { drafts.importAttachments(target, uris.distinct()) }
+                    saveError = null
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    onMessage(e.message ?: "附件读取失败，请重新选择文件", PebbleFeedbackState.FAILED)
+                } finally {
+                    importing = false
+                }
+            }
+        }
+    }
+    fun pickAttachments() {
+        if (picking || importing || saving) return
+        picking = true
+        pickingConversation = conversationId
+        try {
+            external.launch { documents.launch(arrayOf("*/*")) }
+        } catch (_: ActivityNotFoundException) {
+            picking = false
+            onMessage("系统文件选择器不可用", PebbleFeedbackState.FAILED)
         }
     }
 
     fun submit() {
-        if (saving || tooLong || draft.text.isBlank()) return
+        if (saving || picking || importing || tooLong || (draft.text.isBlank() && draft.attachments.isEmpty())) return
         val submitted = draft
         saving = true
         saveError = null
@@ -99,7 +130,12 @@ internal fun HomeEntryScreen(
                 var draftRetained = false
                 val receipt = withContext(Dispatchers.IO) {
                     val saved = try {
-                        api.recordTurn(submitted.text, submitted.captureMethod, submitted.operationId, conversationId)
+                        if (submitted.attachments.isEmpty()) {
+                            api.recordTurn(submitted.text, submitted.captureMethod, submitted.operationId, conversationId)
+                        } else {
+                            api.recordTurn(submitted.text, submitted.captureMethod, submitted.operationId,
+                                conversationId, submitted.attachments)
+                        }
                     } catch (cancelled: CancellationException) {
                         throw cancelled
                     } catch (failure: Exception) {
@@ -110,7 +146,7 @@ internal fun HomeEntryScreen(
                     // Navigation may already have cancelled this screen by the time the write returns.
                     if (saved.success && saved.recordId != null && saved.conversationId != null) {
                         try {
-                            drafts.clearSubmitted(conversationId, submitted.operationId)
+                            drafts.clearSubmitted(conversationId, submitted.operationId, submitted.attachments)
                         } catch (failure: RuntimeException) {
                             draftRetained = true
                             if (debugConnectionAvailable) android.util.Log.w("PebblePileHome",
@@ -180,23 +216,34 @@ internal fun HomeEntryScreen(
         saveError?.let {
             PebbleFeedback(PebbleFeedbackState.FAILED, detail = it, onRetry = ::submit)
         }
-        Box(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-            PebbleComposer(draft.text, ::editDraft, ::submit, onAdd = { menuOpen = true },
-                onVoice = ::launchVoiceInput, submitting = saving, enabled = !saving,
-                error = if (tooLong) "正文最多 10000 个字符" else null)
-            PebbleMenu(menuOpen, { menuOpen = false }, listOf(
-                PebbleMenuAction("添加材料", { menuOpen = false; assistText = ""; assist = InputAssist.Material }, PebbleGlyph.Sources),
-            ))
-        }
+        PebbleComposer(draft.text, ::editDraft, ::submit, onAdd = ::pickAttachments,
+            onVoice = ::launchVoiceInput, modifier = Modifier.padding(vertical = 8.dp),
+            submitting = saving, enabled = !saving && !importing && !picking,
+            error = if (tooLong) "正文最多 10000 个字符" else null,
+            hasAttachments = draft.attachments.isNotEmpty(),
+            attachmentContent = {
+                NoteAttachmentStrip(draft.attachments, onMessage, onRemove = if (saving || importing) null else { attachment ->
+                    importing = true
+                    scope.launch {
+                        try {
+                            withContext(Dispatchers.IO) { drafts.removeAttachment(conversationId, attachment.id) }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (_: Exception) {
+                            onMessage("附件移除失败，请重试", PebbleFeedbackState.FAILED)
+                        } finally {
+                            importing = false
+                        }
+                    }
+                })
+            },
+        )
     }
-    assist?.let { mode ->
-        PebbleDialog(
-            title = if (mode == InputAssist.Material) "添加材料" else "语音输入不可用",
-            onDismiss = { assist = null }, confirmLabel = "添加到草稿", confirmEnabled = assistText.isNotBlank(),
-            onConfirm = { editDraft(appendDraft(draft.text, assistText.trim())); assist = null },
-        ) {
-            PebbleInput(assistText, { assistText = it },
-                if (mode == InputAssist.Material) "补充材料" else "手动转写文字")
+    if (voiceFallback) {
+        PebbleDialog(title = "语音输入不可用", onDismiss = { voiceFallback = false }, confirmLabel = "添加到草稿",
+            confirmEnabled = assistText.isNotBlank(),
+            onConfirm = { editDraft(appendDraft(draft.text, assistText.trim())); voiceFallback = false }) {
+            PebbleInput(assistText, { assistText = it }, "手动转写文字")
         }
     }
 }

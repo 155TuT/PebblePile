@@ -1204,9 +1204,20 @@
         "insetShadow": "var(--shadow-inset)",
         "actionTouch": "var(--container-touch)",
         "actionSpace": "var(--spacing-8)",
-        "maxInputLines": 1,
-        "overflow": "horizontal",
-        "moreAction": "更多",
+        "maxInputLines": 5,
+        "overflow": "vertical",
+        "actionAlignment": "bottom",
+        "attachments": {
+          "imageWidth": "104px",
+          "imageHeight": "56px",
+          "documentWidth": "132px",
+          "paddingTop": "var(--spacing-12)",
+          "paddingInline": "var(--spacing-16)",
+          "gap": "var(--spacing-8)",
+          "removeTouch": "var(--container-touch)",
+          "removeFace": "28px"
+        },
+        "moreAction": "添加材料",
         "emptyAction": "语音输入",
         "nonblankAction": "发送",
         "runtimeOccupiedHeight": "--composer-occupied-height"
@@ -1405,7 +1416,7 @@
         "04 dark palette, note state dots and control relief",
         "02 selected Chinese/Latin fonts, eight type sizes, 400/500 Chinese weights and 400 Latin weight, spacing and radius scales",
         "03 seven button states, three input states, evidence card, authorization switch, checkbox, radio, segmented control and slider",
-        "S independent topbar buttons, record tree, search and single-line composer, semantic tag states, modal, sheet and feedback",
+        "S independent topbar buttons, record tree, search and expanding composer, semantic tag states, modal, sheet and feedback",
         "I 34 Iconoir icons and six container states",
         "IA daily entries, content and processing capabilities, system and extensions"
       ],
@@ -1420,7 +1431,7 @@
         "Banner: flat muted background,16px padding/gap/radius",
         "Flat read-only cards, muted busy buttons, inset selected segments, bounded 2px offset and 4px blur on raised controls",
         "Selected typefaces, real 400/500 weights, font-synthesis none and direct LeftistMonoSerif family binding on the formal VI page",
-        "390px single-line composer: 64px minimum, circular 48px actions, 8px shadow space",
+        "390px composer: one to five visible lines, 64px minimum, circular 48px actions, 8px shadow space",
         "Semantic tags: 48px minimum, 10/16px padding, 16px radius, raised/inset/review states",
         "IA editable header: WenKai 400/500 and direct Leftist family binding"
       ],
@@ -1466,7 +1477,7 @@
         "Physical device touch targets and safe areas",
         "Web runtime font loading, mixed-script line wrapping and absence of synthetic weights"
       ],
-      "scope": "Formal component and system boards show the single-line composer, its voice/send actions, the record drawer and the switch state. The current Paper token hash is 856f4858.",
+      "scope": "Formal component and system boards show the one-line resting composer, its voice/send actions, the record drawer and the switch state. The current Paper token hash is e2b1456e.",
       "fontStatus": "262 editable Text nodes on six formal VI boards. New and revised nodes use WenKai 400/500 or the documented direct LeftistMonoSerif family binding; source aliases retain the selected font.",
       "exploration": {
         "paperUrl": "https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-3-0",

@@ -324,17 +324,12 @@ private fun PebbleApp(
                                 onConversationEmpty = {
                                     // The drawer owns its pending delete. Keep it open as Room removes its last turn.
                                     if (origin != null && drawerOpen) drafts.save(CaptureDraft(), origin)
-                                    if (origin != null && !drawerOpen && draft.text.isNotBlank()) {
-                                        val welcome = drafts.load()
-                                        val recovered = listOf(welcome.text, draft.text).filter(String::isNotBlank).joinToString("\n\n")
-                                        drafts.save(CaptureDraft(recovered))
-                                        drafts.save(CaptureDraft(), origin)
-                                    }
+                                    if (origin != null && !drawerOpen) drafts.recoverConversation(origin)
                                     conversationId = null
                                     focusRecordId = null
                                 },
                                 draft = draft,
-                                onDraftChange = { next -> drafts.save(next, origin) },
+                                onDraftChange = { next -> drafts.saveText(next, origin) },
                                 onOpenRecord = { id -> openConversation(origin, id) },
                                 onMessage = ::showToast,
                                 onSaved = { thread, record ->

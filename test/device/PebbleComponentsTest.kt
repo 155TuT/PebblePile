@@ -193,7 +193,7 @@ class PebbleComponentsTest {
             ui.onNodeWithContentDescription("语音输入").assertDoesNotExist()
             ui.onNodeWithContentDescription("发送").assertHeightIsAtLeast(48.dp).performClick()
             assertEquals("周五去图书馆还书", submitted)
-            ui.onNodeWithContentDescription("更多").assertWidthIsAtLeast(48.dp).performClick()
+            ui.onNodeWithContentDescription("添加材料").assertWidthIsAtLeast(48.dp).performClick()
             assertEquals(1, additions)
             field.performTextClearance()
             ui.onNodeWithContentDescription("语音输入").assertExists()
