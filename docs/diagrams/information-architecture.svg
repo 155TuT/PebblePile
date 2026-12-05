@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" role="img" aria-labelledby="ia-title ia-desc" height="736" viewBox="0 0 1440 736">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" role="img" aria-labelledby="ia-title ia-desc" height="817" viewBox="0 0 1440 817">
   <title id="ia-title">叠石的日常入口、本地资料与连接方式</title>
   <desc id="ia-desc">由 information-architecture.mmd 生成。语义标签由 Agent 与本地算法生成，用于组织和检索内容。</desc>
-  <rect x="0" y="0" width="1440" height="736" rx="24" fill="#F5F3EB" />
+  <rect x="0" y="0" width="1440" height="817" rx="24" fill="#F5F3EB" />
   <text x="720.0" y="48" font-family="LXGW WenKai" font-size="28" font-weight="500" fill="#222C24" text-anchor="middle" style="font-synthesis:none">
     <tspan font-family="'Leftist Mono Serif', 'Leftist Mono Sans'" font-weight="400">PebblePile </tspan>
     <tspan>· 叠石</tspan>
@@ -20,49 +20,61 @@
   </text>
   <circle cx="48" cy="258" r="2.5" fill="#536D58" />
   <text x="62" y="264" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
-    <tspan>单行输入、更多、语音或发送</tspan>
+    <tspan>问题卡按画像或轮播选择，点卡填入草稿</tspan>
   </text>
   <circle cx="48" cy="285" r="2.5" fill="#536D58" />
   <text x="62" y="291" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
-    <tspan>原话、时间、编辑与复制</tspan>
+    <tspan>单行输入、更多、语音或发送</tspan>
   </text>
   <circle cx="48" cy="312" r="2.5" fill="#536D58" />
   <text x="62" y="318" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
+    <tspan>原话、时间、编辑与复制</tspan>
+  </text>
+  <circle cx="48" cy="339" r="2.5" fill="#536D58" />
+  <text x="62" y="345" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
     <tspan>先回应，再整理记忆</tspan>
   </text>
-  <path d="M 44 341 H 452" stroke="#DADDD2" stroke-width="1" />
-  <text x="44" y="365" font-family="LXGW WenKai" font-size="20" font-weight="500" fill="#222C24" text-anchor="start" style="font-synthesis:none">
+  <path d="M 44 368 H 452" stroke="#DADDD2" stroke-width="1" />
+  <text x="44" y="392" font-family="LXGW WenKai" font-size="20" font-weight="500" fill="#222C24" text-anchor="start" style="font-synthesis:none">
     <tspan>侧栏 · 对话目录</tspan>
-  </text>
-  <circle cx="48" cy="403" r="2.5" fill="#536D58" />
-  <text x="62" y="409" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
-    <tspan>按最近活动排列，一段对话一行</tspan>
   </text>
   <circle cx="48" cy="430" r="2.5" fill="#536D58" />
   <text x="62" y="436" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
+    <tspan>按最近活动排列，一段对话一行</tspan>
+  </text>
+  <circle cx="48" cy="457" r="2.5" fill="#536D58" />
+  <text x="62" y="463" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
     <tspan>点击续写，长按改名或删除</tspan>
   </text>
-  <path d="M 44 459 H 452" stroke="#DADDD2" stroke-width="1" />
-  <text x="44" y="483" font-family="LXGW WenKai" font-size="20" font-weight="500" fill="#222C24" text-anchor="start" style="font-synthesis:none">
+  <path d="M 44 486 H 452" stroke="#DADDD2" stroke-width="1" />
+  <text x="44" y="510" font-family="LXGW WenKai" font-size="20" font-weight="500" fill="#222C24" text-anchor="start" style="font-synthesis:none">
     <tspan>搜索 · 独立页</tspan>
   </text>
-  <circle cx="48" cy="521" r="2.5" fill="#536D58" />
-  <text x="62" y="527" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
+  <circle cx="48" cy="548" r="2.5" fill="#536D58" />
+  <text x="62" y="554" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
     <tspan>按对话名、原词、标签和人物找回</tspan>
   </text>
-  <path d="M 44 550 H 452" stroke="#DADDD2" stroke-width="1" />
-  <text x="44" y="574" font-family="LXGW WenKai" font-size="20" font-weight="500" fill="#222C24" text-anchor="start" style="font-synthesis:none">
+  <path d="M 44 577 H 452" stroke="#DADDD2" stroke-width="1" />
+  <text x="44" y="601" font-family="LXGW WenKai" font-size="20" font-weight="500" fill="#222C24" text-anchor="start" style="font-synthesis:none">
     <tspan>设置</tspan>
-  </text>
-  <circle cx="48" cy="612" r="2.5" fill="#536D58" />
-  <text x="62" y="618" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
-    <tspan>右侧字号滑杆、记忆与偏好</tspan>
   </text>
   <circle cx="48" cy="639" r="2.5" fill="#536D58" />
   <text x="62" y="645" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
-    <tspan>回应与命名模型、连接器、项目与许可</tspan>
+    <tspan>浅色、深色、跟随系统与字号</tspan>
   </text>
-  <path d="M 44 668 H 452" stroke="#DADDD2" stroke-width="1" />
+  <circle cx="48" cy="666" r="2.5" fill="#536D58" />
+  <text x="62" y="672" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
+    <tspan>记忆与偏好、标签核对、本地数据</tspan>
+  </text>
+  <circle cx="48" cy="693" r="2.5" fill="#536D58" />
+  <text x="62" y="699" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
+    <tspan>模型供应商、授权范围与文档连接器</tspan>
+  </text>
+  <circle cx="48" cy="720" r="2.5" fill="#536D58" />
+  <text x="62" y="726" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
+    <tspan>初次使用分两步：选择用途、接入模型</tspan>
+  </text>
+  <path d="M 44 749 H 452" stroke="#DADDD2" stroke-width="1" />
   <path d="M 720.0 112 V 132" stroke="#536D58" stroke-width="1.5" fill="none" />
   <rect x="496" y="132" width="448" height="54" rx="16" fill="#ECECE3" />
   <text x="516" y="168" font-family="LXGW WenKai" font-size="24" font-weight="500" fill="#536D58" text-anchor="start" style="font-synthesis:none">
@@ -77,7 +89,7 @@
   </text>
   <circle cx="520" cy="285" r="2.5" fill="#536D58" />
   <text x="534" y="291" font-family="LXGW WenKai" font-size="17" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
-    <tspan>用户编辑、确认、删除</tspan>
+    <tspan>用户编辑、导出单条或整本、删除</tspan>
   </text>
   <path d="M 516 314 H 924" stroke="#DADDD2" stroke-width="1" />
   <text x="516" y="338" font-family="LXGW WenKai" font-size="20" font-weight="500" fill="#222C24" text-anchor="start" style="font-synthesis:none">
@@ -150,7 +162,7 @@
     <tspan>按授权与在线条件验证</tspan>
   </text>
   <path d="M 988 587 H 1396" stroke="#DADDD2" stroke-width="1" />
-  <text x="44" y="704" font-family="LXGW WenKai" font-size="18" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
+  <text x="44" y="785" font-family="LXGW WenKai" font-size="18" font-weight="400" fill="#5E6B5D" text-anchor="start" style="font-synthesis:none">
     <tspan>用户保存和修改原话，其他 </tspan>
     <tspan font-family="'Leftist Mono Serif', 'Leftist Mono Sans'" font-weight="400">Agent </tspan>
     <tspan>可通过用户导出的文档使用已确认的个人资料。</tspan>
