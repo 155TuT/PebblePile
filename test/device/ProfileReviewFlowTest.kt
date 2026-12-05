@@ -111,8 +111,9 @@ class ProfileReviewFlowTest {
                     ui.onNodeWithText(note.rawText).performScrollTo().assertIsDisplayed()
                     tap("返回判断依据")
                 }
-                ui.onNodeWithText(claim.mechanism!!).performScrollTo().assertIsDisplayed()
-                ui.onNodeWithText(claim.alternative!!).performScrollTo().assertIsDisplayed()
+                val inReviewSheet = hasAnyAncestor(isDialog())
+                ui.onNode(hasText(claim.mechanism!!) and inReviewSheet).assertExists()
+                ui.onNode(hasText(claim.alternative!!) and inReviewSheet).assertExists()
                 tap("确认")
                 ui.waitUntil(10_000) { savedTag().reviewState == TagReviewState.CONFIRMED }
                 assertEquals(claim, savedTag().profile)
