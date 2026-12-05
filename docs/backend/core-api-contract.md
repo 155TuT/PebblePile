@@ -24,15 +24,30 @@
 
 ### 笔记回应与文档连接器
 
+#### 模型接入
+
+在设置中选择供应商、接口格式和模型。回应模型负责笔记反馈，标题模型读取首条笔记为对话拟名。留空标题模型时沿用回应模型。模型名称可以按账户权限修改。保存有效配置后，新笔记自动请求回应。国内预设使用 API 密钥，自定义 HTTPS 服务可用密钥或匿名接入。移除接入会清除凭据并恢复本地整理。新接入和已有接入共用一套回应材料。每次请求包含本条笔记、用户设置的长期条件，以及本机选出的历史、画像和待核实线索。
+
+| 供应商 | OpenAI 基础地址 | Claude 基础地址 | 接口说明 |
+| --- | --- | --- | --- |
+| DeepSeek | `https://api.deepseek.com/v1` | `https://api.deepseek.com/anthropic` | [DeepSeek 接口](https://api-docs.deepseek.com/guides/anthropic_api/) |
+| 千问 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `https://dashscope.aliyuncs.com/apps/anthropic` | [百炼基础地址](https://help.aliyun.com/zh/model-studio/base-url) |
+| 智谱 | `https://open.bigmodel.cn/api/paas/v4` | `https://open.bigmodel.cn/api/anthropic` | [智谱接入指南](https://github.com/MetaGLM/glm-cookbook/blob/main/vibecoding/glm-4.5-claude-code-integration.md) |
+| MiniMax | `https://api.minimax.cn/v1` | `https://api.minimax.cn/anthropic` | [OpenAI 格式](https://platform.minimaxi.com/docs/api-reference/text-openai-api) · [Claude 格式](https://platform.minimaxi.com/docs/api-reference/text-anthropic-api) |
+
+自定义供应商可填写 HTTPS 基础地址或完整接口地址。OpenAI 格式使用 Chat Completions，系统提示和笔记分别放入 system、user 消息。Claude 格式使用 Messages，系统提示放在顶层 `system`，笔记放入 user 消息，并设置 `max_tokens`。回应只取可见文本。两种格式共用引文、来源版本和候选标签的校验逻辑。
+
+#### 笔记与导出
+
 首页先保存原话，后台按正文版本处理。接入模型时先请求回应，再整理记忆。本机模式直接整理。`responseStage` 区分等待、发送中、收到回应、仅本机和失败。`memoryStage` 区分等待、处理中、已写入和失败。用户可在记录下通过 `requestNoteReply(recordId)` 重试。重启后从已提交的阶段继续。
 
-写日记与提出问题都使用 `recordTurn`。回应通过同一个 `recordId` 关联原文，重试沿用该编号。跨记录解释写入 `RecordTag.profile`，引用当轮的 `sourceRef`，并为较早的本人引文另存来源版本。处于待核实状态的解释有独立的发送字段。已开通第二版历史范围的连接仍可读取旧范围的笔记与画像；在新版设置中启用并保存后，才会附带近期的待核实解释。断开某条记录与旧来源的引用后，重试该条回应时也会排除这一来源版本。[成对引证和状态流转](../algorithm/cross-record-inference.md)
+写日记与提出问题都使用 `recordTurn`。回应通过同一个 `recordId` 关联原文，重试沿用该编号。跨记录解释写入 `RecordTag.profile`，引用当轮的 `sourceRef`，并为较早的本人引文另存来源版本。回应请求用 `profile` 传递可复用画像，用 `tentative` 单列有两处引文支撑的近期解释。断开某条记录与旧来源的引用后，重试该条回应时也会排除这一来源版本。[成对引证和状态流转](../algorithm/cross-record-inference.md)
 
-回应引用当时的正文、长期条件及实际依赖的历史来源版本。启用扩展发送范围后，从首次写入顺序中截取本轮以前的可见本人笔记。每次发布前在写事务内重算该输入，复核模型配置、来源和条件，过期结果进入可重试状态。离线模式和模型请求失败都可从本条生成本地候选。旧安装继续按原发送范围运行，用户查看范围并保存设置后生效。对话命名独立接收首条笔记，用户改过的名称始终保留。
+回应引用当时的正文、长期条件及实际依赖的历史来源版本。本机按首次写入顺序从本轮以前的可见本人笔记中选择历史。每次发布前在写事务内重算该输入，复核模型配置、来源和条件，过期结果进入可重试状态。离线模式和模型请求失败都可从本条生成本地候选。对话命名独立接收首条笔记，用户改过的名称始终保留。
 
 设置中的 `exportMemoryMarkdown()` 按当前可见资料生成文档。用户先预览，再选择保存位置。其他 Agent 可根据引文核对用户设置的长期条件、已确认的标签和待核对的线索。
 
-原有授权的本条笔记发送上限沿用 4,096 码点，超长时只发前 3,072 和后 1,000 码点。命名端也沿用此范围。扩展发送范围启用后，回应端可读本条完整笔记（保存上限 10,000 码点）。历史仅从本库中当时已写入的本人笔记选择，排除来自系统分享的其他笔记。一次回复若在发送期间遇到历史编辑、画像更正或配置变更，提交阶段核对失败，用户可按新材料重试。
+回应模型读取本条完整笔记，保存上限为 10,000 码点。命名模型仅读取首条笔记，超过 4,096 码点时取前 3,072 和后 1,000 码点。历史仅从本库中当时已写入的本人笔记选择，排除来自系统分享的其他笔记。一次回复若在发送期间遇到历史编辑、画像更正或配置变更，提交阶段核对失败，用户可按新材料重试。
 
 文件还列出最近 12 条笔记的摘录与各主题涉及的记录数。每条引文注明记录编号、来源编号和版本。再次导出时使用最新资料，已保存的文件由用户管理。模型接口使用 HTTPS，密钥经 Android Keystore 加密后保存在应用私有目录。
 

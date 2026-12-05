@@ -102,16 +102,20 @@ class ConnectionSettingsFlowTest {
         }
     }
 
-    @Test fun configuringWithoutANoteMakesNoRequestAndPersistsUntilTurnedOff() {
+    @Test fun savingCompleteCredentialsConnectsAndRemovingThemReturnsToLocalNotes() {
         val store = ModelConnectionStore(app)
-        store.save("", "", "", false)
+        store.disconnect()
         try {
             ActivityScenario.launch(MainActivity::class.java).use {
                 openApi()
+                ui.onNodeWithText("保存接入设置").assertIsNotEnabled()
+                ui.onNodeWithText("DeepSeek").performScrollTo().performClick()
+                ui.onNodeWithText("自定义供应商").performClick()
                 ui.onNodeWithContentDescription("API 地址").performTextReplacement("https://example.invalid/v1")
                 ui.onNodeWithContentDescription("回应模型").performScrollTo().performTextReplacement("test-notebook")
                 ui.onNodeWithContentDescription("标题模型").performScrollTo().performTextReplacement("test-titles")
-                ui.onNodeWithText("启用模型回应").performScrollTo().performClick()
+                ui.onNodeWithContentDescription("API 密钥（选填）").performScrollTo().performTextReplacement("synthetic-device-key")
+                assertFalse(store.responseEnabled())
                 ui.onNodeWithText("保存接入设置").performScrollTo().performClick()
                 waitText("接入设置已保存")
                 assertTrue(store.read().enabled)
@@ -121,13 +125,14 @@ class ConnectionSettingsFlowTest {
                 openApi()
                 ui.onNodeWithContentDescription("回应模型").assertTextContains("test-notebook")
                 ui.onNodeWithContentDescription("标题模型").assertTextContains("test-titles")
-                ui.onNodeWithText("启用模型回应").assertIsOn().performClick()
-                ui.onNodeWithText("保存接入设置").performScrollTo().performClick()
-                waitText("接入设置已保存")
+                ui.onNodeWithText("移除接入").performScrollTo().performClick()
+                ui.onNodeWithText("移除").performClick()
+                waitText("已移除接入")
                 assertFalse(store.read().enabled)
+                assertFalse(store.read().hasKey)
             }
         } finally {
-            store.save("", "", "", false)
+            store.disconnect()
         }
     }
 

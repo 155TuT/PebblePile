@@ -16,7 +16,7 @@ private const val BRIDGE_URL = "http://127.0.0.1:8765/v1/chat/completions"
 
 internal fun debugModelCalls(readPair: () -> String): ModelCalls {
     val pair = readPair()
-    return ModelCalls(CODEX_MODEL, includeHistory = true, includeTentative = true,
+    return ModelCalls(CODEX_MODEL,
         complete = { NoteHttpClient.parse(postToCodex(NoteHttpClient.payload(CODEX_MODEL, it), pair)) },
         title = { note ->
             val messages = JSONArray()

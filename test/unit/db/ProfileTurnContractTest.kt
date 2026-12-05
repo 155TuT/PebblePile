@@ -32,15 +32,18 @@ class ProfileTurnContractTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val database = Room.inMemoryDatabaseBuilder(context, PebbleDatabase::class.java).allowMainThreadQueries().build()
     private val repository = RoomCoreRepository(database)
-    private var useHistory = true
-    private var useTentative = true
+    private var titleInput: String? = null
     private var answer = NoteAnswer("收到。")
     private var whileWaiting: () -> Unit = {}
     private lateinit var sent: NoteContext
     private val model = object : NotebookModel {
         override val model = "test"
-        override val includeHistory get() = useHistory
-        override val includeTentative get() = useTentative
+        override val includeHistory = true
+        override val includeTentative = true
+        override fun title(note: String): String {
+            titleInput = note
+            return "练习记录"
+        }
         override fun complete(context: NoteContext): NoteAnswer {
             sent = context
             whileWaiting()
@@ -71,22 +74,27 @@ class ProfileTurnContractTest {
         return first to second
     }
 
-    @Test fun savingTheDisplayedScopeEnablesTentativeCardsForAnExistingHistoryGrant() {
+    @Test fun oldScopePreferencesRetireWithoutChangingTheConnectionOrDestination() {
         val prefs = context.getSharedPreferences("pebblepile_model", Context.MODE_PRIVATE)
-        prefs.edit().putBoolean("enabled", true).putBoolean("profile_context_v1", true)
+        for ((history, tentative) in listOf(false to false, true to false, true to true)) {
+            prefs.edit().putBoolean("enabled", true).putBoolean("profile_context_v1", history)
+                .putBoolean("tentative_context_v1", tentative).putString("endpoint", "https://example.invalid")
+                .putString("model", "fixture").commit()
+            val store = ModelConnectionStore(context)
+            val session = requireNotNull(store.session())
+            assertEquals("fixture", session.model)
+            assertTrue(session.includeHistory && session.includeTentative)
+            assertFalse(prefs.contains("profile_context_v1"))
+            assertFalse(prefs.contains("tentative_context_v1"))
+            store.disconnect()
+            assertNull(store.session())
+        }
+        prefs.edit().putBoolean("enabled", false).putBoolean("profile_context_v1", true)
             .putString("endpoint", "https://example.invalid").putString("model", "fixture").commit()
-        val store = ModelConnectionStore(context)
-        assertTrue(store.read().includeHistory)
-        assertFalse(store.read().includeTentative)
-        assertFalse(store.session()!!.includeTentative)
-        store.save("https://example.invalid", "fixture", null, enabled = true)
-        assertTrue(store.session()!!.includeTentative)
-        store.save("https://example.invalid", "fixture", null, enabled = false)
-        assertFalse(store.read().includeTentative)
-        assertNull(store.session())
+        assertNull(ModelConnectionStore(context).session())
     }
 
-    @Test fun rawAndReplyShareARecordAndOnlyTheNewScopeSendsTheTentativeLink() = runBlocking {
+    @Test fun rawAndReplyShareARecordAndTheNextTurnReceivesTheTentativeLink() = runBlocking {
         val (first, second) = writeLinkedProposal()
         val transfer = "第一次给纸雕上色，这一步很难返工。"
         val third = api.recordTurn(transfer, "app_home_record", "third", first.conversationId)
@@ -96,11 +104,6 @@ class ProfileTurnContractTest {
         assertFalse(sent.profile.any { it.mechanism == reason })
         assertEquals(listOf(olderText, currentText), sent.history.map { it.text })
         assertEquals(3, api.queryRecords().records.size)
-        useTentative = false
-        val fourth = api.recordTurn(transfer, "app_home_record", "fourth", first.conversationId)
-        assertNull(api.requestNoteReply(fourth.recordId!!))
-        assertTrue(sent.tentative.isEmpty())
-        assertTrue(sent.history.any { it.text == currentText })
     }
 
     @Test fun editingOrUnlinkingEarlierEvidenceRetractsTheReviewedInference() = runBlocking {
@@ -197,15 +200,13 @@ class ProfileTurnContractTest {
         assertTrue(sent.usedSources.isEmpty())
     }
 
-    @Test fun oldGrantSharesNoHistoryAndRetryCannotSeeFutureTurns() = runBlocking {
+    @Test fun retryUsesOnlyEarlierPersonalSources() = runBlocking {
         val past = api.recordTurn("过去的记录。", "app_home_record", "past")
         val shared = api.recordTurn("转载的一段材料。", "android_share", "share")
         val now = api.recordTurn("目前的问题。", "app_home_record", "now")
         val future = api.recordTurn("之后才写的事。", "app_home_record", "future")
-        useHistory = false
         assertNull(api.requestNoteReply(now.recordId!!))
-        assertTrue(sent.usedSources.isEmpty())
-        useHistory = true
+        assertEquals(listOf(past.source), sent.usedSources)
         assertNull(api.requestNoteReply(shared.recordId!!))
         assertTrue(past.source in sent.usedSources)
         assertFalse(now.source in sent.usedSources)
@@ -214,16 +215,18 @@ class ProfileTurnContractTest {
         assertFalse(shared.source in sent.usedSources)
     }
 
-    @Test fun oldGrantKeepsShorterNoteRangeAndNetworkFailureStillSavesLocalEvidence() = runBlocking {
-        useHistory = false
+    @Test fun feedbackReadsTheFullNoteAndNamingUsesOnlyItsBoundedExcerpt() = runBlocking {
         val raw = "前".repeat(3500) + "只在中间" + "后".repeat(3500)
         val long = api.recordTurn(raw, "app_home_record", "long")
         assertNull(api.requestNoteReply(long.recordId!!))
-        assertFalse("只在中间" in sent.note)
-        useHistory = true
-        val reread = api.recordTurn(raw, "app_home_record", "full")
-        assertNull(api.requestNoteReply(reread.recordId!!))
         assertEquals(raw, sent.note)
+        val nameMaterial = requireNotNull(titleInput)
+        assertTrue(nameMaterial.startsWith("前".repeat(3072)))
+        assertTrue(nameMaterial.endsWith("后".repeat(1000)))
+        assertFalse("只在中间" in nameMaterial)
+    }
+
+    @Test fun networkFailureStillSavesLocalEvidence() = runBlocking {
         whileWaiting = { throw java.io.IOException("offline fixture") }
         val preference = api.recordTurn("我希望先看结论。", "app_home_record", "preference")
         assertNotNull(api.requestNoteReply(preference.recordId!!))

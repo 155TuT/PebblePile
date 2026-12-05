@@ -134,8 +134,12 @@ class NotebookContextTest {
         assertFalse(request.instanceFollowRedirects)
         assertEquals("chosen", JSONObject(sent.toString("UTF-8")).getString("model"))
         sent.reset()
-        val store = ModelConnectionStore(ApplicationProvider.getApplicationContext())
-        store.save("https://example.invalid/v1", "feedback", "", true, titleModel = "titles")
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        // Previously authorized anonymous custom endpoints keep their grant until disconnected.
+        context.getSharedPreferences("pebblepile_model", Context.MODE_PRIVATE).edit()
+            .putString("endpoint", "https://example.invalid/v1").putString("model", "feedback")
+            .putString("title_model", "titles").putBoolean("enabled", true).commit()
+        val store = ModelConnectionStore(context)
         val session = requireNotNull(store.session { target })
         session.complete(input)
         val feedback = JSONObject(sent.toString("UTF-8"))
@@ -160,13 +164,13 @@ class NotebookContextTest {
         context.getSharedPreferences("pebblepile_model", Context.MODE_PRIVATE).edit().clear().commit()
         val store = ModelConnectionStore(context)
         assertNull(store.session())
-        assertThrows(IllegalArgumentException::class.java) { store.save("http://example.invalid", "note", null, true) }
-        assertThrows(IllegalArgumentException::class.java) { store.save("https://example.invalid?key=test", "note", null, true) }
+        assertThrows(IllegalArgumentException::class.java) { store.connect("http://example.invalid", "note", null) }
+        assertThrows(IllegalArgumentException::class.java) { store.connect("https://example.invalid?key=test", "note", null) }
         assertEquals("/v1/chat/completions", ModelConnectionStore.endpointUri("https://example.invalid/v1/").path)
-        store.save("https://example.invalid/v1", "note", null, true)
+        store.connect("https://example.invalid/v1", "note", null)
         val session = requireNotNull(store.session())
         assertTrue(session.ifCurrent { })
-        store.save("https://example.invalid/v1", "note", null, false)
+        store.disconnect()
         assertNull(store.session())
         assertFalse(session.ifCurrent { fail("revoked connection allowed publication") })
         assertFalse(store.read().hasKey)

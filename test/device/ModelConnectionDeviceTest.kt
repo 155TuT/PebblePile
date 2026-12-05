@@ -26,7 +26,7 @@ class ModelConnectionDeviceTest {
         }
         try {
             val store = ModelConnectionStore(isolated)
-            store.save("https://example.invalid/v1", "original-api", "api-device-fixture", true)
+            store.connect("https://example.invalid/v1", "original-api", "api-device-fixture")
             val api = requireNotNull(store.session())
             assertThrows(IllegalArgumentException::class.java) { store.setDebugPair("short") }
             assertTrue(api.ifCurrent {})
@@ -58,15 +58,34 @@ class ModelConnectionDeviceTest {
         try {
             val source = "https://first.example.invalid/v1"
             val store = ModelConnectionStore(isolated)
-            store.save(source, "test", "invented-device-key", true)
+            store.connect(source, "test", "invented-device-key")
             assertTrue(store.read().hasKey)
             assertTrue(base.getSharedPreferences(namespace, Context.MODE_PRIVATE).all.values.none { it == "invented-device-key" })
             assertNotNull(ModelConnectionStore(isolated).session())
-            store.save(source, "test", null, false)
+            // Previous releases kept the credential when a user turned the connection off.
+            base.getSharedPreferences(namespace, Context.MODE_PRIVATE).edit().putBoolean("enabled", false).commit()
             assertTrue(store.read().hasKey)
             assertNull(store.session())
-            store.save("https://second.example.invalid/v1", "test", null, true)
+            store.connect(source, "test", null)
+            assertTrue(store.responseEnabled())
+            assertTrue(requireNotNull(store.session()).let { it.includeHistory && it.includeTentative })
+            assertTrue(store.read().hasKey)
+            store.connect("https://second.example.invalid/v1", "test", null)
             assertFalse(store.read().hasKey)
+            store.disconnect()
+            assertNull(store.session())
+            assertFalse(store.read().hasKey)
+            val events = java.util.concurrent.LinkedBlockingQueue<Boolean>()
+            val stopObserving = store.observeEnabled { events.offer(it) }
+            try {
+                assertEquals(false, events.poll())
+                store.setDebugPair("synthetic-home-observer-123")
+                assertEquals(true, events.poll(5, java.util.concurrent.TimeUnit.SECONDS))
+                store.setDebugPair(null)
+                assertEquals(false, events.poll(5, java.util.concurrent.TimeUnit.SECONDS))
+            } finally {
+                stopObserving()
+            }
         } finally {
             base.deleteSharedPreferences(namespace)
         }

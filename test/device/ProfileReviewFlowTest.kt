@@ -203,7 +203,8 @@ class ProfileReviewFlowTest {
             ui.waitUntil(10_000) { ui.onAllNodesWithTag("note_${record.id}").fetchSemanticsNodes().isNotEmpty() }
             ui.onNodeWithContentDescription("设置").performClick()
             tap("API 接入")
-            ui.onNodeWithText("较早的本人笔记", substring = true).performScrollTo().assertIsDisplayed()
+            ui.onNodeWithContentDescription("回应模型").performScrollTo().assertIsDisplayed()
+            ui.onNodeWithText("发送范围").assertDoesNotExist()
         }
     }
 }

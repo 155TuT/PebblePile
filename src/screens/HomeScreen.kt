@@ -46,7 +46,9 @@ internal fun HomeEntryScreen(
     val external = LocalExternalLaunch.current
     val context = LocalContext.current
     val drafts = remember(context) { CaptureDraftStore(context) }
-    val modelEnabled = remember(context) { ModelConnectionStore(context).responseEnabled() }
+    val connection = remember(context) { ModelConnectionStore(context) }
+    var modelEnabled by remember(connection) { mutableStateOf(connection.responseEnabled()) }
+    DisposableEffect(connection) { onDispose(connection.observeEnabled { modelEnabled = it }) }
     var saving by remember { mutableStateOf(false) }
     var saveError by rememberSaveable { mutableStateOf<String?>(null) }
     var readAttempt by remember { mutableIntStateOf(0) }

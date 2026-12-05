@@ -4,7 +4,15 @@ import android.content.ContentResolver
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -12,7 +20,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
@@ -27,57 +40,43 @@ import java.io.IOException
 import java.security.MessageDigest
 
 @Composable
-internal fun ModelApiSettingsScreen() {
+internal fun ModelApiSettingsScreen(onSaved: (() -> Unit)? = null, saveLabel: String = "保存接入设置", onSkip: (() -> Unit)? = null) {
     val context = LocalContext.current
     val store = remember(context) { ModelConnectionStore(context) }
     var saved by remember(store) { mutableStateOf(store.read()) }
-    var endpoint by rememberSaveable { mutableStateOf(saved.endpoint) }
-    var model by rememberSaveable { mutableStateOf(saved.model) }
+    val initial = if (saved.endpoint.isBlank() && saved.model.isBlank()) ModelProvider.DEEPSEEK else saved.provider
+    var provider by rememberSaveable { mutableStateOf(initial) }
+    var protocol by rememberSaveable { mutableStateOf(if (initial == saved.provider) saved.protocol else initial.initialProtocol) }
+    var endpoint by rememberSaveable { mutableStateOf(saved.endpoint.ifBlank { initial.base(protocol) }) }
+    var model by rememberSaveable { mutableStateOf(saved.model.ifBlank { initial.defaultModel }) }
     var titleModel by rememberSaveable { mutableStateOf(saved.titleModel) }
-    var enabled by rememberSaveable { mutableStateOf(saved.enabled) }
     var secret by remember { mutableStateOf("") }
-    var clearing by remember { mutableStateOf(false) }
+    var removeConnection by rememberSaveable { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var failed by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
+    var chooseProvider by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val retainedKey = saved.hasKey && saved.sameDestination(provider, protocol, endpoint)
+    fun clearSecret() {
+        secret = ""
+        message = null
+    }
 
-    ConnectionColumn {
-        PebbleSwitch("启用模型回应", enabled, { enabled = it; message = null }, enabled = !saving)
-        if (saved.enabled && !saved.includeHistory) {
-            PebbleText("当前接入仅发送本条笔记和长期条件。重新保存可启用下述范围。", color = PebbleVisuals.Muted)
-        } else if (saved.enabled && !saved.includeTentative) {
-            PebbleText("当前接入已可使用历史笔记和可复用画像。重新保存后才会发送待核实线索。", color = PebbleVisuals.Muted)
-        }
-        PebbleText("启用并保存后，回应模型可使用本条笔记、较早的本人笔记、已确认或高置信的画像判断及其适用条件、最近仍待核实的跨笔记线索，以及长期条件。标题模型只读取首条笔记拟名。", color = PebbleVisuals.Muted)
-        PebbleInput(endpoint, { endpoint = it; message = null }, "API 地址",
-            kind = PebbleFieldKind.SingleLine, enabled = !saving, placeholder = "https://…/v1",
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
-        PebbleInput(model, { model = it; message = null }, "回应模型", kind = PebbleFieldKind.SingleLine, enabled = !saving)
-        PebbleInput(titleModel, { titleModel = it; message = null }, "标题模型", kind = PebbleFieldKind.SingleLine,
-            enabled = !saving, placeholder = "默认使用回应模型")
-        PebbleInput(secret, { secret = it; clearing = false; message = null }, "API 密钥",
-            kind = PebbleFieldKind.SingleLine, enabled = !saving,
-            placeholder = if (saved.hasKey && !clearing) "已保存密钥" else "可选",
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            visualTransformation = PasswordVisualTransformation())
-        if (saved.hasKey) {
-            PebbleLink(if (clearing) "撤销清除" else "清除密钥", {
-                clearing = !clearing; secret = ""; message = null
-            }, enabled = !saving)
-        }
-        PebbleButton("保存接入设置", {
+    val saveButton: @Composable (Modifier) -> Unit = { buttonModifier ->
+        PebbleButton(saveLabel, {
             if (saving) return@PebbleButton
             saving = true
-            val newSecret = if (clearing) "" else secret.ifEmpty { null }
+            val newSecret = secret.ifBlank { null }
             scope.launch {
                 try {
                     saved = withContext(Dispatchers.IO) {
-                        store.save(endpoint, model, newSecret, enabled, titleModel = titleModel)
+                        store.connect(endpoint, model, newSecret, titleModel, provider, protocol)
                         store.read()
                     }
-                    secret = ""; clearing = false
+                    clearSecret()
                     message = "接入设置已保存"; failed = false
+                    onSaved?.invoke()
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -86,8 +85,123 @@ internal fun ModelApiSettingsScreen() {
                     saving = false
                 }
             }
-        }, busy = saving, busyLabel = "正在保存")
-        message?.let { PebbleText(it, color = if (failed) PebbleVisuals.Danger else PebbleVisuals.Moss) }
+        }, modifier = buttonModifier, enabled = model.isNotBlank() && endpoint.isNotBlank() &&
+            (provider == ModelProvider.CUSTOM || retainedKey || secret.isNotBlank()),
+            busy = saving, busyLabel = "正在保存")
+    }
+    Column(Modifier.fillMaxSize()) {
+        ConnectionColumn(Modifier.weight(1f)) {
+            BrandRow(provider, onClick = { chooseProvider = true }, enabled = !saving)
+            Column {
+                PebbleText("接口格式", style = MaterialTheme.typography.labelMedium)
+                PebbleSegmented(ModelProtocol.entries.map { it.label }, protocol.ordinal, { index ->
+                    val next = ModelProtocol.entries[index]
+                    if (protocol != next) {
+                        protocol = next
+                        endpoint = if (provider == ModelProvider.CUSTOM)
+                            endpoint.trimEnd('/').removeSuffix("/chat/completions").removeSuffix("/messages")
+                        else provider.base(protocol)
+                        clearSecret()
+                    }
+                }, enabled = !saving)
+            }
+
+            if (provider == ModelProvider.CUSTOM) {
+                PebbleInput(endpoint, { endpoint = it; clearSecret() }, "API 地址", kind = PebbleFieldKind.SingleLine,
+                    enabled = !saving, placeholder = "https://…", keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
+            } else SelectionContainer {
+                PebbleText(endpoint, style = MaterialTheme.typography.bodyMedium, color = PebbleVisuals.Muted)
+            }
+            PebbleInput(secret, { secret = it; message = null }, if (provider == ModelProvider.CUSTOM) "API 密钥（选填）" else "API 密钥",
+                kind = PebbleFieldKind.SingleLine, enabled = !saving,
+                placeholder = if (retainedKey) "已保存在本机" else if (provider == ModelProvider.CUSTOM) "留空使用匿名接入" else "输入 API Key",
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                visualTransformation = PasswordVisualTransformation())
+            PebbleInput(model, { model = it; message = null }, "回应模型", kind = PebbleFieldKind.SingleLine,
+                enabled = !saving, placeholder = "服务提供的模型 ID")
+            PebbleInput(titleModel, { titleModel = it; message = null }, "标题模型", kind = PebbleFieldKind.SingleLine,
+                enabled = !saving, placeholder = "沿用回应模型")
+
+            if (onSkip == null) saveButton(Modifier.fillMaxWidth())
+            if (saved.endpoint.isNotBlank() || saved.hasKey) PebbleButton("移除接入", { removeConnection = true },
+                modifier = Modifier.fillMaxWidth(), style = PebbleButtonStyle.Secondary, enabled = !saving)
+            message?.let { PebbleText(it, color = if (failed) PebbleVisuals.Danger else PebbleVisuals.Moss) }
+        }
+        if (onSkip != null) Row(
+            Modifier.fillMaxWidth().padding(horizontal = PebbleVisuals.pageMargin, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            PebbleButton("跳过", onSkip, Modifier.weight(1f), style = PebbleButtonStyle.Secondary, enabled = !saving)
+            saveButton(Modifier.weight(1.5f))
+        }
+    }
+    if (removeConnection) PebbleDialog("移除模型接入？", { removeConnection = false }, "移除", {
+        removeConnection = false
+        saving = true
+        scope.launch {
+            try {
+                saved = withContext(Dispatchers.IO) { store.disconnect(); store.read() }
+                provider = ModelProvider.DEEPSEEK
+                protocol = provider.initialProtocol
+                endpoint = provider.base(protocol)
+                model = provider.defaultModel
+                titleModel = ""
+                clearSecret()
+                message = "已移除接入"; failed = false
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                message = e.message ?: "接入设置保存失败"; failed = true
+            } finally {
+                saving = false
+            }
+        }
+    }, danger = true) { PebbleText("移除本机保存的 API 密钥和模型设置。已保存的笔记与回应仍可查看。") }
+    if (chooseProvider) PebbleSheet("选择供应商", { chooseProvider = false }) {
+        Column(Modifier.selectableGroup()) {
+            for (candidate in ModelProvider.entries) BrandRow(candidate, selected = candidate == provider, onClick = {
+                if (candidate != provider) {
+                    provider = candidate
+                    protocol = if (candidate == saved.provider) saved.protocol else candidate.initialProtocol
+                    endpoint = if (candidate == saved.provider) saved.endpoint else candidate.base(protocol)
+                    model = if (candidate == saved.provider) saved.model else candidate.defaultModel
+                    titleModel = if (candidate == saved.provider) saved.titleModel else ""
+                    clearSecret()
+                }
+                chooseProvider = false
+            })
+        }
+    }
+}
+
+@Composable
+private fun BrandRow(provider: ModelProvider, onClick: () -> Unit, selected: Boolean? = null, enabled: Boolean = true) {
+    val interactions = remember { MutableInteractionSource() }
+    val pressed by interactions.collectIsPressedAsState()
+    val focused by interactions.collectIsFocusedAsState()
+    val relief = when {
+        pressed || selected == true -> Relief.Inset
+        selected == null -> Relief.Raised
+        else -> Relief.Flat
+    }
+    val radius = 16.dp
+    val touch = if (selected == null) Modifier.clickable(interactions, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+        else Modifier.selectable(selected, interactions, indication = null, enabled = enabled, role = Role.RadioButton, onClick = onClick)
+    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).pebbleSurface(relief, radius,
+        if (selected == true) PebbleVisuals.MossSoft else PebbleVisuals.Sand).pebbleFocus(focused, radius)
+        .clip(RoundedCornerShape(radius)).then(touch).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        val resource = when (provider) {
+            ModelProvider.DEEPSEEK -> R.drawable.pp_provider_deepseek
+            ModelProvider.QWEN -> R.drawable.pp_provider_qwen
+            ModelProvider.ZHIPU -> R.drawable.pp_provider_zhipu
+            ModelProvider.MINIMAX -> R.drawable.pp_provider_minimax
+            ModelProvider.CUSTOM -> R.drawable.pp_connection
+        }
+        Image(painterResource(resource), null, Modifier.size(24.dp), colorFilter = ColorFilter.tint(PebbleVisuals.Moss))
+        PebbleText(provider.label, Modifier.weight(1f))
+        if (selected == null) PebbleIcon(PebbleGlyph.ChevronDown)
+        if (selected == true) PebbleIcon(PebbleGlyph.Check)
     }
 }
 
@@ -178,7 +292,7 @@ internal fun ConnectorSettingsScreen(api: CoreApi) {
 }
 
 @Composable
-private fun ConnectionColumn(content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = PebbleVisuals.pageMargin)
+private fun ConnectionColumn(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = PebbleVisuals.pageMargin)
         .padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
 }

@@ -1,6 +1,7 @@
 package com.pebblepile.android
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
@@ -17,25 +18,66 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
+enum class ModelProvider(val label: String, val defaultModel: String, private val openAiBase: String,
+                        private val claudeBase: String, val initialProtocol: ModelProtocol = ModelProtocol.OPENAI) {
+    DEEPSEEK("DeepSeek", "deepseek-flash", "https://api.deepseek.com/v1", "https://api.deepseek.com/anthropic"),
+    QWEN("千问", "qwen-plus", "https://dashscope.aliyuncs.com/compatible-mode/v1", "https://dashscope.aliyuncs.com/apps/anthropic"),
+    ZHIPU("智谱", "glm-4.7", "https://open.bigmodel.cn/api/paas/v4", "https://open.bigmodel.cn/api/anthropic"),
+    MINIMAX("MiniMax", "MiniMax-M3.1-Flash", "https://api.minimax.cn/v1", "https://api.minimax.cn/anthropic", ModelProtocol.CLAUDE),
+    CUSTOM("自定义供应商", "", "", "");
+
+    fun base(protocol: ModelProtocol) = if (protocol == ModelProtocol.CLAUDE) claudeBase else openAiBase
+}
+
 data class ModelConnection(val endpoint: String, val model: String, val enabled: Boolean, val hasKey: Boolean,
-    val titleModel: String = "", val includeHistory: Boolean = false, val includeTentative: Boolean = false)
+    val titleModel: String = "",
+    val provider: ModelProvider = ModelProvider.CUSTOM, val protocol: ModelProtocol = ModelProtocol.OPENAI,
+    internal val legacyPath: Boolean = false) {
+    internal fun sameDestination(provider: ModelProvider, protocol: ModelProtocol, address: String): Boolean {
+        if (this.provider != provider || this.protocol != protocol || endpoint.isBlank() || address.isBlank()) return false
+        return runCatching {
+            ModelConnectionStore.endpointUri(endpoint, protocol, legacyPath) ==
+                ModelConnectionStore.endpointUri(address, protocol, legacyPath && endpoint == address.trim())
+        }.getOrDefault(false)
+    }
+}
 
 internal data class ModelCalls(
-    val model: String, val includeHistory: Boolean, val includeTentative: Boolean,
+    val model: String,
     val complete: (NoteContext) -> NoteAnswer, val title: (String) -> String,
 )
 
 class ModelConnectionStore(context: Context) {
     private val preferences = context.applicationContext.getSharedPreferences("pebblepile_model", Context.MODE_PRIVATE)
 
+    init {
+        // Remove obsolete preferences without changing the active destination or credential.
+        synchronized(lock) {
+            if (preferences.contains("profile_context_v1") || preferences.contains("tentative_context_v1")) {
+                preferences.edit().remove("profile_context_v1").remove("tentative_context_v1").apply()
+            }
+        }
+    }
+
     fun read(): ModelConnection = synchronized(lock) {
         ModelConnection(preferences.getString("endpoint", "").orEmpty(), preferences.getString("model", "").orEmpty(),
             preferences.getBoolean("enabled", false), preferences.contains("secret"), preferences.getString("title_model", "").orEmpty(),
-            preferences.getBoolean("profile_context_v1", false), preferences.getBoolean("tentative_context_v1", false))
+            ModelProvider.entries.find { it.name == preferences.getString("provider", null) } ?: ModelProvider.CUSTOM,
+            ModelProtocol.entries.find { it.name == preferences.getString("protocol", null) } ?: ModelProtocol.OPENAI,
+            preferences.getBoolean("legacy_path", !preferences.contains("protocol")))
     }
 
     internal fun debugPaired(): Boolean = debugConnectionAvailable && preferences.contains(DEBUG_PAIR)
     internal fun responseEnabled(): Boolean = debugPaired() || read().enabled
+
+    internal fun observeEnabled(onChange: (Boolean) -> Unit): () -> Unit {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == null || key == "configuration_id") onChange(responseEnabled())
+        }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        onChange(responseEnabled())
+        return { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
 
     /** Pairing is a separate grant. Preserve the previous API configuration and its credential. */
     internal fun setDebugPair(token: String?) = synchronized(lock) {
@@ -52,31 +94,42 @@ class ModelConnectionStore(context: Context) {
     }
 
     /** A null key preserves the existing credential only for the same destination. */
-    fun save(endpoint: String, model: String, apiKey: String?, enabled: Boolean, titleModel: String = "") = synchronized(lock) {
+    fun connect(endpoint: String, model: String, apiKey: String?, titleModel: String = "",
+             provider: ModelProvider = ModelProvider.CUSTOM, protocol: ModelProtocol = ModelProtocol.OPENAI) = synchronized(lock) {
         val address = endpoint.trim()
         val name = model.trim()
-        val uri = if (address.isNotEmpty() || enabled) endpointUri(address) else null
-        require(!enabled || name.isNotEmpty()) { "请填写模型名称" }
+        val old = read()
+        val legacy = old.legacyPath && old.endpoint == address && provider == ModelProvider.CUSTOM && protocol == old.protocol
+        endpointUri(address, protocol, legacy)
+        require(provider == ModelProvider.CUSTOM || address == provider.base(protocol)) { "请核对供应商地址" }
+        require(name.isNotEmpty()) { "请填写模型名称" }
         require(name.length <= 200 && name.none(Char::isISOControl)) { "请核对模型名称" }
         val titleName = titleModel.trim()
         require(titleName.length <= 200 && titleName.none(Char::isISOControl)) { "请核对命名模型名称" }
         val key = apiKey?.trim()
         require(key == null || key.length <= 8192 && key.none(Char::isISOControl)) { "请核对 API 密钥" }
-        val old = read()
-        val changedDestination = old.endpoint != address && old.endpoint.isNotBlank() &&
-            endpointUri(old.endpoint).authority != uri?.authority
-        val edit = preferences.edit().putString("endpoint", address).putString("model", name).putBoolean("enabled", enabled)
-            .putBoolean("profile_context_v1", enabled)
-            .putBoolean("tentative_context_v1", enabled)
+        val changedDestination = !old.sameDestination(provider, protocol, address)
+        require(provider == ModelProvider.CUSTOM || !key.isNullOrEmpty() || key == null && old.hasKey && !changedDestination) {
+            "请填写 API 密钥"
+        }
+        val edit = preferences.edit().putString("endpoint", address).putString("model", name).putBoolean("enabled", true)
+            .putString("provider", provider.name).putString("protocol", protocol.name).putBoolean("legacy_path", legacy)
             .putString("title_model", titleName)
             .putString("configuration_id", UUID.randomUUID().toString())
-        when {
-            !key.isNullOrEmpty() -> edit.putString("secret", try { seal(key) } catch (_: Exception) {
+        if (!key.isNullOrEmpty()) {
+            edit.putString("secret", try { seal(key) } catch (_: Exception) {
                 throw IllegalStateException("设备密钥暂时不可用，请重试")
             })
-            key != null || changedDestination -> edit.remove("secret")
-        }
+        } else if (changedDestination || key != null) edit.remove("secret")
         check(edit.commit()) { "接入设置暂时无法保存" }
+    }
+
+    fun disconnect() = synchronized(lock) {
+        val edit = preferences.edit()
+        for (field in listOf("secret", "endpoint", "model", "title_model", "provider", "protocol", "legacy_path")) edit.remove(field)
+        check(edit.putBoolean("enabled", false).putString("configuration_id", UUID.randomUUID().toString()).commit()) {
+            "接入设置暂时无法保存"
+        }
     }
 
     internal fun session(): NotebookModel? = session(URI::toURL)
@@ -92,8 +145,8 @@ class ModelConnectionStore(context: Context) {
         if (calls == null) return@synchronized null
         object : NotebookModel {
             override val model = calls.model
-            override val includeHistory = calls.includeHistory
-            override val includeTentative = calls.includeTentative
+            override val includeHistory = true
+            override val includeTentative = true
             override fun complete(context: NoteContext) = if (current()) calls.complete(context)
                 else throw ModelRequestException("模型接入已更改，请重新请求")
             override fun title(note: String) = if (current()) calls.title(note)
@@ -109,13 +162,19 @@ class ModelConnectionStore(context: Context) {
     private fun apiCalls(resolveEndpoint: (URI) -> URL): ModelCalls? {
         val config = read()
         if (!config.enabled) return null
-        val address = resolveEndpoint(endpointUri(config.endpoint))
+        val address = resolveEndpoint(endpointUri(config.endpoint, config.protocol, config.legacyPath))
         val key = preferences.getString("secret", null)?.let {
             try { unseal(it) } catch (_: Exception) { throw ModelRequestException("设备密钥无法读取，请重新填写 API 密钥") }
         }
-        return ModelCalls(config.model, config.includeHistory, config.includeHistory && config.includeTentative,
+        val titleModel = config.titleModel.ifBlank { config.model }
+        if (config.protocol == ModelProtocol.CLAUDE) {
+            val client = ClaudeMessagesClient(address, key, useBearer = config.provider == ModelProvider.ZHIPU)
+            return ModelCalls(config.model,
+                { client.complete(config.model, it) }, { client.title(titleModel, it) })
+        }
+        return ModelCalls(config.model,
             { NoteHttpClient.complete(address, config.model, key, it) },
-            { NoteHttpClient.title(address, config.titleModel.ifBlank { config.model }, key, it) })
+            { NoteHttpClient.title(address, titleModel, key, it) })
     }
 
     private fun secretKey(): SecretKey {
@@ -145,16 +204,19 @@ class ModelConnectionStore(context: Context) {
         private const val ALIAS = "pebblepile_model_api"
         private const val DEBUG_PAIR = "local_debug_pair_v1"
 
-        internal fun endpointUri(value: String): URI {
-            val uri = runCatching { URI(value) }.getOrNull()
+        internal fun endpointUri(value: String, protocol: ModelProtocol = ModelProtocol.OPENAI, legacy: Boolean = false): URI {
+            val uri = runCatching { URI(value.trim().trimEnd('/')) }.getOrNull()
             require(uri != null && uri.scheme.equals("https", true) && !uri.host.isNullOrBlank() &&
                 uri.userInfo == null && uri.query == null && uri.fragment == null) { "请填写 HTTPS 服务地址，密钥请填入专用输入框" }
             val path = uri.path.orEmpty().trimEnd('/')
-            return when {
-                path.isEmpty() -> uri.resolve("/v1/chat/completions")
-                path.endsWith("/v1") -> URI(uri.toString().trimEnd('/') + "/chat/completions")
-                else -> uri
+            val suffix = when (protocol) {
+                ModelProtocol.OPENAI -> "/chat/completions"
+                ModelProtocol.CLAUDE -> "/messages"
             }
+            if (path.endsWith(suffix) || legacy && path.isNotEmpty() && !path.endsWith("/v1")) return uri
+            require(!path.endsWith("/messages") && !path.endsWith("/chat/completions")) { "接口地址与所选协议不符" }
+            val version = if (path.isEmpty() || protocol == ModelProtocol.CLAUDE && !path.endsWith("/v1")) "/v1" else ""
+            return URI(uri.toString() + version + suffix)
         }
     }
 }

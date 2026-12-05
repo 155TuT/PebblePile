@@ -86,7 +86,7 @@ internal fun SettingsHomeScreen(
         SettingsGroup("关于") {
             PebbleSettingsRow("项目地址", PebbleGlyph.GitHub, detail = PROJECT_URL, onClick = { openUrl(PROJECT_URL) })
             PebbleSettingsRow("版权与许可", PebbleGlyph.Info,
-                detail = "© 2026 155TuT · MIT\n霞鹜文楷 · SIL OFL 1.1\nIconoir 图标 · MIT\nCommonMark · BSD-2-Clause")
+                detail = "© 2026 155TuT · MIT\n霞鹜文楷 · SIL OFL 1.1\nIconoir 图标 · MIT\nLobeHub Icons · MIT\nCommonMark · BSD-2-Clause")
         }
         linkError?.let { PebbleText(it, color = PebbleVisuals.Danger) }
         Spacer(Modifier.height(8.dp))
