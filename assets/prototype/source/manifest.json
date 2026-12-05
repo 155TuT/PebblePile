@@ -1,5 +1,5 @@
 {
-  "start": "NHome",
+  "start": "NSetup",
   "defaultState": {
     "draft": "",
     "note": "周三去图书馆还书。",
@@ -7,22 +7,304 @@
     "hasNote": true,
     "treeOpen": true,
     "textScale": "标准",
-    "connected": false,
     "query": "",
-    "address": "https://example.org/v1",
-    "model": "my-notes-model",
-    "titleModel": "my-titles-model",
-    "editNote": "周三去图书馆还书。"
+    "address": "https://api.deepseek.com/v1",
+    "model": "deepseek-flash",
+    "titleModel": "",
+    "editNote": "周三去图书馆还书。",
+    "colorMode": "跟随系统",
+    "purpose": "",
+    "provider": "DeepSeek",
+    "protocol": "OpenAI Chat Completions",
+    "demoKey": "",
+    "hasDemoConnection": false
   },
   "returnTargets": {},
   "paperSources": [
     {
       "fileId": "01M41JA45T3KFWNYX3GFW8SB5Q",
       "pageId": "p-5-0",
-      "tokenHash": "856f4858"
+      "tokenHash": "e2b1456e"
     }
   ],
   "screens": [
+    {
+      "id": "NSetup",
+      "title": "初次使用",
+      "nodeId": "54Z-0",
+      "width": 390,
+      "height": 844,
+      "actions": [
+        {
+          "nodeId": "55A-0",
+          "label": "关闭配置帮助",
+          "finishSetup": true
+        },
+        {
+          "nodeId": "55L-0",
+          "label": "记录日常",
+          "setState": {
+            "purpose": "记录日常"
+          }
+        },
+        {
+          "nodeId": "55P-0",
+          "label": "回顾与复盘",
+          "setState": {
+            "purpose": "回顾与复盘"
+          }
+        },
+        {
+          "nodeId": "55T-0",
+          "label": "梳理个人偏好",
+          "setState": {
+            "purpose": "梳理个人偏好"
+          }
+        },
+        {
+          "nodeId": "5JC-0",
+          "label": "跳过",
+          "target": "NSetupModel"
+        },
+        {
+          "nodeId": "5JF-0",
+          "label": "下一步",
+          "target": "NSetupModel",
+          "requiresText": "purpose",
+          "enabledStyles": {
+            "backgroundColor": "var(--color-primary-soft)"
+          }
+        }
+      ],
+      "bindings": [
+        {
+          "nodeId": "55M-0",
+          "key": "purpose",
+          "styleByValue": {
+            "记录日常": {
+              "backgroundColor": "var(--color-primary)",
+              "boxShadow": "inset 0 0 0 5px var(--color-primary-soft)"
+            }
+          }
+        },
+        {
+          "nodeId": "55Q-0",
+          "key": "purpose",
+          "styleByValue": {
+            "回顾与复盘": {
+              "backgroundColor": "var(--color-primary)",
+              "boxShadow": "inset 0 0 0 5px var(--color-primary-soft)"
+            }
+          }
+        },
+        {
+          "nodeId": "55U-0",
+          "key": "purpose",
+          "styleByValue": {
+            "梳理个人偏好": {
+              "backgroundColor": "var(--color-primary)",
+              "boxShadow": "inset 0 0 0 5px var(--color-primary-soft)"
+            }
+          }
+        }
+      ],
+      "fields": [],
+      "jsxFile": "NSetup.jsx"
+    },
+    {
+      "id": "NSetupModel",
+      "title": "初次使用 · 接入模型",
+      "nodeId": "5K1-0",
+      "width": 390,
+      "height": 844,
+      "actions": [
+        {
+          "nodeId": "5LJ-0",
+          "label": "保存并完成",
+          "saveDemoModel": "finish"
+        },
+        {
+          "nodeId": "5KL-0",
+          "label": "选择供应商",
+          "choices": [
+            {
+              "label": "DeepSeek",
+              "brand": "deepseek",
+              "setProvider": "DeepSeek"
+            },
+            {
+              "label": "千问",
+              "brand": "qwen",
+              "setProvider": "千问"
+            },
+            {
+              "label": "智谱",
+              "brand": "zhipu",
+              "setProvider": "智谱"
+            },
+            {
+              "label": "MiniMax",
+              "brand": "minimax",
+              "setProvider": "MiniMax"
+            },
+            {
+              "label": "自定义供应商",
+              "brand": null,
+              "setProvider": "自定义供应商"
+            }
+          ]
+        },
+        {
+          "nodeId": "5KS-0",
+          "label": "OpenAI",
+          "setProtocol": "OpenAI Chat Completions"
+        },
+        {
+          "nodeId": "5KU-0",
+          "label": "Claude",
+          "setProtocol": "Claude Messages"
+        },
+        {
+          "nodeId": "5L1-0",
+          "label": "使用演示密钥",
+          "setState": {
+            "demoKey": "••••••••"
+          }
+        },
+        {
+          "nodeId": "5KB-0",
+          "label": "上一步",
+          "target": "back"
+        },
+        {
+          "nodeId": "5KG-0",
+          "label": "关闭配置帮助",
+          "finishSetup": true
+        },
+        {
+          "nodeId": "5LM-0",
+          "label": "跳过",
+          "finishSetup": true
+        },
+        {
+          "nodeId": "5N7-0",
+          "label": "移除接入",
+          "dialogTitle": "移除模型接入？",
+          "choices": [
+            {
+              "label": "移除",
+              "removeDemoModel": true
+            }
+          ]
+        }
+      ],
+      "bindings": [
+        {
+          "nodeId": "5KO-0",
+          "textFromState": "provider"
+        },
+        {
+          "nodeId": "5KS-0",
+          "key": "protocol",
+          "styleByValue": {
+            "OpenAI Chat Completions": {
+              "backgroundColor": "var(--color-primary-soft)"
+            },
+            "Claude Messages": {
+              "backgroundColor": "transparent"
+            }
+          }
+        },
+        {
+          "nodeId": "5KU-0",
+          "key": "protocol",
+          "styleByValue": {
+            "OpenAI Chat Completions": {
+              "backgroundColor": "transparent"
+            },
+            "Claude Messages": {
+              "backgroundColor": "var(--color-primary-soft)"
+            }
+          }
+        },
+        {
+          "nodeId": "5L1-0",
+          "key": "demoKey",
+          "textByValue": {
+            "": "点此使用演示密钥",
+            "••••••••": "••••••••"
+          }
+        },
+        {
+          "nodeId": "5N7-0",
+          "key": "hasDemoConnection",
+          "styleByValue": {
+            "true": {
+              "display": "flex"
+            },
+            "false": {
+              "display": "none"
+            }
+          }
+        }
+      ],
+      "fields": [
+        {
+          "nodeId": "5KY-0",
+          "stateKey": "address",
+          "label": "演示服务地址",
+          "maxLines": 1
+        },
+        {
+          "nodeId": "5L3-0",
+          "stateKey": "model",
+          "label": "回应模型",
+          "maxLines": 1
+        },
+        {
+          "nodeId": "5L6-0",
+          "stateKey": "titleModel",
+          "label": "标题模型",
+          "maxLines": 1,
+          "singleLine": true,
+          "placeholder": "默认使用回应模型"
+        }
+      ],
+      "providers": {
+        "DeepSeek": {
+          "model": "deepseek-flash",
+          "OpenAI Chat Completions": "https://api.deepseek.com/v1",
+          "Claude Messages": "https://api.deepseek.com/anthropic",
+          "protocol": "OpenAI Chat Completions"
+        },
+        "千问": {
+          "model": "qwen-plus",
+          "OpenAI Chat Completions": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          "Claude Messages": "https://dashscope.aliyuncs.com/apps/anthropic",
+          "protocol": "OpenAI Chat Completions"
+        },
+        "智谱": {
+          "model": "glm-4.7",
+          "OpenAI Chat Completions": "https://open.bigmodel.cn/api/paas/v4",
+          "Claude Messages": "https://open.bigmodel.cn/api/anthropic",
+          "protocol": "OpenAI Chat Completions"
+        },
+        "MiniMax": {
+          "model": "MiniMax-M3.1-Flash",
+          "OpenAI Chat Completions": "https://api.minimax.cn/v1",
+          "Claude Messages": "https://api.minimax.cn/anthropic",
+          "protocol": "Claude Messages"
+        },
+        "自定义供应商": {
+          "model": "",
+          "OpenAI Chat Completions": "",
+          "Claude Messages": "",
+          "protocol": "OpenAI Chat Completions"
+        }
+      },
+      "providerImage": "5RG-0",
+      "jsxFile": "NSetupModel.jsx"
+    },
     {
       "id": "NHome",
       "title": "首页 · 新对话",
@@ -42,17 +324,8 @@
         },
         {
           "nodeId": "4DW-0",
-          "label": "更多",
-          "choices": [
-            {
-              "label": "添加材料",
-              "prompt": {
-                "stateKey": "draft",
-                "title": "添加材料",
-                "label": "补充文字"
-              }
-            }
-          ]
+          "label": "添加材料",
+          "attachFiles": true
         },
         {
           "nodeId": "4E0-0",
@@ -64,6 +337,21 @@
             "titleKey": "title",
             "visibleKey": "hasNote"
           }
+        },
+        {
+          "nodeId": "504-0",
+          "label": "今天有什么小事值得记住？",
+          "recommendation": 0
+        },
+        {
+          "nodeId": "53Y-0",
+          "label": "最近做了哪个选择？",
+          "recommendation": 1
+        },
+        {
+          "nodeId": "548-0",
+          "label": "换一组",
+          "rotateQuestions": true
         }
       ],
       "bindings": [],
@@ -72,11 +360,45 @@
           "nodeId": "4DZ-0",
           "stateKey": "draft",
           "label": "记录输入",
-          "maxLines": 1,
-          "placeholder": "记点什么",
-          "singleLine": true
+          "maxLines": 5,
+          "placeholder": "记点什么"
         }
       ],
+      "recommendations": {
+        "rotate": "548-0",
+        "cards": [
+          [
+            "504-0",
+            "509-0"
+          ],
+          [
+            "53Y-0",
+            "542-0"
+          ]
+        ],
+        "items": [
+          [
+            "今天有什么小事值得记住？",
+            "今天有一刻我想记下来："
+          ],
+          [
+            "最近做了哪个选择？",
+            "最近我在两个选项之间做了决定。当时我在意的是"
+          ],
+          [
+            "哪次尝试值得再来一次？",
+            "最近我试了一种做法。下次遇到类似的事，我想"
+          ],
+          [
+            "有什么事想留给明天？",
+            "明天有一件我想接着做的事："
+          ],
+          [
+            "哪句话你还记得？",
+            "有句话我一直记得。当时的情形是"
+          ]
+        ]
+      },
       "jsxFile": "NHome.jsx"
     },
     {
@@ -98,17 +420,8 @@
         },
         {
           "nodeId": "4EU-0",
-          "label": "更多",
-          "choices": [
-            {
-              "label": "添加材料",
-              "prompt": {
-                "stateKey": "draft",
-                "title": "添加材料",
-                "label": "补充文字"
-              }
-            }
-          ]
+          "label": "添加材料",
+          "attachFiles": true
         },
         {
           "nodeId": "4EY-0",
@@ -120,6 +433,21 @@
             "titleKey": "title",
             "visibleKey": "hasNote"
           }
+        },
+        {
+          "nodeId": "5QJ-0",
+          "label": "今天有什么小事值得记住？",
+          "recommendation": 0
+        },
+        {
+          "nodeId": "5QR-0",
+          "label": "最近做了哪个选择？",
+          "recommendation": 1
+        },
+        {
+          "nodeId": "5QF-0",
+          "label": "换一组",
+          "rotateQuestions": true
         }
       ],
       "bindings": [],
@@ -128,14 +456,50 @@
           "nodeId": "4EX-0",
           "stateKey": "draft",
           "label": "记录输入",
-          "maxLines": 1,
-          "placeholder": "记点什么",
-          "singleLine": true
+          "maxLines": 5,
+          "placeholder": "记点什么"
         }
       ],
       "onEnterState": {
-        "draft": "周三去图书馆还书。"
+        "draft": "周三去图书馆还书。\n想再翻一遍这份读书笔记。"
       },
+      "recommendations": {
+        "rotate": "5QF-0",
+        "cards": [
+          [
+            "5QJ-0",
+            "5QO-0"
+          ],
+          [
+            "5QR-0",
+            "5QV-0"
+          ]
+        ],
+        "items": [
+          [
+            "今天有什么小事值得记住？",
+            "今天有一刻我想记下来："
+          ],
+          [
+            "最近做了哪个选择？",
+            "最近我在两个选项之间做了决定。当时我在意的是"
+          ],
+          [
+            "哪次尝试值得再来一次？",
+            "最近我试了一种做法。下次遇到类似的事，我想"
+          ],
+          [
+            "有什么事想留给明天？",
+            "明天有一件我想接着做的事："
+          ],
+          [
+            "哪句话你还记得？",
+            "有句话我一直记得。当时的情形是"
+          ]
+        ]
+      },
+      "sampleFileNode": "5QZ-0",
+      "sampleDraftFile": "读书笔记.txt",
       "jsxFile": "NDraft.jsx"
     },
     {
@@ -157,17 +521,8 @@
         },
         {
           "nodeId": "4FV-0",
-          "label": "更多",
-          "choices": [
-            {
-              "label": "添加材料",
-              "prompt": {
-                "stateKey": "draft",
-                "title": "添加材料",
-                "label": "补充文字"
-              }
-            }
-          ]
+          "label": "添加材料",
+          "attachFiles": true
         },
         {
           "nodeId": "4FZ-0",
@@ -199,9 +554,22 @@
           "copyFromState": "note"
         },
         {
-          "nodeId": "4ZB-0",
-          "label": "展开记忆依据",
-          "showMemory": true
+          "nodeId": "5CL-0",
+          "label": "笔记操作",
+          "choices": [
+            {
+              "label": "核对标签",
+              "target": "NTags"
+            },
+            {
+              "label": "查看画像",
+              "target": "NMemory"
+            },
+            {
+              "label": "管理原文",
+              "target": "NDataNote"
+            }
+          ]
         }
       ],
       "bindings": [
@@ -223,9 +591,8 @@
           "nodeId": "4FY-0",
           "stateKey": "draft",
           "label": "记录输入",
-          "maxLines": 1,
-          "placeholder": "记点什么",
-          "singleLine": true
+          "maxLines": 5,
+          "placeholder": "记点什么"
         }
       ],
       "notebookTurn": {
@@ -236,7 +603,7 @@
         "status": "4FP-0",
         "edit": "4T4-0",
         "copy": "4T7-0",
-        "memory": "4ZB-0"
+        "menu": "5CL-0"
       },
       "jsxFile": "NFlow.jsx"
     },
@@ -434,17 +801,8 @@
         },
         {
           "nodeId": "4YO-0",
-          "label": "更多",
-          "choices": [
-            {
-              "label": "添加材料",
-              "prompt": {
-                "stateKey": "draft",
-                "title": "添加材料",
-                "label": "补充文字"
-              }
-            }
-          ]
+          "label": "添加材料",
+          "attachFiles": true
         },
         {
           "nodeId": "4YS-0",
@@ -470,8 +828,7 @@
           "nodeId": "4YR-0",
           "stateKey": "draft",
           "label": "记录输入",
-          "maxLines": 1,
-          "singleLine": true,
+          "maxLines": 5,
           "placeholder": "记点什么"
         }
       ],
@@ -502,28 +859,109 @@
         {
           "nodeId": "4PM-0",
           "label": "记忆与偏好",
-          "message": "在应用中查看自己保存的适用条件。",
-          "messageTitle": "记忆与偏好"
+          "target": "NMemory"
         },
         {
           "nodeId": "4PW-0",
-          "label": "标签与规则",
-          "message": "在原记录中核对标签的依据。",
-          "messageTitle": "标签与规则"
+          "label": "标签核对",
+          "target": "NTags"
         },
         {
           "nodeId": "4Q2-0",
           "label": "本地数据",
-          "message": "应用按当前资料库显示记录和来源的数量。",
-          "messageTitle": "本地数据"
+          "target": "NData"
         },
         {
           "nodeId": "4MC-0",
           "label": "项目地址",
           "openProject": true
+        },
+        {
+          "nodeId": "54Q-0",
+          "label": "配置向导",
+          "target": "NSetup"
+        },
+        {
+          "nodeId": "5EU-0",
+          "label": "跟随系统",
+          "setState": {
+            "colorMode": "跟随系统"
+          },
+          "role": "radio"
+        },
+        {
+          "nodeId": "5EX-0",
+          "label": "浅色",
+          "setState": {
+            "colorMode": "浅色"
+          },
+          "role": "radio"
+        },
+        {
+          "nodeId": "5F0-0",
+          "label": "深色",
+          "setState": {
+            "colorMode": "深色"
+          },
+          "role": "radio"
         }
       ],
-      "bindings": [],
+      "bindings": [
+        {
+          "nodeId": "5MV-0",
+          "key": "colorMode",
+          "styleByValue": {
+            "跟随系统": {
+              "backgroundColor": "var(--color-primary-soft)",
+              "boxShadow": "2px 2px 5px var(--color-relief-shade),-2px -2px 5px var(--color-relief-light)"
+            },
+            "浅色": {
+              "backgroundColor": "transparent",
+              "boxShadow": "none"
+            },
+            "深色": {
+              "backgroundColor": "transparent",
+              "boxShadow": "none"
+            }
+          }
+        },
+        {
+          "nodeId": "5MX-0",
+          "key": "colorMode",
+          "styleByValue": {
+            "跟随系统": {
+              "backgroundColor": "transparent",
+              "boxShadow": "none"
+            },
+            "浅色": {
+              "backgroundColor": "var(--color-primary-soft)",
+              "boxShadow": "2px 2px 5px var(--color-relief-shade),-2px -2px 5px var(--color-relief-light)"
+            },
+            "深色": {
+              "backgroundColor": "transparent",
+              "boxShadow": "none"
+            }
+          }
+        },
+        {
+          "nodeId": "5MZ-0",
+          "key": "colorMode",
+          "styleByValue": {
+            "跟随系统": {
+              "backgroundColor": "transparent",
+              "boxShadow": "none"
+            },
+            "浅色": {
+              "backgroundColor": "transparent",
+              "boxShadow": "none"
+            },
+            "深色": {
+              "backgroundColor": "var(--color-primary-soft)",
+              "boxShadow": "2px 2px 5px var(--color-relief-shade),-2px -2px 5px var(--color-relief-light)"
+            }
+          }
+        }
+      ],
       "fields": [],
       "sliders": [
         {
@@ -534,9 +972,12 @@
             "标准",
             "大号",
             "特大"
-          ]
+          ],
+          "touchNodeId": "5Q7-0",
+          "thumbNodeId": "4L0-0"
         }
       ],
+      "modeSwitch": "5ES-0",
       "jsxFile": "NSettings.jsx"
     },
     {
@@ -552,29 +993,116 @@
           "target": "back"
         },
         {
-          "nodeId": "4QA-0",
-          "label": "启用模型回应",
-          "toggle": {
-            "key": "connected"
+          "nodeId": "4O2-0",
+          "label": "保存接入设置",
+          "saveDemoModel": "stay"
+        },
+        {
+          "nodeId": "5AE-0",
+          "label": "选择供应商",
+          "choices": [
+            {
+              "label": "DeepSeek",
+              "brand": "deepseek",
+              "setProvider": "DeepSeek"
+            },
+            {
+              "label": "千问",
+              "brand": "qwen",
+              "setProvider": "千问"
+            },
+            {
+              "label": "智谱",
+              "brand": "zhipu",
+              "setProvider": "智谱"
+            },
+            {
+              "label": "MiniMax",
+              "brand": "minimax",
+              "setProvider": "MiniMax"
+            },
+            {
+              "label": "自定义供应商",
+              "brand": null,
+              "setProvider": "自定义供应商"
+            }
+          ]
+        },
+        {
+          "nodeId": "5F5-0",
+          "label": "OpenAI",
+          "setProtocol": "OpenAI Chat Completions"
+        },
+        {
+          "nodeId": "5F8-0",
+          "label": "Claude",
+          "setProtocol": "Claude Messages"
+        },
+        {
+          "nodeId": "4Y1-0",
+          "label": "使用演示密钥",
+          "setState": {
+            "demoKey": "••••••••"
           }
         },
         {
-          "nodeId": "4O2-0",
-          "label": "保存",
-          "target": "NSettings",
-          "message": "演示配置已更新。此导览只模拟页面状态。"
+          "nodeId": "5N1-0",
+          "label": "移除接入",
+          "dialogTitle": "移除模型接入？",
+          "choices": [
+            {
+              "label": "移除",
+              "removeDemoModel": true
+            }
+          ]
         }
       ],
       "bindings": [
         {
-          "nodeId": "4QR-0",
-          "key": "connected",
+          "nodeId": "5AH-0",
+          "textFromState": "provider"
+        },
+        {
+          "nodeId": "5F5-0",
+          "key": "protocol",
+          "styleByValue": {
+            "OpenAI Chat Completions": {
+              "backgroundColor": "var(--color-primary-soft)"
+            },
+            "Claude Messages": {
+              "backgroundColor": "transparent"
+            }
+          }
+        },
+        {
+          "nodeId": "5F8-0",
+          "key": "protocol",
+          "styleByValue": {
+            "OpenAI Chat Completions": {
+              "backgroundColor": "transparent"
+            },
+            "Claude Messages": {
+              "backgroundColor": "var(--color-primary-soft)"
+            }
+          }
+        },
+        {
+          "nodeId": "4Y1-0",
+          "key": "demoKey",
+          "textByValue": {
+            "": "点此使用演示密钥",
+            "••••••••": "••••••••"
+          }
+        },
+        {
+          "nodeId": "5N1-0",
+          "key": "hasDemoConnection",
           "styleByValue": {
             "true": {
-              "justifyContent": "flex-end"
+              "display": "flex"
             },
             "false": {
-              "justifyContent": "flex-start"
+              "display": "none"
             }
           }
         }
@@ -601,6 +1129,39 @@
           "placeholder": "默认使用回应模型"
         }
       ],
+      "providers": {
+        "DeepSeek": {
+          "model": "deepseek-flash",
+          "OpenAI Chat Completions": "https://api.deepseek.com/v1",
+          "Claude Messages": "https://api.deepseek.com/anthropic",
+          "protocol": "OpenAI Chat Completions"
+        },
+        "千问": {
+          "model": "qwen-plus",
+          "OpenAI Chat Completions": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          "Claude Messages": "https://dashscope.aliyuncs.com/apps/anthropic",
+          "protocol": "OpenAI Chat Completions"
+        },
+        "智谱": {
+          "model": "glm-4.7",
+          "OpenAI Chat Completions": "https://open.bigmodel.cn/api/paas/v4",
+          "Claude Messages": "https://open.bigmodel.cn/api/anthropic",
+          "protocol": "OpenAI Chat Completions"
+        },
+        "MiniMax": {
+          "model": "MiniMax-M3.1-Flash",
+          "OpenAI Chat Completions": "https://api.minimax.cn/v1",
+          "Claude Messages": "https://api.minimax.cn/anthropic",
+          "protocol": "Claude Messages"
+        },
+        "自定义供应商": {
+          "model": "",
+          "OpenAI Chat Completions": "",
+          "Claude Messages": "",
+          "protocol": "OpenAI Chat Completions"
+        }
+      },
+      "providerImage": "5RI-0",
       "jsxFile": "NApi.jsx"
     },
     {
@@ -619,11 +1180,198 @@
           "nodeId": "4OT-0",
           "label": "导出 Markdown",
           "downloadPreview": "4ON-0"
+        },
+        {
+          "nodeId": "5CR-0",
+          "label": "用户设置的长期条件",
+          "section": 0
+        },
+        {
+          "nodeId": "5D3-0",
+          "label": "可用于后续互动的画像",
+          "section": 1
+        },
+        {
+          "nodeId": "5DF-0",
+          "label": "待核实的画像提议",
+          "section": 2
+        },
+        {
+          "nodeId": "5DR-0",
+          "label": "用户确认的标签和依据",
+          "section": 3
+        },
+        {
+          "nodeId": "5DZ-0",
+          "label": "最近笔记的原文摘录",
+          "section": 4
+        },
+        {
+          "nodeId": "5EC-0",
+          "label": "主题出现次数",
+          "section": 5
+        },
+        {
+          "nodeId": "5EK-0",
+          "label": "待核对的标签",
+          "section": 6
         }
       ],
       "bindings": [],
       "fields": [],
+      "documentSections": [
+        [
+          "用户设置的长期条件",
+          "复习时优先选安静的位置。"
+        ],
+        [
+          "可用于后续互动的画像",
+          "复习时偏好安静的座位。"
+        ],
+        [
+          "待核实的画像提议",
+          "暂无。"
+        ],
+        [
+          "用户确认的标签和依据",
+          "学习 ·「复习」"
+        ],
+        [
+          "最近笔记的原文摘录",
+          "「周三去图书馆还书。」"
+        ],
+        [
+          "主题出现次数",
+          "学习 · 1 条记录"
+        ],
+        [
+          "待核对的标签",
+          "暂无。"
+        ]
+      ],
       "jsxFile": "NConnector.jsx"
+    },
+    {
+      "id": "NMemory",
+      "title": "记忆与偏好",
+      "nodeId": "56U-0",
+      "width": 390,
+      "height": 844,
+      "actions": [
+        {
+          "nodeId": "574-0",
+          "label": "返回",
+          "target": "back"
+        },
+        {
+          "nodeId": "57W-0",
+          "label": "回到原话",
+          "target": "NFlow"
+        }
+      ],
+      "bindings": [],
+      "fields": [],
+      "jsxFile": "NMemory.jsx"
+    },
+    {
+      "id": "NTags",
+      "title": "标签核对",
+      "nodeId": "587-0",
+      "width": 390,
+      "height": 844,
+      "actions": [
+        {
+          "nodeId": "58H-0",
+          "label": "返回",
+          "target": "back"
+        },
+        {
+          "nodeId": "59O-0",
+          "label": "回到原话",
+          "target": "NFlow"
+        }
+      ],
+      "bindings": [],
+      "fields": [],
+      "jsxFile": "NTags.jsx"
+    },
+    {
+      "id": "NData",
+      "title": "本地数据",
+      "nodeId": "59V-0",
+      "width": 390,
+      "height": 844,
+      "actions": [
+        {
+          "nodeId": "5A5-0",
+          "label": "返回",
+          "target": "back"
+        },
+        {
+          "nodeId": "5C1-0",
+          "label": "查看笔记",
+          "target": "NDataNote"
+        },
+        {
+          "nodeId": "5JW-0",
+          "label": "导出全部笔记",
+          "exportNotes": "all"
+        }
+      ],
+      "bindings": [
+        {
+          "nodeId": "5C9-0",
+          "textFromState": "note"
+        }
+      ],
+      "fields": [],
+      "notebookCounts": {
+        "5AN-0": "notes",
+        "5BJ-0": "conversations",
+        "5BN-0": "sources"
+      },
+      "jsxFile": "NData.jsx"
+    },
+    {
+      "id": "NDataNote",
+      "title": "本地数据 · 单条原文",
+      "nodeId": "5LP-0",
+      "width": 390,
+      "height": 844,
+      "actions": [
+        {
+          "nodeId": "5LZ-0",
+          "label": "返回",
+          "target": "back"
+        },
+        {
+          "nodeId": "5MC-0",
+          "label": "导出这条笔记",
+          "exportNotes": "one"
+        },
+        {
+          "nodeId": "5MG-0",
+          "label": "回到原话",
+          "target": "NFlow"
+        },
+        {
+          "nodeId": "5MM-0",
+          "label": "查看全部笔记",
+          "target": "NData"
+        }
+      ],
+      "bindings": [
+        {
+          "nodeId": "5MA-0",
+          "textFromState": "title"
+        },
+        {
+          "nodeId": "5MR-0",
+          "textFromState": "note"
+        }
+      ],
+      "fields": [],
+      "jsxFile": "NDataNote.jsx"
     }
   ]
 }

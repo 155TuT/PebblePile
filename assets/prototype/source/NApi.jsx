@@ -1,5 +1,5 @@
 (
-    <div id="4MW-0" style={{ backgroundColor: 'var(--color-bg)', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', fontSize: '12px', fontSynthesis: 'none', height: '844px', lineHeight: '16px', MozOsxFontSmoothing: 'grayscale', overflow: 'clip', overflowWrap: 'anywhere', WebkitFontSmoothing: 'antialiased', width: '390px' }}>
+    <div id="4MW-0" style={{ backgroundColor: 'var(--color-bg)', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', fontSize: '12px', fontSynthesis: 'none', height: 'fit-content', lineHeight: '16px', MozOsxFontSmoothing: 'grayscale', overflow: 'clip', overflowWrap: 'anywhere', WebkitFontSmoothing: 'antialiased', width: '390px' }}>
       <div id="4MX-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '48px', justifyContent: 'space-between', paddingInline: '26px' }}>
         <div id="4MY-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '15px', lineHeight: '23px' }}>
           09:41
@@ -22,70 +22,70 @@
         </div>
         <div id="4N9-0" style={{ boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexGrow: '1', minHeight: '1px' }} />
       </div>
-      <div id="4NB-0" style={{ boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexDirection: 'column', flexGrow: '1', gap: '16px', paddingBlock: '12px', paddingInline: '20px' }}>
-        <div id="4NC-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '21px' }}>
-          模型服务
+      <div id="4NB-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexGrow: '1', flexShrink: '0', gap: '12px', overflow: 'visible', paddingBlock: '12px', paddingInline: '20px' }}>
+        <div id="5AE-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-bg)', borderRadius: '16px', boxShadow: 'var(--color-relief-shade) 3px 3px 8px, var(--color-relief-light) -3px -3px 8px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '56px', paddingBlock: '8px', paddingInline: '16px' }}>
+          <div id="5RI-0" style={{ backgroundImage: 'url(../android/res/drawable-nodpi/pp_provider_deepseek.png)', backgroundPosition: '50%', backgroundRepeat: 'no-repeat', backgroundSize: '100% 100%', boxSizing: 'border-box', flexShrink: '0', height: '24px', width: '24px' }} />
+          <div id="5AH-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', flexBasis: '0%', flexGrow: '1', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '18px', lineHeight: '28px' }}>
+            DeepSeek
+          </div>
+          <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5AI-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+            <path d="M9 6L15 12L9 18" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </div>
-        <div id="4ND-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '17px', lineHeight: '26px' }}>
-          回应模型读取本条笔记和已保存的长期条件。标题模型根据首条笔记为对话命名。
+        <div id="5F3-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '8px', minHeight: '56px', paddingBlock: '4px', paddingInline: '8px' }}>
+          <div id="5F5-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-primary-soft)', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '48px', padding: '8px' }}>
+            <div id="5F6-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: 'var(--font-cjk)', fontSize: '14px', lineHeight: '20px' }}>
+              OpenAI
+            </div>
+          </div>
+          <div id="5F8-0" style={{ alignItems: 'center', borderRadius: '12px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '48px', padding: '8px' }}>
+            <div id="5F9-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: 'var(--font-cjk)', fontSize: '14px', lineHeight: '20px' }}>
+              Claude
+            </div>
+          </div>
         </div>
-        <div id="4NE-0" style={{ backgroundColor: 'var(--color-surface)', borderRadius: '18px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', paddingBlock: '4px', paddingInline: '16px' }}>
+        <div id="4NE-0" style={{ backgroundColor: 'var(--color-surface)', borderRadius: '24px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '6px', padding: '16px' }}>
           <div id="4NF-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '21px' }}>
-            服务地址
+            API 地址
           </div>
           <div id="4NG-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
-            https://example.org/v1
+            https://api.deepseek.com/v1
+          </div>
+          <div id="4XZ-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div id="4Y0-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              API 密钥
+            </div>
+            <div id="4Y1-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: 'var(--font-cjk)', fontSize: '16px', lineHeight: '24px' }}>
+              输入 API Key
+            </div>
           </div>
           <div id="4SW-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
             回应模型
           </div>
           <div id="4NI-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
-            my-notes-model
+            deepseek-flash
           </div>
           <div id="4SY-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <div id="4SZ-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
               标题模型
             </div>
-            <div id="4T0-0" style={{ boxSizing: 'border-box', color: '#000000', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
-              my-titles-model
+            <div id="4T0-0" style={{ boxSizing: 'border-box', color: '#000000', fontFamily: 'var(--font-cjk)', fontSize: '16px', lineHeight: '24px' }}>
+              沿用回应模型
             </div>
-          </div>
-          <div id="4XZ-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <div id="4Y0-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
-              密钥
-            </div>
-            <div id="4Y1-0" style={{ boxSizing: 'border-box', color: '#000000', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
-              ••••••••
-            </div>
-          </div>
-        </div>
-        <div id="4QA-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: 0, gap: '12px', height: '48px' }}>
-          <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4QB-0" style={{ display: 'inline-block', flexShrink: 0 }}>
-            <path d="M8 15.4V8.6C8 8.269 8.269 8 8.6 8H15.4C15.731 8 16 8.269 16 8.6V15.4C16 15.731 15.731 16 15.4 16H8.6C8.269 16 8 15.731 8 15.4Z" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M20 4.6V19.4C20 19.731 19.731 20 19.4 20H4.6C4.269 20 4 19.731 4 19.4V4.6C4 4.269 4.269 4 4.6 4H19.4C19.731 4 20 4.269 20 4.6Z" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M17 4V2" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M12 4V2" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M7 4V2" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M7 20V22" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M12 20V22" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M17 20V22" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M20 17H22" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M20 12H22" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M20 7H22" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M4 17H2" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M4 12H2" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M4 7H2" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <div id="4QQ-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', flexBasis: '0%', flexGrow: '1', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '17px', lineHeight: '26px' }}>
-            启用模型回应
-          </div>
-          <div id="4QR-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-primary-soft)', borderRadius: '14px', boxShadow: '#D1D4C9 3px 3px 7px inset, #FFFFFF -3px -3px 7px inset', boxSizing: 'border-box', display: 'flex', flexShrink: 0, height: '23px', justifyContent: 'end', padding: '3px', width: '38px' }}>
-            <div id="4QS-0" style={{ backgroundColor: 'var(--color-primary)', borderRadius: '9px', boxSizing: 'border-box', display: 'flex', flexShrink: 0, height: '17px', width: '17px' }} />
           </div>
         </div>
         <div id="4O2-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-primary)', borderRadius: '20px', boxSizing: 'border-box', display: 'flex', justifyContent: 'center', minHeight: '48px', paddingBlock: '8px', paddingInline: '20px' }}>
           <div id="4O3-0" style={{ boxSizing: 'border-box', color: 'var(--color-on-primary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '17px', lineHeight: '26px' }}>
-            保存
+            保存接入设置
+          </div>
+        </div>
+        <div id="5N1-0" style={{ backgroundColor: 'var(--color-bg)', borderRadius: '16px', boxSizing: 'border-box', display: 'none', flexShrink: '0', minHeight: '48px', paddingBlock: '8px', paddingInline: '16px' }}>
+          <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5N2-0" style={{ display: 'inline-block' }}>
+            <path d="M20 9L18.005 20.346C17.837 21.303 17.006 22 16.035 22H7.965C6.994 22 6.163 21.303 5.995 20.346L4 9" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M21 6L15.375 6M3 6L8.625 6M8.625 6V4C8.625 2.895 9.52 2 10.625 2H13.375C14.48 2 15.375 2.895 15.375 4V6M8.625 6L15.375 6" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <div id="5N5-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: 'var(--font-cjk)', fontSize: '16px', lineHeight: '26px' }}>
+            移除接入
           </div>
         </div>
       </div>

@@ -26,7 +26,7 @@
         </div>
       </div>
       <div id="4YD-0" style={{ boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexDirection: 'column', flexGrow: '1', gap: '8px', paddingBlock: '12px', paddingInline: '20px' }}>
-        <div id="4YE-0" style={{ alignSelf: 'end', borderColor: 'var(--color-border-control)', borderRadius: '16px', borderStyle: 'solid', borderWidth: '1px', boxShadow: '#D1D4C9 3px 3px 7px inset, #FFFFFF -3px -3px 7px inset', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', minHeight: '96px', paddingBlock: '12px', paddingInline: '16px', width: 'round(88%, 1px)' }}>
+        <div id="4YE-0" style={{ alignSelf: 'end', borderRadius: '16px', boxShadow: '#D1D4C9 3px 3px 7px inset, #FFFFFF -3px -3px 7px inset', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', minHeight: '96px', paddingBlock: '12px', paddingInline: '16px', width: 'round(88%, 1px)' }}>
           <div id="4YF-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '16px', lineHeight: '26px' }}>
             周三去图书馆还书。
           </div>
@@ -45,13 +45,13 @@
         </div>
       </div>
       <div id="4YM-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', paddingBottom: '16px', paddingInline: '20px', paddingTop: '8px' }}>
-        <div id="4YN-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-bg)', borderRadius: '32px', boxShadow: '#D1D4C9 3px 3px 7px inset, #FFFFFF -3px -3px 7px inset', boxSizing: 'border-box', display: 'flex', flexShrink: 0, gap: '8px', height: 'var(--container-composer)', padding: '8px' }}>
+        <div id="4YN-0" style={{ alignItems: 'end', backgroundColor: 'var(--color-bg)', borderRadius: '32px', boxShadow: '#D1D4C9 3px 3px 7px inset, #FFFFFF -3px -3px 7px inset', boxSizing: 'border-box', display: 'flex', gap: '8px', height: 'fit-content', minHeight: '64px', padding: '8px' }}>
           <div id="4YO-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-bg)', borderRadius: '24px', boxShadow: '#D1D4C9 3px 3px 7px, #FFFFFF -3px -3px 7px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '48px', justifyContent: 'center', width: '48px' }}>
             <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4YP-0" style={{ display: 'inline-block', flexShrink: 0 }}>
               <path d="M6 12H12M18 12H12M12 12V6M12 12V18" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
-          <div id="4YR-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', flexBasis: '0%', flexGrow: '1', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '17px', lineHeight: '26px' }}>
+          <div id="4YR-0" style={{ alignSelf: 'center', boxSizing: 'border-box', color: 'var(--color-text-secondary)', flexBasis: '0%', flexGrow: '1', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '17px', lineHeight: '26px', maxHeight: '130px', minWidth: '0px', overflowWrap: 'anywhere' }}>
             记点什么
           </div>
           <div id="4YS-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-bg)', borderRadius: '24px', boxShadow: '#D1D4C9 3px 3px 7px, #FFFFFF -3px -3px 7px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '48px', justifyContent: 'center', width: '48px' }}>

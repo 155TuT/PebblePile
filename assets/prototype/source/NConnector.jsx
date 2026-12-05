@@ -22,51 +22,128 @@
         </div>
         <div id="4OI-0" style={{ boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexGrow: '1', minHeight: '1px' }} />
       </div>
-      <div id="4OK-0" style={{ boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexDirection: 'column', flexGrow: '1', gap: '16px', paddingBlock: '12px', paddingInline: '20px' }}>
+      <div id="4OK-0" style={{ boxSizing: 'border-box', display: 'flex', flexBasis: '0%', flexDirection: 'column', flexGrow: '1', gap: '12px', paddingBlock: '12px', paddingInline: '20px' }}>
         <div id="4OL-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Medium", "LXGW WenKai", system-ui, sans-serif', fontSize: '24px', fontWeight: 500, lineHeight: '36px' }}>
           个人记忆与偏好
         </div>
         <div id="4OM-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '21px' }}>
-          文档预览
+          Markdown · 供其他 Agent 使用
         </div>
-        <div id="4ON-0" style={{ backgroundColor: 'var(--color-surface)', borderRadius: '18px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', paddingBlock: '4px', paddingInline: '16px' }}>
-          <div id="4OO-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '19px', lineHeight: '29px' }}>
-            用户设置的长期条件
+        <div id="4ON-0" style={{ backgroundColor: 'var(--color-surface)', borderRadius: '18px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <div id="5CR-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '56px', paddingBlock: '8px', paddingInline: '16px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5CS-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M4 19V5C4 3.895 4.895 3 6 3H19.4C19.731 3 20 3.269 20 3.6V16.714" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M6 17L20 17" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M6 21L20 21" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M6 21C4.895 21 4 20.105 4 19C4 17.895 4.895 17 6 17" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M9 7L15 7" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            <div id="5CY-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', flexBasis: '0%', flexGrow: '1', fontFamily: 'var(--font-cjk)', fontSize: '16px', lineHeight: '26px' }}>
+              用户设置的长期条件
+            </div>
+            <div id="5CZ-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              1
+            </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5D0-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M9 6L15 12L9 18" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
-          <div id="4OP-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
-            复习时优先选安静的位置。
+          <div id="5D3-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '56px', paddingBlock: '8px', paddingInline: '16px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5D4-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M4 19V5C4 3.895 4.895 3 6 3H19.4C19.731 3 20 3.269 20 3.6V16.714" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M6 17L20 17" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M6 21L20 21" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M6 21C4.895 21 4 20.105 4 19C4 17.895 4.895 17 6 17" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M9 7L15 7" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            <div id="5DA-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', flexBasis: '0%', flexGrow: '1', fontFamily: 'var(--font-cjk)', fontSize: '16px', lineHeight: '26px' }}>
+              可用于后续互动的画像
+            </div>
+            <div id="5DB-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              1
+            </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5DC-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M9 6L15 12L9 18" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
-          <div id="4OQ-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '19px', lineHeight: '29px' }}>
-            用户确认的标签和依据
+          <div id="5DF-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '56px', paddingBlock: '8px', paddingInline: '16px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5DG-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M4 19V5C4 3.895 4.895 3 6 3H19.4C19.731 3 20 3.269 20 3.6V16.714" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M6 17L20 17" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M6 21L20 21" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M6 21C4.895 21 4 20.105 4 19C4 17.895 4.895 17 6 17" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M9 7L15 7" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            <div id="5DM-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', flexBasis: '0%', flexGrow: '1', fontFamily: 'var(--font-cjk)', fontSize: '16px', lineHeight: '26px' }}>
+              待核实的画像提议
+            </div>
+            <div id="5DN-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              0
+            </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5DO-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M9 6L15 12L9 18" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
-          <div id="4OR-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
-            学习 ·「复习」
+          <div id="5DR-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '56px', paddingBlock: '8px', paddingInline: '16px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5DS-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M3 17.4V6.6C3 6.269 3.269 6 3.6 6H16.679C16.88 6 17.067 6.1 17.178 6.267L20.778 11.667C20.913 11.869 20.913 12.131 20.778 12.333L17.178 17.733C17.067 17.9 16.88 18 16.679 18H3.6C3.269 18 3 17.731 3 17.4Z" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" />
+            </svg>
+            <div id="5DU-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', flexBasis: '0%', flexGrow: '1', fontFamily: 'var(--font-cjk)', fontSize: '16px', lineHeight: '26px' }}>
+              用户确认的标签和依据
+            </div>
+            <div id="5DV-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              1
+            </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5DW-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M9 6L15 12L9 18" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
-          <div id="4OS-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '21px' }}>
-            笔记 A / 来源 A · 版本 1
-          </div>
-          <div id="4RZ-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '8px', paddingBlock: '12px' }}>
-            <div id="4S0-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '19px', lineHeight: '29px' }}>
+          <div id="5DZ-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '56px', paddingBlock: '8px', paddingInline: '16px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5E0-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M7 18H10.5H14" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M7 14H7.5H8" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M7 10H8.5H10" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M7 2L16.5 2L21 6.5V19" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M3 20.5V6.5C3 5.672 3.672 5 4.5 5H14.252C14.411 5 14.563 5.063 14.676 5.176L17.824 8.324C17.937 8.437 18 8.589 18 8.749V20.5C18 21.328 17.328 22 16.5 22H4.5C3.672 22 3 21.328 3 20.5Z" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M14 5V8.4C14 8.731 14.269 9 14.6 9H18" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <div id="5E7-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', flexBasis: '0%', flexGrow: '1', fontFamily: 'var(--font-cjk)', fontSize: '16px', lineHeight: '26px' }}>
               最近笔记的原文摘录
             </div>
-            <div id="4S1-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
-              「复习时想找个安静的座位。」
+            <div id="5E8-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              1
             </div>
-            <div id="4S2-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '21px' }}>
-              笔记 A / 来源 A · 版本 1
-            </div>
-            <div id="4S3-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '19px', lineHeight: '29px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5E9-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M9 6L15 12L9 18" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div id="5EC-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '56px', paddingBlock: '8px', paddingInline: '16px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5ED-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M3 17.4V6.6C3 6.269 3.269 6 3.6 6H16.679C16.88 6 17.067 6.1 17.178 6.267L20.778 11.667C20.913 11.869 20.913 12.131 20.778 12.333L17.178 17.733C17.067 17.9 16.88 18 16.679 18H3.6C3.269 18 3 17.731 3 17.4Z" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" />
+            </svg>
+            <div id="5EF-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', flexBasis: '0%', flexGrow: '1', fontFamily: 'var(--font-cjk)', fontSize: '16px', lineHeight: '26px' }}>
               主题出现次数
             </div>
-            <div id="4S4-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '16px', lineHeight: '24px' }}>
-              学习 · 1 条记录
+            <div id="5EG-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              1
             </div>
-            <div id="4S5-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '19px', lineHeight: '29px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5EH-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M9 6L15 12L9 18" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div id="5EK-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '56px', paddingBlock: '8px', paddingInline: '16px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5EL-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M3 17.4V6.6C3 6.269 3.269 6 3.6 6H16.679C16.88 6 17.067 6.1 17.178 6.267L20.778 11.667C20.913 11.869 20.913 12.131 20.778 12.333L17.178 17.733C17.067 17.9 16.88 18 16.679 18H3.6C3.269 18 3 17.731 3 17.4Z" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" />
+            </svg>
+            <div id="5EN-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', flexBasis: '0%', flexGrow: '1', fontFamily: 'var(--font-cjk)', fontSize: '16px', lineHeight: '26px' }}>
               待核对的标签
             </div>
-            <div id="4S6-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '21px' }}>
-              暂无。
+            <div id="5EO-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: '"LeftistMonoSerif", "Leftist Mono Sans", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
+              0
             </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5EP-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+              <path d="M9 6L15 12L9 18" fill="none" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
         </div>
         <div id="4OT-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-primary)', borderRadius: '20px', boxSizing: 'border-box', display: 'flex', justifyContent: 'center', minHeight: '48px', paddingBlock: '8px', paddingInline: '20px' }}>

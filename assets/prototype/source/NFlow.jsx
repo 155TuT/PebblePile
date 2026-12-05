@@ -48,27 +48,39 @@
           </div>
         </div>
         <div id="4FP-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '8px', paddingBlock: '8px' }}>
-          <div id="4RV-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '15px', lineHeight: '23px' }}>
-            回应 · 本地模式
-          </div>
-          <div id="4ZB-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', gap: '4px', minHeight: '48px' }}>
-            <div id="4ZC-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '14px', lineHeight: '20px' }}>
-              记忆 · 已整理
+          <div id="5BS-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', minHeight: '56px' }}>
+            <div id="5BZ-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexGrow: '1', gap: '4px' }}>
+              <div id="5CD-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '8px', minHeight: '20px' }}>
+                <div id="5CE-0" style={{ backgroundColor: 'var(--color-text-secondary)', borderRadius: '4px', boxSizing: 'border-box', flexShrink: 0, height: '8px', width: '8px' }} />
+                <div id="5CF-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: 'var(--font-cjk)', fontSize: '14px', lineHeight: '20px' }}>
+                  回应 · 本地模式
+                </div>
+              </div>
+              <div id="5CH-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: '8px', minHeight: '20px' }}>
+                <div id="5CI-0" style={{ backgroundColor: 'var(--color-success)', borderRadius: '4px', boxSizing: 'border-box', flexShrink: 0, height: '8px', width: '8px' }} />
+                <div id="5CJ-0" style={{ boxSizing: 'border-box', color: 'var(--color-text)', fontFamily: 'var(--font-cjk)', fontSize: '14px', lineHeight: '20px' }}>
+                  记忆 · 已整理
+                </div>
+              </div>
             </div>
-            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4ZD-0" style={{ display: 'inline-block', flexShrink: 0 }}>
-              <path d="M9 6L15 12L9 18" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <div id="5CL-0" style={{ alignItems: 'center', boxSizing: 'border-box', display: 'flex', flexShrink: '0', gap: 'var(--spacing-16)', height: '48px', minHeight: '48px', padding: '12px', width: '48px' }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="5CM-0" style={{ display: 'inline-block', flexShrink: 0 }}>
+                <path d="M20 12.5C20.276 12.5 20.5 12.276 20.5 12C20.5 11.724 20.276 11.5 20 11.5C19.724 11.5 19.5 11.724 19.5 12C19.5 12.276 19.724 12.5 20 12.5Z" fill="var(--color-primary)" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M12 12.5C12.276 12.5 12.5 12.276 12.5 12C12.5 11.724 12.276 11.5 12 11.5C11.724 11.5 11.5 11.724 11.5 12C11.5 12.276 11.724 12.5 12 12.5Z" fill="var(--color-primary)" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M4 12.5C4.276 12.5 4.5 12.276 4.5 12C4.5 11.724 4.276 11.5 4 11.5C3.724 11.5 3.5 11.724 3.5 12C3.5 12.276 3.724 12.5 4 12.5Z" fill="var(--color-primary)" stroke="var(--color-primary)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
           </div>
         </div>
       </div>
       <div id="4FT-0" style={{ boxSizing: 'border-box', display: 'flex', flexDirection: 'column', flexShrink: '0', paddingBottom: '16px', paddingInline: '20px', paddingTop: '8px' }}>
-        <div id="4FU-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-bg)', borderRadius: '32px', boxShadow: '#D1D4C9 3px 3px 7px inset, #FFFFFF -3px -3px 7px inset', boxSizing: 'border-box', display: 'flex', flexShrink: 0, gap: '8px', height: 'var(--container-composer)', padding: '8px' }}>
+        <div id="4FU-0" style={{ alignItems: 'end', backgroundColor: 'var(--color-bg)', borderRadius: '32px', boxShadow: '#D1D4C9 3px 3px 7px inset, #FFFFFF -3px -3px 7px inset', boxSizing: 'border-box', display: 'flex', gap: '8px', height: 'fit-content', minHeight: '64px', padding: '8px' }}>
           <div id="4FV-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-bg)', borderRadius: '24px', boxShadow: '#D1D4C9 3px 3px 7px, #FFFFFF -3px -3px 7px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '48px', justifyContent: 'center', width: '48px' }}>
             <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="4FW-0" style={{ display: 'inline-block', flexShrink: 0 }}>
               <path d="M6 12H12M18 12H12M12 12V6M12 12V18" fill="none" stroke="#536D58" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
-          <div id="4FY-0" style={{ boxSizing: 'border-box', color: 'var(--color-text-secondary)', flexBasis: '0%', flexGrow: '1', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '17px', lineHeight: '26px' }}>
+          <div id="4FY-0" style={{ alignSelf: 'center', boxSizing: 'border-box', color: 'var(--color-text-secondary)', flexBasis: '0%', flexGrow: '1', fontFamily: '"LXGWWenKai-Regular", "LXGW WenKai", system-ui, sans-serif', fontSize: '17px', lineHeight: '26px', maxHeight: '130px', minWidth: '0px', overflowWrap: 'anywhere' }}>
             记点什么
           </div>
           <div id="4FZ-0" style={{ alignItems: 'center', backgroundColor: 'var(--color-bg)', borderRadius: '24px', boxShadow: '#D1D4C9 3px 3px 7px, #FFFFFF -3px -3px 7px', boxSizing: 'border-box', display: 'flex', flexShrink: '0', height: '48px', justifyContent: 'center', width: '48px' }}>
