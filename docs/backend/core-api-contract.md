@@ -11,6 +11,7 @@
 | 改对话名 | `renameConversation` | 传对话编号、基准修订和单行名称。人工名称优先，保留原文和回应。 |
 | 追加材料 | `recordExperience` | 可指定采集时间。给已有记录追加来源时带上 `recordId` 和 `baseRevision`。 |
 | 查记录 | `queryRecords`、`getRecordDetail` | 列表按采集时间倒序，传入的标签须全部命中，排除项退出筛选。详情返回记录、可见来源、任务编号、长期条件和资料库修订。传 `SourceRef` 可只读某一版来源，版本失效时返回 `null`。搜索、人物和事项状态由记录库页面筛选。 |
+| 本地数据看板 | `queryNotebookData` | 在一次读取事务中返回按采集时间倒序的可见笔记和来源版本总数。每版原文按所属笔记计一次，跨笔记引证共用该版本。删除笔记、来源或版本后，统计随可见范围更新。 |
 | 查条件 | `queryContext` | 按记录编号返回本次条件、长期条件、由修订生成的 `snapshotId` 和资料库修订。 |
 | 编辑笔记 | `editRecord` | 同一事务中按 `recordId`、`baseRevision` 和 `operationId` 保存标题与正文。普通笔记标题选填，事项名称必填。正文非空且最多 10,000 个 Unicode 码点。记录编号、采集时间和采集方式保留。仅改标题时沿用当前来源版本，改正文时为主来源写入下一版本。 |
 | 修改事项或标签 | `updateRecordTitle`、`updateRecordGoal`、`reviseTag` | 按记录修订更新标题、事项名称和进展，或确认、改名、排除标签、标记待核对。确认可恢复已排除标签。 |

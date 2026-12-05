@@ -45,7 +45,7 @@ class DinnerDetailIntegrationTest {
         ui.waitUntil(15_000) { api.queryRecords().records.any { it.rawText == text && it.id !in before } }
         val id = savedRecordId(text, before)
         ui.waitUntil(15_000) { ui.onAllNodesWithTag("note_$id").fetchSemanticsNodes().isNotEmpty() }
-        ui.expandOnlyTurn()
+        ui.openTurnSettings(recordId = id)
     }
 
     private fun savedRecordId(text: String, previousIds: Set<String>): String =
@@ -96,8 +96,8 @@ class DinnerDetailIntegrationTest {
             val wednesdayId = ActivityScenario.launch<MainActivity>(share).use {
                 waitFor("确认保存")
                 ui.onNodeWithText("确认保存").activate()
-                ui.expandOnlyTurn()
-                newId(wednesday).also(::waitForWorker)
+                ui.waitUntil(15_000) { api.queryRecords().records.any { record -> record.rawText == wednesday && record.id !in previousIds && record.id !in ownRecords } }
+                newId(wednesday).also { id -> ui.openTurnSettings(recordId = id); waitForWorker(id) }
             }
             val (recordId, decisionId) = ActivityScenario.launch(MainActivity::class.java).use {
                 submitHome(query)
@@ -179,9 +179,9 @@ class DinnerDetailIntegrationTest {
                     runCatching { ui.onNodeWithTag("record_tree").performScrollToKey(conversation) }.isSuccess
                 }
                 ui.onNodeWithTag("tree_conversation_$conversation").activate()
-                ui.expandOnlyTurn()
+                ui.openTurnSettings(recordId = recordId)
                 waitFor("当时建议：盖饭")
-                ui.onNodeWithText(query).assertExists()
+                ui.onNodeWithContentDescription("回到原话").performScrollTo().assertIsDisplayed()
                 ui.onNodeWithText("热汤面").assertExists()
                 ui.onNodeWithText("查看当时的候选与依据").performScrollTo().activate()
                 waitFor("当时的建议")

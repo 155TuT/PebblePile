@@ -110,7 +110,7 @@ internal fun ProfileTagEditor(
         PebbleText("判断方向", style = MaterialTheme.typography.labelMedium)
         PebbleSegmented(directions.map(::profileDirectionLabel), directions.indexOf(direction),
             { direction = directions[it] }, enabled = !busy)
-        PebbleLink(if (rawOpen) "收起原话" else "查看原话 v${source.sourceVersion}", { rawOpen = !rawOpen }, enabled = !busy)
+        ManagementButton(if (rawOpen) "收起原话" else "查看原话 v${source.sourceVersion}", { rawOpen = !rawOpen }, enabled = !busy)
         if (rawOpen && current) SelectionContainer { PebbleText(record.rawText) }
         PebbleInput(quote, { quote = it }, "依据原话", enabled = !busy,
             placeholder = "粘贴或输入一段原话", errorMessage = quoteError)

@@ -36,6 +36,7 @@ internal fun HomeEntryScreen(
     focusRecordId: String? = null,
     onFocusHandled: () -> Unit = {},
     onConversationEmpty: () -> Unit = {},
+    onManage: (NotebookPanel, String) -> Unit = { _, _ -> },
 ) {
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
@@ -209,7 +210,7 @@ internal fun HomeEntryScreen(
                 contentPadding = PaddingValues(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(24.dp),
             ) {
                 items(records, key = { it.id }) { record ->
-                    NoteTurn(api, record, relatedIndex, onOpenRecord, onMessage, modelEnabled)
+                    NoteTurn(api, record, relatedIndex, onOpenRecord, onMessage, modelEnabled, onManage)
                 }
             }
         }

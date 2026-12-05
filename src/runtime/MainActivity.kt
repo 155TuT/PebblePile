@@ -232,6 +232,10 @@ private fun PebbleApp(
     var routes by rememberSaveable {
         mutableStateOf(if (pendingShare == null && !welcomeStore.read().guideFinished) arrayOf(Page.Home, Page.Setup) else arrayOf(Page.Home))
     }
+    var memoryRecord by rememberSaveable { mutableStateOf<String?>(null) }
+    var tagsRecord by rememberSaveable { mutableStateOf<String?>(null) }
+    var dataRecord by rememberSaveable { mutableStateOf<String?>(null) }
+    val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val currentRoute = routes.last()
     val pages = rememberSaveableStateHolder()
     fun navigate(route: Page) {
@@ -240,6 +244,15 @@ private fun PebbleApp(
         val previous = routes.indexOfLast { it == route }
         routes = if (route != Page.Home && previous >= 0) routes.copyOfRange(0, previous + 1)
             else routes + route
+    }
+    fun openPanel(panel: NotebookPanel, record: String? = null) {
+        val page = when (panel) {
+            NotebookPanel.Memory -> { memoryRecord = record; Page.Memory }
+            NotebookPanel.Tags -> { tagsRecord = record; Page.Rules }
+            NotebookPanel.Data -> { dataRecord = record; Page.Data }
+        }
+        pages.removeState(page.name)
+        navigate(page)
     }
     fun returnToPrevious() {
         if (routes.size <= 1) return
@@ -297,7 +310,7 @@ private fun PebbleApp(
                     Page.Connectors -> "连接器"
                     Page.Settings -> "设置"
                     Page.Memory -> "记忆与偏好"
-                    Page.Rules -> "标签与规则"
+                    Page.Rules -> "标签核对"
                     Page.Data -> "本地数据"
                 },
                 modifier = Modifier.padding(horizontal = PebbleVisuals.pageMargin),
@@ -305,7 +318,9 @@ private fun PebbleApp(
                     if (currentRoute == Page.Home) {
                         PebbleIconButton(PebbleGlyph.Library, "打开对话侧栏", { drawerOpen = true }, tint = PebbleVisuals.Moss)
                     } else {
-                        PebbleIconButton(PebbleGlyph.Back, "返回", ::returnToPrevious)
+                        PebbleIconButton(PebbleGlyph.Back, "返回", {
+                            if (backDispatcher != null) backDispatcher.onBackPressed() else returnToPrevious()
+                        })
                     }
                 },
                 trailing = {
@@ -337,6 +352,7 @@ private fun PebbleApp(
                                 onDraftChange = { next -> drafts.saveText(next, origin) },
                                 onOpenRecord = { id -> openConversation(origin, id) },
                                 onMessage = ::showToast,
+                                onManage = ::openPanel,
                                 onSaved = { thread, record ->
                                     openConversation(thread, record)
                                 },
@@ -363,9 +379,9 @@ private fun PebbleApp(
                         SettingsHomeScreen(
                             settings = settings,
                             onSettingsChange = onSettingsChange,
-                            onOpenMemory = { navigate(Page.Memory) },
-                            onOpenRules = { navigate(Page.Rules) },
-                            onOpenData = { navigate(Page.Data) },
+                            onOpenMemory = { openPanel(NotebookPanel.Memory) },
+                            onOpenRules = { openPanel(NotebookPanel.Tags) },
+                            onOpenData = { openPanel(NotebookPanel.Data) },
                             onOpenApi = { navigate(Page.Api) },
                             onOpenConnectors = { navigate(Page.Connectors) },
                             onOpenSetup = { navigate(Page.Setup) },
@@ -374,13 +390,13 @@ private fun PebbleApp(
                     Page.Api -> { ModelApiSettingsScreen() }
                     Page.Connectors -> { ConnectorSettingsScreen(api) }
                     Page.Memory -> {
-                        MemorySettingsScreen(api, ::openConversation)
+                        MemorySettingsScreen(api, ::openConversation, memoryRecord, onOpenTags = { openPanel(NotebookPanel.Tags, it) })
                     }
                     Page.Rules -> {
-                        TagRulesScreen(api, ::openConversation)
+                        TagRulesScreen(api, ::openConversation, tagsRecord)
                     }
                     Page.Data -> {
-                        DataManagementScreen(api)
+                        DataManagementScreen(api, dataRecord, ::openConversation, ::showToast)
                     }
                 }
             }

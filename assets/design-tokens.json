@@ -1032,6 +1032,16 @@
         "trackShadow": "var(--shadow-inset)",
         "thumbShadow": "var(--shadow-raised)"
       },
+      "turnStatus": {
+        "dotSize": "var(--spacing-8)",
+        "gap": "var(--spacing-8)",
+        "processingColor": "var(--color-processing-dot)",
+        "pulseHalfCycle": "700ms",
+        "pulseMinScale": 0.75
+      },
+      "dashboardBar": {
+        "height": "6px"
+      },
       "welcomeCard": {
         "radius": "var(--radius-xl)",
         "padding": "12px 16px",

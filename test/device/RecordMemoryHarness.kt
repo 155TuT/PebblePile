@@ -6,13 +6,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.ComposeTestRule
-import androidx.compose.ui.test.hasStateDescription
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performSemanticsAction
 import com.pebblepile.android.service.CoreApi
 
 @Composable
@@ -20,15 +15,19 @@ internal fun ScrollableRecordMemory(api: CoreApi, id: String, onMessage: (String
     Column(Modifier.verticalScroll(rememberScrollState())) { RecordMemoryContent(api, id, onMessage) }
 }
 
-/** The flow tests start each note in its own conversation. */
-internal fun ComposeTestRule.expandOnlyTurn() {
-    val memory = SemanticsMatcher("记忆展开项") {
-        it.config.getOrElse(SemanticsProperties.TestTag) { "" }.startsWith("memory_")
-    }
-    waitUntil(15_000) { onAllNodes(memory).fetchSemanticsNodes().isNotEmpty() }
-    onAllNodes(memory).assertCountEquals(1)
-    val collapsed = onAllNodes(memory and hasStateDescription("已折叠"))
-    if (collapsed.fetchSemanticsNodes().isNotEmpty()) {
-        collapsed[0].performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+/** Follow the same per-note menu as a user. Recreation can restore the destination directly. */
+internal fun ComposeTestRule.openTurnSettings(action: String = "管理原文", recordId: String? = null) {
+    val more = recordId?.let { hasTestTag("memory_$it") } ?: hasContentDescription("笔记操作")
+    val focused = recordId?.let { hasTestTag("focused_$it") } ?: hasTestTag("record_management")
+    try {
+        waitUntil(15_000) { onAllNodes(more or focused).fetchSemanticsNodes().isNotEmpty() }
+        if (onAllNodes(focused).fetchSemanticsNodes().isEmpty()) {
+            onNode(more).performSemanticsAction(SemanticsActions.OnClick)
+            onNodeWithText(action).performSemanticsAction(SemanticsActions.OnClick)
+        }
+        waitUntil(15_000) { onAllNodes(focused).fetchSemanticsNodes().isNotEmpty() }
+    } catch (error: Throwable) {
+        val roots = onAllNodes(isRoot(), useUnmergedTree = true).printToString(maxDepth = 7)
+        throw AssertionError("未打开「$action」记录 $recordId\n$roots", error)
     }
 }

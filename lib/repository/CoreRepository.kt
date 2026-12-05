@@ -35,6 +35,7 @@ interface CoreReader {
     /** Visible records in first-write order, stable across title, text and tag edits. */
     fun records(): List<PebbleRecord>
     fun sources(recordId: String): List<CapturedSource>
+    fun sourceVersionCount(): Int = records().sumOf { record -> sources(record.id).count { it.recordId == record.id } }
     /** Exact earlier source versions explicitly unlinked from this record. */
     fun detachedSources(recordId: String): Set<SourceRef> = emptySet()
     fun task(id: String): CoreTask?

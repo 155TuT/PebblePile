@@ -95,9 +95,16 @@ internal fun RecordMemoryContent(
     api: CoreApi,
     recordId: String,
     onMessage: (String, PebbleFeedbackState) -> Unit,
+    panel: NotebookPanel? = null,
+    onDeleted: () -> Unit = {},
+    header: @Composable (PebbleRecord) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     var record by remember(recordId) { mutableStateOf<PebbleRecord?>(null) }
+    var ownedSources by remember(recordId) { mutableStateOf(emptyList<CapturedSource>()) }
+    var inspectingSourceId by rememberSaveable(recordId) { mutableStateOf<String?>(null) }
+    var inspectingVersion by rememberSaveable(recordId) { mutableLongStateOf(0) }
+    var showVersions by rememberSaveable(recordId) { mutableStateOf(false) }
     var futureCondition by remember(recordId) { mutableStateOf<ConditionSetting?>(null) }
     var tasks by remember(recordId) { mutableStateOf<List<CoreTask>>(emptyList()) }
     var evidenceAvailability by remember(recordId) { mutableStateOf<Map<String, String?>>(emptyMap()) }
@@ -150,7 +157,7 @@ internal fun RecordMemoryContent(
         val loaded = try {
             withContext(Dispatchers.IO) {
                 val detail = api.getRecordDetail(recordId)
-                val loadedTasks = detail?.jobIds.orEmpty().mapNotNull(api::getTask)
+                val loadedTasks = if (panel == NotebookPanel.Tags) emptyList() else detail?.jobIds.orEmpty().mapNotNull(api::getTask)
                 val availability = detail?.evidenceReasons(detail.record.suggestions.flatMap { it.evidence }).orEmpty()
                 Triple(detail, loadedTasks, availability)
             }
@@ -163,6 +170,7 @@ internal fun RecordMemoryContent(
         }
         loadError = false
         record = loaded.first?.record
+        ownedSources = loaded.first?.sources.orEmpty().filter { it.recordId == recordId }.sortedByDescending { it.ref.sourceVersion }
         futureCondition = loaded.first?.futureCondition
         tasks = loaded.second
         evidenceAvailability = loaded.third
@@ -210,6 +218,7 @@ internal fun RecordMemoryContent(
     }
     val item = record
     if (item == null) {
+        LaunchedEffect(recordId) { onDeleted() }
         Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
             PebbleCard {
                 PebbleText("没有找到这条记录")
@@ -362,9 +371,27 @@ internal fun RecordMemoryContent(
         }
     }
 
-    Column(Modifier.fillMaxWidth()) {
-        if (!item.isGoal) PebbleLink("设为事项", ::openGoalEditor)
-        if (item.isGoal) {
+    val showData = panel != NotebookPanel.Tags
+    val showTags = panel != NotebookPanel.Data
+    Column(Modifier.fillMaxWidth().testTag("record_management")) {
+        header(item)
+        if (panel == NotebookPanel.Data && ownedSources.isNotEmpty()) {
+            PebbleCard {
+                val versions = if (showVersions) ownedSources else ownedSources.take(1)
+                versions.forEach { source ->
+                    val label = if (source.ref == item.bodySource) "当前原文" else "原文"
+                    PebbleSettingsRow("$label v${source.ref.sourceVersion}", PebbleGlyph.Sources,
+                        detail = source.text.notePreview(32), onClick = {
+                            inspectingSourceId = source.ref.sourceId
+                            inspectingVersion = source.ref.sourceVersion
+                        })
+                }
+                if (ownedSources.size > 1) ManagementButton(if (showVersions) "收起历史版本" else "查看全部 ${ownedSources.size} 个版本",
+                    { showVersions = !showVersions })
+            }
+        }
+        if (showData && !item.isGoal) ManagementButton("设为事项", ::openGoalEditor)
+        if (showData && item.isGoal) {
             Spacer(Modifier.height(20.dp))
             SectionTitle("当前事项")
             PebbleCard {
@@ -389,7 +416,7 @@ internal fun RecordMemoryContent(
         }
 
         val (profileTags, topicTags) = item.tags.partition { it.profile != null }
-        if (item.bodySource != null || profileTags.isNotEmpty()) {
+        if (showTags && (item.bodySource != null || profileTags.isNotEmpty())) {
             Spacer(Modifier.height(20.dp))
             SectionTitle("对我的判断")
             PebbleCard {
@@ -405,10 +432,10 @@ internal fun RecordMemoryContent(
                             onClick = { selectedTagId = tag.id; editFailure = null })
                     }
                 }
-                if (item.bodySource != null) PebbleLink("补充画像判断", { openProfile(null) })
+                if (item.bodySource != null) ManagementButton("补充画像判断", { openProfile(null) })
             }
         }
-        if (topicTags.isNotEmpty()) {
+        if (showTags && topicTags.isNotEmpty()) {
             Spacer(Modifier.height(20.dp))
             SectionTitle("笔记主题")
             PebbleCard {
@@ -428,7 +455,7 @@ internal fun RecordMemoryContent(
             }
         }
         val hasSuggestions = item.suggestions.isNotEmpty() || item.dinnerDecisions.orEmpty().isNotEmpty()
-        if (hasSuggestions) {
+        if (showData && hasSuggestions) {
             Spacer(Modifier.height(20.dp))
             SectionTitle("建议与来源")
             if (currentDecision != null) {
@@ -470,7 +497,7 @@ internal fun RecordMemoryContent(
                 }
             }
         }
-        if (hasSuggestions || item.outcomes.isNotEmpty() || addFeedback) {
+        if (showData && (hasSuggestions || item.outcomes.isNotEmpty() || addFeedback)) {
             Spacer(Modifier.height(20.dp))
             SectionTitle("实际选择与结果")
             PebbleCard {
@@ -493,7 +520,7 @@ internal fun RecordMemoryContent(
                                 style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier.testTag("outcome_decision_${outcome.id}"),
                             )
-                            PebbleLink("查看当时的候选与依据", { historicalDecisionId = decisionId })
+                            ManagementButton("查看当时的候选与依据", { historicalDecisionId = decisionId })
                         }
                     }
                     Spacer(Modifier.height(12.dp))
@@ -536,11 +563,11 @@ internal fun RecordMemoryContent(
                     !it.value.redacted && it.value.id != currentDecision?.id
                 }
                 if (earlier.isNotEmpty()) {
-                    PebbleLink(if (choosingHistory) "收起历史建议" else "选择此前的建议", {
+                    ManagementButton(if (choosingHistory) "收起历史建议" else "选择此前的建议", {
                         choosingHistory = !choosingHistory
                     }, enabled = !feedbackSaving)
                     if (choosingHistory) earlier.forEach { (index, decision) ->
-                        PebbleLink("第 ${index + 1} 次 · ${decision.primarySuggestion()?.title.orEmpty()}", {
+                        ManagementButton("第 ${index + 1} 次 · ${decision.primarySuggestion()?.title.orEmpty()}", {
                             bindFeedback(decision.id)
                             otherDish = false
                             choosingHistory = false
@@ -548,14 +575,14 @@ internal fun RecordMemoryContent(
                     }
                 }
                 if (targetId != currentDecision?.id && currentDecision != null && feedbackDecision != null) {
-                    PebbleLink("改为关联当前建议", {
+                    ManagementButton("改为关联当前建议", {
                         bindFeedback(currentDecision.id)
                         otherDish = false
                     }, enabled = !feedbackSaving)
                 }
                 if (withdrawn) PebbleText("这条建议已撤回，可将草稿保存为独立体验。", color = PebbleVisuals.Muted)
                 if (targetId != null) {
-                    PebbleLink("改为独立体验", { bindFeedback(null); otherDish = false }, enabled = !feedbackSaving)
+                    ManagementButton("改为独立体验", { bindFeedback(null); otherDish = false }, enabled = !feedbackSaving)
                 } else if (draftStarted && currentDecision != null) {
                     PebbleText("这条反馈将作为独立体验保存。", color = PebbleVisuals.Muted)
                 }
@@ -584,11 +611,11 @@ internal fun RecordMemoryContent(
                     busyLabel = "保存中",
                 )
             }
-        } else {
-            PebbleLink("补记反馈", { addFeedback = true })
+        } else if (showData) {
+            ManagementButton("补记反馈", { addFeedback = true })
         }
 
-        if (tasks.isNotEmpty()) {
+        if (showData && tasks.isNotEmpty()) {
             Spacer(Modifier.height(20.dp))
             SectionTitle("整理任务")
             tasks.forEach { task ->
@@ -599,7 +626,7 @@ internal fun RecordMemoryContent(
                 )
             }
         }
-        if (item.isGoal || hasSuggestions || item.conditionScope != null) {
+        if (showData && (item.isGoal || hasSuggestions || item.conditionScope != null)) {
             Spacer(Modifier.height(20.dp))
             SectionTitle("纠正适用条件")
             PebbleCard {
@@ -629,12 +656,21 @@ internal fun RecordMemoryContent(
             Spacer(Modifier.height(12.dp))
             PebbleFeedback(it.state, detail = it.message, onRetry = it.retry)
         }
-        PebbleLink("删除记录", { deleteNote = true })
+        if (showData) PebbleButton("删除记录", { deleteNote = true }, style = PebbleButtonStyle.Danger, icon = PebbleGlyph.Delete)
+    }
+
+    ownedSources.find { it.ref.sourceId == inspectingSourceId && it.ref.sourceVersion == inspectingVersion }?.let { source ->
+        val close = { inspectingSourceId = null }
+        PebbleDialog("原文 v${source.ref.sourceVersion}", close, "关闭", close, cancelLabel = null, wide = true) {
+            PebbleText(source.capturedAt, color = PebbleVisuals.Muted)
+            androidx.compose.foundation.text.selection.SelectionContainer { PebbleText(source.text) }
+        }
     }
 
     if (deleteNote) DeleteRecordDialog(api, item, scope, onDismiss = { deleteNote = false }) {
         deleteNote = false
         onMessage("记录已删除", PebbleFeedbackState.UPDATED)
+        onDeleted()
     }
 
     val evidence = item.suggestions.asSequence().flatMap { it.evidence.asSequence() }.firstOrNull { it.id == evidenceId }
@@ -659,12 +695,12 @@ internal fun RecordMemoryContent(
             val canConfirm = enabled && (profile == null || evidenceValid)
             PebbleTagGroup {
                 if (selectedTag.excluded) {
-                    PebbleLink("恢复", { runTagAction(selectedTag, TagAction.CONFIRM) }, enabled = canConfirm)
+                    ManagementButton("恢复", { runTagAction(selectedTag, TagAction.CONFIRM) }, enabled = canConfirm)
                 } else {
                     if (selectedTag.reviewState != TagReviewState.CONFIRMED) {
-                        PebbleLink("确认", { runTagAction(selectedTag, TagAction.CONFIRM) }, enabled = canConfirm)
+                        ManagementButton("确认", { runTagAction(selectedTag, TagAction.CONFIRM) }, enabled = canConfirm)
                     }
-                    PebbleLink("修改", {
+                    ManagementButton("修改", {
                         editFailure = null
                         if (profile != null) openProfile(selectedTag) else {
                             editingRecordRevision = item.revision
@@ -673,9 +709,9 @@ internal fun RecordMemoryContent(
                         }
                     }, enabled = enabled && (profile == null || ref == item.bodySource))
                     if (selectedTag.reviewState != TagReviewState.NEEDS_REVIEW) {
-                        PebbleLink("重新核对", { runTagAction(selectedTag, TagAction.REVIEW) }, enabled = enabled)
+                        ManagementButton("重新核对", { runTagAction(selectedTag, TagAction.REVIEW) }, enabled = enabled)
                     }
-                    PebbleLink("排除", { runTagAction(selectedTag, TagAction.EXCLUDE) }, enabled = enabled)
+                    ManagementButton("排除", { runTagAction(selectedTag, TagAction.EXCLUDE) }, enabled = enabled)
                 }
             }
         }
@@ -1060,7 +1096,7 @@ private fun DecisionDetails(
                 (suggestion.evidence.distinctBy { it.sourceRef } + suggestion.evidence).distinctBy { it.id }.take(2)
             } else emptyList()
             if (suggestion.evidence.size > preview.size) {
-                PebbleLink(
+                ManagementButton(
                     if (expanded) "收起${suggestion.title}的依据" else "查看${suggestion.title}的全部依据（${suggestion.evidence.size} 处）",
                     { expanded = !expanded },
                 )

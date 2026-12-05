@@ -608,3 +608,28 @@
 .pebblepile-theme .pp-number {
   font-variant-numeric: lining-nums tabular-nums;
 }
+
+.pebblepile-theme .pp-turn-status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--color-text-secondary);
+}
+.pebblepile-theme .pp-turn-status::before {
+  content: "";
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+.pebblepile-theme .pp-turn-status[data-state="busy"]::before { background: var(--color-processing-dot); }
+.pebblepile-theme .pp-turn-status[data-state="done"]::before { background: var(--color-success); }
+.pebblepile-theme .pp-turn-status[data-state="error"]::before { background: var(--color-danger); }
+@media (prefers-reduced-motion: no-preference) {
+  .pebblepile-theme .pp-turn-status[data-state="busy"]::before { animation: pp-status-pulse 700ms ease-in-out infinite alternate; }
+}
+@keyframes pp-status-pulse {
+  from { transform: scale(.75); }
+  to { transform: scale(1); }
+}

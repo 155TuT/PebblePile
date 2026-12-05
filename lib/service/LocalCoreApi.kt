@@ -229,6 +229,11 @@ class LocalCoreApi(
         )
     }
 
+    override fun queryNotebookData(): NotebookData = repository.read { tx ->
+        val records = tx.records().asReversed().sortedByDescending { captureInstant(it.capturedAt) }
+        NotebookData(records, tx.sourceVersionCount())
+    }
+
     override fun updateRecordTitle(recordId: String, baseRevision: Long, title: String, operationId: String): ApiReceipt =
         changeRecord(recordId, baseRevision, operationId, "update_record", title) { tx, record ->
             if (title.isBlank()) return@changeRecord invalid("记录标题不能为空")

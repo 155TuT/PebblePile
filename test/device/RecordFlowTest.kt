@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.performTouchInput
@@ -57,10 +58,10 @@ class RecordFlowTest {
             }
             activity.recreate()
             ui.onNodeWithText("确认保存").performClick()
-            ui.expandOnlyTurn()
+            ui.openTurnSettings()
             ui.onNodeWithText("整理任务").assertDoesNotExist()
             activity.recreate()
-            ui.expandOnlyTurn()
+            ui.openTurnSettings()
             ui.onNodeWithText("保存分享内容").assertDoesNotExist()
         }
         openShare(text).use { activity ->
@@ -75,7 +76,7 @@ class RecordFlowTest {
         val text = "🍜加班晚餐希望省事 ${UUID.randomUUID()} " + "hot soup ".repeat(16) + "end of source"
         openShare(text).use {
             ui.onNodeWithText("确认保存").performScrollTo().assertIsDisplayed().performClick()
-            ui.expandOnlyTurn()
+            ui.openTurnSettings()
             val app = ApplicationProvider.getApplicationContext<PebblePileApplication>()
             val quote = RoomStore.repository(app).write { tx ->
                 val record = tx.records().single { it.rawText == text }
@@ -92,14 +93,15 @@ class RecordFlowTest {
             ui.onNode(hasText("版本 1", substring = true) and hasAnyAncestor(isDialog())).assertExists()
             ui.onNode(hasText("码点 [", substring = true) and hasAnyAncestor(isDialog())).assertExists()
             ui.onNodeWithText("关闭").performScrollTo().assertIsDisplayed().performClick()
-            ui.onNodeWithText(text).assertExists()
+            ui.onNodeWithContentDescription("回到原话").performScrollTo().performClick()
+            waitForText(text)
         }
     }
 
     @Test fun correctionKeepsTheEditedTextAcrossRecreation() {
         openShare("Correction ${UUID.randomUUID()}").use { activity ->
             ui.onNodeWithText("确认保存").performClick()
-            ui.expandOnlyTurn()
+            ui.openTurnSettings()
             ui.onNodeWithText("设为事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             ui.onNodeWithText("保存事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             waitForText("当前事项")
@@ -124,7 +126,7 @@ class RecordFlowTest {
         val api = ApplicationProvider.getApplicationContext<PebblePileApplication>().coreApi
         openShare(text).use {
             ui.onNodeWithText("确认保存").performClick()
-            ui.expandOnlyTurn()
+            ui.openTurnSettings()
             ui.onNodeWithText("设为事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             ui.onNodeWithText("保存事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             waitForText("当前事项")

@@ -41,7 +41,7 @@ class DetailIntegrityTest {
         ActivityScenario.launch<MainActivity>(intent).use { activity ->
             waitForText("确认保存")
             ui.onNodeWithText("确认保存").performSemanticsAction(SemanticsActions.OnClick)
-            ui.expandOnlyTurn()
+            ui.openTurnSettings()
             ui.onNodeWithText("设为事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             ui.onNodeWithText("保存事项").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             waitForText("当前事项")

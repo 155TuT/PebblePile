@@ -43,7 +43,7 @@ class RecordDrawerTest {
             val tree = ui.onNodeWithTag("record_tree")
             val row = ui.onNodeWithTag("tree_conversation_$thread")
             val dateNode = ui.onNode(hasText(date) and hasAnyAncestor(hasTestTag("record_tree")))
-            ui.waitUntil(10_000) { runCatching { tree.performScrollToKey(thread) }.isSuccess }
+            ui.waitUntil(10_000) { runCatching { tree.performScrollToKey("date_$date") }.isSuccess }
             val ordered = api.queryConversations().map { it.id }
             assertEquals(true, ordered.indexOf(thread) < ordered.indexOf(otherThread))
             dateNode.performClick()

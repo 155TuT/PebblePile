@@ -71,6 +71,7 @@ class ProfileReviewFlowTest {
             fun reopen() = DemoLibraryStore(prefs).repository()
             seed(reopen(), separateReply = false)
             assertEquals(claim, reopen().read { it.record(current.id)!!.tags.single().profile })
+            assertEquals(2, LocalCoreApi(reopen()).queryNotebookData().sourceVersionCount)
             val records = JSONArray(prefs.getString("records", null)!!)
             val row = (0 until records.length()).map(records::getJSONObject).single { it.getString("id") == current.id }
             val oldProfile = row.getJSONArray("tags").getJSONObject(0).getJSONObject("profile")
@@ -92,6 +93,8 @@ class ProfileReviewFlowTest {
         val repo = reopen()
         try {
             val local = LocalCoreApi(repo)
+            assertEquals(2, local.getRecordDetail(current.id)!!.sources.size)
+            assertEquals(2, local.queryNotebookData().sourceVersionCount)
             fun savedTag() = local.getRecordDetail(current.id)!!.record.tags.single()
             assertEquals(claim, savedTag().profile)
             ActivityScenario.launch(MainActivity::class.java).use { activity ->
@@ -163,7 +166,7 @@ class ProfileReviewFlowTest {
                 }
                 ui.onNodeWithTag("record_tag_${original.id}").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             }
-            ui.expandOnlyTurn()
+            ui.openTurnSettings("核对标签")
             openTag()
             tap("确认")
             ui.waitUntil(10_000) { currentTag().reviewState == TagReviewState.CONFIRMED }
@@ -195,9 +198,12 @@ class ProfileReviewFlowTest {
             assertEquals(record.bodySource, saved.sourceRef)
             assertEquals("沟通·简报", saved.profile?.dimension)
             assertEquals(TagReviewState.CONFIRMED, saved.reviewState)
+            ui.onNodeWithContentDescription("返回").performClick()
             ui.onNodeWithContentDescription("设置").performClick()
             tap("记忆与偏好")
-            ui.waitUntil(10_000) { ui.onAllNodesWithText("喜欢看简报").fetchSemanticsNodes().isNotEmpty() }
+            ui.waitUntil(10_000) {
+                runCatching { ui.onNodeWithTag("notebook_dashboard").performScrollToNode(hasText("喜欢看简报")) }.isSuccess
+            }
             ui.onNodeWithText("喜欢看简报").performScrollTo().assertIsDisplayed()
             tap("我喜欢先看结论")
             ui.waitUntil(10_000) { ui.onAllNodesWithTag("note_${record.id}").fetchSemanticsNodes().isNotEmpty() }

@@ -74,6 +74,7 @@ class ConnectionSettingsFlowTest {
             val memory = "memory_${newer}"
             ui.waitUntil(10_000) { ui.onAllNodesWithTag(memory).fetchSemanticsNodes().isNotEmpty() }
             ui.onNodeWithTag(memory).performScrollTo().performClick()
+            ui.onNodeWithText("相关笔记").performClick()
             ui.waitUntil(10_000) { ui.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
             ui.onNodeWithTag(tag).performScrollTo().performClick()
             ui.runOnIdle { assertEquals(older, opened) }

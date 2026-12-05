@@ -87,6 +87,8 @@ class RoomCoreRepository(
             return database.recordDao().visibleRecords().map { it.readWith(responses[it.id]) }
         }
 
+        override fun sourceVersionCount() = database.sourceDao().visibleVersionCount()
+
         override fun sources(recordId: String): List<CapturedSource> {
             val record = record(recordId) ?: return emptyList()
             val owned = database.sourceDao().visibleSources(recordId).map { row ->

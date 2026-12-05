@@ -62,7 +62,7 @@ internal fun TagReviewSheet(
                 PebbleText("${source.capturedAt} · 原话版本 v${source.ref.sourceVersion}", color = PebbleVisuals.Muted)
                 PebbleQuote(highlightedSource(source.text, start until start + selected.quote.length))
             }
-            PebbleLink("返回判断依据", { inspection = null })
+            ManagementButton("返回判断依据", { inspection = null })
         }
         return
     }
@@ -87,7 +87,7 @@ internal fun TagReviewSheet(
                         PebbleText("$label · 来源版本已失效或引文已变更", color = PebbleVisuals.Warning)
                     } else {
                         PebbleQuote(citation.quote, source = "$label · ${source.capturedAt} · v${source.ref.sourceVersion}")
-                        if (claim != null) PebbleLink(if (earlier) "查看较早原文" else "查看本条原文", { inspection = i })
+                        if (claim != null) ManagementButton(if (earlier) "查看较早原文" else "查看本条原文", { inspection = i })
                     }
                 }
                 if (allValid && claim != null) {

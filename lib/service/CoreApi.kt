@@ -42,6 +42,12 @@ interface CoreApi {
     fun getDinnerDecision(recordId: String, decisionId: String): DinnerDecision? =
         getRecordDetail(recordId)?.record?.dinnerDecisions?.firstOrNull { it.id == decisionId }
     fun queryRecords(tags: Set<String> = emptySet()): RecordQueryResult
+    fun queryNotebookData(): NotebookData {
+        val records = queryRecords().records
+        return NotebookData(records, records.sumOf { record ->
+            getRecordDetail(record.id)?.sources.orEmpty().count { it.recordId == record.id }
+        })
+    }
     suspend fun requestNoteReply(recordId: String): String? = null
     fun exportMemoryMarkdown(): String
     fun queryContext(recordId: String): LocalContext?
@@ -90,3 +96,5 @@ interface CoreApi {
     ): ApiReceipt
     suspend fun recentRecords(): List<PebbleRecord>
 }
+
+data class NotebookData(val records: List<PebbleRecord>, val sourceVersionCount: Int)

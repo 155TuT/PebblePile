@@ -43,12 +43,13 @@ class NotebookEditingFlowTest {
             waitFor("回应 · 等待发送")
             ui.onNodeWithText("记忆 · 等待回应").assertExists()
             ui.runOnIdle { state.value = pending.copy(processing = TurnProcessing("thread", ResponseStage.SENDING)) }
-            waitFor("回应 · 正在发送，等待回应")
+            waitFor("回应 · 正在回应")
             ui.runOnIdle {
                 state.value = pending.copy(processing = TurnProcessing("thread", ResponseStage.RECEIVED, MemoryStage.PROCESSING),
                     modelReply = NoteReply("**收到你的记录**", "示例模型", source, "test", emptyList(), null, null))
             }
             waitFor("收到你的记录")
+            ui.onNode(hasText("回应 · 示例模型") and hasStateDescription("已完成")).assertExists()
             ui.onNodeWithText("记忆 · 正在整理").assertExists()
             ui.runOnIdle { state.value = state.value.copy(processing =
                 TurnProcessing("thread", ResponseStage.RECEIVED, MemoryStage.FAILED, "写入失败")) }
@@ -104,7 +105,11 @@ class NotebookEditingFlowTest {
             assertEquals(revised, core.getRecordDetail(id)?.record?.rawText)
             assertNull(RecordEditDrafts.drafts.value[id])
 
-            ui.expandOnlyTurn()
+            ui.openTurnSettings()
+            ui.onNodeWithText("查看全部 2 个版本").performScrollTo().performClick()
+            ui.onNodeWithText("原文 v1").performScrollTo().performClick()
+            ui.onNode(hasText(original) and hasAnyAncestor(isDialog())).assertExists()
+            ui.onNodeWithText("关闭").performScrollTo().performClick()
             ui.onNodeWithText("删除记录").performScrollTo().performClick()
             waitFor("确认删除")
             ui.onNodeWithText("取消").performClick()
@@ -123,7 +128,8 @@ class NotebookEditingFlowTest {
             ui.waitUntil(10_000) { ui.onAllNodes(hasText("确认删除") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
             confirm.performClick()
             ui.waitUntil(10_000) { core.getRecordDetail(id) == null }
-            ui.waitUntil(10_000) { ui.onAllNodesWithContentDescription("打开对话侧栏").fetchSemanticsNodes().isNotEmpty() }
+            ui.onNodeWithTag("notebook_dashboard").performScrollToNode(hasText("本地笔记"))
+            ui.onNodeWithContentDescription("返回").performClick()
             assertNull(RecordEditDrafts.drafts.value[id])
             assertNotNull(core.getRecordDetail(requireNotNull(other.recordId)))
             scenario.recreate()

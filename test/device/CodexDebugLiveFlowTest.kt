@@ -104,6 +104,7 @@ class CodexDebugLiveFlowTest {
             showTurn(second)
             ui.onNodeWithText("重试保存").assertDoesNotExist()
             touch(ui.onNodeWithTag("memory_${second.id}"))
+            touch(ui.onNodeWithText("核对标签"))
             screenshot("02-memory")
             val card = second.tags.firstOrNull { !it.profile?.historyEvidence.isNullOrEmpty() }
             if (card != null) {
@@ -121,6 +122,7 @@ class CodexDebugLiveFlowTest {
                 touch(ui.onNodeWithText("返回判断依据"))
                 touch(ui.onNodeWithContentDescription("关闭"))
             }
+            touch(ui.onNodeWithContentDescription("返回"))
             val third = submit("要给路线图挑字体，印厂明天只送一页。要他们寄两段风格说明，还是用同一排站名印出两种字样？帮我选一个，说说缘由。")
             showTurn(third)
             ui.onNodeWithText("重试保存").assertDoesNotExist()

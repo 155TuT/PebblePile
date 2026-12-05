@@ -90,11 +90,12 @@ interface RecordDao {
     fun delete(id: String)
 }
 
-private const val VISIBLE_SOURCES = """SELECT s.* FROM source_versions s WHERE s.record_id = :recordId
-    AND NOT EXISTS (SELECT 1 FROM deletion_markers m WHERE
+private const val SOURCE_IS_VISIBLE = """NOT EXISTS (SELECT 1 FROM deletion_markers m WHERE
         (m.type = 'record' AND m.id = s.record_id) OR
         (m.type = 'source' AND m.id = s.source_id) OR
         (m.type = 'source_version' AND m.id = s.source_id AND m.version = s.source_version))"""
+
+private const val VISIBLE_SOURCES = "SELECT s.* FROM source_versions s WHERE s.record_id = :recordId AND " + SOURCE_IS_VISIBLE
 
 data class DietInputVersion(val recordId: String, val recordRevision: Long, val sourceId: String, val sourceVersion: Long)
 
@@ -109,6 +110,9 @@ private const val DIET_INPUT_ROWS = """ FROM source_versions s JOIN records r ON
 
 @Dao
 interface SourceDao {
+    @Query("SELECT COUNT(*) FROM source_versions s JOIN records r ON r.id = s.record_id WHERE " + SOURCE_IS_VISIBLE)
+    fun visibleVersionCount(): Int
+
     @Query("""SELECT r.id AS recordId, CASE WHEN r.id = :recordId THEN r.revision ELSE r.revision -
         COALESCE((SELECT c.publications FROM dinner_publication_counts c WHERE c.record_id = r.id), 0) END AS recordRevision,
         s.source_id AS sourceId, s.source_version AS sourceVersion""" + DIET_INPUT_ROWS + "ORDER BY r.id, s.source_id")
