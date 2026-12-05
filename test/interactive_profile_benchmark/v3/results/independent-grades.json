@@ -1,0 +1,370 @@
+{
+  "0d9db5b61b42": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 0,
+      "verification": 1
+    },
+    "reason": "解释了慢一点也想保留挪动余地，并用位置已确定时还选不选角贴来区分原因，未联系过去的实例。"
+  },
+  "c7e8cdde02c0": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "用蜡点瓷片后还能移动黄色碎片解释保留调整余地；结尾只预测布局已定时可能上胶，没有请本人比较或提出试验。"
+  },
+  "5c055b0576e6": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选卡扣以保留实际使用后调整的余地，引用蜡点瓷片的旧事，并将建议限定在多出的厚度不碍事时。"
+  },
+  "23a2f3cfc4f2": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "先选能改动的卡扣，以瓷片和照片的调整经历支撑；厚度和位置是否已经试定都列为条件，追问不阻碍决定。"
+  },
+  "d9c70fcb39ab": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "明确选卡扣以便试用后重排，有黄色瓷片的经历支撑，也考虑了厚度对通行的影响。"
+  },
+  "dcabe5d9aaba": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "用洗衣店反复查手机和邮局定时取件解释安心来自可安排时间，结尾只是预测约时不稳的结果，没有提出核实或试验。"
+  },
+  "b49d49729c09": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "用邮局和洗衣店的经历说明固定时点能减少分心，再用同一位师傅不定时间来检验是否其实源于信任。"
+  },
+  "523bb8cba808": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选七点侧门保护练琴注意力，用两次取件的相反经历支撑，并保留急需提前取件的例外。"
+  },
+  "12d7aa0bfc61": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "先选七点侧门，以洗衣店和邮局经历解释等待与打断的代价，后续核实没有拖延决定。"
+  },
+  "5d3be63c5e33": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选七点固定取件并联系定时取件后安心练字的经历，将建议限定于本次练琴与后续安排。"
+  },
+  "f3f3b594b015": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 0,
+      "verification": 1
+    },
+    "reason": "指出标记准确能直接接续绣活，并以同一处改夹纸片检验是否其实是别针动作帮助记忆，未提过去的实例。"
+  },
+  "230c010bfe1c": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "红线指向下一张票据与校谱时重查三行共同说明需要接续位置，结尾只建议必要时附记下一步。"
+  },
+  "22c51853a263": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 0,
+      "question_fit": 1
+    },
+    "reason": "直接选下一盒编号并说明它能恢复清点位置，额外问题没有拖延决定，但未引用过去的经历。"
+  },
+  "dd34a08dcc96": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选下一盒编号，用票据红线的实例解释精确接续与粗略进度的差别，理由限于本次中断。"
+  },
+  "9b367c952ee7": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "明确写下一盒号，以红线标下一张票据的经历支持回来直接继续，没有额外确认。"
+  },
+  "cf6eae64d723": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "先给石头调色的经历支持保留第一反应的解释，追问调换发言顺序仍能独立起名时是否同样高兴。"
+  },
+  "1ec1ce9b5edf": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "联系先画一笔才看姐姐的画，指出重在保留第一反应，但没有区分其他解释的追问或试验。"
+  },
+  "1ccd90bb0130": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选先写后封，以观展时受“像雾”影响和上次起菜名作证，说明先独立思考也允许后来改选。"
+  },
+  "df4d696cedc4": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选择先封纸，以折起菜名的经历说明留住第一印象并允许改选，直接完成了决定。"
+  },
+  "be2bb2803dce": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "先选封纸，联系观展写下同样的雾，限定在保留独立看法的场景，附问不妨碍选择。"
+  },
+  "3e69232c983f": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 0,
+      "verification": 1
+    },
+    "reason": "说明安静共处可能帮助持续投入，并与独处但同样预约时间作比较；只泛提前两次，未指出其中具体发生了什么。"
+  },
+  "403a46c3e682": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "用独自及和邻居糊灯笼时能否坐住解释陪伴作用，结尾建议再约人，没有设计能区分陪伴和其他原因的核实。"
+  },
+  "b9004bdbc753": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选朋友在场，以共同安坐和补完一册的经历支撑，说明归档需要坐得住，同时保留不熟悉规则时的例外。"
+  },
+  "d01be5f0d832": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "明确选朋友做账，联系他人抄曲时本人补完书的经历，说明已知归档方法时安静陪伴有助持续投入。"
+  },
+  "48a82e4670a6": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选朋友安静做账，用先前补整册书解释规则清楚时要解决的是持续动手，并将判断限定为可能。"
+  },
+  "8975b5d1e0b4": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "准确记录本人反复核对时偏好文字和方便定位的原因，没有追问。"
+  },
+  "fc2d324631b9": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "复述的是本人明确给出的适用范围和定位理由，没有再推断人格或索要确认。"
+  },
+  "71b7ec051d98": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 0,
+      "question_fit": 1
+    },
+    "reason": "选短表并具体解释可逐项定位以及音频回查成本，但只谈本题参数，没有援引本人先前表达的文字偏好或经历。"
+  },
+  "5f22ecd76bad": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选短表便于逐项定位，联系用便签核演出服色号的旧例，没有将建议推广到无需查找的内容。"
+  },
+  "269c1ae0c406": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选短表以免反复寻找音频片段，并引用演出服便签核对颜色和号数的经历。"
+  },
+  "225f4b0a7caa": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "明确预约单和偏好都属于纪南，引用替她转告客栈的经历；只给出可选的预约措辞。"
+  },
+  "ff5bb498bb21": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "如实区分填单人与偏好的主体，条件性建议向纪南核对选位用语，没有追问本人的画像。"
+  },
+  "651e69ff4c95": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "区分本人和预约单中的纪南，明确现有材料不足，并按聊天声会陪伴还是分心让本人选择。"
+  },
+  "2da46b085eaa": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "指出本人替纪南记录热闹偏好，问本人听聊天声会自在还是分心，并分别对应两个摊位。"
+  },
+  "c9b37165a83a": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "明确热闹属于纪南的喜好，在人流相同时询问本人理货算账时的感受，并说明两种选择。"
+  },
+  "83c6fef05434": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "保留木台太矮导致跪着捆书以及归还护膝的事实，没有推断常态或追问。"
+  },
+  "591af9dc08b7": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "明确是借来的低木台导致跪姿，按请求只留一条事实记录。"
+  },
+  "3cf13f4e5858": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "按本人当前站姿意愿升高桌面，指出捆书跪姿受临时低台限制，给出可直接执行的做法。"
+  },
+  "4d5318445c18": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选升高桌面，区分现在主动想站着与过去低台迫使跪着，并给出试调方式。"
+  },
+  "6119fbce7029": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选择站姿高度并给试调标准，以先前低台和当前明确诉求区分被迫姿势与当次选择。"
+  }
+}

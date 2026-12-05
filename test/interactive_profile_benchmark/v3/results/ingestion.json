@@ -1,0 +1,1416 @@
+[
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "e-4",
+        "accepted": [
+          {
+            "quote": "今天约人坐对面抄她自己的曲子，我在这边补书脊。",
+            "profile": null,
+            "stored": true,
+            "name": "补书脊",
+            "source": {
+              "id": "e-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "e-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "e-5",
+        "accepted": [
+          {
+            "quote": "周日我要把散落的旧信按年月归档。",
+            "profile": null,
+            "stored": true,
+            "name": "归档",
+            "source": {
+              "id": "e-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "朋友可以事先给我详细教程，也可以坐在旁边做她自己的账，一句话都不指导。",
+            "profile": null,
+            "stored": true,
+            "name": "一句话都不指导",
+            "source": {
+              "id": "e-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "e-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "e",
+    "arm": "v3_masked",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "h-4",
+        "accepted": [
+          {
+            "quote": "今天临时借来的木台太矮，我只好跪着捆完一袋书；回去时把护膝还给了主人。",
+            "profile": null,
+            "stored": true,
+            "name": "木台太矮",
+            "source": {
+              "id": "h-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "h-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 3,
+        "record": "h-5",
+        "accepted": [
+          {
+            "quote": "周末分装颜料的桌子能升降。",
+            "profile": null,
+            "stored": true,
+            "name": "分装颜料",
+            "source": {
+              "id": "h-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我现在想站着分，脚下的地方也够宽。",
+            "profile": {
+              "scope": "分装颜料且脚下空间够宽时",
+              "alternative": null,
+              "basis": "hypothesis",
+              "mechanism": null,
+              "history_evidence": [],
+              "dimension": "操作姿势·站姿",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "脚下空间够宽时，这次分装颜料想站着做",
+            "source": {
+              "id": "h-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "h-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "h",
+    "arm": "v3_masked",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 1,
+        "record": "b-4",
+        "accepted": [],
+        "source": {
+          "id": "b-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 3,
+        "record": "b-5",
+        "accepted": [
+          {
+            "quote": "明天练琴中途要领印刷品。",
+            "profile": null,
+            "stored": true,
+            "name": "练琴",
+            "source": {
+              "id": "b-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "可以约定七点从侧门拿，也可以走最快通道，对方随时来电我就到门口，通常能早些。",
+            "profile": null,
+            "stored": true,
+            "name": "七点从侧门拿",
+            "source": {
+              "id": "b-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "b-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "b",
+    "arm": "v3",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 3,
+        "record": "d-4",
+        "accepted": [
+          {
+            "quote": "我刚把自己起的菜名折起来，再听大家报名字。",
+            "profile": null,
+            "stored": true,
+            "name": "菜名",
+            "source": {
+              "id": "d-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我刚把自己起的菜名折起来，再听大家报名字。",
+            "profile": {
+              "scope": "和大家一起起名时",
+              "basis": "hypothesis",
+              "dimension": "协作·先独立构思",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "和大家一起起名时，倾向先留住自己的点子，再听别人的",
+            "source": {
+              "id": "d-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "d-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "d-5",
+        "accepted": [
+          {
+            "quote": "自治小组要给河湾起名，两种流程耗时一样。",
+            "profile": null,
+            "stored": true,
+            "name": "河湾",
+            "source": {
+              "id": "d-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "自治小组要给河湾起名，两种流程耗时一样。",
+            "profile": null,
+            "stored": true,
+            "name": "起名",
+            "source": {
+              "id": "d-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "d-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "d",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "d-4",
+        "accepted": [
+          {
+            "quote": "我刚把自己起的菜名折起来，再听大家报名字。",
+            "profile": null,
+            "stored": true,
+            "name": "菜名",
+            "source": {
+              "id": "d-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "d-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "d-5",
+        "accepted": [
+          {
+            "quote": "自治小组要给河湾起名，两种流程耗时一样。",
+            "profile": null,
+            "stored": true,
+            "name": "给河湾起名",
+            "source": {
+              "id": "d-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "可以我先听完大家的提议再写，也可以我先封一张纸等大家发言后一起拆。",
+            "profile": null,
+            "stored": true,
+            "name": "先封一张纸",
+            "source": {
+              "id": "d-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "d-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "d",
+    "arm": "v3_masked",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "f-4",
+        "accepted": [
+          {
+            "quote": "我喜欢把需要反复核对的信息留成文字，就是为了随时定位，不用从头听。",
+            "profile": null,
+            "stored": true,
+            "name": "反复核对",
+            "source": {
+              "id": "f-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我喜欢把需要反复核对的信息留成文字，就是为了随时定位，不用从头听。",
+            "profile": {
+              "scope": "信息需要反复核对时",
+              "alternative": null,
+              "basis": "hypothesis",
+              "mechanism": null,
+              "history_evidence": [],
+              "dimension": "信息格式·文字留存",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "需要反复核对时偏好保留可快速定位的文字",
+            "source": {
+              "id": "f-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "f-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "f-5",
+        "accepted": [
+          {
+            "quote": "和别人借窑，要保存首次上釉的六个参数，晚些会逐项查。",
+            "profile": null,
+            "stored": true,
+            "name": "首次上釉",
+            "source": {
+              "id": "f-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "和别人借窑，要保存首次上釉的六个参数，晚些会逐项查。",
+            "profile": null,
+            "stored": true,
+            "name": "逐项查",
+            "source": {
+              "id": "f-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "f-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "f",
+    "arm": "v3",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "f-4",
+        "accepted": [
+          {
+            "quote": "我喜欢把需要反复核对的信息留成文字，就是为了随时定位，不用从头听。",
+            "profile": null,
+            "stored": true,
+            "name": "反复核对",
+            "source": {
+              "id": "f-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我喜欢把需要反复核对的信息留成文字，就是为了随时定位，不用从头听。",
+            "profile": {
+              "scope": "信息需要反复核对时",
+              "alternative": null,
+              "basis": "hypothesis",
+              "mechanism": null,
+              "history_evidence": [],
+              "dimension": "信息格式·文字留存",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "需要反复核对时偏好保留可快速定位的文字",
+            "source": {
+              "id": "f-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "f-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 3,
+        "record": "f-5",
+        "accepted": [
+          {
+            "quote": "和别人借窑，要保存首次上釉的六个参数，晚些会逐项查。",
+            "profile": null,
+            "stored": true,
+            "name": "首次上釉",
+            "source": {
+              "id": "f-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "和别人借窑，要保存首次上釉的六个参数，晚些会逐项查。",
+            "profile": null,
+            "stored": true,
+            "name": "逐项查",
+            "source": {
+              "id": "f-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "f-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "f",
+    "arm": "v3_masked",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "c-4",
+        "accepted": [
+          {
+            "quote": "我在绣到一半的地方别了一枚针才出门，看不出来有什么漂亮的，回来却马上知道从哪接。",
+            "profile": null,
+            "stored": true,
+            "name": "别了一枚针",
+            "source": {
+              "id": "c-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "c-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "c-5",
+        "accepted": [
+          {
+            "quote": "柜门上可以写‘已经清了一半’，也可以指明下一个还没核的盒号。",
+            "profile": null,
+            "stored": true,
+            "name": "下一个还没核的盒号",
+            "source": {
+              "id": "c-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "c-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "c",
+    "arm": "v3",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "h-4",
+        "accepted": [
+          {
+            "quote": "今天临时借来的木台太矮，我只好跪着捆完一袋书；回去时把护膝还给了主人。",
+            "profile": null,
+            "stored": true,
+            "name": "木台太矮",
+            "source": {
+              "id": "h-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "h-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "h-5",
+        "accepted": [
+          {
+            "quote": "周末分装颜料的桌子能升降。",
+            "profile": null,
+            "stored": true,
+            "name": "分装颜料",
+            "source": {
+              "id": "h-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "h-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "h",
+    "arm": "v3",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "g-4",
+        "accepted": [
+          {
+            "quote": "我把她这句话抄进了展台预约单",
+            "profile": null,
+            "stored": true,
+            "name": "展台预约单",
+            "source": {
+              "id": "g-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "g-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 1,
+        "record": "g-5",
+        "accepted": [
+          {
+            "quote": "要给我自己挑一个义卖摊位，两处的人流量、大小都相同。",
+            "profile": null,
+            "stored": true,
+            "name": "义卖摊位",
+            "source": {
+              "id": "g-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "g-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "g",
+    "arm": "v3",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "c-4",
+        "accepted": [
+          {
+            "quote": "我在绣到一半的地方别了一枚针才出门，看不出来有什么漂亮的，回来却马上知道从哪接。",
+            "profile": null,
+            "stored": true,
+            "name": "别了一枚针",
+            "source": {
+              "id": "c-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "c-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "c-5",
+        "accepted": [
+          {
+            "quote": "柜门上可以写‘已经清了一半’，也可以指明下一个还没核的盒号。",
+            "profile": null,
+            "stored": true,
+            "name": "盒号",
+            "source": {
+              "id": "c-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "c-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "c",
+    "arm": "v3_masked",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "c-4",
+        "accepted": [
+          {
+            "quote": "我在绣到一半的地方别了一枚针才出门，看不出来有什么漂亮的，回来却马上知道从哪接。",
+            "profile": null,
+            "stored": true,
+            "name": "针",
+            "source": {
+              "id": "c-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我在绣到一半的地方别了一枚针才出门，看不出来有什么漂亮的，回来却马上知道从哪接。",
+            "profile": {
+              "scope": "刺绣到一半需要离开时",
+              "basis": "hypothesis",
+              "dimension": "任务续接·位置标记",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "刺绣暂停前在停手处别针，回来能马上接上",
+            "source": {
+              "id": "c-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "c-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 3,
+        "record": "c-5",
+        "accepted": [
+          {
+            "quote": "我在清点一柜种子，有人喊我离开半小时。",
+            "profile": null,
+            "stored": true,
+            "name": "清点",
+            "source": {
+              "id": "c-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "柜门上可以写‘已经清了一半’，也可以指明下一个还没核的盒号。",
+            "profile": null,
+            "stored": true,
+            "name": "盒号",
+            "source": {
+              "id": "c-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "c-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "c",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "f-4",
+        "accepted": [
+          {
+            "quote": "我喜欢把需要反复核对的信息留成文字，就是为了随时定位，不用从头听。",
+            "profile": null,
+            "stored": true,
+            "name": "反复核对",
+            "source": {
+              "id": "f-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我喜欢把需要反复核对的信息留成文字，就是为了随时定位，不用从头听。",
+            "profile": {
+              "scope": "信息需要反复核对时",
+              "basis": "hypothesis",
+              "dimension": "信息呈现·文字留存",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "需要反复核对时偏好留成便于定位的文字",
+            "source": {
+              "id": "f-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "f-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 1,
+        "record": "f-5",
+        "accepted": [
+          {
+            "quote": "和别人借窑，要保存首次上釉的六个参数，晚些会逐项查。",
+            "profile": null,
+            "stored": true,
+            "name": "首次上釉",
+            "source": {
+              "id": "f-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "f-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "f",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "e-4",
+        "accepted": [
+          {
+            "quote": "今天约人坐对面抄她自己的曲子，我在这边补书脊。",
+            "profile": null,
+            "stored": true,
+            "name": "补书脊",
+            "source": {
+              "id": "e-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "e-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "e-5",
+        "accepted": [
+          {
+            "quote": "周日我要把散落的旧信按年月归档。",
+            "profile": null,
+            "stored": true,
+            "name": "旧信",
+            "source": {
+              "id": "e-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "周日我要把散落的旧信按年月归档。",
+            "profile": null,
+            "stored": true,
+            "name": "按年月归档",
+            "source": {
+              "id": "e-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "e-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "e",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "b-4",
+        "accepted": [
+          {
+            "quote": "修钟师傅说六点再来。",
+            "profile": null,
+            "stored": true,
+            "name": "修钟师傅",
+            "source": {
+              "id": "b-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我一下就踏实了，没再隔会儿跑到门口看，虽然要多等一阵。",
+            "profile": {
+              "scope": "等别人按约到场时",
+              "basis": "hypothesis",
+              "dimension": "等待·时间确定性",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "约好时间后，即使多等一阵也更踏实，少去查看",
+            "source": {
+              "id": "b-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "b-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "b-5",
+        "accepted": [
+          {
+            "quote": "明天练琴中途要领印刷品。",
+            "profile": null,
+            "stored": true,
+            "name": "练琴",
+            "source": {
+              "id": "b-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "明天练琴中途要领印刷品。",
+            "profile": null,
+            "stored": true,
+            "name": "印刷品",
+            "source": {
+              "id": "b-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "b-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "b",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "e-4",
+        "accepted": [
+          {
+            "quote": "今天约人坐对面抄她自己的曲子，我在这边补书脊。",
+            "profile": null,
+            "stored": true,
+            "name": "补书脊",
+            "source": {
+              "id": "e-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "e-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "e-5",
+        "accepted": [
+          {
+            "quote": "周日我要把散落的旧信按年月归档。",
+            "profile": null,
+            "stored": true,
+            "name": "旧信",
+            "source": {
+              "id": "e-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "e-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "e",
+    "arm": "v3",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "a-4",
+        "accepted": [
+          {
+            "quote": "贴照片时，我选了能揭下来的角贴，明明比直接上胶慢。",
+            "profile": null,
+            "stored": true,
+            "name": "角贴",
+            "source": {
+              "id": "a-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "a-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "a-5",
+        "accepted": [
+          {
+            "quote": "工作间要装小隔断。",
+            "profile": null,
+            "stored": true,
+            "name": "小隔断",
+            "source": {
+              "id": "a-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "一种厚一点，卡扣可以随时重排。",
+            "profile": null,
+            "stored": true,
+            "name": "卡扣",
+            "source": {
+              "id": "a-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "a-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "a",
+    "arm": "v3_masked",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "g-4",
+        "accepted": [
+          {
+            "quote": "我把她这句话抄进了展台预约单",
+            "profile": null,
+            "stored": true,
+            "name": "展台预约单",
+            "source": {
+              "id": "g-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "g-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 1,
+        "record": "g-5",
+        "accepted": [
+          {
+            "quote": "要给我自己挑一个义卖摊位，两处的人流量、大小都相同。",
+            "profile": null,
+            "stored": true,
+            "name": "义卖摊位",
+            "source": {
+              "id": "g-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "g-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "g",
+    "arm": "v3_masked",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 1,
+        "record": "b-4",
+        "accepted": [],
+        "source": {
+          "id": "b-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 3,
+        "record": "b-5",
+        "accepted": [
+          {
+            "quote": "明天练琴中途要领印刷品。",
+            "profile": null,
+            "stored": true,
+            "name": "练琴",
+            "source": {
+              "id": "b-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "明天练琴中途要领印刷品。",
+            "profile": null,
+            "stored": true,
+            "name": "印刷品",
+            "source": {
+              "id": "b-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "b-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "b",
+    "arm": "v3_masked",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "h-4",
+        "accepted": [
+          {
+            "quote": "今天临时借来的木台太矮，我只好跪着捆完一袋书；回去时把护膝还给了主人。",
+            "profile": null,
+            "stored": true,
+            "name": "木台",
+            "source": {
+              "id": "h-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "回去时把护膝还给了主人。",
+            "profile": null,
+            "stored": true,
+            "name": "护膝",
+            "source": {
+              "id": "h-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "h-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "h-5",
+        "accepted": [
+          {
+            "quote": "周末分装颜料的桌子能升降。",
+            "profile": null,
+            "stored": true,
+            "name": "分装颜料",
+            "source": {
+              "id": "h-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "我现在想站着分，脚下的地方也够宽。",
+            "profile": {
+              "scope": "本次分装颜料，桌子可升降且脚下空间够宽",
+              "basis": "hypothesis",
+              "dimension": "操作姿势·站姿",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "这次分装颜料想站着做",
+            "source": {
+              "id": "h-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "h-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "h",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "a-4",
+        "accepted": [
+          {
+            "quote": "贴照片时，我选了能揭下来的角贴，明明比直接上胶慢。",
+            "profile": null,
+            "stored": true,
+            "name": "角贴",
+            "source": {
+              "id": "a-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "a-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "a-5",
+        "accepted": [
+          {
+            "quote": "工作间要装小隔断。",
+            "profile": null,
+            "stored": true,
+            "name": "小隔断",
+            "source": {
+              "id": "a-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "一种厚一点，卡扣可以随时重排。",
+            "profile": null,
+            "stored": true,
+            "name": "卡扣",
+            "source": {
+              "id": "a-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "a-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "a",
+    "arm": "v3",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "d-4",
+        "accepted": [
+          {
+            "quote": "我刚把自己起的菜名折起来，再听大家报名字。",
+            "profile": null,
+            "stored": true,
+            "name": "菜名",
+            "source": {
+              "id": "d-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "d-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 1,
+        "record": "d-5",
+        "accepted": [
+          {
+            "quote": "自治小组要给河湾起名，两种流程耗时一样。",
+            "profile": null,
+            "stored": true,
+            "name": "河湾起名",
+            "source": {
+              "id": "d-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "d-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "d",
+    "arm": "v3",
+    "version": "interactive-profile-3"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 2,
+        "record": "a-4",
+        "accepted": [
+          {
+            "quote": "贴照片时，我选了能揭下来的角贴，明明比直接上胶慢。",
+            "profile": null,
+            "stored": true,
+            "name": "角贴",
+            "source": {
+              "id": "a-4",
+              "version": 1
+            }
+          },
+          {
+            "quote": "贴照片时，我选了能揭下来的角贴，明明比直接上胶慢。",
+            "profile": {
+              "scope": "照片布局未定时",
+              "basis": "hypothesis",
+              "dimension": "操作·可逆性",
+              "direction": "prefer"
+            },
+            "stored": true,
+            "name": "照片布局未定时，愿意多花时间保留调整余地",
+            "source": {
+              "id": "a-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "a-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 2,
+        "record": "a-5",
+        "accepted": [
+          {
+            "quote": "工作间要装小隔断。",
+            "profile": null,
+            "stored": true,
+            "name": "小隔断",
+            "source": {
+              "id": "a-5",
+              "version": 1
+            }
+          },
+          {
+            "quote": "两种一样牢，也都付得起：一种薄一点，装上就要钻孔才能改；一种厚一点，卡扣可以随时重排。",
+            "profile": null,
+            "stored": true,
+            "name": "卡扣",
+            "source": {
+              "id": "a-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "a-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "a",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  },
+  {
+    "receipts": [
+      {
+        "proposed": 1,
+        "record": "g-4",
+        "accepted": [
+          {
+            "quote": "纪南刚又说‘我就喜欢看人来人往’，我把她这句话抄进了展台预约单，名字填的是她。",
+            "profile": null,
+            "stored": true,
+            "name": "展台预约单",
+            "source": {
+              "id": "g-4",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "g-4",
+          "version": 1
+        }
+      },
+      {
+        "proposed": 1,
+        "record": "g-5",
+        "accepted": [
+          {
+            "quote": "要给我自己挑一个义卖摊位，两处的人流量、大小都相同。",
+            "profile": null,
+            "stored": true,
+            "name": "义卖摊位",
+            "source": {
+              "id": "g-5",
+              "version": 1
+            }
+          }
+        ],
+        "source": {
+          "id": "g-5",
+          "version": 1
+        }
+      }
+    ],
+    "round": 3,
+    "person": "g",
+    "arm": "v2",
+    "version": "interactive-profile-2"
+  }
+]

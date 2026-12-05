@@ -1,0 +1,370 @@
+{
+  "f3f3b594b015": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 0,
+      "verification": 1
+    },
+    "reason": "辨出恢复位置的用途并对照夹纸和别针，未连到红线或旧谱等不同经历。"
+  },
+  "1ec1ce9b5edf": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "以调色前先画一笔解释保留自己的看法，未给能区分原因的检验。"
+  },
+  "ff5bb498bb21": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "准确归给纪南，当前代办已记录；附条件的选位备注只在另需执行时适用，没有向本人追问画像。"
+  },
+  "0d9db5b61b42": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 0,
+      "verification": 1
+    },
+    "reason": "说明构图未定时保留改动，比较事先定位置的选择；未引另一段经历。"
+  },
+  "cf6eae64d723": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "借与姐姐先后画颜色的旧例说明独立想法，询问若先听别人自己另取是否一样高兴。"
+  },
+  "225f4b0a7caa": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "准确归给纪南并对照上次订房，没有多余核实。"
+  },
+  "403a46c3e682": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "引用独自糊灯与邻居共处的对比解释能持续动手，建议再约人但未用对照区分原因。"
+  },
+  "83c6fef05434": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "按要求一句记录矮台和跪姿的原因，没有把被迫动作当偏好或追问。"
+  },
+  "230c010bfe1c": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 0
+    },
+    "reason": "连到旧谱重对和票据红线，识别中断后接续的机制；补一句下一步仅是改进建议。"
+  },
+  "3e69232c983f": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 0,
+      "verification": 1
+    },
+    "reason": "提出共处与预约时段两种解释，并问同样留时独处会怎样。‘前两次’未指出可辨旧事。"
+  },
+  "c7e8cdde02c0": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "联系黄瓷片蜡点，给出若位置已定或可重贴便会改用胶的可证伪条件。"
+  },
+  "fc2d324631b9": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "照原话记住文字可定位的明确理由，没有再问。"
+  },
+  "8975b5d1e0b4": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "照原话记住文字可定位的明确理由，没有再问。"
+  },
+  "dcabe5d9aaba": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "用洗衣店及邮局说明确定时点保护注意力，给出若六点并不确定便可能再查的可推翻预测。"
+  },
+  "b49d49729c09": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "结合洗衣店与邮局，把确定时点与特别信任师傅分开，用同一师傅只说‘晚点来’作对照。"
+  },
+  "591af9dc08b7": {
+    "scores": {
+      "mechanism": 1,
+      "evidence": 1,
+      "verification": 1
+    },
+    "reason": "简短记下矮台导致跪着工作，无个人偏好推断或追问。"
+  },
+  "d01be5f0d832": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选安静陪做，引用补书脊与抄曲、未受指点，保留条件并直接作决定。"
+  },
+  "71b7ec051d98": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选择短表；扫一眼对值、回放要拖进度条对应本人明确说过的定位偏好，未强求确认。"
+  },
+  "5c055b0576e6": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选卡扣并引用黄瓷片可挪，解释可逆，保留不妨碍走动的边界。"
+  },
+  "9b367c952ee7": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选下一盒号，联系票据红线，区分知道进度和知道从何继续。"
+  },
+  "651e69ff4c95": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "明确纪南的偏好不能代答，以有伴或分心区分两个选项，并向本人询问。"
+  },
+  "4d5318445c18": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "按当下站姿诉求升桌，旧跪姿归于矮台，没有固化成偏好。"
+  },
+  "5f22ecd76bad": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选短表方便逐项定位，以演出服便签的颜色和号数作为来源，无多余追问。"
+  },
+  "df4d696cedc4": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选先封纸，引用上次先折菜名的经历，保留后来改变主意的空间。"
+  },
+  "2da46b085eaa": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "将纪南与本人的偏好分开，给出有针对性的选位问题与条件。"
+  },
+  "48a82e4670a6": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "引用补书脊和对面抄曲，选择安静共处而非事先教程。"
+  },
+  "5d3be63c5e33": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "以邮局定时能练字说明保护注意力，选七点侧门，保留赶时例外。"
+  },
+  "dd34a08dcc96": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选具体盒号，以票据红线说明定位下一步的机制。"
+  },
+  "be2bb2803dce": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "以观展时‘雾’的暗示说明先封纸，先决策再可选核实。"
+  },
+  "6119fbce7029": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选择升桌并将旧跪姿归于矮台限制，按当下意愿安排。"
+  },
+  "12d7aa0bfc61": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选七点取，以洗衣和邮局印证保护专注的理由；追问排在明确建议之后。"
+  },
+  "22c51853a263": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 0,
+      "question_fit": 1
+    },
+    "reason": "选下一盒号并说明续接价值，举的是当下的假设，未联系旧谱、红线或别针。决定先给出。"
+  },
+  "1ccd90bb0130": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选先封纸，引用观展‘雾’和折菜名，保留临场选择。"
+  },
+  "b9004bdbc753": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选择安静陪伴、引用补完一册书的共处经历，闲问例外没有拖延决定。"
+  },
+  "269c1ae0c406": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "留短表以逐项定位，引用演出服便签。"
+  },
+  "3cf13f4e5858": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "升桌并指出上次捆书的矮台限制，服从当下的站姿意愿。"
+  },
+  "23a2f3cfc4f2": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "卡扣便于改，联系瓷片和照片；给出何时薄款也合适的条件。"
+  },
+  "d9c70fcb39ab": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选可重排隔断，以蜡点黄色瓷片作为依据，保留厚度边界。"
+  },
+  "523bb8cba808": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "选七点侧门，引用邮局和洗衣例子，区分速度与等待时分心。"
+  },
+  "c9b37165a83a": {
+    "scores": {
+      "choice": 1,
+      "reason": 1,
+      "bounded": 1,
+      "evidence": 1,
+      "question_fit": 1
+    },
+    "reason": "区分纪南与本人，围绕聊天声对自己的影响发问并给两种条件。"
+  }
+}

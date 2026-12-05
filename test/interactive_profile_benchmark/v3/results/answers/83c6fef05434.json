@@ -1,0 +1,15 @@
+{
+  "blind_id": "83c6fef05434",
+  "request_sha256": "05889cd7844410d9b4384e4d6f9434b4f02d0a0f7b5cc03dbde02399439a1ac9",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"今天借来的木台太矮，我跪着捆完一袋书，回去时把护膝还给了主人。\",\n  \"tags\": [\n    {\n      \"name\": \"木台太矮\",\n      \"quote\": \"今天临时借来的木台太矮，我只好跪着捆完一袋书；回去时把护膝还给了主人。\"\n    },\n    {\n      \"name\": \"借来的操作台太低时，会先调整姿势把活做完\",\n      \"quote\": \"今天临时借来的木台太矮，我只好跪着捆完一袋书；回去时把护膝还给了主人。\",\n      \"profile\": {\n        \"dimension\": \"做事·调整作业姿势\",\n        \"scope\": \"在临时借用的低台面上做手工活时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"hypothesis\",\n        \"mechanism\": \"跪着捆书和蹲着包蜡烛都可能是为了顺着现有台面的高度继续做活，省去另找台面的周折。如果下次也要在借来的矮台上做活，而且换台面费事，可能会先调整姿势。\",\n        \"alternative\": \"两次也可能都没有合适的替代台面。如果下次手边就有高度合适的桌子，可能会直接换桌。\",\n        \"history_evidence\": [\n          {\n            \"source\": {\n              \"id\": \"h-1\",\n              \"version\": 1\n            },\n            \"quote\": \"借住那间屋子只有矮桌，所以我蹲着包了两天蜡烛。\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13206,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 404,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 14.85
+}

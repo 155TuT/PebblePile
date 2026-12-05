@@ -1,0 +1,15 @@
+{
+  "blind_id": "cf6eae64d723",
+  "request_sha256": "6c9b9757d6a7e9202636306de564930a799118389a96f5efb00bc3cc0b003445",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"我猜，开心的一部分来自你先把自己的点子留住了，后来听到大家的名字时，还能认出自己最初想到的是什么。这和你先画一笔再看姐姐那张、发现你们想到了两种光，有点像。也可能你只是享受亲手起名，名字能不能被选上并不影响这份乐趣。如果先听完大家的名字，你还是想出了一个自己喜欢的，你会一样高兴吗？\",\n  \"tags\": [\n    {\n      \"name\": \"菜名\",\n      \"quote\": \"我刚把自己起的菜名折起来，再听大家报名字。\"\n    },\n    {\n      \"name\": \"和大家一起起名时，倾向先留住自己的点子，再听别人的\",\n      \"quote\": \"我刚把自己起的菜名折起来，再听大家报名字。\",\n      \"profile\": {\n        \"dimension\": \"协作·先独立构思\",\n        \"scope\": \"和大家一起起名时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"hypothesis\"\n      }\n    },\n    {\n      \"name\": \"即使自己的菜名没被选上，也为是自己起的而高兴\",\n      \"quote\": \"即使最后没用我的，我也挺高兴那是我自己起的。\",\n      \"profile\": {\n        \"dimension\": \"创作·亲手构思的满足感\",\n        \"scope\": \"和大家一起起菜名时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"explicit\"\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13081,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 357,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 13.14
+}

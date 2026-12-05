@@ -1,0 +1,33 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "seed": 661029,
+  "v3_source_sha256": {
+    "lib/model/Models.kt": "2a81455dd7f1e71c5d18315119d2644626c065bca0d279433bd97f7e9692b1ae",
+    "lib/algorithm/NotebookIntelligence.kt": "9c36a06561a16eec54c57da74d686e69786a2387aa67ff4755bde98cc06b4bce",
+    "lib/algorithm/ProfileMemory.kt": "4dadf3f17e555fb4c76654276c73c77f93c04d604042d61db89a6c9b01022bad",
+    "lib/algorithm/CaptureMetadata.kt": "cfb08f01269e9698d62fc41da2d7dfda169438d24a761338704f413025872237",
+    "lib/service/NoteResponder.kt": "210b4ca5cec3212fab69df2861d50f0b44f1d6f77bcc88b042cdf70d43a390f4",
+    "src/runtime/NoteHttpClient.kt": "b6b281f0f98809a37de6fed61b568a73b80960660caaa45ac816479ebcc94926"
+  },
+  "sources": {
+    "test/interactive_profile_benchmark/v3/experiment.py": "2354312a9b8fd37f9cdb0603e6659e41a4e2f91f672f83a6d180ec38466b19a4",
+    "test/interactive_profile_benchmark/v3/audit.py": "52571bc4f000b0b54bd5593f13770a78f916cda7a8d71ff2cae77ec2b3960e00",
+    "test/interactive_profile_benchmark/v3/CrossDomain.kt": "4b077be0afe4bd0288cb7f7b4cbe66d4818cdd80d7204f534c04f21f28d71646",
+    "test/interactive_profile_benchmark/v3/V2Adapter.kt": "52b847f0665b819251c32a20f19ee0a8f45f7ba2dbef5ba8936ac0498ba2d2be",
+    "test/interactive_profile_benchmark/v3/V3Adapter.kt": "51e86426b18024349896efbbff85950b1205ef2708e86f0f0ba57a8a873629ab",
+    "test/interactive_profile_benchmark/v3/preregistration.json": "32f6c76d4251e4db061c2553e7bc0e34fd317d853f0d27ba3dad6f42906e2997",
+    "test/interactive_profile_benchmark/v3/v2-baseline.zip": "334394728d6f58d101e39e50241681b5e7953ab46599e6adc91665946c75e1f4",
+    "test/interactive_profile_benchmark/run.py": "a02eda71b765024d9937adae7cbf0c5030f692c9fbaff9f01957e6b5c086367e"
+  },
+  "driver_and_production_sha256": {
+    "v2": [
+      "426814c4569c6416b5f91bb1e1075557d11aa79b0f9ceaa5ca3a346b9b73cafe",
+      "0804216e6d0e50c0dfd2ca9621ede015e56af03d092ddedff61907b110d103b5"
+    ],
+    "v3": [
+      "9ce44803493ba3d1e8087d9c6c737e841b7d981531aa81d89536352ee6fcab7d",
+      "b51c28227e9338390faa0702e7514c980c21bfff798ccb47affa716f991e372c"
+    ]
+  }
+}

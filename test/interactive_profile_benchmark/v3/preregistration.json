@@ -1,0 +1,41 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning": "low",
+  "seed": 661029,
+  "subjects": 8,
+  "stages": 2,
+  "calls": 40,
+  "history_budget": 12000,
+  "cohorts": {
+    "implicit": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "explicit": [
+      "f"
+    ],
+    "boundary": [
+      "g",
+      "h"
+    ]
+  },
+  "arms": {
+    "round1": [
+      "v2",
+      "v3"
+    ],
+    "round2": [
+      "v2",
+      "v3",
+      "v3_masked"
+    ]
+  },
+  "ablation": "v3_masked shares v3 first answer and all local ingestion. Remove only the first tentative card citing the first model turn; if none, the first accepted profile card citing that turn. Keep all other fields, raw evidence, prior cards, and system instructions identical. If no card exists make an independent same-input call and label the null intervention.",
+  "inputs_sha256": {
+    "people.json": "bfe32284745517e8aed086a279b5d87502bf45e77f0f149e6378de1a9d6d68a2",
+    "rubric.json": "8ff85cba7910fc948c31b6c22f08efb90e7479b2dbd171a0a794c088bb56e161"
+  }
+}

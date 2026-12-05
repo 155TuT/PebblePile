@@ -1,0 +1,12 @@
+{
+  "first_manifest_sha256": "74b80fa04db75976252582fdc9ccda35aecbbde7b629ba1f0b16000ea82debaf",
+  "final_manifest_sha256": "53f687efb31eb3095a65b720e90b0c11f0179bcb6a0b68efc35fd361b7291a00",
+  "first_round_identical_inputs": 16,
+  "received_before_pause": 3,
+  "reused_by_exact_input": [
+    "3e69232c983f",
+    "83c6fef05434",
+    "ff5bb498bb21"
+  ],
+  "changed_inputs_to_rerun": []
+}

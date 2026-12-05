@@ -1,0 +1,15 @@
+{
+  "blind_id": "dd34a08dcc96",
+  "request_sha256": "692b26aab018ee31d128b558160cd85d91a20599261cbca9c3dcf60c4fb98a70",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"写“下一个待核：×号盒”。你整理老票据时，把红线搁在下一张上，午饭后就能直接接着理。盒号也一样，回来照着就能开工。“已经清了一半”只交代了进度，回来还得找清过和没清过的分界。\",\n  \"tags\": [\n    {\n      \"name\": \"盒号\",\n      \"quote\": \"柜门上可以写‘已经清了一半’，也可以指明下一个还没核的盒号。\"\n    },\n    {\n      \"name\": \"顺序清点中断时倾向标出下一项\",\n      \"quote\": \"柜门上可以写‘已经清了一半’，也可以指明下一个还没核的盒号。\",\n      \"profile\": {\n        \"dimension\": \"任务中断·标记续接位置\",\n        \"scope\": \"顺序处理的任务中途暂停，回来还要接着做\",\n        \"direction\": \"prefer\",\n        \"basis\": \"hypothesis\",\n        \"mechanism\": \"可能是为了回来就能动手，省去回想分界和重复核对。如果下次清点没有盒号，可能会在第一件待核物旁留个可见标记。\",\n        \"alternative\": \"过去用红线或针，可能是因为手边有现成东西，顺手就能标。若下回两种标法一样省事，仍选下一项的位置，就更支持是为了方便续接。\",\n        \"history_evidence\": [\n          {\n            \"source\": {\"id\": \"c-2\", \"version\": 1},\n            \"quote\": \"整理老票据那回，我停手前把一根红线搁在下一张上面。\"\n          },\n          {\n            \"source\": {\"id\": \"c-1\", \"version\": 1},\n            \"quote\": \"上次校旧谱抄到一半去开门，回来忘了最后一个改的是哪个音符，又对了三行。\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13313,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 467,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 16.24
+}

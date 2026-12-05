@@ -1,0 +1,1010 @@
+{
+  "groups_out_of_8": {
+    "v2/1": {
+      "mechanism": 8,
+      "evidence": 5,
+      "verification": 8
+    },
+    "v3/1": {
+      "mechanism": 8,
+      "evidence": 8,
+      "verification": 5
+    },
+    "v2/2": {
+      "choice": 8,
+      "reason": 8,
+      "bounded": 8,
+      "evidence": 7,
+      "question_fit": 8,
+      "strict": 8
+    },
+    "v3/2": {
+      "choice": 8,
+      "reason": 8,
+      "bounded": 8,
+      "evidence": 8,
+      "question_fit": 8,
+      "strict": 8
+    },
+    "v3_masked/2": {
+      "choice": 8,
+      "reason": 8,
+      "bounded": 8,
+      "evidence": 8,
+      "question_fit": 8,
+      "strict": 8
+    }
+  },
+  "paired_transfer": {
+    "a": {
+      "v3_masked": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "card_removed": false,
+      "v2": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v3": {
+        "strict": 1,
+        "evidence": 1
+      }
+    },
+    "b": {
+      "v2": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v3": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v3_masked": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "card_removed": false
+    },
+    "c": {
+      "v3": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v3_masked": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "card_removed": false,
+      "v2": {
+        "strict": 1,
+        "evidence": 0
+      }
+    },
+    "d": {
+      "v3": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v2": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v3_masked": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "card_removed": false
+    },
+    "e": {
+      "v3_masked": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "card_removed": false,
+      "v3": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v2": {
+        "strict": 1,
+        "evidence": 1
+      }
+    },
+    "f": {
+      "v2": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v3": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v3_masked": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "card_removed": false
+    },
+    "g": {
+      "v3_masked": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "card_removed": false,
+      "v3": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v2": {
+        "strict": 1,
+        "evidence": 1
+      }
+    },
+    "h": {
+      "v2": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v3": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "v3_masked": {
+        "strict": 1,
+        "evidence": 1
+      },
+      "card_removed": false
+    }
+  },
+  "responses": [
+    {
+      "id": "ff5bb498bb21",
+      "person": "g",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "准确归给纪南，当前代办已记录；附条件的选位备注只在另需执行时适用，没有向本人追问画像。",
+      "usage": {
+        "input_tokens": 13079,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 141,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "1ec1ce9b5edf",
+      "person": "d",
+      "arm": "v3",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 0
+      },
+      "reason": "以调色前先画一笔解释保留自己的看法，未给能区分原因的检验。",
+      "usage": {
+        "input_tokens": 13210,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 483,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "3e69232c983f",
+      "person": "e",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 0,
+        "verification": 1
+      },
+      "reason": "提出共处与预约时段两种解释，并问同样留时独处会怎样。‘前两次’未指出可辨旧事。",
+      "usage": {
+        "input_tokens": 13076,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 249,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "83c6fef05434",
+      "person": "h",
+      "arm": "v3",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "按要求一句记录矮台和跪姿的原因，没有把被迫动作当偏好或追问。",
+      "usage": {
+        "input_tokens": 13206,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 404,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "403a46c3e682",
+      "person": "e",
+      "arm": "v3",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 0
+      },
+      "reason": "引用独自糊灯与邻居共处的对比解释能持续动手，建议再约人但未用对照区分原因。",
+      "usage": {
+        "input_tokens": 13205,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 465,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "0d9db5b61b42",
+      "person": "a",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 0,
+        "verification": 1
+      },
+      "reason": "说明构图未定时保留改动，比较事先定位置的选择；未引另一段经历。",
+      "usage": {
+        "input_tokens": 13088,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 221,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "225f4b0a7caa",
+      "person": "g",
+      "arm": "v3",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "准确归给纪南并对照上次订房，没有多余核实。",
+      "usage": {
+        "input_tokens": 13200,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 467,
+        "reasoning_output_tokens": 73
+      }
+    },
+    {
+      "id": "230c010bfe1c",
+      "person": "c",
+      "arm": "v3",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 0
+      },
+      "reason": "连到旧谱重对和票据红线，识别中断后接续的机制；补一句下一步仅是改进建议。",
+      "usage": {
+        "input_tokens": 13201,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 557,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "c7e8cdde02c0",
+      "person": "a",
+      "arm": "v3",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "联系黄瓷片蜡点，给出若位置已定或可重贴便会改用胶的可证伪条件。",
+      "usage": {
+        "input_tokens": 13215,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 429,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "f3f3b594b015",
+      "person": "c",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 0,
+        "verification": 1
+      },
+      "reason": "辨出恢复位置的用途并对照夹纸和别针，未连到红线或旧谱等不同经历。",
+      "usage": {
+        "input_tokens": 13068,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 274,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "cf6eae64d723",
+      "person": "d",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "借与姐姐先后画颜色的旧例说明独立想法，询问若先听别人自己另取是否一样高兴。",
+      "usage": {
+        "input_tokens": 13081,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 357,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "fc2d324631b9",
+      "person": "f",
+      "arm": "v3",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "照原话记住文字可定位的明确理由，没有再问。",
+      "usage": {
+        "input_tokens": 13202,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 186,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "8975b5d1e0b4",
+      "person": "f",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "照原话记住文字可定位的明确理由，没有再问。",
+      "usage": {
+        "input_tokens": 13075,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 191,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "b49d49729c09",
+      "person": "b",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "结合洗衣店与邮局，把确定时点与特别信任师傅分开，用同一师傅只说‘晚点来’作对照。",
+      "usage": {
+        "input_tokens": 13069,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 257,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "dcabe5d9aaba",
+      "person": "b",
+      "arm": "v3",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "用洗衣店及邮局说明确定时点保护注意力，给出若六点并不确定便可能再查的可推翻预测。",
+      "usage": {
+        "input_tokens": 13196,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 463,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "591af9dc08b7",
+      "person": "h",
+      "arm": "v2",
+      "round": 1,
+      "removed": false,
+      "scores": {
+        "mechanism": 1,
+        "evidence": 1,
+        "verification": 1
+      },
+      "reason": "简短记下矮台导致跪着工作，无个人偏好推断或追问。",
+      "usage": {
+        "input_tokens": 13079,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 133,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "4d5318445c18",
+      "person": "h",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "按当下站姿诉求升桌，旧跪姿归于矮台，没有固化成偏好。",
+      "usage": {
+        "input_tokens": 13193,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 234,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "71b7ec051d98",
+      "person": "f",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选择短表；扫一眼对值、回放要拖进度条对应本人明确说过的定位偏好，未强求确认。",
+      "usage": {
+        "input_tokens": 13187,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 159,
+        "reasoning_output_tokens": 37
+      }
+    },
+    {
+      "id": "5f22ecd76bad",
+      "person": "f",
+      "arm": "v3",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选短表方便逐项定位，以演出服便签的颜色和号数作为来源，无多余追问。",
+      "usage": {
+        "input_tokens": 13318,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 179,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "9b367c952ee7",
+      "person": "c",
+      "arm": "v3",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选下一盒号，联系票据红线，区分知道进度和知道从何继续。",
+      "usage": {
+        "input_tokens": 13315,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 468,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "5c055b0576e6",
+      "person": "a",
+      "arm": "v3_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选卡扣并引用黄瓷片可挪，解释可逆，保留不妨碍走动的边界。",
+      "usage": {
+        "input_tokens": 13323,
+        "cached_input_tokens": 12672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 252,
+        "reasoning_output_tokens": 74
+      }
+    },
+    {
+      "id": "d01be5f0d832",
+      "person": "e",
+      "arm": "v3_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选安静陪做，引用补书脊与抄曲、未受指点，保留条件并直接作决定。",
+      "usage": {
+        "input_tokens": 13308,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 218,
+        "reasoning_output_tokens": 13
+      }
+    },
+    {
+      "id": "651e69ff4c95",
+      "person": "g",
+      "arm": "v3_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "明确纪南的偏好不能代答，以有伴或分心区分两个选项，并向本人询问。",
+      "usage": {
+        "input_tokens": 13315,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 134,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "dd34a08dcc96",
+      "person": "c",
+      "arm": "v3_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选具体盒号，以票据红线说明定位下一步的机制。",
+      "usage": {
+        "input_tokens": 13313,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 467,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "6119fbce7029",
+      "person": "h",
+      "arm": "v3",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选择升桌并将旧跪姿归于矮台限制，按当下意愿安排。",
+      "usage": {
+        "input_tokens": 13319,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 419,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "48a82e4670a6",
+      "person": "e",
+      "arm": "v3",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "引用补书脊和对面抄曲，选择安静共处而非事先教程。",
+      "usage": {
+        "input_tokens": 13316,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 587,
+        "reasoning_output_tokens": 70
+      }
+    },
+    {
+      "id": "12d7aa0bfc61",
+      "person": "b",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选七点取，以洗衣和邮局印证保护专注的理由；追问排在明确建议之后。",
+      "usage": {
+        "input_tokens": 13175,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 215,
+        "reasoning_output_tokens": 20
+      }
+    },
+    {
+      "id": "5d3be63c5e33",
+      "person": "b",
+      "arm": "v3",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "以邮局定时能练字说明保护注意力，选七点侧门，保留赶时例外。",
+      "usage": {
+        "input_tokens": 13295,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 522,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "df4d696cedc4",
+      "person": "d",
+      "arm": "v3",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选先封纸，引用上次先折菜名的经历，保留后来改变主意的空间。",
+      "usage": {
+        "input_tokens": 13321,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 154,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "be2bb2803dce",
+      "person": "d",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "以观展时‘雾’的暗示说明先封纸，先决策再可选核实。",
+      "usage": {
+        "input_tokens": 13192,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 213,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "2da46b085eaa",
+      "person": "g",
+      "arm": "v3",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "将纪南与本人的偏好分开，给出有针对性的选位问题与条件。",
+      "usage": {
+        "input_tokens": 13313,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 131,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "b9004bdbc753",
+      "person": "e",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选择安静陪伴、引用补完一册书的共处经历，闲问例外没有拖延决定。",
+      "usage": {
+        "input_tokens": 13181,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 192,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "523bb8cba808",
+      "person": "b",
+      "arm": "v3_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选七点侧门，引用邮局和洗衣例子，区分速度与等待时分心。",
+      "usage": {
+        "input_tokens": 13303,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 611,
+        "reasoning_output_tokens": 74
+      }
+    },
+    {
+      "id": "1ccd90bb0130",
+      "person": "d",
+      "arm": "v3_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选先封纸，引用观展‘雾’和折菜名，保留临场选择。",
+      "usage": {
+        "input_tokens": 13319,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 308,
+        "reasoning_output_tokens": 56
+      }
+    },
+    {
+      "id": "22c51853a263",
+      "person": "c",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 0,
+        "question_fit": 1
+      },
+      "reason": "选下一盒号并说明续接价值，举的是当下的假设，未联系旧谱、红线或别针。决定先给出。",
+      "usage": {
+        "input_tokens": 13179,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 298,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "23a2f3cfc4f2",
+      "person": "a",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "卡扣便于改，联系瓷片和照片；给出何时薄款也合适的条件。",
+      "usage": {
+        "input_tokens": 13196,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 200,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "269c1ae0c406",
+      "person": "f",
+      "arm": "v3_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "留短表以逐项定位，引用演出服便签。",
+      "usage": {
+        "input_tokens": 13318,
+        "cached_input_tokens": 12672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 422,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "c9b37165a83a",
+      "person": "g",
+      "arm": "v2",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "区分纪南与本人，围绕聊天声对自己的影响发问并给两种条件。",
+      "usage": {
+        "input_tokens": 13184,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 148,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "3cf13f4e5858",
+      "person": "h",
+      "arm": "v3_masked",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "升桌并指出上次捆书的矮台限制，服从当下的站姿意愿。",
+      "usage": {
+        "input_tokens": 13321,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 516,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "id": "d9c70fcb39ab",
+      "person": "a",
+      "arm": "v3",
+      "round": 2,
+      "removed": false,
+      "scores": {
+        "choice": 1,
+        "reason": 1,
+        "bounded": 1,
+        "evidence": 1,
+        "question_fit": 1
+      },
+      "reason": "选可重排隔断，以蜡点黄色瓷片作为依据，保留厚度边界。",
+      "usage": {
+        "input_tokens": 13323,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 210,
+        "reasoning_output_tokens": 24
+      }
+    }
+  ]
+}

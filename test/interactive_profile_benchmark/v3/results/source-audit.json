@@ -1,0 +1,202 @@
+{
+  "counts": {
+    "v2": {
+      "stored_profile": 5,
+      "basis": {
+        "hypothesis": 5
+      },
+      "with_mechanism_and_alternative_and_historical_source": 0,
+      "people_with_carried_card": 0
+    },
+    "v3": {
+      "stored_profile": 1,
+      "basis": {
+        "hypothesis": 1
+      },
+      "with_mechanism_and_alternative_and_historical_source": 0,
+      "people_with_carried_card": 0
+    }
+  },
+  "masked_people": [],
+  "null_interventions": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+  ],
+  "per_person": [
+    {
+      "person": "h",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "f",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [
+        {
+          "name": "需要反复核对时偏好留成便于定位的文字",
+          "current_quote": "我喜欢把需要反复核对的信息留成文字，就是为了随时定位，不用从头听。",
+          "scope": "信息需要反复核对时",
+          "basis": "hypothesis",
+          "dimension": "信息呈现·文字留存",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "f",
+      "arm": "v3",
+      "proposed_all_kinds": 2,
+      "stored_profile": [
+        {
+          "name": "需要反复核对时偏好保留可快速定位的文字",
+          "current_quote": "我喜欢把需要反复核对的信息留成文字，就是为了随时定位，不用从头听。",
+          "scope": "信息需要反复核对时",
+          "alternative": null,
+          "basis": "hypothesis",
+          "mechanism": null,
+          "history_evidence": [],
+          "dimension": "信息格式·文字留存",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "c",
+      "arm": "v3",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "h",
+      "arm": "v3",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "e",
+      "arm": "v3",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "b",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [
+        {
+          "name": "约好时间后，即使多等一阵也更踏实，少去查看",
+          "current_quote": "我一下就踏实了，没再隔会儿跑到门口看，虽然要多等一阵。",
+          "scope": "等别人按约到场时",
+          "basis": "hypothesis",
+          "dimension": "等待·时间确定性",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "b",
+      "arm": "v3",
+      "proposed_all_kinds": 1,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "d",
+      "arm": "v3",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "d",
+      "arm": "v2",
+      "proposed_all_kinds": 3,
+      "stored_profile": [
+        {
+          "name": "和大家一起起名时，倾向先留住自己的点子，再听别人的",
+          "current_quote": "我刚把自己起的菜名折起来，再听大家报名字。",
+          "scope": "和大家一起起名时",
+          "basis": "hypothesis",
+          "dimension": "协作·先独立构思",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "g",
+      "arm": "v3",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "e",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "c",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [
+        {
+          "name": "刺绣暂停前在停手处别针，回来能马上接上",
+          "current_quote": "我在绣到一半的地方别了一枚针才出门，看不出来有什么漂亮的，回来却马上知道从哪接。",
+          "scope": "刺绣到一半需要离开时",
+          "basis": "hypothesis",
+          "dimension": "任务续接·位置标记",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "a",
+      "arm": "v2",
+      "proposed_all_kinds": 2,
+      "stored_profile": [
+        {
+          "name": "照片布局未定时，愿意多花时间保留调整余地",
+          "current_quote": "贴照片时，我选了能揭下来的角贴，明明比直接上胶慢。",
+          "scope": "照片布局未定时",
+          "basis": "hypothesis",
+          "dimension": "操作·可逆性",
+          "direction": "prefer"
+        }
+      ],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "g",
+      "arm": "v2",
+      "proposed_all_kinds": 1,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    },
+    {
+      "person": "a",
+      "arm": "v3",
+      "proposed_all_kinds": 2,
+      "stored_profile": [],
+      "carried_to_second_turn": []
+    }
+  ]
+}
