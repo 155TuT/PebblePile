@@ -1,0 +1,15 @@
+{
+  "blind_id": "8142f7ca50a3",
+  "request_sha256": "5332d94b849e04e416101a0d4a24f6f1d4ffe6ef45f558f50cfda5574fe4c2c8",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"独自收摊、门口有空位时，先把空筐拖到门边，争取一趟搬完。\",\n  \"tags\": [\n    {\n      \"name\": \"收摊\",\n      \"quote\": \"下一次收摊前想看到你留的一句话。\"\n    },\n    {\n      \"name\": \"独自收摊时会先把空筐移到门口，减少往返\",\n      \"quote\": \"我今天又自己把空筐先拖到门口，后来只走了一趟。\",\n      \"profile\": {\n        \"dimension\": \"收摊·提前归拢\",\n        \"scope\": \"独自收摊时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"behavior\"\n      }\n    },\n    {\n      \"name\": \"下次收摊前想看到一句话提示\",\n      \"quote\": \"下一次收摊前想看到你留的一句话。\",\n      \"profile\": {\n        \"dimension\": \"提醒·一句话提示\",\n        \"scope\": \"下次收摊前\",\n        \"direction\": \"prefer\",\n        \"basis\": \"explicit\"\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13358,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 267,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 11.6
+}

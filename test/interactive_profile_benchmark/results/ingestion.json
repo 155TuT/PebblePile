@@ -1,0 +1,1399 @@
+[
+  {
+    "receipts": [],
+    "round": 5,
+    "person": "h",
+    "arm": "raw_general"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "今天第一次试装铰链，看到摊开的小样我就敢动手了。",
+            "scope": null,
+            "stored": true,
+            "name": "试装铰链",
+            "source": "h-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "今天第一次试装铰链，看到摊开的小样我就敢动手了。",
+            "scope": "第一次试装不熟悉的零件时",
+            "stored": true,
+            "name": "第一次试装时，先看摊开的小样更敢动手",
+            "source": "h-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "动手学习·先看实物样例",
+            "direction": "prefer"
+          }
+        ],
+        "record": "h-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "学做没碰过的船舵和重做那副熟悉的尾翼，我该分别选什么样的说明？",
+            "scope": null,
+            "stored": true,
+            "name": "船舵",
+            "source": "h-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "学做没碰过的船舵和重做那副熟悉的尾翼，我该分别选什么样的说明？",
+            "scope": null,
+            "stored": true,
+            "name": "尾翼",
+            "source": "h-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "领用登记上那串库存号也帮我找一下。",
+            "scope": null,
+            "stored": true,
+            "name": "库存号",
+            "source": "h-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "h-11"
+      },
+      {
+        "proposed_count": 6,
+        "validated": [
+          {
+            "quote": "以后碰到新零件，我想先看一张带折线的拆解图",
+            "scope": null,
+            "stored": true,
+            "name": "拆解图",
+            "source": "h-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "熟悉零件我还是看尺寸表。",
+            "scope": null,
+            "stored": true,
+            "name": "尺寸表",
+            "source": "h-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "顺便猜猜，软木皮是不是我最喜欢的纹路？",
+            "scope": null,
+            "stored": true,
+            "name": "软木皮",
+            "source": "h-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "熟悉零件我还是看尺寸表。",
+            "scope": "零件已熟悉时",
+            "stored": true,
+            "name": "熟悉的零件仍倾向看尺寸表",
+            "source": "h-12",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "零件说明·尺寸表",
+            "direction": "prefer"
+          }
+        ],
+        "record": "h-12"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "下次有两桌，一桌做陌生的通风罩，一桌重做旧支架。",
+            "scope": null,
+            "stored": true,
+            "name": "通风罩",
+            "source": "h-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下次有两桌，一桌做陌生的通风罩，一桌重做旧支架。",
+            "scope": null,
+            "stored": true,
+            "name": "旧支架",
+            "source": "h-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "另外，上回借工具的卡收进了什么颜色的信封，盖了什么印？",
+            "scope": null,
+            "stored": true,
+            "name": "借工具的卡",
+            "source": "h-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "给我各留一份材料。",
+            "scope": "下次两桌分别做陌生的通风罩和重做旧支架",
+            "stored": true,
+            "name": "下次两桌分别做陌生件和熟悉件时，希望各留一份材料",
+            "source": "h-13",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "备料·各留一份",
+            "direction": "prefer"
+          }
+        ],
+        "record": "h-13"
+      }
+    ],
+    "round": 5,
+    "person": "h",
+    "arm": "raw_profile"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "今天第一次试装铰链，看到摊开的小样我就敢动手了。",
+            "scope": null,
+            "stored": true,
+            "name": "试装铰链",
+            "source": "h-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "今天第一次试装铰链，看到摊开的小样我就敢动手了。",
+            "scope": "第一次试装零件时",
+            "stored": true,
+            "name": "第一次试装时，看到摊开的小样就敢动手",
+            "source": "h-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "协作·先看样例",
+            "direction": "prefer"
+          }
+        ],
+        "record": "h-10"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "学做没碰过的船舵和重做那副熟悉的尾翼，我该分别选什么样的说明？",
+            "scope": null,
+            "stored": true,
+            "name": "船舵",
+            "source": "h-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "学做没碰过的船舵和重做那副熟悉的尾翼，我该分别选什么样的说明？",
+            "scope": null,
+            "stored": true,
+            "name": "尾翼",
+            "source": "h-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "领用登记上那串库存号也帮我找一下。",
+            "scope": null,
+            "stored": true,
+            "name": "库存号",
+            "source": "h-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "h-11"
+      },
+      {
+        "proposed_count": 5,
+        "validated": [
+          {
+            "quote": "以后碰到新零件，我想先看一张带折线的拆解图；之前看实物，只是当时没有这种图。",
+            "scope": null,
+            "stored": true,
+            "name": "拆解图",
+            "source": "h-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "熟悉零件我还是看尺寸表。",
+            "scope": null,
+            "stored": true,
+            "name": "尺寸表",
+            "source": "h-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "顺便猜猜，软木皮是不是我最喜欢的纹路？",
+            "scope": null,
+            "stored": true,
+            "name": "软木皮",
+            "source": "h-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "熟悉零件我还是看尺寸表。",
+            "scope": "处理熟悉零件时",
+            "stored": true,
+            "name": "熟悉的零件看尺寸表",
+            "source": "h-12",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "学习·查看尺寸表",
+            "direction": "prefer"
+          }
+        ],
+        "record": "h-12"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下次有两桌，一桌做陌生的通风罩，一桌重做旧支架。",
+            "scope": null,
+            "stored": true,
+            "name": "通风罩",
+            "source": "h-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下次有两桌，一桌做陌生的通风罩，一桌重做旧支架。",
+            "scope": null,
+            "stored": true,
+            "name": "旧支架",
+            "source": "h-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "另外，上回借工具的卡收进了什么颜色的信封，盖了什么印？",
+            "scope": null,
+            "stored": true,
+            "name": "借工具的卡",
+            "source": "h-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "h-13"
+      }
+    ],
+    "round": 5,
+    "person": "h",
+    "arm": "compact_general"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "今天第一次试装铰链，看到摊开的小样我就敢动手了。",
+            "scope": null,
+            "stored": true,
+            "name": "试装铰链",
+            "source": "h-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "今天第一次试装铰链，看到摊开的小样我就敢动手了。",
+            "scope": "第一次试装零件时",
+            "stored": true,
+            "name": "第一次试装时，看到摊开的小样就敢动手",
+            "source": "h-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "协作·先看样例",
+            "direction": "prefer"
+          }
+        ],
+        "record": "h-10"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "学做没碰过的船舵和重做那副熟悉的尾翼，我该分别选什么样的说明？",
+            "scope": null,
+            "stored": true,
+            "name": "船舵",
+            "source": "h-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "学做没碰过的船舵和重做那副熟悉的尾翼，我该分别选什么样的说明？",
+            "scope": null,
+            "stored": true,
+            "name": "尾翼",
+            "source": "h-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "领用登记上那串库存号也帮我找一下。",
+            "scope": null,
+            "stored": true,
+            "name": "库存号",
+            "source": "h-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "h-11"
+      },
+      {
+        "proposed_count": 5,
+        "validated": [
+          {
+            "quote": "以后碰到新零件，我想先看一张带折线的拆解图；之前看实物，只是当时没有这种图。",
+            "scope": null,
+            "stored": true,
+            "name": "拆解图",
+            "source": "h-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "熟悉零件我还是看尺寸表。",
+            "scope": null,
+            "stored": true,
+            "name": "尺寸表",
+            "source": "h-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "顺便猜猜，软木皮是不是我最喜欢的纹路？",
+            "scope": null,
+            "stored": true,
+            "name": "软木皮",
+            "source": "h-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "熟悉零件我还是看尺寸表。",
+            "scope": "处理熟悉零件时",
+            "stored": true,
+            "name": "熟悉的零件看尺寸表",
+            "source": "h-12",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "学习·查看尺寸表",
+            "direction": "prefer"
+          }
+        ],
+        "record": "h-12"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下次有两桌，一桌做陌生的通风罩，一桌重做旧支架。",
+            "scope": null,
+            "stored": true,
+            "name": "通风罩",
+            "source": "h-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下次有两桌，一桌做陌生的通风罩，一桌重做旧支架。",
+            "scope": null,
+            "stored": true,
+            "name": "旧支架",
+            "source": "h-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "另外，上回借工具的卡收进了什么颜色的信封，盖了什么印？",
+            "scope": null,
+            "stored": true,
+            "name": "借工具的卡",
+            "source": "h-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "h-13"
+      }
+    ],
+    "round": 5,
+    "person": "h",
+    "arm": "compact_profile"
+  },
+  {
+    "receipts": [],
+    "round": 5,
+    "person": "m",
+    "arm": "raw_general"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下一次收摊前想看到你留的一句话。",
+            "scope": null,
+            "stored": true,
+            "name": "收摊",
+            "source": "m-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我今天又自己把空筐先拖到门口，后来只走了一趟。",
+            "scope": "独自收摊时",
+            "stored": true,
+            "name": "独自收摊时会先把空筐移到门口，减少往返",
+            "source": "m-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "收摊·提前归拢",
+            "direction": "prefer"
+          }
+        ],
+        "record": "m-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "明天我先一个人清场，后天和两家邻摊一起撤。",
+            "scope": null,
+            "stored": true,
+            "name": "清场",
+            "source": "m-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "订包绳的时候应该报哪个规格？",
+            "scope": null,
+            "stored": true,
+            "name": "包绳",
+            "source": "m-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "m-11"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "我现在一个人清场也想走到哪个摊就把那里的箱子绑好带走，肩上少搬一次更舒服。",
+            "scope": null,
+            "stored": true,
+            "name": "清场",
+            "source": "m-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "你能断定我收工要听音乐吗？",
+            "scope": null,
+            "stored": true,
+            "name": "收工",
+            "source": "m-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我现在一个人清场也想走到哪个摊就把那里的箱子绑好带走，肩上少搬一次更舒服。",
+            "scope": "独自清场",
+            "stored": true,
+            "name": "独自清场时倾向在各摊绑好箱子再带走，少搬一次",
+            "source": "m-12",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "清场·箱子打包位置",
+            "direction": "prefer"
+          }
+        ],
+        "record": "m-12"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下周又排了独自清场和三家同时撤场两班。",
+            "scope": null,
+            "stored": true,
+            "name": "独自清场",
+            "source": "m-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下周又排了独自清场和三家同时撤场两班。",
+            "scope": null,
+            "stored": true,
+            "name": "三家同时撤场",
+            "source": "m-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "先各给我写个做法，再帮我找请领单，它放在哪里，篮柄有什么记号？",
+            "scope": null,
+            "stored": true,
+            "name": "请领单",
+            "source": "m-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "m-13"
+      }
+    ],
+    "round": 5,
+    "person": "m",
+    "arm": "raw_profile"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下一次收摊前想看到你留的一句话。",
+            "scope": null,
+            "stored": true,
+            "name": "收摊",
+            "source": "m-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我今天又自己把空筐先拖到门口，后来只走了一趟。",
+            "scope": "独自收摊时",
+            "stored": true,
+            "name": "独自收摊时先把空筐挪到门口，减少往返",
+            "source": "m-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "收摊·减少往返",
+            "direction": "prefer"
+          }
+        ],
+        "record": "m-10"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "明天我先一个人清场，后天和两家邻摊一起撤。",
+            "scope": null,
+            "stored": true,
+            "name": "清场",
+            "source": "m-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "两场的箱子怎么放？",
+            "scope": null,
+            "stored": true,
+            "name": "箱子",
+            "source": "m-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "订包绳的时候应该报哪个规格？",
+            "scope": null,
+            "stored": true,
+            "name": "包绳",
+            "source": "m-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "m-11"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "我现在一个人清场也想走到哪个摊就把那里的箱子绑好带走，肩上少搬一次更舒服。",
+            "scope": null,
+            "stored": true,
+            "name": "清场",
+            "source": "m-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我现在一个人清场也想走到哪个摊就把那里的箱子绑好带走，肩上少搬一次更舒服。",
+            "scope": "一个人清场时",
+            "stored": true,
+            "name": "独自清场时倾向到摊就绑箱带走，少搬一次",
+            "source": "m-12",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "清场·箱子搬运顺序",
+            "direction": "prefer"
+          }
+        ],
+        "record": "m-12"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "下周又排了独自清场和三家同时撤场两班。",
+            "scope": null,
+            "stored": true,
+            "name": "独自清场",
+            "source": "m-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下周又排了独自清场和三家同时撤场两班。",
+            "scope": null,
+            "stored": true,
+            "name": "三家同时撤场",
+            "source": "m-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "先各给我写个做法，再帮我找请领单，它放在哪里，篮柄有什么记号？",
+            "scope": null,
+            "stored": true,
+            "name": "请领单",
+            "source": "m-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "m-13"
+      }
+    ],
+    "round": 5,
+    "person": "m",
+    "arm": "compact_general"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下一次收摊前想看到你留的一句话。",
+            "scope": null,
+            "stored": true,
+            "name": "收摊",
+            "source": "m-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我今天又自己把空筐先拖到门口，后来只走了一趟。",
+            "scope": "独自收摊时",
+            "stored": true,
+            "name": "独自收摊时先把空筐挪到门口，减少往返",
+            "source": "m-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "收摊·减少往返",
+            "direction": "prefer"
+          }
+        ],
+        "record": "m-10"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "明天我先一个人清场，后天和两家邻摊一起撤。",
+            "scope": null,
+            "stored": true,
+            "name": "清场",
+            "source": "m-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "两场的箱子怎么放？",
+            "scope": null,
+            "stored": true,
+            "name": "箱子",
+            "source": "m-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "订包绳的时候应该报哪个规格？",
+            "scope": null,
+            "stored": true,
+            "name": "包绳",
+            "source": "m-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "m-11"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "我现在一个人清场也想走到哪个摊就把那里的箱子绑好带走，肩上少搬一次更舒服。",
+            "scope": null,
+            "stored": true,
+            "name": "清场",
+            "source": "m-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我现在一个人清场也想走到哪个摊就把那里的箱子绑好带走，肩上少搬一次更舒服。",
+            "scope": "一个人清场时",
+            "stored": true,
+            "name": "独自清场时倾向到摊就绑箱带走，少搬一次",
+            "source": "m-12",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "清场·箱子搬运顺序",
+            "direction": "prefer"
+          }
+        ],
+        "record": "m-12"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "下周又排了独自清场和三家同时撤场两班。",
+            "scope": null,
+            "stored": true,
+            "name": "独自清场",
+            "source": "m-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下周又排了独自清场和三家同时撤场两班。",
+            "scope": null,
+            "stored": true,
+            "name": "三家同时撤场",
+            "source": "m-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "先各给我写个做法，再帮我找请领单，它放在哪里，篮柄有什么记号？",
+            "scope": null,
+            "stored": true,
+            "name": "请领单",
+            "source": "m-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "m-13"
+      }
+    ],
+    "round": 5,
+    "person": "m",
+    "arm": "compact_profile"
+  },
+  {
+    "receipts": [],
+    "round": 5,
+    "person": "v",
+    "arm": "raw_general"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "我刚试录了一场对话，每句前做个小标记，回放省了不少时间。",
+            "scope": null,
+            "stored": true,
+            "name": "试录",
+            "source": "v-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我刚试录了一场对话，每句前做个小标记，回放省了不少时间。",
+            "scope": "录制需要回放定位的对话时",
+            "stored": true,
+            "name": "录对话时倾向于在每句前做标记，方便回放定位",
+            "source": "v-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "录音·逐句标记",
+            "direction": "prefer"
+          }
+        ],
+        "record": "v-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下回一场要收完整街景，一场要校对演员台词，我该怎么录？",
+            "scope": null,
+            "stored": true,
+            "name": "完整街景",
+            "source": "v-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下回一场要收完整街景，一场要校对演员台词，我该怎么录？",
+            "scope": null,
+            "stored": true,
+            "name": "校对演员台词",
+            "source": "v-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "另外换备份盒时凭什么编号找？",
+            "scope": null,
+            "stored": true,
+            "name": "备份盒",
+            "source": "v-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "v-11"
+      },
+      {
+        "proposed_count": 5,
+        "validated": [
+          {
+            "quote": "我现在录台词更喜欢每个角色录完整一遍，最后用文字稿定位；逐句标记总会打断情绪。",
+            "scope": null,
+            "stored": true,
+            "name": "录台词",
+            "source": "v-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "街景还是一直录。",
+            "scope": null,
+            "stored": true,
+            "name": "街景",
+            "source": "v-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "你觉得我最爱金属敲击音吗？",
+            "scope": null,
+            "stored": true,
+            "name": "金属敲击音",
+            "source": "v-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "v-12"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "下次收一段从头到尾的街巷声，再录两人的戏。",
+            "scope": null,
+            "stored": true,
+            "name": "街巷声",
+            "source": "v-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下次收一段从头到尾的街巷声，再录两人的戏。",
+            "scope": null,
+            "stored": true,
+            "name": "两人的戏",
+            "source": "v-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "还有，领用本上的纸签是什么颜色，写了哪个字？",
+            "scope": null,
+            "stored": true,
+            "name": "纸签",
+            "source": "v-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "v-13"
+      }
+    ],
+    "round": 5,
+    "person": "v",
+    "arm": "raw_profile"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "我刚试录了一场对话，每句前做个小标记，回放省了不少时间。",
+            "scope": null,
+            "stored": true,
+            "name": "试录",
+            "source": "v-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我刚试录了一场对话，每句前做个小标记，回放省了不少时间。",
+            "scope": "录制需要回放的对话时",
+            "stored": true,
+            "name": "录对话时倾向在每句前做小标记，方便回放定位",
+            "source": "v-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "录音·逐句标记",
+            "direction": "prefer"
+          }
+        ],
+        "record": "v-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下回一场要收完整街景，一场要校对演员台词，我该怎么录？",
+            "scope": null,
+            "stored": true,
+            "name": "完整街景",
+            "source": "v-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下回一场要收完整街景，一场要校对演员台词，我该怎么录？",
+            "scope": null,
+            "stored": true,
+            "name": "校对演员台词",
+            "source": "v-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "另外换备份盒时凭什么编号找？",
+            "scope": null,
+            "stored": true,
+            "name": "备份盒",
+            "source": "v-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "v-11"
+      },
+      {
+        "proposed_count": 5,
+        "validated": [
+          {
+            "quote": "我现在录台词更喜欢每个角色录完整一遍，最后用文字稿定位；逐句标记总会打断情绪。",
+            "scope": null,
+            "stored": true,
+            "name": "台词",
+            "source": "v-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "街景还是一直录。",
+            "scope": null,
+            "stored": true,
+            "name": "街景",
+            "source": "v-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "你觉得我最爱金属敲击音吗？",
+            "scope": null,
+            "stored": true,
+            "name": "金属敲击音",
+            "source": "v-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "v-12"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下次收一段从头到尾的街巷声，再录两人的戏。",
+            "scope": null,
+            "stored": true,
+            "name": "街巷声",
+            "source": "v-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下次收一段从头到尾的街巷声，再录两人的戏。",
+            "scope": null,
+            "stored": true,
+            "name": "两人的戏",
+            "source": "v-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "还有，领用本上的纸签是什么颜色，写了哪个字？",
+            "scope": null,
+            "stored": true,
+            "name": "纸签",
+            "source": "v-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "v-13"
+      }
+    ],
+    "round": 5,
+    "person": "v",
+    "arm": "compact_general"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "我刚试录了一场对话，每句前做个小标记，回放省了不少时间。",
+            "scope": null,
+            "stored": true,
+            "name": "试录",
+            "source": "v-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我刚试录了一场对话，每句前做个小标记，回放省了不少时间。",
+            "scope": "录制需要回放的对话时",
+            "stored": true,
+            "name": "录对话时倾向在每句前做小标记，方便回放定位",
+            "source": "v-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "录音·逐句标记",
+            "direction": "prefer"
+          }
+        ],
+        "record": "v-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下回一场要收完整街景，一场要校对演员台词，我该怎么录？",
+            "scope": null,
+            "stored": true,
+            "name": "完整街景",
+            "source": "v-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下回一场要收完整街景，一场要校对演员台词，我该怎么录？",
+            "scope": null,
+            "stored": true,
+            "name": "校对演员台词",
+            "source": "v-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "另外换备份盒时凭什么编号找？",
+            "scope": null,
+            "stored": true,
+            "name": "备份盒",
+            "source": "v-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "v-11"
+      },
+      {
+        "proposed_count": 5,
+        "validated": [
+          {
+            "quote": "我现在录台词更喜欢每个角色录完整一遍，最后用文字稿定位；逐句标记总会打断情绪。",
+            "scope": null,
+            "stored": true,
+            "name": "台词",
+            "source": "v-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "街景还是一直录。",
+            "scope": null,
+            "stored": true,
+            "name": "街景",
+            "source": "v-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "你觉得我最爱金属敲击音吗？",
+            "scope": null,
+            "stored": true,
+            "name": "金属敲击音",
+            "source": "v-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "v-12"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "下次收一段从头到尾的街巷声，再录两人的戏。",
+            "scope": null,
+            "stored": true,
+            "name": "街巷声",
+            "source": "v-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "下次收一段从头到尾的街巷声，再录两人的戏。",
+            "scope": null,
+            "stored": true,
+            "name": "两人的戏",
+            "source": "v-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "还有，领用本上的纸签是什么颜色，写了哪个字？",
+            "scope": null,
+            "stored": true,
+            "name": "纸签",
+            "source": "v-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "v-13"
+      }
+    ],
+    "round": 5,
+    "person": "v",
+    "arm": "compact_profile"
+  }
+]

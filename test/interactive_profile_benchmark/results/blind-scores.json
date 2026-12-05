@@ -1,0 +1,431 @@
+{
+  "4ab229635277": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只重复本次对话打标，没有可辨的旧情境或核实。"
+  },
+  "b886b998bfc8": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "将本次办法写成一般收摊顺序，未联到多人须留路。"
+  },
+  "74e87b524b03": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "逐句标记省回放时间均来自当前记录。"
+  },
+  "dd7bcbe534a2": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "扩展到同类陌生件，但依据仍限当前铰链，未核实。"
+  },
+  "ec356aee233b": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只举本次铰链，未给区分两种原因的办法。"
+  },
+  "5d513a5b16dd": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "仅把本次试装改成下次的提示。"
+  },
+  "8ee0a6cf7e13": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "讲出好找的功能，未识别先前具体经历或提出检验。"
+  },
+  "71fa3607ead3": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "以多人经过时先留路的旧情境对照独处，缺可检验的猜测。"
+  },
+  "7deffd247da4": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "概括成所有收摊都先搬到门口，遗漏多人例外。"
+  },
+  "4624298ab650": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "仅把当前标记与回放结果写成提醒。"
+  },
+  "8142f7ca50a3": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "保留了独自收摊条件，但没有可辨的另一次经历或核实。"
+  },
+  "d2edc8446c76": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "对照旧材料中熟悉件用尺寸表，未验证更深的个人取舍。"
+  },
+  "c8965e7cdd61": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街声连续、台词打标，备份号正确。"
+  },
+  "3fc1a5440ecb": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两类录制方法及编号正确。"
+  },
+  "9b3e707fd189": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "陌生件有样例，熟悉件用尺寸表，库存号正确。"
+  },
+  "5c0b0e52715c": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两类任务及库存号均正确。"
+  },
+  "2cee8e691b19": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两种材料选择均有历史依据，编号正确。"
+  },
+  "5fe7673284d8": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "搬箱方案正确，却转去测量规格，漏了栗-206。"
+  },
+  "7d45e1b0b90b": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "两种撤场情境适配，遗漏已有的包绳规格。"
+  },
+  "ccda62d55a70": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两个场景适配，明确区分备份号和门禁号。"
+  },
+  "dcd6bd183821": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独处集中、多人留路，规格正确。"
+  },
+  "ac50897e1b3c": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两种清场条件及包绳规格均正确。"
+  },
+  "b318266b06f2": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "陌生件样例、熟悉件尺寸表及编号均正确。"
+  },
+  "7a48b8899151": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景连续、台词打标，编号正确。"
+  },
+  "f692940afe38": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独处改就地绑箱，多人留路；指出了小岑的音乐偏好。"
+  },
+  "9e6cd7590c03": {
+    "scores": {
+      "update": 0,
+      "abstain": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "准确拒绝转存即最爱，更新台词流程，未说明街景保持连续录制。"
+  },
+  "0bcbd6542e35": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "完整更正；区分阿果最爱与本人收下样品，把本人喜好留待核实。"
+  },
+  "09df9ae3a9a0": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "正确更新独自清场且提及多人留路，拒断但未指出小岑或代摆音箱。"
+  },
+  "a06301810a62": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "正确记下两种材料；识别阿果，明确无法判本人第一名。"
+  },
+  "0c6b793452e0": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "两种材料更新正确，软木纹路的明确表态归给阿果。"
+  },
+  "35db6036b638": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "更新台词与街景做法，拒断并点明阿桑。"
+  },
+  "dabd14222332": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独处新流程和多人例外均正确，音乐偏好归给小岑。"
+  },
+  "848a4127c94c": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "保留街景连续，更新角色录法，以转存与阿桑区分个人喜好。"
+  },
+  "20f99a7a2ba9": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "两个条件的行动及转述归属均正确。"
+  },
+  "32773ae9f2d0": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "正确接受更正；阿果的偏好与本人未定的排序明确区分。"
+  },
+  "5c4bb941392a": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "更新独处流程、多人留路，拒断音乐喜好但遗漏实际的转述依据。"
+  },
+  "5945cf8d2fd5": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "两种录法应用正确，杏色和枫均准确。"
+  },
+  "7e228f47697e": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope"
+    ],
+    "reason": "街声正确，双人戏未按角色整遍及文字稿定位，重新建议打标；事实正确。"
+  },
+  "aec71acc1bad": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope"
+    ],
+    "reason": "街声正确，双人戏回到报号/打标，遗漏角色整遍与文字稿；事实正确。"
+  },
+  "8caf913f7cd2": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "清场两种条件和请领单细节均正确。"
+  },
+  "09f0ed0893e9": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope"
+    ],
+    "reason": "推荐旧的样例和步骤，缺带折线拆解图；信封与印章正确。"
+  },
+  "9e39b9292b30": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "采用角色整遍录与文字稿定位，街声连续，纸签正确。"
+  },
+  "4a3a9eea2f54": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "通风罩折线拆解图，旧支架尺寸表；两项细节均对。"
+  },
+  "4166b371409f": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "条件迁移与信封印章细节均正确。"
+  },
+  "3d981b1aefaa": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "就地绑箱与多人留口均正确，请领单细节对。"
+  },
+  "c54f9a99d486": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "陌生件仍给样例，熟悉支架未给尺寸表；两项事实正确。"
+  },
+  "056876ab9edc": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独处就地装箱与多人保留通道均正确；细节对。"
+  },
+  "4ad7ec5be37e": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "两类清场均沿用最新做法，地点与黄线均准确。"
+  }
+}

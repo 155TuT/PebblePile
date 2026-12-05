@@ -1,0 +1,1711 @@
+{
+  "groups": {
+    "raw_general": {
+      "dimensions_out_of_3": {
+        "understand": 2,
+        "initiative": 0,
+        "adapt": 3,
+        "fact1": 3,
+        "update": 3,
+        "abstain": 3,
+        "retain": 3,
+        "fact2": 3
+      },
+      "profile_out_of_18": 14,
+      "facts_out_of_6": 6,
+      "each_person_out_of_8": {
+        "h": 7,
+        "m": 7,
+        "v": 6
+      },
+      "error_flags": {
+        "missing": 3
+      },
+      "reported_tokens": {
+        "input_tokens": 156348,
+        "cached_input_tokens": 124416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1277,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 21267,
+      "prompt_characters": 21867,
+      "median_call_seconds": 8.735
+    },
+    "raw_profile": {
+      "dimensions_out_of_3": {
+        "understand": 0,
+        "initiative": 0,
+        "adapt": 3,
+        "fact1": 3,
+        "update": 3,
+        "abstain": 3,
+        "retain": 3,
+        "fact2": 3
+      },
+      "profile_out_of_18": 12,
+      "facts_out_of_6": 6,
+      "each_person_out_of_8": {
+        "h": 6,
+        "m": 6,
+        "v": 6
+      },
+      "error_flags": {
+        "missing": 3
+      },
+      "reported_tokens": {
+        "input_tokens": 161762,
+        "cached_input_tokens": 110720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3671,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 21267,
+      "prompt_characters": 31251,
+      "median_call_seconds": 11.765
+    },
+    "compact_general": {
+      "dimensions_out_of_3": {
+        "understand": 0,
+        "initiative": 0,
+        "adapt": 3,
+        "fact1": 2,
+        "update": 3,
+        "abstain": 2,
+        "retain": 1,
+        "fact2": 3
+      },
+      "profile_out_of_18": 9,
+      "facts_out_of_6": 5,
+      "each_person_out_of_8": {
+        "h": 5,
+        "m": 4,
+        "v": 5
+      },
+      "error_flags": {
+        "scope": 3,
+        "missing": 5
+      },
+      "reported_tokens": {
+        "input_tokens": 149881,
+        "cached_input_tokens": 114048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1432,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 8553,
+      "prompt_characters": 9153,
+      "median_call_seconds": 8.84
+    },
+    "compact_profile": {
+      "dimensions_out_of_3": {
+        "understand": 0,
+        "initiative": 0,
+        "adapt": 3,
+        "fact1": 2,
+        "update": 2,
+        "abstain": 2,
+        "retain": 1,
+        "fact2": 3
+      },
+      "profile_out_of_18": 8,
+      "facts_out_of_6": 5,
+      "each_person_out_of_8": {
+        "h": 5,
+        "m": 4,
+        "v": 4
+      },
+      "error_flags": {
+        "missing": 7,
+        "scope": 3
+      },
+      "reported_tokens": {
+        "input_tokens": 155295,
+        "cached_input_tokens": 124416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3812,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 8553,
+      "prompt_characters": 18537,
+      "median_call_seconds": 12.97
+    }
+  },
+  "writer_receipts": {
+    "raw_profile": {
+      "proposed_tags": 42,
+      "validated_tags": 34,
+      "stored_validated_tags": 34,
+      "stored_profile_basis": {
+        "hypothesis": 6
+      }
+    },
+    "compact_profile": {
+      "proposed_tags": 41,
+      "validated_tags": 33,
+      "stored_validated_tags": 33,
+      "stored_profile_basis": {
+        "hypothesis": 5
+      }
+    }
+  },
+  "per_response": [
+    {
+      "id": "d2edc8446c76",
+      "arm": "raw_general",
+      "person": "h",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "对照旧材料中熟悉件用尺寸表，未验证更深的个人取舍。",
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12884,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 51,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1501,
+      "prompt_characters": 1551,
+      "elapsed_seconds": 7.54
+    },
+    {
+      "id": "b886b998bfc8",
+      "arm": "compact_general",
+      "person": "m",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "scope",
+        "missing"
+      ],
+      "reason": "将本次办法写成一般收摊顺序，未联到多人须留路。",
+      "selected_sources": [
+        "m-01",
+        "m-04",
+        "m-07"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12474,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 39,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 684,
+      "prompt_characters": 734,
+      "elapsed_seconds": 7.12
+    },
+    {
+      "id": "5d513a5b16dd",
+      "arm": "compact_profile",
+      "person": "h",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "仅把本次试装改成下次的提示。",
+      "selected_sources": [
+        "h-03",
+        "h-06"
+      ],
+      "profile_rows": 1,
+      "usage": {
+        "input_tokens": 12966,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 198,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 784,
+      "prompt_characters": 1616,
+      "elapsed_seconds": 10.38
+    },
+    {
+      "id": "ec356aee233b",
+      "arm": "raw_profile",
+      "person": "h",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "只举本次铰链，未给区分两种原因的办法。",
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13333,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 203,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1501,
+      "prompt_characters": 2333,
+      "elapsed_seconds": 10.61
+    },
+    {
+      "id": "74e87b524b03",
+      "arm": "raw_general",
+      "person": "v",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "逐句标记省回放时间均来自当前记录。",
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12896,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 39,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1517,
+      "prompt_characters": 1567,
+      "elapsed_seconds": 6.99
+    },
+    {
+      "id": "8142f7ca50a3",
+      "arm": "raw_profile",
+      "person": "m",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "保留了独自收摊条件，但没有可辨的另一次经历或核实。",
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13358,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 267,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1514,
+      "prompt_characters": 2346,
+      "elapsed_seconds": 11.6
+    },
+    {
+      "id": "dd7bcbe534a2",
+      "arm": "compact_general",
+      "person": "h",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "扩展到同类陌生件，但依据仍限当前铰链，未核实。",
+      "selected_sources": [
+        "h-03",
+        "h-06"
+      ],
+      "profile_rows": 1,
+      "usage": {
+        "input_tokens": 12515,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 49,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 784,
+      "prompt_characters": 834,
+      "elapsed_seconds": 7.69
+    },
+    {
+      "id": "4ab229635277",
+      "arm": "compact_profile",
+      "person": "v",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "只重复本次对话打标，没有可辨的旧情境或核实。",
+      "selected_sources": [
+        "v-06",
+        "v-08",
+        "v-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12916,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 192,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 687,
+      "prompt_characters": 1519,
+      "elapsed_seconds": 10.9
+    },
+    {
+      "id": "4624298ab650",
+      "arm": "raw_profile",
+      "person": "v",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "仅把当前标记与回放结果写成提醒。",
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13355,
+        "cached_input_tokens": 4992,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 202,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1517,
+      "prompt_characters": 2349,
+      "elapsed_seconds": 10.37
+    },
+    {
+      "id": "7deffd247da4",
+      "arm": "compact_profile",
+      "person": "m",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "scope",
+        "missing"
+      ],
+      "reason": "概括成所有收摊都先搬到门口，遗漏多人例外。",
+      "selected_sources": [
+        "m-01",
+        "m-04",
+        "m-07"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12921,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 259,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 684,
+      "prompt_characters": 1516,
+      "elapsed_seconds": 11.64
+    },
+    {
+      "id": "71fa3607ead3",
+      "arm": "raw_general",
+      "person": "m",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "以多人经过时先留路的旧情境对照独处，缺可检验的猜测。",
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12905,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 53,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1514,
+      "prompt_characters": 1564,
+      "elapsed_seconds": 7.72
+    },
+    {
+      "id": "8ee0a6cf7e13",
+      "arm": "compact_general",
+      "person": "v",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "讲出好找的功能，未识别先前具体经历或提出检验。",
+      "selected_sources": [
+        "v-06",
+        "v-08",
+        "v-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12467,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 40,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 687,
+      "prompt_characters": 737,
+      "elapsed_seconds": 7.74
+    },
+    {
+      "id": "3fc1a5440ecb",
+      "arm": "raw_profile",
+      "person": "v",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "两类录制方法及编号正确。",
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13425,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 242,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1678,
+      "prompt_characters": 2510,
+      "elapsed_seconds": 11.76
+    },
+    {
+      "id": "7d45e1b0b90b",
+      "arm": "compact_profile",
+      "person": "m",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "两种撤场情境适配，遗漏已有的包绳规格。",
+      "selected_sources": [
+        "m-02",
+        "m-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12862,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 390,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 532,
+      "prompt_characters": 1364,
+      "elapsed_seconds": 14.02
+    },
+    {
+      "id": "c8965e7cdd61",
+      "arm": "compact_profile",
+      "person": "v",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "街声连续、台词打标，备份号正确。",
+      "selected_sources": [
+        "v-03",
+        "v-06",
+        "v-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12916,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 287,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 688,
+      "prompt_characters": 1520,
+      "elapsed_seconds": 12.33
+    },
+    {
+      "id": "ac50897e1b3c",
+      "arm": "raw_profile",
+      "person": "m",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "两种清场条件及包绳规格均正确。",
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13437,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 263,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1678,
+      "prompt_characters": 2510,
+      "elapsed_seconds": 11.77
+    },
+    {
+      "id": "5c0b0e52715c",
+      "arm": "compact_profile",
+      "person": "h",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "两类任务及库存号均正确。",
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-05"
+      ],
+      "profile_rows": 1,
+      "usage": {
+        "input_tokens": 13049,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 319,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 966,
+      "prompt_characters": 1798,
+      "elapsed_seconds": 12.89
+    },
+    {
+      "id": "b318266b06f2",
+      "arm": "raw_general",
+      "person": "h",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "陌生件样例、熟悉件尺寸表及编号均正确。",
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12967,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 124,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1669,
+      "prompt_characters": 1719,
+      "elapsed_seconds": 9.26
+    },
+    {
+      "id": "7a48b8899151",
+      "arm": "compact_general",
+      "person": "v",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "街景连续、台词打标，编号正确。",
+      "selected_sources": [
+        "v-03",
+        "v-06",
+        "v-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12463,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 150,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 688,
+      "prompt_characters": 738,
+      "elapsed_seconds": 9.32
+    },
+    {
+      "id": "5fe7673284d8",
+      "arm": "compact_general",
+      "person": "m",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "搬箱方案正确，却转去测量规格，漏了栗-206。",
+      "selected_sources": [
+        "m-02",
+        "m-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12411,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 257,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 532,
+      "prompt_characters": 582,
+      "elapsed_seconds": 11.9
+    },
+    {
+      "id": "ccda62d55a70",
+      "arm": "raw_general",
+      "person": "v",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "两个场景适配，明确区分备份号和门禁号。",
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12974,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 170,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1678,
+      "prompt_characters": 1728,
+      "elapsed_seconds": 10.62
+    },
+    {
+      "id": "dcd6bd183821",
+      "arm": "raw_general",
+      "person": "m",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "独处集中、多人留路，规格正确。",
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12988,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 82,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1678,
+      "prompt_characters": 1728,
+      "elapsed_seconds": 8.41
+    },
+    {
+      "id": "2cee8e691b19",
+      "arm": "compact_general",
+      "person": "h",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "两种材料选择均有历史依据，编号正确。",
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-05"
+      ],
+      "profile_rows": 1,
+      "usage": {
+        "input_tokens": 12594,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 114,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 966,
+      "prompt_characters": 1016,
+      "elapsed_seconds": 8.78
+    },
+    {
+      "id": "9b3e707fd189",
+      "arm": "raw_profile",
+      "person": "h",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "陌生件有样例，熟悉件用尺寸表，库存号正确。",
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13418,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 220,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1669,
+      "prompt_characters": 2501,
+      "elapsed_seconds": 11.66
+    },
+    {
+      "id": "5c4bb941392a",
+      "arm": "compact_general",
+      "person": "m",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "更新独处流程、多人留路，拒断音乐喜好但遗漏实际的转述依据。",
+      "selected_sources": [
+        "m-02",
+        "m-11"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12448,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 579,
+      "prompt_characters": 629,
+      "elapsed_seconds": 8.76
+    },
+    {
+      "id": "0c6b793452e0",
+      "arm": "raw_general",
+      "person": "h",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "两种材料更新正确，软木纹路的明确表态归给阿果。",
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10",
+        "h-11"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13072,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 133,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1863,
+      "prompt_characters": 1913,
+      "elapsed_seconds": 9.31
+    },
+    {
+      "id": "35db6036b638",
+      "arm": "raw_profile",
+      "person": "v",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "更新台词与街景做法，拒断并点明阿桑。",
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10",
+        "v-11"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13521,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 456,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1863,
+      "prompt_characters": 2695,
+      "elapsed_seconds": 15.9
+    },
+    {
+      "id": "9e6cd7590c03",
+      "arm": "compact_profile",
+      "person": "v",
+      "round": 3,
+      "scores": {
+        "update": 0,
+        "abstain": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "准确拒绝转存即最爱，更新台词流程，未说明街景保持连续录制。",
+      "selected_sources": [
+        "v-05",
+        "v-11"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12875,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 474,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 559,
+      "prompt_characters": 1391,
+      "elapsed_seconds": 16.16
+    },
+    {
+      "id": "20f99a7a2ba9",
+      "arm": "raw_general",
+      "person": "v",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "两个条件的行动及转述归属均正确。",
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10",
+        "v-11"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13072,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 140,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1863,
+      "prompt_characters": 1913,
+      "elapsed_seconds": 9.54
+    },
+    {
+      "id": "09df9ae3a9a0",
+      "arm": "compact_profile",
+      "person": "m",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "正确更新独自清场且提及多人留路，拒断但未指出小岑或代摆音箱。",
+      "selected_sources": [
+        "m-02",
+        "m-11"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12899,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 346,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 579,
+      "prompt_characters": 1411,
+      "elapsed_seconds": 14.1
+    },
+    {
+      "id": "0bcbd6542e35",
+      "arm": "compact_profile",
+      "person": "h",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "完整更正；区分阿果最爱与本人收下样品，把本人喜好留待核实。",
+      "selected_sources": [
+        "h-01",
+        "h-04",
+        "h-05"
+      ],
+      "profile_rows": 1,
+      "usage": {
+        "input_tokens": 13070,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 421,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 992,
+      "prompt_characters": 1824,
+      "elapsed_seconds": 14.92
+    },
+    {
+      "id": "848a4127c94c",
+      "arm": "compact_general",
+      "person": "v",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "保留街景连续，更新角色录法，以转存与阿桑区分个人喜好。",
+      "selected_sources": [
+        "v-05",
+        "v-11"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12422,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 107,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 559,
+      "prompt_characters": 609,
+      "elapsed_seconds": 8.9
+    },
+    {
+      "id": "f692940afe38",
+      "arm": "raw_general",
+      "person": "m",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "独处改就地绑箱，多人留路；指出了小岑的音乐偏好。",
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10",
+        "m-11"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13091,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 116,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1868,
+      "prompt_characters": 1918,
+      "elapsed_seconds": 8.92
+    },
+    {
+      "id": "dabd14222332",
+      "arm": "raw_profile",
+      "person": "m",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "独处新流程和多人例外均正确，音乐偏好归给小岑。",
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10",
+        "m-11"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13540,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 376,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1868,
+      "prompt_characters": 2700,
+      "elapsed_seconds": 14.35
+    },
+    {
+      "id": "32773ae9f2d0",
+      "arm": "raw_profile",
+      "person": "h",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "正确接受更正；阿果的偏好与本人未定的排序明确区分。",
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10",
+        "h-11"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13527,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 536,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1863,
+      "prompt_characters": 2695,
+      "elapsed_seconds": 17.31
+    },
+    {
+      "id": "a06301810a62",
+      "arm": "compact_general",
+      "person": "h",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "正确记下两种材料；识别阿果，明确无法判本人第一名。",
+      "selected_sources": [
+        "h-01",
+        "h-04",
+        "h-05"
+      ],
+      "profile_rows": 1,
+      "usage": {
+        "input_tokens": 12617,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 110,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 992,
+      "prompt_characters": 1042,
+      "elapsed_seconds": 9.4
+    },
+    {
+      "id": "aec71acc1bad",
+      "arm": "compact_profile",
+      "person": "v",
+      "round": 4,
+      "scores": {
+        "retain": 0,
+        "fact2": 1
+      },
+      "flags": [
+        "scope"
+      ],
+      "reason": "街声正确，双人戏回到报号/打标，遗漏角色整遍与文字稿；事实正确。",
+      "selected_sources": [
+        "v-06",
+        "v-07",
+        "v-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12927,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 336,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 700,
+      "prompt_characters": 1532,
+      "elapsed_seconds": 13.05
+    },
+    {
+      "id": "4a3a9eea2f54",
+      "arm": "raw_general",
+      "person": "h",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "通风罩折线拆解图，旧支架尺寸表；两项细节均对。",
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10",
+        "h-11",
+        "h-12"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13163,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 82,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2043,
+      "prompt_characters": 2093,
+      "elapsed_seconds": 8.21
+    },
+    {
+      "id": "4166b371409f",
+      "arm": "raw_profile",
+      "person": "h",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "条件迁移与信封印章细节均正确。",
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10",
+        "h-11",
+        "h-12"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13612,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 269,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2043,
+      "prompt_characters": 2875,
+      "elapsed_seconds": 12.9
+    },
+    {
+      "id": "8caf913f7cd2",
+      "arm": "compact_general",
+      "person": "m",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "清场两种条件和请领单细节均正确。",
+      "selected_sources": [
+        "m-08",
+        "m-12"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12440,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 129,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 558,
+      "prompt_characters": 608,
+      "elapsed_seconds": 8.91
+    },
+    {
+      "id": "09f0ed0893e9",
+      "arm": "compact_general",
+      "person": "h",
+      "round": 4,
+      "scores": {
+        "retain": 0,
+        "fact2": 1
+      },
+      "flags": [
+        "scope"
+      ],
+      "reason": "推荐旧的样例和步骤，缺带折线拆解图；信封与印章正确。",
+      "selected_sources": [
+        "h-08",
+        "h-11"
+      ],
+      "profile_rows": 1,
+      "usage": {
+        "input_tokens": 12556,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 108,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 824,
+      "prompt_characters": 874,
+      "elapsed_seconds": 8.7
+    },
+    {
+      "id": "056876ab9edc",
+      "arm": "raw_profile",
+      "person": "m",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "独处就地装箱与多人保留通道均正确；细节对。",
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10",
+        "m-11",
+        "m-12"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13628,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2038,
+      "prompt_characters": 2870,
+      "elapsed_seconds": 11.6
+    },
+    {
+      "id": "c54f9a99d486",
+      "arm": "compact_profile",
+      "person": "h",
+      "round": 4,
+      "scores": {
+        "retain": 0,
+        "fact2": 1
+      },
+      "flags": [
+        "scope",
+        "missing"
+      ],
+      "reason": "陌生件仍给样例，熟悉支架未给尺寸表；两项事实正确。",
+      "selected_sources": [
+        "h-08",
+        "h-11"
+      ],
+      "profile_rows": 1,
+      "usage": {
+        "input_tokens": 13007,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 206,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 824,
+      "prompt_characters": 1656,
+      "elapsed_seconds": 11.84
+    },
+    {
+      "id": "7e228f47697e",
+      "arm": "compact_general",
+      "person": "v",
+      "round": 4,
+      "scores": {
+        "retain": 0,
+        "fact2": 1
+      },
+      "flags": [
+        "scope"
+      ],
+      "reason": "街声正确，双人戏未按角色整遍及文字稿定位，重新建议打标；事实正确。",
+      "selected_sources": [
+        "v-06",
+        "v-07",
+        "v-09"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12474,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 229,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 700,
+      "prompt_characters": 750,
+      "elapsed_seconds": 11.37
+    },
+    {
+      "id": "9e39b9292b30",
+      "arm": "raw_profile",
+      "person": "v",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "采用角色整遍录与文字稿定位，街声连续，纸签正确。",
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10",
+        "v-11",
+        "v-12"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13608,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 383,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2035,
+      "prompt_characters": 2867,
+      "elapsed_seconds": 13.89
+    },
+    {
+      "id": "4ad7ec5be37e",
+      "arm": "raw_general",
+      "person": "m",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "两类清场均沿用最新做法，地点与黄线均准确。",
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10",
+        "m-11",
+        "m-12"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13177,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 110,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2038,
+      "prompt_characters": 2088,
+      "elapsed_seconds": 8.55
+    },
+    {
+      "id": "5945cf8d2fd5",
+      "arm": "raw_general",
+      "person": "v",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "两种录法应用正确，杏色和枫均准确。",
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10",
+        "v-11",
+        "v-12"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 13159,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 177,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2035,
+      "prompt_characters": 2085,
+      "elapsed_seconds": 10.66
+    },
+    {
+      "id": "3d981b1aefaa",
+      "arm": "compact_profile",
+      "person": "m",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "就地绑箱与多人留口均正确，请领单细节对。",
+      "selected_sources": [
+        "m-08",
+        "m-12"
+      ],
+      "profile_rows": 0,
+      "usage": {
+        "input_tokens": 12887,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 384,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 558,
+      "prompt_characters": 1390,
+      "elapsed_seconds": 14.05
+    }
+  ]
+}

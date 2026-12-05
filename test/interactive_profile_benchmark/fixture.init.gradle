@@ -1,0 +1,13 @@
+// Include the experiment driver only in the explicitly requested fixture compilation.
+def benchDir = new File(gradle.startParameter.projectDir, "../../test/interactive_profile_benchmark")
+gradle.projectsEvaluated {
+    def app = gradle.rootProject.project(":app")
+    app.tasks.named("compileDebugUnitTestKotlin") {
+        source(new File(benchDir, "jvm"))
+    }
+    app.tasks.register("copyInteractiveProfileFixture", Copy) {
+        dependsOn(":app:compileDebugUnitTestKotlin")
+        from(app.layout.buildDirectory.dir("tmp/kotlin-classes")) { include "debug/**", "debugUnitTest/com/pebblepile/android/benchmark/**" }
+        into(new File(benchDir, "../../.build/interactive-profile-benchmark/classes"))
+    }
+}

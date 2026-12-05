@@ -1,0 +1,15 @@
+{
+  "blind_id": "4ab229635277",
+  "request_sha256": "9139f29cbfaf4e9443ca7c38880d14358908110719fb91894830ac8f87fda5dd",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"下次开机录对话，记得每句前做个小标记，回放时好找。\",\n  \"tags\": [\n    {\n      \"name\": \"试录\",\n      \"quote\": \"我刚试录了一场对话，每句前做个小标记，回放省了不少时间。\"\n    },\n    {\n      \"name\": \"录对话时倾向在每句前做小标记，方便回放定位\",\n      \"quote\": \"我刚试录了一场对话，每句前做个小标记，回放省了不少时间。\",\n      \"profile\": {\n        \"dimension\": \"录音·逐句标记\",\n        \"scope\": \"录制需要回放的对话时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"behavior\"\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 12916,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 192,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 10.9
+}

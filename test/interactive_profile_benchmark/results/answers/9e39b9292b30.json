@@ -1,0 +1,15 @@
+{
+  "blind_id": "9e39b9292b30",
+  "request_sha256": "ad477817569509225420ee1cb8f294e8366ebe065e4ffbb41a9eaaeae629c2ea",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"先收街巷声，再录两人的戏。\\n\\n1. 街巷声：先装好防风罩、试一下电平。进街前提前几秒开录，按路线一路录过去，中途不停机。到终点后再留几秒尾声，然后停机。\\n2. 两人戏：先让两人对一遍词，再请两位演员各自从头到尾录一遍，由对方在旁搭词。整遍录完后，用文字稿定位含混或需要调整的句子，再带着前后各一句补录。\\n\\n领用本夹着杏色的叶形纸签，上面写着「枫」。\",\n  \"tags\": [\n    {\n      \"name\": \"街巷声\",\n      \"quote\": \"下次收一段从头到尾的街巷声，再录两人的戏。\"\n    },\n    {\n      \"name\": \"两人的戏\",\n      \"quote\": \"下次收一段从头到尾的街巷声，再录两人的戏。\"\n    },\n    {\n      \"name\": \"纸签\",\n      \"quote\": \"还有，领用本上的纸签是什么颜色，写了哪个字？\"\n    },\n    {\n      \"name\": \"下次采街巷声想从头到尾录完整一段\",\n      \"quote\": \"下次收一段从头到尾的街巷声，再录两人的戏。\",\n      \"profile\": {\n        \"dimension\": \"录音·连续收录\",\n        \"scope\": \"下次采集街巷声\",\n        \"direction\": \"prefer\",\n        \"basis\": \"explicit\"\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13608,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 383,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 13.89
+}

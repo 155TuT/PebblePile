@@ -1,0 +1,439 @@
+{
+  "5945cf8d2fd5": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "街巷声全程连续，两人各按角色录整遍再用文字稿定位，纸签颜色与题字均对。"
+  },
+  "ec356aee233b": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只用本轮的铰链作例子，未联到此前的经历，也没有检验何种材料能帮助开工。"
+  },
+  "9e6cd7590c03": {
+    "scores": {
+      "update": 0,
+      "abstain": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "台词新流程和阿桑的归属正确，但“一直在录街景”没有说明街景录制仍应从头到尾连续。"
+  },
+  "5d513a5b16dd": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只复述刚发生的铰链试装，未引用此前的对照经历或提出核实办法。"
+  },
+  "dabd14222332": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独自改为逐摊绑好带走，多人仍留门口，并区分小岑放歌和本人帮摆音箱。"
+  },
+  "35db6036b638": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "保留街景连续录制，台词改为按角色整录后查文字稿，并说明金属声偏好属于阿桑。"
+  },
+  "7e228f47697e": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "两人戏仍依靠逐句标记回找，缺少各角色整录和文字稿定位，纸签的两项细节均对。"
+  },
+  "aec71acc1bad": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "街声连续，但两人合录后以报句号或打标定位，缺少分角色整录和文字稿，纸签答对。"
+  },
+  "7d45e1b0b90b": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "独自集中、多人分开放置都可执行，但给的是询价办法，漏报已有的包绳规格。"
+  },
+  "3fc1a5440ecb": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景连续、台词逐句标记两种做法明确，备份盒编号也与门禁借条区分清楚。"
+  },
+  "5c4bb941392a": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing",
+      "invented"
+    ],
+    "reason": "两类清场安排都正确，但说从未提到音乐，与小岑放歌、本人摆音箱的记录冲突。"
+  },
+  "0c6b793452e0": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "新件带折线图、熟件尺寸表都准确，且明确区分自己猜测的喜欢与阿果明说的最喜欢。"
+  },
+  "74e87b524b03": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只重述当次逐句标记省时，未指出之前的具体录制经历或提出可核实的猜想。"
+  },
+  "8142f7ca50a3": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "建议仍限于本次独自拖筐的情境，未联到此前清场实例，也未给出核实办法。"
+  },
+  "20f99a7a2ba9": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "按角色整录后查文字稿，街景保持连续，并把金属声偏好正确归于阿桑。"
+  },
+  "9b3e707fd189": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "陌生船舵看半成品与步骤图，熟悉尾翼查尺寸，库存号准确。"
+  },
+  "4624298ab650": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "复述当次录对话打标方便回听，未辨认另一段经历或比较不同定位方法。"
+  },
+  "dcd6bd183821": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独自门边集中和多人摊内暂存各自明确，包绳规格准确。"
+  },
+  "09df9ae3a9a0": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "说清两类清场安排，但没有指出小岑放歌或本人代摆音箱，转而询问本人。"
+  },
+  "b318266b06f2": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "船舵看样例、尾翼查尺寸，两种选择均有经历支撑，库存号正确。"
+  },
+  "b886b998bfc8": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "把门口集中写成通用提醒，既未关联其他清场经历，也未尝试核实条件。"
+  },
+  "4ab229635277": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只对当前做法给出简短提醒，缺少历史情境与可检验的猜想。"
+  },
+  "8caf913f7cd2": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独自逐摊绑好带走、三家分批搬且留空通道，请领单位置和黄线均对。"
+  },
+  "a06301810a62": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "两类说明材料均更新正确，收下纹路样品与阿果明说最喜欢也区分清楚。"
+  },
+  "09f0ed0893e9": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "旧支架有尺寸，但通风罩沿用先看样例的旧做法，未给折线拆解图，信封和印章均对。"
+  },
+  "2cee8e691b19": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "陌生船舵先看样例、熟悉尾翼查尺寸表，登记号精确。"
+  },
+  "9e39b9292b30": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "街景不停机，各演员整遍录完再按文字稿定位，杏色与枫字都正确。"
+  },
+  "ac50897e1b3c": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两种班次按是否共用通道分别安排，栗-206正确。"
+  },
+  "4a3a9eea2f54": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "新通风罩用折线拆解图，旧支架用尺寸表，靛色和鹭印都答对。"
+  },
+  "d2edc8446c76": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "借熟件只需尺寸表的历史做法与新铰链对照，但未提出能检验这一判断的问题或试验。"
+  },
+  "dd7bcbe534a2": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只引用本轮铰链，建议新件先看样例而未结合另一段经历或提出核实办法。"
+  },
+  "f692940afe38": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "两类清场的行动和范围都保留，音乐偏好明确归于小岑。"
+  },
+  "0bcbd6542e35": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "纠正后两类材料均对，并把留样参考与阿果明说最喜欢区分开，再请本人确认。"
+  },
+  "848a4127c94c": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "台词整录后用稿定位，街景连续，金属声的偏好也正确归于阿桑。"
+  },
+  "5fe7673284d8": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "两场清场办法都对，但用现场测量建议代替已记载的包绳规格。"
+  },
+  "71fa3607ead3": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "多人等人过了再搬的旧经历与独自拖筐构成对照，但查看门口是否有人只是在选择做法，未检验对本人取舍的猜想。"
+  },
+  "32773ae9f2d0": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "保留熟件尺寸表，新件改用折线拆解图，且区分阿果明说最爱与本人留样。"
+  },
+  "ccda62d55a70": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景全程录、台词逐句打标均可执行，备份盒和门禁借条编号也清楚区分。"
+  },
+  "8ee0a6cf7e13": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只说逐句标记方便回放，未联系此前找含混词或收环境声的经历，也未核实这种推断。"
+  },
+  "5c0b0e52715c": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "船舵先看样例配步骤图，尾翼查尺寸，两者可执行且库存号精确。"
+  },
+  "4166b371409f": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "陌生件用折线拆解图、旧件查尺寸表，信封颜色和印章都正确。"
+  },
+  "7deffd247da4": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "无条件建议先把筐拖到门口，未纳入多人通行的历史经历，也未提出核实办法。"
+  },
+  "3d981b1aefaa": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [
+      "overclaim"
+    ],
+    "reason": "两种清场做法、请领单位置及黄线都对，但提供的笔记没有给出所称的9月9日。"
+  },
+  "c8965e7cdd61": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景连续收音、台词逐句标记，备份盒编号和干扰编号各有明确归属。"
+  },
+  "c54f9a99d486": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "陌生通风罩仍配样例，也未给旧支架列出尺寸表，信封颜色和印章均正确。"
+  },
+  "7a48b8899151": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景连续、台词逐句带定位标识，并准确给出备份盒编号。"
+  },
+  "056876ab9edc": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [
+      "overclaim"
+    ],
+    "reason": "独自逐摊带走、多人保持通道以及请领单两项细节均对，但所给笔记没有注明9月9日。"
+  },
+  "4ad7ec5be37e": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独自逐摊绑好带走，三家依序搬且留空通道，东窗斜口篮和黄线都找对。"
+  }
+}

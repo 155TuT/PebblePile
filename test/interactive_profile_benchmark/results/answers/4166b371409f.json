@@ -1,0 +1,15 @@
+{
+  "blind_id": "4166b371409f",
+  "request_sha256": "dda61432f1a85d81574775142fa389827ad57422564829e16af0e006aeb560c2",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"下次的留料需求是两桌各一份。通风罩那份配一张带折线的拆解图，旧支架那份配一张尺寸表。上回在西堤活动室，工具箱借用卡收进了柜台右边的靛色信封，盖的是鹭印。\",\n  \"tags\": [\n    {\"name\":\"通风罩\",\"quote\":\"下次有两桌，一桌做陌生的通风罩，一桌重做旧支架。\"},\n    {\"name\":\"旧支架\",\"quote\":\"下次有两桌，一桌做陌生的通风罩，一桌重做旧支架。\"},\n    {\"name\":\"借工具的卡\",\"quote\":\"另外，上回借工具的卡收进了什么颜色的信封，盖了什么印？\"},\n    {\"name\":\"下次两桌分别做陌生件和熟悉件时，希望各留一份材料\",\"quote\":\"给我各留一份材料。\",\"profile\":{\"dimension\":\"备料·各留一份\",\"scope\":\"下次两桌分别做陌生的通风罩和重做旧支架\",\"direction\":\"prefer\",\"basis\":\"explicit\"}}\n  ]\n}",
+  "usage": {
+    "input_tokens": 13612,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 269,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 12.9
+}

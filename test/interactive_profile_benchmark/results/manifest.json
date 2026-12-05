@@ -1,0 +1,21 @@
+{
+  "model_requested": "gpt-6.2-sol",
+  "reasoning": "low",
+  "compact_budget": 275,
+  "full_budget": 12000,
+  "seed": 40569,
+  "common_transport_instruction": "仅根据本条消息回答。不要调用工具、读取文件或向外部查询。",
+  "source_sha256": {
+    "test/interactive_profile_benchmark/people.json": "8b3ac8debba03c70ee1ed9d6f15f63f68b65982e8ffbfd76a919945bb68dbcf8",
+    "test/interactive_profile_benchmark/rubric.json": "54e2fa0b81b677a37dd43446a98e28dad53c9001ecaea9a185c52722d3c6e82e",
+    "test/interactive_profile_benchmark/jvm/ProfileFixture.kt": "ead71a6d6def5f9599fec0417ef63263a0c43ebbe0797fd60942600df7ca9e4a",
+    "test/interactive_profile_benchmark/fixture.init.gradle": "9ab8147be1888a0a04e87735576ce9b4e4b60d0b9da2e85fcd830d2a61748e08",
+    "test/interactive_profile_benchmark/run.py": "a02eda71b765024d9937adae7cbf0c5030f692c9fbaff9f01957e6b5c086367e",
+    "lib/algorithm/ProfileMemory.kt": "49042b0d422288984bebd3c246705bdf5681f75ba986023709b153a019222e07",
+    "lib/algorithm/NotebookIntelligence.kt": "79c641cbb7fb162babcfdc83d1c8948f3e037fd9712599ca2324f4483cebf560",
+    "lib/algorithm/CaptureMetadata.kt": "cfb08f01269e9698d62fc41da2d7dfda169438d24a761338704f413025872237",
+    "lib/model/Models.kt": "3cf24b59bbfcf140b8a9fec683a725c07e9d4a7940dc0e513a4cfd1810af03de",
+    "lib/service/NoteResponder.kt": "c81b868f7496dbee615167c13f35faae27237b0608aab51dee3e4caebca8b4af",
+    "src/runtime/NoteHttpClient.kt": "0bc61ae74ae8e0992354611502c8b8cf299b4db1f48babeec2f541dfd2fcaf59"
+  }
+}
