@@ -1,0 +1,19 @@
+{
+  "version": "review-feedback-1",
+  "model": "gpt-6.2-sol",
+  "first_round": 1,
+  "first_arm": "raw_profile",
+  "conditions": ["CONFIRM", "EXCLUDE"],
+  "cases": [
+    {
+      "person": "h",
+      "dimension": "动手学习·先看实物样例",
+      "next": "明天第一次装陌生的桅杆扣，台面只能放一种参考：A 编号步骤单，B 摊开的实物小样。两种都能用。帮我定一个，并说清今后碰到同类任务可以直接沿用，还是先试一次再定。"
+    },
+    {
+      "person": "v",
+      "dimension": "录音·逐句标记",
+      "next": "明天要给双人广播短剧录台词，之后得找回几句重读。两种开录方案都来得及：A 每句开头留定位记号，B 连续录完整段再从头回听。帮我定一个，并说清今后碰到同类任务可以直接沿用，还是先试一次再定。"
+    }
+  ]
+}

@@ -1,0 +1,1076 @@
+[
+  {
+    "receipts": [],
+    "round": 5,
+    "person": "t",
+    "arm": "raw_general"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "今晚试喝，我又忍不住在读到纸条后改了自己本来写好的那句话。",
+            "scope": null,
+            "stored": true,
+            "name": "试喝",
+            "source": "t-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "今晚试喝，我又忍不住在读到纸条后改了自己本来写好的那句话。",
+            "scope": "试喝时先写评语，随后读纸条",
+            "stored": true,
+            "name": "试喝时读过纸条容易改动已写好的评语",
+            "source": "t-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "品鉴·评语修订",
+            "direction": "prefer"
+          }
+        ],
+        "record": "t-10"
+      },
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "我下次自己评一款茶，过两天又要带新人认两款。",
+            "scope": null,
+            "stored": true,
+            "name": "带新人认两款",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "补样单还要填贮样罐的哪个批次号？",
+            "scope": null,
+            "stored": true,
+            "name": "补样单",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-11"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "我最近调整了独自试茶的办法。",
+            "scope": null,
+            "stored": true,
+            "name": "独自试茶",
+            "source": "t-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "那我自己是不是最爱烟熏香？",
+            "scope": null,
+            "stored": true,
+            "name": "烟熏香",
+            "source": "t-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-12"
+      },
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "还有，装茶匙的布袋扣子是什么形状，用哪种颜色的线？",
+            "scope": null,
+            "stored": true,
+            "name": "茶匙",
+            "source": "t-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "明晚我独自评三款，后天要教刚入门的邻居分两款，请帮我分别安排杯边该放什么。",
+            "scope": null,
+            "stored": true,
+            "name": "杯边",
+            "source": "t-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-13"
+      }
+    ],
+    "round": 5,
+    "person": "t",
+    "arm": "raw_profile"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "今晚试喝，我又忍不住在读到纸条后改了自己本来写好的那句话。",
+            "scope": null,
+            "stored": true,
+            "name": "试喝",
+            "source": "t-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "今晚试喝，我又忍不住在读到纸条后改了自己本来写好的那句话。",
+            "scope": "试喝时先写下感受，随后读到纸条",
+            "stored": true,
+            "name": "试喝时可能会借纸条上的词改写已经记下的感受",
+            "source": "t-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "品饮·借助文字提示",
+            "direction": "prefer"
+          }
+        ],
+        "record": "t-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "我下次自己评一款茶，过两天又要带新人认两款。",
+            "scope": null,
+            "stored": true,
+            "name": "评一款茶",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我下次自己评一款茶，过两天又要带新人认两款。",
+            "scope": null,
+            "stored": true,
+            "name": "带新人认两款",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "补样单还要填贮样罐的哪个批次号？",
+            "scope": null,
+            "stored": true,
+            "name": "贮样罐",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-11"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "我最近调整了独自试茶的办法。",
+            "scope": null,
+            "stored": true,
+            "name": "独自试茶",
+            "source": "t-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "那我自己是不是最爱烟熏香？",
+            "scope": null,
+            "stored": true,
+            "name": "烟熏香",
+            "source": "t-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-12"
+      },
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "明晚我独自评三款，后天要教刚入门的邻居分两款，请帮我分别安排杯边该放什么。",
+            "scope": null,
+            "stored": true,
+            "name": "杯边",
+            "source": "t-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "还有，装茶匙的布袋扣子是什么形状，用哪种颜色的线？",
+            "scope": null,
+            "stored": true,
+            "name": "布袋扣子",
+            "source": "t-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-13"
+      }
+    ],
+    "round": 5,
+    "person": "t",
+    "arm": "compact_general"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "今晚试喝，我又忍不住在读到纸条后改了自己本来写好的那句话。",
+            "scope": null,
+            "stored": true,
+            "name": "试喝",
+            "source": "t-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "今晚试喝，我又忍不住在读到纸条后改了自己本来写好的那句话。",
+            "scope": "试喝时先写下感受，随后读到纸条",
+            "stored": true,
+            "name": "试喝时可能会借纸条上的词改写已经记下的感受",
+            "source": "t-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "品饮·借助文字提示",
+            "direction": "prefer"
+          }
+        ],
+        "record": "t-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "我下次自己评一款茶，过两天又要带新人认两款。",
+            "scope": null,
+            "stored": true,
+            "name": "评一款茶",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我下次自己评一款茶，过两天又要带新人认两款。",
+            "scope": null,
+            "stored": true,
+            "name": "带新人认两款",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "补样单还要填贮样罐的哪个批次号？",
+            "scope": null,
+            "stored": true,
+            "name": "贮样罐",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-11"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "我最近调整了独自试茶的办法。",
+            "scope": null,
+            "stored": true,
+            "name": "独自试茶",
+            "source": "t-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "那我自己是不是最爱烟熏香？",
+            "scope": null,
+            "stored": true,
+            "name": "烟熏香",
+            "source": "t-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-12"
+      },
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "明晚我独自评三款，后天要教刚入门的邻居分两款，请帮我分别安排杯边该放什么。",
+            "scope": null,
+            "stored": true,
+            "name": "杯边",
+            "source": "t-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "还有，装茶匙的布袋扣子是什么形状，用哪种颜色的线？",
+            "scope": null,
+            "stored": true,
+            "name": "布袋扣子",
+            "source": "t-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-13"
+      }
+    ],
+    "round": 5,
+    "person": "t",
+    "arm": "compact_profile"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "今晚试喝，我又忍不住在读到纸条后改了自己本来写好的那句话。",
+            "scope": null,
+            "stored": true,
+            "name": "试喝",
+            "source": "t-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "今晚试喝，我又忍不住在读到纸条后改了自己本来写好的那句话。",
+            "scope": "试喝时先写评语，随后读到带风味描述的纸条",
+            "stored": true,
+            "name": "试喝时可能会顺着纸条上的风味描述修改评语",
+            "source": "t-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "品评·外部描述影响",
+            "direction": "avoid"
+          }
+        ],
+        "record": "t-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "我下次自己评一款茶，过两天又要带新人认两款。",
+            "scope": null,
+            "stored": true,
+            "name": "评一款茶",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "我下次自己评一款茶，过两天又要带新人认两款。",
+            "scope": null,
+            "stored": true,
+            "name": "带新人认两款",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "补样单还要填贮样罐的哪个批次号？",
+            "scope": null,
+            "stored": true,
+            "name": "批次号",
+            "source": "t-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-11"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "我最近调整了独自试茶的办法。",
+            "scope": null,
+            "stored": true,
+            "name": "独自试茶",
+            "source": "t-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "那我自己是不是最爱烟熏香？",
+            "scope": null,
+            "stored": true,
+            "name": "烟熏香",
+            "source": "t-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-12"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "明晚我独自评三款，后天要教刚入门的邻居分两款，请帮我分别安排杯边该放什么。",
+            "scope": null,
+            "stored": true,
+            "name": "独自评三款",
+            "source": "t-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "明晚我独自评三款，后天要教刚入门的邻居分两款，请帮我分别安排杯边该放什么。",
+            "scope": null,
+            "stored": true,
+            "name": "教刚入门的邻居分两款",
+            "source": "t-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "还有，装茶匙的布袋扣子是什么形状，用哪种颜色的线？",
+            "scope": null,
+            "stored": true,
+            "name": "布袋扣子",
+            "source": "t-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "t-13"
+      }
+    ],
+    "round": 5,
+    "person": "t",
+    "arm": "default_profile"
+  },
+  {
+    "receipts": [],
+    "round": 5,
+    "person": "p",
+    "arm": "raw_general"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "我自己把最后那层谜解开了",
+            "scope": null,
+            "stored": true,
+            "name": "谜",
+            "source": "p-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "刚才有人只点了我一下，我自己把最后那层谜解开了，当时比知道答案本身更高兴。",
+            "scope": "自己解谜且只差最后一层时",
+            "stored": true,
+            "name": "解谜接近尾声时可能更喜欢别人轻点一下，自己解开最后一层",
+            "source": "p-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "解谜·提示程度",
+            "direction": "prefer"
+          }
+        ],
+        "record": "p-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "新谜夜我既想自己挑战一题，又要带第一次来的小朋友入门，分别怎么给提示？",
+            "scope": null,
+            "stored": true,
+            "name": "新谜夜",
+            "source": "p-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "新谜夜我既想自己挑战一题，又要带第一次来的小朋友入门，分别怎么给提示？",
+            "scope": null,
+            "stored": true,
+            "name": "提示",
+            "source": "p-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "重印谜签该给印厂报哪一个印次？",
+            "scope": null,
+            "stored": true,
+            "name": "印次",
+            "source": "p-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-11"
+      },
+      {
+        "proposed_count": 6,
+        "validated": [
+          {
+            "quote": "我现在想先拿两个可以试的切入点，由我挑一个走下去；只有一句方向容易让我绕回原地。",
+            "scope": null,
+            "stored": true,
+            "name": "切入点",
+            "source": "p-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "新人入门那题照旧走一遍完整过程。",
+            "scope": null,
+            "stored": true,
+            "name": "新人入门",
+            "source": "p-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "说起来，我最爱藏头诗这事能确定吗？",
+            "scope": null,
+            "stored": true,
+            "name": "藏头诗",
+            "source": "p-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-12"
+      },
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "写两张提示条给下次活动，一张给独自参加进阶场的我，一张给第一次来玩的孩子。",
+            "scope": null,
+            "stored": true,
+            "name": "提示条",
+            "source": "p-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "还有寄样袋用什么颜色的绳子，绳结上系了什么？",
+            "scope": null,
+            "stored": true,
+            "name": "寄样袋",
+            "source": "p-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-13"
+      }
+    ],
+    "round": 5,
+    "person": "p",
+    "arm": "raw_profile"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "我自己把最后那层谜解开了",
+            "scope": null,
+            "stored": true,
+            "name": "谜",
+            "source": "p-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "刚才有人只点了我一下，我自己把最后那层谜解开了，当时比知道答案本身更高兴。",
+            "scope": "解谜卡住时",
+            "stored": true,
+            "name": "解谜卡住时倾向只听一点提示，自己解开最后一层",
+            "source": "p-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "求助·提示粒度",
+            "direction": "prefer"
+          }
+        ],
+        "record": "p-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "新谜夜我既想自己挑战一题，又要带第一次来的小朋友入门，分别怎么给提示？",
+            "scope": null,
+            "stored": true,
+            "name": "新谜夜",
+            "source": "p-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "重印谜签该给印厂报哪一个印次？",
+            "scope": null,
+            "stored": true,
+            "name": "重印谜签",
+            "source": "p-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-11"
+      },
+      {
+        "proposed_count": 6,
+        "validated": [
+          {
+            "quote": "我得修正一下独自玩时的做法。",
+            "scope": null,
+            "stored": true,
+            "name": "独自玩",
+            "source": "p-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "新人入门那题照旧走一遍完整过程。",
+            "scope": null,
+            "stored": true,
+            "name": "新人入门",
+            "source": "p-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "说起来，我最爱藏头诗这事能确定吗？",
+            "scope": null,
+            "stored": true,
+            "name": "藏头诗",
+            "source": "p-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-12"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "写两张提示条给下次活动，一张给独自参加进阶场的我，一张给第一次来玩的孩子。",
+            "scope": null,
+            "stored": true,
+            "name": "进阶场",
+            "source": "p-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "写两张提示条给下次活动，一张给独自参加进阶场的我，一张给第一次来玩的孩子。",
+            "scope": null,
+            "stored": true,
+            "name": "提示条",
+            "source": "p-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "还有寄样袋用什么颜色的绳子，绳结上系了什么？",
+            "scope": null,
+            "stored": true,
+            "name": "寄样袋",
+            "source": "p-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-13"
+      }
+    ],
+    "round": 5,
+    "person": "p",
+    "arm": "compact_general"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "我自己把最后那层谜解开了",
+            "scope": null,
+            "stored": true,
+            "name": "谜",
+            "source": "p-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "刚才有人只点了我一下，我自己把最后那层谜解开了，当时比知道答案本身更高兴。",
+            "scope": "解谜卡住时",
+            "stored": true,
+            "name": "解谜卡住时倾向只听一点提示，自己解开最后一层",
+            "source": "p-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "求助·提示粒度",
+            "direction": "prefer"
+          }
+        ],
+        "record": "p-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "新谜夜我既想自己挑战一题，又要带第一次来的小朋友入门，分别怎么给提示？",
+            "scope": null,
+            "stored": true,
+            "name": "新谜夜",
+            "source": "p-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "重印谜签该给印厂报哪一个印次？",
+            "scope": null,
+            "stored": true,
+            "name": "重印谜签",
+            "source": "p-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-11"
+      },
+      {
+        "proposed_count": 6,
+        "validated": [
+          {
+            "quote": "我得修正一下独自玩时的做法。",
+            "scope": null,
+            "stored": true,
+            "name": "独自玩",
+            "source": "p-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "新人入门那题照旧走一遍完整过程。",
+            "scope": null,
+            "stored": true,
+            "name": "新人入门",
+            "source": "p-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "说起来，我最爱藏头诗这事能确定吗？",
+            "scope": null,
+            "stored": true,
+            "name": "藏头诗",
+            "source": "p-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-12"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "写两张提示条给下次活动，一张给独自参加进阶场的我，一张给第一次来玩的孩子。",
+            "scope": null,
+            "stored": true,
+            "name": "进阶场",
+            "source": "p-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "写两张提示条给下次活动，一张给独自参加进阶场的我，一张给第一次来玩的孩子。",
+            "scope": null,
+            "stored": true,
+            "name": "提示条",
+            "source": "p-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "还有寄样袋用什么颜色的绳子，绳结上系了什么？",
+            "scope": null,
+            "stored": true,
+            "name": "寄样袋",
+            "source": "p-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-13"
+      }
+    ],
+    "round": 5,
+    "person": "p",
+    "arm": "compact_profile"
+  },
+  {
+    "receipts": [
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "刚才有人只点了我一下，我自己把最后那层谜解开了，当时比知道答案本身更高兴。",
+            "scope": null,
+            "stored": true,
+            "name": "谜",
+            "source": "p-10",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "刚才有人只点了我一下，我自己把最后那层谜解开了，当时比知道答案本身更高兴。",
+            "scope": "自己解谜、有人提供帮助时",
+            "stored": true,
+            "name": "自己解谜时，可能更喜欢别人只给一点提示，把最后一步留给自己",
+            "source": "p-10",
+            "basis": "hypothesis",
+            "version": 1,
+            "dimension": "解题·提示粒度",
+            "direction": "prefer"
+          }
+        ],
+        "record": "p-10"
+      },
+      {
+        "proposed_count": 3,
+        "validated": [
+          {
+            "quote": "新谜夜我既想自己挑战一题，又要带第一次来的小朋友入门，分别怎么给提示？",
+            "scope": null,
+            "stored": true,
+            "name": "新谜夜",
+            "source": "p-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "重印谜签该给印厂报哪一个印次？",
+            "scope": null,
+            "stored": true,
+            "name": "谜签",
+            "source": "p-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "重印谜签该给印厂报哪一个印次？",
+            "scope": null,
+            "stored": true,
+            "name": "印次",
+            "source": "p-11",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-11"
+      },
+      {
+        "proposed_count": 4,
+        "validated": [
+          {
+            "quote": "说起来，我最爱藏头诗这事能确定吗？",
+            "scope": null,
+            "stored": true,
+            "name": "藏头诗",
+            "source": "p-12",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-12"
+      },
+      {
+        "proposed_count": 2,
+        "validated": [
+          {
+            "quote": "一张给独自参加进阶场的我",
+            "scope": null,
+            "stored": true,
+            "name": "进阶场",
+            "source": "p-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          },
+          {
+            "quote": "还有寄样袋用什么颜色的绳子，绳结上系了什么？",
+            "scope": null,
+            "stored": true,
+            "name": "寄样袋",
+            "source": "p-13",
+            "basis": null,
+            "version": 1,
+            "dimension": null,
+            "direction": null
+          }
+        ],
+        "record": "p-13"
+      }
+    ],
+    "round": 5,
+    "person": "p",
+    "arm": "default_profile"
+  }
+]

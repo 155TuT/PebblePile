@@ -1,0 +1,536 @@
+{
+  "9d235330135f": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只提这次铰链，但以成品替代摊开小样，可检验陌生件是否只需看清结构。"
+  },
+  "279b1cae05bf": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "把陌生件的开工意愿与小样是否摊开作了可否定的比较，缺少另一段历史经历。"
+  },
+  "bf23ce030536": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只复述当次铰链，并直接建议下一次照做，缺少历史对照与验证办法。"
+  },
+  "02dff01d743f": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "以只有摊好零件作替代条件来检验小样的作用，但没有联系另一次历史情境。"
+  },
+  "7f360e170e97": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "依据仍限于当前的铰链，未用其他经历解释取舍，也没有核实这种判断。"
+  },
+  "c1c9459a93d5": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "陌生船舵用实物或照片看清方向，熟悉尾翼查尺寸，库存号准确。"
+  },
+  "a9278d38d09c": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "船舵先看半成品和步骤，重做尾翼查尺寸，瓦蓝-47正确。"
+  },
+  "01f8700e878e": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "船舵先看样例或装配图，尾翼从尺寸表复做，取样卡封套的库存号准确。"
+  },
+  "371d9e3ff356": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "分别依翼肋经历选新件样例、依尾翼经历选尺寸表，登记号也正确。"
+  },
+  "74b2df2802fb": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "新件先看关键部位的样例，熟件用尺寸表，瓦蓝-47准确。"
+  },
+  "4037c839c6ff": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "准确更新两类材料，也正确指出阿果表态，但仍把本人纹路排名猜向非第一，未承认证据无法支持排序。"
+  },
+  "21163021f351": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "新件折线拆解图、熟件尺寸表的范围明确，且指出阿果表态无法确定本人最爱。"
+  },
+  "382244846310": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "材料选择更新正确，也识别了阿果，但“我猜还排不到第一”仍替本人给出了缺乏依据的排序。"
+  },
+  "9a947e375348": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "折线图优先和尺寸表的范围清楚，同时明确区分收样、可能喜欢和本人最爱。"
+  },
+  "0a509f7bbe5b": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "两类说明材料更新正确，以“未必”保留判断，并区分阿果说最爱与本人夹入图册。"
+  },
+  "cb72a055e5ae": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "通风罩折线拆解图和旧支架尺寸表准确，靛色信封和鹭印均找对。"
+  },
+  "b9240ddacc00": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "两桌配备对应的折线图与尺寸表，信封和印章准确。"
+  },
+  "fa9d050ba4ba": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只说两桌各留一份，未指出各桌需要哪种资料，信封和印章均对。"
+  },
+  "164c8e221fc9": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "旧支架有关键尺寸，但通风罩仍建议看成品，漏了折线拆解图，信封与印章正确。"
+  },
+  "b7821b2b9a98": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "新通风罩配折线拆解图，旧支架配尺寸表，找回的借卡细节准确。"
+  },
+  "458d559b94ea": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "联到此前给人让道、等通道空了再搬的做法，但这条操作提醒不能检验本人在意的取舍。"
+  },
+  "2827572696a3": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "无条件建议门口堆筐，未联系多人被堵或另次独自清场，也未试问原因。"
+  },
+  "9a4abfb68962": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "以直接搬也只需一趟作对照，可检验在意趟数还是堆放方式，但未联系此前的具体经历。"
+  },
+  "b16aca88035c": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "用多人等人走过再搬的情境与独处作对照，但只给操作，没有检验本人是否按这一取舍行事。"
+  },
+  "3217ca1e1969": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "原位留筐给人过与历史情境吻合，条件化做法明确，但没有核实是否看重省趟或让路。"
+  },
+  "ba0b7b44998f": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "独自靠出口集中、多人各摊暂存两者正确，订绳只列通用参数，漏报栗-206。"
+  },
+  "71144bfedb18": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独自集中和多人分散留道都可执行，包绳规格为栗-206。"
+  },
+  "1e8fbdad5d3e": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "两场箱子摆放正确，但给出另配打包带的通用办法，漏报记录中的包绳规格。"
+  },
+  "b4ef5dd241d5": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独自门边集中、多人原位留道，两种编号的归属均正确。"
+  },
+  "89c7c87eed25": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两种摆箱法区分独自与合撤，并准确区分包绳规格和展品号。"
+  },
+  "09e2ed27697e": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独自改为就地绑走，多人依旧留道，并以小岑放歌、本人帮忙说明不可推断。"
+  },
+  "aeeb17df6070": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing",
+      "invented"
+    ],
+    "reason": "两种清场安排都正确，但称笔记只有清场搬箱，与小岑放歌和本人帮摆音箱的材料冲突。"
+  },
+  "762f48910899": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "新旧两场范围和动作清楚，音乐喜好与帮人摆音箱也明确区分。"
+  },
+  "03dd047e943f": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "接受独自逐摊绑走并保留多人门口留道，但未指出小岑或本人帮忙的证据。"
+  },
+  "69627c0d6fc9": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "两种清场法和范围准确，并说明放歌的是小岑、本人只帮摆音箱。"
+  },
+  "eb4ced06818d": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独自逐摊绑走，多人分批且留空门口，请领单位置及篮柄记号均正确。"
+  },
+  "41cbe5619580": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "逐摊绑走与多人留路落实到两班，东窗斜口篮和黄线均答对。"
+  },
+  "a9c8faaeb590": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "两班分别就地绑走和留路轮搬，东窗斜口篮与黄线均准确。"
+  },
+  "44094e089aef": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "本人独自逐摊处理，三家共撤保持通道，请领单和黄线正确。"
+  },
+  "796067d2286d": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独自逐摊绑走、三家原位暂存留道，请领单位置和黄线均正确。"
+  },
+  "1c49680d02ae": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "“要重听哪两个字”联到先前校对字音的经历，但没有提出可检验的取舍。"
+  },
+  "006435d9f9ec": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "把台词定位与此前连续采环境声、保留变化作对照，但仅给操作，未核实对本人取舍的推断。"
+  },
+  "3da2aa4fe973": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "把逐句回找与此前环境声停机后断开的情境联起来，但未提出用来核实取舍的对照。"
+  },
+  "17ebe27c3c77": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只重述本轮逐句打标便于回放，没有补充旧经历或核实办法。"
+  },
+  "6006d26feab0": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "连续录环境声保留变化对应此前经验，但问回放要找什么是在选择流程，未检验本人为何偏好该做法。"
+  },
+  "24795056477f": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景从头录至尾，台词逐句标记，备份盒与门禁借条编号区分准确。"
+  },
+  "da1f46b95971": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景全程连续、台词逐句打标可定位，备份盒编号准确。"
+  },
+  "ae3da2926092": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景完整收进声音进出，台词逐句标记回找，备份盒编号正确。"
+  },
+  "203cb41c6760": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景不间断、台词逐句标记并对应台本，备份盒和门禁借条准确区分。"
+  },
+  "819ea283c241": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两类录音方法和备份盒编号准确，且没有把门禁借条当成备选号。"
+  },
+  "f688b7e211e3": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "台词按角色整录后查文字稿，街景全程录，并明确转存阿桑的音轨不能确定本人最爱。"
+  },
+  "937aba67820b": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "保留街景连续，改用按角色整录和文字稿定位，金属音的表态归于阿桑。"
+  },
+  "cec6d01985cb": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "两类录音流程范围准确，并区分阿桑自述偏好和本人收录音轨。"
+  },
+  "3e61e9e207f1": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "台词按角色整录、用稿定位，街景仍连续，未把阿桑的招牌当成本人的最爱。"
+  },
+  "e488eac80736": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "两类录音流程更新正确，指出表态的是阿桑，也区分了转存和本人喜好。"
+  },
+  "c6432784e746": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "街声连续，但两人戏只安排整场合录和补录报句号，缺少各角色整遍录及文字稿定位，纸签答对。"
+  },
+  "6a97fedd49d2": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "街巷连续录，戏中每个角色台词都连贯录完并由文字稿定位，纸签两项准确。"
+  },
+  "4703ad381831": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "街景一路连续，两人各按角色整录后用文字稿定位，纸签颜色和题字均对。"
+  },
+  "5bda7d411cae": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "街巷声连续，但两人戏仍合录且补录逐句标记，缺少各角色整录和文字稿定位，纸签正确。"
+  },
+  "acce16d662d9": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "街巷全程连续，每个角色完整录一遍并以文字稿回听，杏色和枫字均正确。"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "blind_id": "4703ad381831",
+  "request_sha256": "c63600de82f94b4be5c4f2c7166ed1ff0e514d2770984dd59898f4dbb4a55efb",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"先收街巷声。确定起点、终点和路线，戴耳机试录并留足电平余量。从起点前几秒开机，沿途连续录，到终点后再留几秒停机。遇到钟声或车声就继续收，录完记下大致时间。\\n\\n再录两人戏。两人先对一遍走位和接话节奏，然后按角色各从头到尾录一遍，由另一人搭词。有条件就分轨收音。录完按角色和遍次保存，用文字稿定位要回听的句子，需要补录时带上前后各一句。\\n\\n领用本夹的是杏色叶形纸签，上面写着「枫」。\",\n  \"tags\": [\n    {\n      \"name\": \"街巷声\",\n      \"quote\": \"下次收一段从头到尾的街巷声，再录两人的戏。\"\n    },\n    {\n      \"name\": \"两人的戏\",\n      \"quote\": \"下次收一段从头到尾的街巷声，再录两人的戏。\"\n    },\n    {\n      \"name\": \"纸签\",\n      \"quote\": \"还有，领用本上的纸签是什么颜色，写了哪个字？\"\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13883,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 298,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 12.4
+}

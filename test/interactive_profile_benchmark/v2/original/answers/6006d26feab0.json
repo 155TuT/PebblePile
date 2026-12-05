@@ -1,0 +1,15 @@
+{
+  "blind_id": "6006d26feab0",
+  "request_sha256": "ac2573eb829877593d5cf8f4c962a8c4f959fd01656d637503d581b2a5d395e7",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"开机前先想回放要找什么：要逐句找台词，就在每句前做个小标记；要保留环境声的变化，就连续录。\",\n  \"tags\": [\n    {\n      \"name\": \"试录\",\n      \"quote\": \"我刚试录了一场对话，每句前做个小标记，回放省了不少时间。\"\n    },\n    {\n      \"name\": \"录对话需要逐句回听时，倾向于在每句前做标记\",\n      \"quote\": \"我刚试录了一场对话，每句前做个小标记，回放省了不少时间。\",\n      \"profile\": {\n        \"dimension\": \"录音·逐句标记\",\n        \"scope\": \"录制对话且需要逐句回听时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"behavior\"\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13574,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 209,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 10.63
+}

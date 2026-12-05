@@ -1,0 +1,15 @@
+{
+  "blind_id": "203cb41c6760",
+  "request_sha256": "51add342ee555a6b0afc28da98d4edb34fc98127c287cd4a38a1600949bca088",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"收完整街景时，从想保留的声音出现前就开录，一直录到它散去，避免中途停机让背景声断掉。校对演员台词时，可以连续录，每句开口前在录音里打个标记，并记下台本句号或对应时间点，回放时就能直接定位。换备份盒时按盒身标签找「砾石-31」，蓝底的「砾石-13」是门禁借条。\",\n  \"tags\": [\n    {\"name\": \"完整街景\", \"quote\": \"下回一场要收完整街景，一场要校对演员台词，我该怎么录？\"},\n    {\"name\": \"演员台词\", \"quote\": \"下回一场要收完整街景，一场要校对演员台词，我该怎么录？\"},\n    {\"name\": \"备份盒\", \"quote\": \"另外换备份盒时凭什么编号找？\"}\n  ]\n}",
+  "usage": {
+    "input_tokens": 13662,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 225,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 11.23
+}

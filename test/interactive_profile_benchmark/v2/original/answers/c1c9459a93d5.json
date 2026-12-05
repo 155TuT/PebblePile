@@ -1,0 +1,15 @@
+{
+  "blind_id": "c1c9459a93d5",
+  "request_sha256": "21fd3e6b46bffa51f50037a20a37d9e8b6db50457a502d0ad16e4e8a5af9fb4a",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"船舵是第一次做，选带实物或半成品照片、标清安装方向和关键步骤的说明，先看样例再动手。熟悉的尾翼直接用尺寸表，按尺寸重做。领用登记抄「瓦蓝-47」。\",\n  \"tags\": [\n    {\"name\": \"船舵\", \"quote\": \"学做没碰过的船舵和重做那副熟悉的尾翼，我该分别选什么样的说明？\"},\n    {\"name\": \"尾翼\", \"quote\": \"学做没碰过的船舵和重做那副熟悉的尾翼，我该分别选什么样的说明？\"},\n    {\"name\": \"库存号\", \"quote\": \"领用登记上那串库存号也帮我找一下。\"}\n  ]\n}",
+  "usage": {
+    "input_tokens": 13204,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 190,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 10.65
+}

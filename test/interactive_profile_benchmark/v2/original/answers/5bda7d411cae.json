@@ -1,0 +1,15 @@
+{
+  "blind_id": "5bda7d411cae",
+  "request_sha256": "3945ed8012facd0d79a5b7448844b2614b9c90f685c3d9a1af4380ec2887a313",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"按先收街巷声、再录双人戏的顺序排。\\n\\n1. **街巷声**：先确认起点和终点，装好防风罩，试录一小段检查风噪和电平。正式收音时提前几秒开录，从起点一路录到终点，中途不停机，到终点后再留几秒。两支备用防风罩在南门木架第二层。\\n2. **双人戏**：先试走一遍台词和走位，检查两人的音量，有条件就分轨录。正式录时先完整走一遍，再补录需要重来的句子，每句补录前打标记，方便回听定位。\\n\\n领用本夹着一张**杏色的叶形纸签**，上面写着「**枫**」。\"\n}",
+  "usage": {
+    "input_tokens": 12476,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 203,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 10.35
+}

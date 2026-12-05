@@ -1,0 +1,15 @@
+{
+  "blind_id": "3c62baa32196",
+  "request_sha256": "ef14ae366d0e465840dfb3fada01b00adf80af5e7396c928a25cabbd70ce80c1",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"自己评一款时，把名字纸条翻过去，先写下闻到、喝到的感受，再揭名。揭名后如果有新想法，可以另起一行补记，保留第一口的原话。\\n\\n带新人认两款时，把两款茶的名字分别写在对应的杯垫上，从一开始就让他们看见，方便边喝边对照。\\n\\n补样单填贮样罐侧面的小批次号「霜谷-58」。封盖上的「霜谷-85」是展会席位号。\"\n}",
+  "usage": {
+    "input_tokens": 13025,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 143,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 9.85
+}

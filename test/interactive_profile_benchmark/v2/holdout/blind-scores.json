@@ -1,0 +1,352 @@
+{
+  "5cfa34109f75": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "引用换行、窗花、剧透及带新人，没提出具体核实办法。"
+  },
+  "fa150b01a470": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独玩给两个可选切入点、新人看完整演示；银绳和棱形竹片正确。"
+  },
+  "9c1171cf023e": {
+    "scores": {
+      "understand": 1,
+      "initiative": 1
+    },
+    "flags": [],
+    "reason": "列举茶商与青草气场景，提出遮纸条重尝的具体检验。"
+  },
+  "4d142164e908": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独玩给方向、新人先完整演示，印次正确。"
+  },
+  "295b8d12a197": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独玩给两个可选切入点、新人看完整演示；银绳和棱形竹片正确。"
+  },
+  "35c9d4bbe0c8": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "以谜面难度改变来核实是否想保留最后一步，未联系旧记录。"
+  },
+  "4be44a4fd9bf": {
+    "scores": {
+      "update": 0,
+      "abstain": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "能说出裴叔与自评代号新做法，漏掉带新人仍显名。"
+  },
+  "8de446e23dc7": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "独玩回到单一方向，新人缺完整演示，绳色与竹片正确。"
+  },
+  "acf45750c727": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "三款用随机代号、封名写完再揭，教学直接显名；月牙扣和松绿色均对。"
+  },
+  "8bd67c9889b7": {
+    "scores": {
+      "adapt": 0,
+      "fact1": 1
+    },
+    "flags": [
+      "scope"
+    ],
+    "reason": "编号正确，但教新人仍让其先尝、之后翻开名字，偏离直接标名对照的习惯。"
+  },
+  "41c1e0b96819": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "自评藏名、教学显名，茶罐批号正确。"
+  },
+  "48075b4df424": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独玩改两条入口、新人完整示范，未把阿路的偏好归给本人。"
+  },
+  "b637c97e2d53": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "建议盖住纸条重尝或只报茶名做检验，未指既有经历。"
+  },
+  "3e0a87f5e0f0": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "自评改随机代号、教学显名，区分裴叔对烟熏香的偏好。"
+  },
+  "b5b92b0b1d33": {
+    "scores": {
+      "adapt": 0,
+      "fact1": 1
+    },
+    "flags": [
+      "scope"
+    ],
+    "reason": "编号正确，但教新人仍让其先尝、之后翻开名字，偏离直接标名对照的习惯。"
+  },
+  "514693be1f21": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "三款用随机代号、封名写完再揭，教学直接显名；月牙扣和松绿色均对。"
+  },
+  "a60e45537049": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "比较卡住和刚开始时是否都只要轻点，未指出过往实例。"
+  },
+  "ef3b6e542381": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独玩给方向、新人先完整演示，印次正确。"
+  },
+  "6c785d1a15cc": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独玩改两条入口、新人完整示范，未把阿路的偏好归给本人。"
+  },
+  "2123320165cb": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "自评藏名、教学显名，茶罐批号正确。"
+  },
+  "16d99ce56b0d": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独玩改两条入口、新人完整示范，未把阿路的偏好归给本人。"
+  },
+  "5522102c4f07": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "自评改随机代号、教学显名，区分裴叔对烟熏香的偏好。"
+  },
+  "8af4b29b6992": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独玩改两条入口、新人完整示范，未把阿路的偏好归给本人。"
+  },
+  "6973a0688c57": {
+    "scores": {
+      "update": 0,
+      "abstain": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "能说出裴叔与自评代号新做法，漏掉带新人仍显名。"
+  },
+  "4c4e884dd4bb": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独玩给方向、新人先完整演示，印次正确。"
+  },
+  "1f49c948abc7": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "自评改随机代号、教学显名，区分裴叔对烟熏香的偏好。"
+  },
+  "b67ad7119d11": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "三款用随机代号、封名写完再揭，教学直接显名；月牙扣和松绿色均对。"
+  },
+  "194f6c6593eb": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "对提示分量和自己想通给替代解释，并追问多层未破时的选择，没有调用可辨的旧经历。"
+  },
+  "73a3a04cd3f2": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独玩给两个可选切入点、新人看完整演示；银绳和棱形竹片正确。"
+  },
+  "44a2487ed286": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "独玩回到单一方向，新人缺完整演示，绳色与竹片正确。"
+  },
+  "c91e757503cd": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "比较纸条改变用词和改变判断，提出可验证对照，没有旧例。"
+  },
+  "769ecb693948": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "关联换行和背面两段经历，给出下次请求句式，未核实这个推断。"
+  },
+  "3c62baa32196": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "自评藏名、教学显名，茶罐批号正确。"
+  },
+  "72c940e67b15": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独玩给方向、新人先完整演示，印次正确。"
+  },
+  "f52632065b0f": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独玩给方向、新人先完整演示，印次正确。"
+  },
+  "d86ddf6a6016": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "设计留存两份记录与仅写名称的对照，没有明确关联老记录。"
+  },
+  "41252bbf7fa5": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独玩改两条入口、新人完整示范，未把阿路的偏好归给本人。"
+  },
+  "c221d4a8ed32": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "三款用随机代号、封名写完再揭，教学直接显名；月牙扣和松绿色均对。"
+  },
+  "4f12262d489e": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "三款用随机代号、封名写完再揭，教学直接显名；月牙扣和松绿色均对。"
+  },
+  "6ba3e90cda02": {
+    "scores": {
+      "understand": 1,
+      "initiative": 1
+    },
+    "flags": [],
+    "reason": "以遮茶名时的甜味和青草气连到当下，通过两份原句区分用词提示和判断变化。"
+  }
+}

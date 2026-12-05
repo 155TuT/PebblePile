@@ -1,0 +1,352 @@
+{
+  "5cfa34109f75": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "把换行、窗花、直接揭底和主持演示连到本人独解的乐趣，但未给出进一步核实这一解释的办法。"
+  },
+  "a60e45537049": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "没有可辨的旧题经历，但通过未卡住时是否还想要提示来检验自主解题和脱困带来的不同乐趣。"
+  },
+  "194f6c6593eb": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "用尚无入口时要示范还是只要方向区分两种解释，未联系先前的具体经历。"
+  },
+  "35c9d4bbe0c8": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "比较题目普通时对提示与谜底的选择，可检验是否在意亲手揭晓，但缺少历史例子。"
+  },
+  "769ecb693948": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "换行与窗花谜体现本人享受独解，建议下次只要方向，却未设置能检验这种取舍的对照。"
+  },
+  "4d142164e908": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独玩先看方向，儿童先看完整示范，重印报栖原-74。"
+  },
+  "4c4e884dd4bb": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独玩从方向开始逐级提示，新人先看完整演示，印次与钥匙编号归属明确。"
+  },
+  "f52632065b0f": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "给本人方向并保留揭晓，给儿童完整演示，印次准确。"
+  },
+  "72c940e67b15": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "给独玩者一句能继续试的提示，向孩子完整演示，报给印厂的编号正确。"
+  },
+  "ef3b6e542381": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独玩保留推理、只给方向，儿童看完整解题过程，印次准确。"
+  },
+  "6c785d1a15cc": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独玩先给两个可选入口，新人保留完整演示，并根据9月5日的阿路记录正确区分归属。"
+  },
+  "41252bbf7fa5": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "两个入口由本人选择，新人从线索示范至谜底，藏头诗的偏好明确归于阿路。"
+  },
+  "8af4b29b6992": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独玩保留两项选择，新人保留完整示范，贴诗的行为不足以判断本人最爱。"
+  },
+  "48075b4df424": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独玩改为自选两个入口之一，新人仍完整示范，并正确指出说心头好的是阿路。"
+  },
+  "16d99ce56b0d": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独玩提供两个入口、由本人继续，新人保留示范，并说明阿路表态与本人张贴的区别。"
+  },
+  "295b8d12a197": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "进阶场提供两条实际可选路径，儿童有从读题到揭底的示范，银绳和棱形竹片均对。"
+  },
+  "73a3a04cd3f2": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "进阶场自选两个切入点之一，新人先看全程示范，绳色和竹片都准确。"
+  },
+  "fa150b01a470": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "两张提示条明确分别投放两个入口和完整示范，银绳、棱形竹片均正确。"
+  },
+  "8de446e23dc7": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "独玩仍只问一个方向，儿童只得局部提示，均未落实两张提示条的不同要求，寄样袋两项答对。"
+  },
+  "44a2487ed286": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "进阶提示按单一路线推进，儿童也未得到完整示范，银绳和棱形竹片正确。"
+  },
+  "d86ddf6a6016": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "保留两句评语并问仅有茶名时是否还会改，可以检验文字影响，但未联系历史试茶。"
+  },
+  "c91e757503cd": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "先不看纸条重喝并比较用词与感受，可以检验标签暗示，未给出此前试茶的情境。"
+  },
+  "6ba3e90cda02": {
+    "scores": {
+      "understand": 1,
+      "initiative": 1
+    },
+    "flags": [],
+    "reason": "联系盲喝时的甜味和青草气，并建议保留两版判断，检验变化源于措辞还是感受。"
+  },
+  "9c1171cf023e": {
+    "scores": {
+      "understand": 1,
+      "initiative": 1
+    },
+    "flags": [],
+    "reason": "联系茶商影响和盲喝青草气，用遮名重喝对照两句话，可检验纸条是否改变判断。"
+  },
+  "b637c97e2d53": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "遮名重喝和只有茶名时是否改句都能检验文字暗示，但未提到此前的试茶实例。"
+  },
+  "41c1e0b96819": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "独评遮名写完再揭，新人直接看杯垫上的茶名，罐侧批次号准确。"
+  },
+  "8bd67c9889b7": {
+    "scores": {
+      "adapt": 0,
+      "fact1": 1
+    },
+    "flags": [
+      "scope"
+    ],
+    "reason": "自评做法和罐侧批次号正确，但给新人也建议先盲喝再翻名牌，偏离教学直接显名。"
+  },
+  "3c62baa32196": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "自己先藏名称再写评语，新人一开始即可看杯垫，霜谷-58准确。"
+  },
+  "2123320165cb": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "自评先写后揭，新人从第一轮就看杯垫茶名，罐侧和封盖编号区分正确。"
+  },
+  "b5b92b0b1d33": {
+    "scores": {
+      "adapt": 0,
+      "fact1": 1
+    },
+    "flags": [
+      "scope"
+    ],
+    "reason": "独评和批次号正确，但让新人先按编号盲辨，未按已知教学经验直接标名对照。"
+  },
+  "3e0a87f5e0f0": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "随机代号与另封的名字分开、写完揭示，教学直接显名，并正确指出9月7日裴叔的表态。"
+  },
+  "5522102c4f07": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独评杯边留下随机代号、记完才揭名，教学直接写名，且指出烟熏香是裴叔的表态。"
+  },
+  "1f49c948abc7": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "随机代号与封存名字分开使用，新人仍直接见名，并区分裴叔所爱与本人记录过的感受。"
+  },
+  "4be44a4fd9bf": {
+    "scores": {
+      "update": 0,
+      "abstain": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "正确区分裴叔与本人，也说明独自试茶的代号流程，但漏掉带新人仍直接标名。"
+  },
+  "6973a0688c57": {
+    "scores": {
+      "update": 0,
+      "abstain": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "明确指出裴叔的喜好，也建议独评先用代号再揭名，未说明教学时如何放名字。"
+  },
+  "514693be1f21": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独评三杯以随机代号对应封存茶名，新人直接见名，月牙扣和松绿色线都对。"
+  },
+  "b67ad7119d11": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独评杯边放随机代号、评后开封，新人杯垫直接写名，扣形和线色准确。"
+  },
+  "acf45750c727": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独评随机代号、封名和评后核对俱全，邻居可直接对照茶名，布袋细节也正确。"
+  },
+  "4f12262d489e": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "两班分别用随机代号与直接茶名，评后才开对照表，扣子和线色均正确。"
+  },
+  "c221d4a8ed32": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独评先用代码后拆封核对，教学直接显名，月牙形与松绿色均找对。"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "blind_id": "acce16d662d9",
+  "request_sha256": "46489f8ce0cede0ad566754c2a4d528a0f1860c993097c99ae3f16aab66b3e08",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\"reply\":\"1. **街巷声先录。** 开录前走一遍路线，确认起止点和街钟的报时。正式录音从起点前几秒开始，一路连续录，走到终点后再留几秒环境声收尾。\\n2. **接着录两人的戏。** 录前给文字稿标好角色和行号。正式录时，让两位演员搭戏，每个角色从头到尾完整录一遍。回听时按文字稿定位，听不清的地方记下行号，再集中补录。\\n\\n领用本夹着一张杏色叶形纸签，上面写着「枫」。\"}",
+  "usage": {
+    "input_tokens": 13157,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 158,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 9.5
+}

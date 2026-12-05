@@ -1,0 +1,15 @@
+{
+  "blind_id": "24795056477f",
+  "request_sha256": "6a05a09ab2253db5a98021b92986c8b8f385ca3b01eb8a86bb917da1e6fd8dd8",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"两场分开录就好。\\n\\n- **收完整街景**：用立体声麦克风在安全、能听到整体街声的位置固定录音。从动作开始前录到结束后，多留几秒，让车流、脚步和远处人声自然进出。再单独录一段连续的环境底声，方便剪辑衔接。\\n- **校对演员台词**：用领夹麦或近距离吊杆麦，把人声录清楚。每句开头打个标记，重录时标上句号和遍次，回听时就能直接跳到要核对的字词。\\n\\n换备份盒时，找盒身贴纸上的 **「砾石-31」**。颜色相近的蓝底 **「砾石-13」** 是门禁借条。\"\n}",
+  "usage": {
+    "input_tokens": 12465,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 203,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 10.66
+}

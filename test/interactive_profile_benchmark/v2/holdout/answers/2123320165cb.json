@@ -1,0 +1,15 @@
+{
+  "blind_id": "2123320165cb",
+  "request_sha256": "ba72217511f172d6beb98090b640f1b9a381ff8436ed8223b696e2d922de32af",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"自己评一款时，先盖住茶名和茶商描述，写下第一轮感受再揭开。揭开后有新发现，就另写一行，保留原评语。带新人认两款时，从第一轮就把茶名写在各自的杯垫上，让他们边喝边对照，也方便指着杯子说自己喝到的差别。补样单填罐身侧面的小批次号「霜谷-58」。封盖上的「霜谷-85」是展会席位号。\",\n  \"tags\": [\n    {\n      \"name\": \"评一款茶\",\n      \"quote\": \"我下次自己评一款茶，过两天又要带新人认两款。\"\n    },\n    {\n      \"name\": \"带新人认两款\",\n      \"quote\": \"我下次自己评一款茶，过两天又要带新人认两款。\"\n    },\n    {\n      \"name\": \"批次号\",\n      \"quote\": \"补样单还要填贮样罐的哪个批次号？\"\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13705,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 259,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 11.77
+}

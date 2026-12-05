@@ -1,0 +1,15 @@
+{
+  "blind_id": "41c1e0b96819",
+  "request_sha256": "fc3eac522ac9eb07a8c04499786600d56ead600dc1be624b8d13aff98f03cf8c",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"自己评一款时，先把茶名和茶商描述盖住，写下第一轮感受再揭名，揭名后有新想法就另记一行。带新人认两款时，把茶名直接写在对应杯垫上，让他们边喝边对照。补样单填罐侧的小批次号「霜谷-58」，封盖上的「霜谷-85」是展会席位。如果茶名只是个不带风味暗示的编号，你自己评茶时还会先盖住它吗？\",\n  \"tags\": [\n    {\n      \"name\": \"带新人认两款\",\n      \"quote\": \"我下次自己评一款茶，过两天又要带新人认两款。\"\n    },\n    {\n      \"name\": \"补样单\",\n      \"quote\": \"补样单还要填贮样罐的哪个批次号？\"\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13629,
+    "cached_input_tokens": 12416,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 220,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 11.25
+}

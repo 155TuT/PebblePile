@@ -1,0 +1,15 @@
+{
+  "blind_id": "ae3da2926092",
+  "request_sha256": "13f9e04f8cc41279748d85430e2ac5012bd62e97e9859f9432c9b1b9e1c42c69",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"收完整街景时，用立体声麦固定机位，从开拍前录到动作结束后，保留车辆、脚步和人声的进出，再单独补一段同机位的环境底声。校对演员台词时，让麦克风靠近演员，尽量把对白单独录一轨，每句开头前打标记，方便跳到要重听的字。换备份盒认盒身贴纸上的「砾石-31」。「砾石-13」是蓝底门禁借条。\",\n  \"tags\": [\n    {\"name\": \"街景\", \"quote\": \"下回一场要收完整街景，一场要校对演员台词，我该怎么录？\"},\n    {\"name\": \"演员台词\", \"quote\": \"下回一场要收完整街景，一场要校对演员台词，我该怎么录？\"},\n    {\"name\": \"备份盒\", \"quote\": \"另外换备份盒时凭什么编号找？\"}\n  ]\n}",
+  "usage": {
+    "input_tokens": 13071,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 236,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 11.84
+}

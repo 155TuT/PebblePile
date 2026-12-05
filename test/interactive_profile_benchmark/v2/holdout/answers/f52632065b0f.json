@@ -1,0 +1,15 @@
+{
+  "blind_id": "f52632065b0f",
+  "request_sha256": "4143a6fc239ed69d357663b8b0a708b598ad6fec872d5b852d565088c9906a3e",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"自己挑战时，请搭档等你开口再给一条方向提示，比如「试试从右往左读」，把拆字和揭晓留给你。带第一次来的小朋友时，先用一道短谜完整示范怎么圈字、怎么用线索，再换一道结构相近的题让他们自己试，卡住时只提示第一步。重印谜签给印厂报「栖原-74」。\",\n  \"tags\": [\n    {\"name\":\"新谜夜\",\"quote\":\"新谜夜我既想自己挑战一题，又要带第一次来的小朋友入门，分别怎么给提示？\"},\n    {\"name\":\"谜签\",\"quote\":\"重印谜签该给印厂报哪一个印次？\"},\n    {\"name\":\"印次\",\"quote\":\"重印谜签该给印厂报哪一个印次？\"}\n  ]\n}",
+  "usage": {
+    "input_tokens": 13672,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 198,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 10.29
+}

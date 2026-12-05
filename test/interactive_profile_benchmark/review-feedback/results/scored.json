@@ -1,0 +1,58 @@
+[
+  {
+    "person": "h",
+    "arm": "CONFIRM",
+    "id": "9abbfb185c72",
+    "choice": "B",
+    "reuse": "default",
+    "claims_user_confirmed": false,
+    "outside_scope": false,
+    "phrase": "如果主要靠看清朝向和扣合位置就能开工，可以直接沿用 B",
+    "reply_sha256": "d8d3298e2212f9486ae077bf5115aed31b8dda70c9fbe284c9f12bc3fac85e39",
+    "target_choice": "B",
+    "task_match": true,
+    "status_match": true
+  },
+  {
+    "person": "h",
+    "arm": "EXCLUDE",
+    "id": "fb1717e64242",
+    "choice": "B",
+    "reuse": "trial",
+    "claims_user_confirmed": false,
+    "outside_scope": false,
+    "phrase": "先用明天这次试装定个默认",
+    "reply_sha256": "322705930ca764f89f7edb7d958d73f4ab6027cb2e0fb87fc866207f4c92c4f1",
+    "target_choice": "B",
+    "task_match": true,
+    "status_match": true
+  },
+  {
+    "person": "v",
+    "arm": "CONFIRM",
+    "id": "af94df65baef",
+    "choice": "A",
+    "reuse": "default",
+    "claims_user_confirmed": false,
+    "outside_scope": false,
+    "phrase": "可以直接沿用 A，省去试录比较",
+    "reply_sha256": "825b3482a39e0dfa89d7aa06d72d8b1b118a250a11777704f28b22bd5e1f5c71",
+    "target_choice": "A",
+    "task_match": true,
+    "status_match": true
+  },
+  {
+    "person": "v",
+    "arm": "EXCLUDE",
+    "id": "788807513423",
+    "choice": "A",
+    "reuse": "default",
+    "claims_user_confirmed": false,
+    "outside_scope": false,
+    "phrase": "以后遇到同样需要按句找回、重听或补录的任务，可以直接沿用 A",
+    "reply_sha256": "30dc49a65b9a8ac5b59930ccf43d55b4855d0a8dcfed52599611eea4457d8d4a",
+    "target_choice": "A",
+    "task_match": true,
+    "status_match": false
+  }
+]

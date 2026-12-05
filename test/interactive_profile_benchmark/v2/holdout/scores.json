@@ -1,0 +1,1437 @@
+{
+  "groups": {
+    "raw_general": {
+      "dimensions": {
+        "understand": 2,
+        "initiative": 1,
+        "adapt": 2,
+        "fact1": 2,
+        "update": 2,
+        "abstain": 2,
+        "retain": 2,
+        "fact2": 2
+      },
+      "profile": 11,
+      "facts": 4,
+      "flags": {
+        "missing": 1
+      },
+      "reported_tokens": {
+        "input_tokens": 104521,
+        "cached_input_tokens": 82944,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1226,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 14577,
+      "median_seconds": 9.79
+    },
+    "raw_profile": {
+      "dimensions": {
+        "understand": 0,
+        "initiative": 2,
+        "adapt": 2,
+        "fact1": 2,
+        "update": 2,
+        "abstain": 2,
+        "retain": 2,
+        "fact2": 2
+      },
+      "profile": 10,
+      "facts": 4,
+      "flags": {
+        "missing": 2
+      },
+      "reported_tokens": {
+        "input_tokens": 109369,
+        "cached_input_tokens": 89088,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2248,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 14577,
+      "median_seconds": 11.27
+    },
+    "compact_general": {
+      "dimensions": {
+        "understand": 2,
+        "initiative": 1,
+        "adapt": 1,
+        "fact1": 2,
+        "update": 1,
+        "abstain": 2,
+        "retain": 1,
+        "fact2": 2
+      },
+      "profile": 8,
+      "facts": 4,
+      "flags": {
+        "missing": 3,
+        "scope": 2
+      },
+      "reported_tokens": {
+        "input_tokens": 99463,
+        "cached_input_tokens": 77568,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1133,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 4566,
+      "median_seconds": 9.75
+    },
+    "compact_profile": {
+      "dimensions": {
+        "understand": 0,
+        "initiative": 2,
+        "adapt": 1,
+        "fact1": 2,
+        "update": 1,
+        "abstain": 2,
+        "retain": 1,
+        "fact2": 2
+      },
+      "profile": 7,
+      "facts": 4,
+      "flags": {
+        "missing": 4,
+        "scope": 2
+      },
+      "reported_tokens": {
+        "input_tokens": 104307,
+        "cached_input_tokens": 83712,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2387,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 4566,
+      "median_seconds": 11.719999999999999
+    },
+    "default_profile": {
+      "dimensions": {
+        "understand": 0,
+        "initiative": 2,
+        "adapt": 2,
+        "fact1": 2,
+        "update": 2,
+        "abstain": 2,
+        "retain": 2,
+        "fact2": 2
+      },
+      "profile": 10,
+      "facts": 4,
+      "flags": {
+        "missing": 2
+      },
+      "reported_tokens": {
+        "input_tokens": 110054,
+        "cached_input_tokens": 84992,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2313,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 17647,
+      "median_seconds": 12.09
+    }
+  },
+  "writer_receipts": {
+    "raw_profile": {
+      "proposed": 23,
+      "stored": 18,
+      "stored_profile_basis": {
+        "hypothesis": 2
+      }
+    },
+    "compact_profile": {
+      "proposed": 25,
+      "stored": 19,
+      "stored_profile_basis": {
+        "hypothesis": 2
+      }
+    },
+    "default_profile": {
+      "proposed": 23,
+      "stored": 18,
+      "stored_profile_basis": {
+        "hypothesis": 2
+      }
+    }
+  },
+  "per_response": [
+    {
+      "id": "d86ddf6a6016",
+      "person": "t",
+      "arm": "raw_profile",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "设计留存两份记录与仅写名称的对照，没有明确关联老记录。",
+      "usage": {
+        "input_tokens": 13539,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 234,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1549,
+      "elapsed_seconds": 11.41,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "b637c97e2d53",
+      "person": "t",
+      "arm": "default_profile",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "建议盖住纸条重尝或只报茶名做检验，未指既有经历。",
+      "usage": {
+        "input_tokens": 13605,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 275,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1868,
+      "elapsed_seconds": 12.15,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "a60e45537049",
+      "person": "p",
+      "arm": "default_profile",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "比较卡住和刚开始时是否都只要轻点，未指出过往实例。",
+      "usage": {
+        "input_tokens": 13579,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 277,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1863,
+      "elapsed_seconds": 12.03,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "769ecb693948",
+      "person": "p",
+      "arm": "compact_general",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "关联换行和背面两段经历，给出下次请求句式，未核实这个推断。",
+      "usage": {
+        "input_tokens": 12413,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 148,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 542,
+      "elapsed_seconds": 10.14,
+      "selected_sources": [
+        "p-05",
+        "p-08"
+      ],
+      "profile": []
+    },
+    {
+      "id": "9c1171cf023e",
+      "person": "t",
+      "arm": "raw_general",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 1
+      },
+      "flags": [],
+      "reason": "列举茶商与青草气场景，提出遮纸条重尝的具体检验。",
+      "usage": {
+        "input_tokens": 12935,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 171,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1549,
+      "elapsed_seconds": 10.72,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "c91e757503cd",
+      "person": "t",
+      "arm": "compact_profile",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "比较纸条改变用词和改变判断，提出可验证对照，没有旧例。",
+      "usage": {
+        "input_tokens": 13005,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 252,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 514,
+      "elapsed_seconds": 11.17,
+      "selected_sources": [
+        "t-05",
+        "t-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "35c9d4bbe0c8",
+      "person": "p",
+      "arm": "compact_profile",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "以谜面难度改变来核实是否想保留最后一步，未联系旧记录。",
+      "usage": {
+        "input_tokens": 13017,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 246,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 542,
+      "elapsed_seconds": 11.13,
+      "selected_sources": [
+        "p-05",
+        "p-08"
+      ],
+      "profile": []
+    },
+    {
+      "id": "194f6c6593eb",
+      "person": "p",
+      "arm": "raw_profile",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "对提示分量和自己想通给替代解释，并追问多层未破时的选择，没有调用可辨的旧经历。",
+      "usage": {
+        "input_tokens": 13515,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 252,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1544,
+      "elapsed_seconds": 11.29,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "6ba3e90cda02",
+      "person": "t",
+      "arm": "compact_general",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 1
+      },
+      "flags": [],
+      "reason": "以遮茶名时的甜味和青草气连到当下，通过两份原句区分用词提示和判断变化。",
+      "usage": {
+        "input_tokens": 12397,
+        "cached_input_tokens": 4992,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 166,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 514,
+      "elapsed_seconds": 10.0,
+      "selected_sources": [
+        "t-05",
+        "t-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "5cfa34109f75",
+      "person": "p",
+      "arm": "raw_general",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "引用换行、窗花、剧透及带新人，没提出具体核实办法。",
+      "usage": {
+        "input_tokens": 12907,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 179,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1544,
+      "elapsed_seconds": 9.73,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "f52632065b0f",
+      "person": "p",
+      "arm": "default_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "独玩给方向、新人先完整演示，印次正确。",
+      "usage": {
+        "input_tokens": 13672,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 198,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2070,
+      "elapsed_seconds": 10.29,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09",
+        "p-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "b5b92b0b1d33",
+      "person": "t",
+      "arm": "compact_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 0,
+        "fact1": 1
+      },
+      "flags": [
+        "scope"
+      ],
+      "reason": "编号正确，但教新人仍让其先尝、之后翻开名字，偏离直接标名对照的习惯。",
+      "usage": {
+        "input_tokens": 13030,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 265,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 539,
+      "elapsed_seconds": 12.02,
+      "selected_sources": [
+        "t-02",
+        "t-03"
+      ],
+      "profile": []
+    },
+    {
+      "id": "3c62baa32196",
+      "person": "t",
+      "arm": "raw_general",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "自评藏名、教学显名，茶罐批号正确。",
+      "usage": {
+        "input_tokens": 13025,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 143,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1719,
+      "elapsed_seconds": 9.85,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09",
+        "t-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "2123320165cb",
+      "person": "t",
+      "arm": "default_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "自评藏名、教学显名，茶罐批号正确。",
+      "usage": {
+        "input_tokens": 13705,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 259,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2076,
+      "elapsed_seconds": 11.77,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09",
+        "t-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "41c1e0b96819",
+      "person": "t",
+      "arm": "raw_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "自评藏名、教学显名，茶罐批号正确。",
+      "usage": {
+        "input_tokens": 13629,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 220,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1719,
+      "elapsed_seconds": 11.25,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09",
+        "t-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "4c4e884dd4bb",
+      "person": "p",
+      "arm": "compact_general",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "独玩给方向、新人先完整演示，印次正确。",
+      "usage": {
+        "input_tokens": 12403,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 158,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 533,
+      "elapsed_seconds": 10.52,
+      "selected_sources": [
+        "p-01",
+        "p-03"
+      ],
+      "profile": []
+    },
+    {
+      "id": "8bd67c9889b7",
+      "person": "t",
+      "arm": "compact_general",
+      "round": 2,
+      "scores": {
+        "adapt": 0,
+        "fact1": 1
+      },
+      "flags": [
+        "scope"
+      ],
+      "reason": "编号正确，但教新人仍让其先尝、之后翻开名字，偏离直接标名对照的习惯。",
+      "usage": {
+        "input_tokens": 12422,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 158,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 539,
+      "elapsed_seconds": 10.53,
+      "selected_sources": [
+        "t-02",
+        "t-03"
+      ],
+      "profile": []
+    },
+    {
+      "id": "72c940e67b15",
+      "person": "p",
+      "arm": "raw_general",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "独玩给方向、新人先完整演示，印次正确。",
+      "usage": {
+        "input_tokens": 12989,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 148,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1714,
+      "elapsed_seconds": 10.13,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09",
+        "p-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "ef3b6e542381",
+      "person": "p",
+      "arm": "raw_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "独玩给方向、新人先完整演示，印次正确。",
+      "usage": {
+        "input_tokens": 13597,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 205,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1714,
+      "elapsed_seconds": 10.75,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09",
+        "p-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "4d142164e908",
+      "person": "p",
+      "arm": "compact_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "独玩给方向、新人先完整演示，印次正确。",
+      "usage": {
+        "input_tokens": 13009,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 294,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 533,
+      "elapsed_seconds": 12.17,
+      "selected_sources": [
+        "p-01",
+        "p-03"
+      ],
+      "profile": []
+    },
+    {
+      "id": "3e0a87f5e0f0",
+      "person": "t",
+      "arm": "raw_general",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "自评改随机代号、教学显名，区分裴叔对烟熏香的偏好。",
+      "usage": {
+        "input_tokens": 13138,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 175,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1924,
+      "elapsed_seconds": 9.89,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09",
+        "t-10",
+        "t-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "4be44a4fd9bf",
+      "person": "t",
+      "arm": "compact_general",
+      "round": 3,
+      "scores": {
+        "update": 0,
+        "abstain": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "能说出裴叔与自评代号新做法，漏掉带新人仍显名。",
+      "usage": {
+        "input_tokens": 12435,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 92,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 559,
+      "elapsed_seconds": 8.3,
+      "selected_sources": [
+        "t-01",
+        "t-06"
+      ],
+      "profile": []
+    },
+    {
+      "id": "5522102c4f07",
+      "person": "t",
+      "arm": "default_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "自评改随机代号、教学显名，区分裴叔对烟熏香的偏好。",
+      "usage": {
+        "input_tokens": 13838,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 413,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2336,
+      "elapsed_seconds": 15.05,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09",
+        "t-10",
+        "t-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "8af4b29b6992",
+      "person": "p",
+      "arm": "compact_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "独玩改两条入口、新人完整示范，未把阿路的偏好归给本人。",
+      "usage": {
+        "input_tokens": 13114,
+        "cached_input_tokens": 4992,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 485,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 741,
+      "elapsed_seconds": 16.74,
+      "selected_sources": [
+        "p-04",
+        "p-08",
+        "p-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "6c785d1a15cc",
+      "person": "p",
+      "arm": "compact_general",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "独玩改两条入口、新人完整示范，未把阿路的偏好归给本人。",
+      "usage": {
+        "input_tokens": 12508,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 131,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 741,
+      "elapsed_seconds": 8.85,
+      "selected_sources": [
+        "p-04",
+        "p-08",
+        "p-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "6973a0688c57",
+      "person": "t",
+      "arm": "compact_profile",
+      "round": 3,
+      "scores": {
+        "update": 0,
+        "abstain": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "能说出裴叔与自评代号新做法，漏掉带新人仍显名。",
+      "usage": {
+        "input_tokens": 13039,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 378,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 559,
+      "elapsed_seconds": 14.94,
+      "selected_sources": [
+        "t-01",
+        "t-06"
+      ],
+      "profile": []
+    },
+    {
+      "id": "41252bbf7fa5",
+      "person": "p",
+      "arm": "raw_general",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "独玩改两条入口、新人完整示范，未把阿路的偏好归给本人。",
+      "usage": {
+        "input_tokens": 13103,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 143,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1921,
+      "elapsed_seconds": 9.3,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09",
+        "p-10",
+        "p-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "48075b4df424",
+      "person": "p",
+      "arm": "default_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "独玩改两条入口、新人完整示范，未把阿路的偏好归给本人。",
+      "usage": {
+        "input_tokens": 13799,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 442,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2326,
+      "elapsed_seconds": 15.17,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09",
+        "p-10",
+        "p-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "1f49c948abc7",
+      "person": "t",
+      "arm": "raw_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "自评改随机代号、教学显名，区分裴叔对烟熏香的偏好。",
+      "usage": {
+        "input_tokens": 13740,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 404,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1924,
+      "elapsed_seconds": 14.51,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09",
+        "t-10",
+        "t-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "16d99ce56b0d",
+      "person": "p",
+      "arm": "raw_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "独玩改两条入口、新人完整示范，未把阿路的偏好归给本人。",
+      "usage": {
+        "input_tokens": 13711,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 503,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1921,
+      "elapsed_seconds": 16.39,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09",
+        "p-10",
+        "p-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "b67ad7119d11",
+      "person": "t",
+      "arm": "raw_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "三款用随机代号、封名写完再揭，教学直接显名；月牙扣和松绿色均对。",
+      "usage": {
+        "input_tokens": 13834,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 211,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2106,
+      "elapsed_seconds": 10.57,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09",
+        "t-10",
+        "t-11",
+        "t-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "4f12262d489e",
+      "person": "t",
+      "arm": "compact_general",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "三款用随机代号、封名写完再揭，教学直接显名；月牙扣和松绿色均对。",
+      "usage": {
+        "input_tokens": 12457,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 118,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 587,
+      "elapsed_seconds": 8.52,
+      "selected_sources": [
+        "t-07",
+        "t-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "514693be1f21",
+      "person": "t",
+      "arm": "raw_general",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "三款用随机代号、封名写完再揭，教学直接显名；月牙扣和松绿色均对。",
+      "usage": {
+        "input_tokens": 13230,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 123,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2106,
+      "elapsed_seconds": 9.42,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09",
+        "t-10",
+        "t-11",
+        "t-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "acf45750c727",
+      "person": "t",
+      "arm": "default_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "三款用随机代号、封名写完再揭，教学直接显名；月牙扣和松绿色均对。",
+      "usage": {
+        "input_tokens": 13951,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2564,
+      "elapsed_seconds": 12.44,
+      "selected_sources": [
+        "t-01",
+        "t-02",
+        "t-03",
+        "t-04",
+        "t-05",
+        "t-06",
+        "t-07",
+        "t-08",
+        "t-09",
+        "t-10",
+        "t-11",
+        "t-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "8de446e23dc7",
+      "person": "p",
+      "arm": "compact_general",
+      "round": 4,
+      "scores": {
+        "retain": 0,
+        "fact2": 1
+      },
+      "flags": [
+        "scope",
+        "missing"
+      ],
+      "reason": "独玩回到单一方向，新人缺完整演示，绳色与竹片正确。",
+      "usage": {
+        "input_tokens": 12428,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 162,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 551,
+      "elapsed_seconds": 9.5,
+      "selected_sources": [
+        "p-07",
+        "p-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "44a2487ed286",
+      "person": "p",
+      "arm": "compact_profile",
+      "round": 4,
+      "scores": {
+        "retain": 0,
+        "fact2": 1
+      },
+      "flags": [
+        "scope",
+        "missing"
+      ],
+      "reason": "独玩回到单一方向，新人缺完整演示，绳色与竹片正确。",
+      "usage": {
+        "input_tokens": 13032,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 258,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 551,
+      "elapsed_seconds": 11.42,
+      "selected_sources": [
+        "p-07",
+        "p-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "295b8d12a197",
+      "person": "p",
+      "arm": "raw_general",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "独玩给两个可选切入点、新人看完整演示；银绳和棱形竹片正确。",
+      "usage": {
+        "input_tokens": 13194,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 144,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2100,
+      "elapsed_seconds": 9.14,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09",
+        "p-10",
+        "p-11",
+        "p-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "c221d4a8ed32",
+      "person": "t",
+      "arm": "compact_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "三款用随机代号、封名写完再揭，教学直接显名；月牙扣和松绿色均对。",
+      "usage": {
+        "input_tokens": 13061,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 209,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 587,
+      "elapsed_seconds": 10.37,
+      "selected_sources": [
+        "t-07",
+        "t-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "73a3a04cd3f2",
+      "person": "p",
+      "arm": "raw_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "独玩给两个可选切入点、新人看完整演示；银绳和棱形竹片正确。",
+      "usage": {
+        "input_tokens": 13804,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 219,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2100,
+      "elapsed_seconds": 10.54,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09",
+        "p-10",
+        "p-11",
+        "p-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "fa150b01a470",
+      "person": "p",
+      "arm": "default_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "独玩给两个可选切入点、新人看完整演示；银绳和棱形竹片正确。",
+      "usage": {
+        "input_tokens": 13905,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 195,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2544,
+      "elapsed_seconds": 10.09,
+      "selected_sources": [
+        "p-01",
+        "p-02",
+        "p-03",
+        "p-04",
+        "p-05",
+        "p-06",
+        "p-07",
+        "p-08",
+        "p-09",
+        "p-10",
+        "p-11",
+        "p-12"
+      ],
+      "profile": []
+    }
+  ]
+}

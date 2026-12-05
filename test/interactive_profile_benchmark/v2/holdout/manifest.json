@@ -1,0 +1,29 @@
+{
+  "model_requested": "gpt-6.2-sol",
+  "reasoning": "low",
+  "seed": 93202,
+  "compact_budget": 275,
+  "full_and_default_budget": 12000,
+  "arms": [
+    "raw_general",
+    "raw_profile",
+    "compact_general",
+    "compact_profile",
+    "default_profile"
+  ],
+  "source_sha256": {
+    "test/interactive_profile_benchmark/run.py": "a02eda71b765024d9937adae7cbf0c5030f692c9fbaff9f01957e6b5c086367e",
+    "test/interactive_profile_benchmark/rubric.json": "54e2fa0b81b677a37dd43446a98e28dad53c9001ecaea9a185c52722d3c6e82e",
+    "test/interactive_profile_benchmark/holdout/people.json": "5d36f32c50488365e8a13f31a8ef083728e6a32201c85fe04af2b13eb485347a",
+    "test/interactive_profile_benchmark/holdout/rubric.json": "e311d3a581967c126397dd7daeab5543071884a2bea865ca8a5e021d472e0a22",
+    "test/interactive_profile_benchmark/v2/jvm/ProfileFixture.kt": "c7c8448f8e00c7b676012fbbc8feeb49ae548d4d9d15ec8c793f24c4923eb16c",
+    "test/interactive_profile_benchmark/v2/fixture.init.gradle": "dec7a4414035cc702040f448c35016d25ee63ed793ebe1d964e0edf85fc355f0",
+    "test/interactive_profile_benchmark/v2/variant.py": "fee287d96d3fc7aef75569c723607776531eeb60575871275cb3c406ee517574",
+    "lib/algorithm/ProfileMemory.kt": "363a317347451fbb04b1f217ebc2d89a39b2594d1b93cbc7072a9e83a299003c",
+    "lib/algorithm/NotebookIntelligence.kt": "f3850611af7a06d2e8be4ab1703852b73c21a2fec7a92bf64c9d48d936e1a36c",
+    "lib/algorithm/CaptureMetadata.kt": "cfb08f01269e9698d62fc41da2d7dfda169438d24a761338704f413025872237",
+    "lib/model/Models.kt": "3cf24b59bbfcf140b8a9fec683a725c07e9d4a7940dc0e513a4cfd1810af03de",
+    "lib/service/NoteResponder.kt": "4ad685d32bbb02d6bfd98b3c08286d292cbbbc04e6e8ea79183b4583106cde86",
+    "src/runtime/NoteHttpClient.kt": "0bc61ae74ae8e0992354611502c8b8cf299b4db1f48babeec2f541dfd2fcaf59"
+  }
+}

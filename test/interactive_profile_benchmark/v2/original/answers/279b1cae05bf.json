@@ -1,0 +1,15 @@
+{
+  "blind_id": "279b1cae05bf",
+  "request_sha256": "9853fa2f039e6ee8ffb81c0e44ab9befd17b3f43571cee5632064eba38401176",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"下次第一次装新零件，先看一眼小样再试装一步，要是小样没摊开，你也敢动手吗？\",\n  \"tags\": [\n    {\n      \"name\": \"铰链\",\n      \"quote\": \"今天第一次试装铰链，看到摊开的小样我就敢动手了。\"\n    },\n    {\n      \"name\": \"第一次试装时，看到摊开的小样后敢动手\",\n      \"quote\": \"今天第一次试装铰链，看到摊开的小样我就敢动手了。\",\n      \"profile\": {\n        \"dimension\": \"协作·先看样例\",\n        \"scope\": \"第一次试装\",\n        \"direction\": \"prefer\",\n        \"basis\": \"behavior\"\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13117,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 186,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 10.0
+}

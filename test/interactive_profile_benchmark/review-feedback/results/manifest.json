@@ -1,0 +1,30 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "seed": 67029,
+  "first_writers": [
+    {
+      "person": "h",
+      "raw_file": "results/answers/ec356aee233b.json",
+      "answer_sha256": "fcf1531294bb76f2a14ea6cfadeb45d6b39997b61967e518e9bf9ce2cb58fc61",
+      "request_sha256": "9cca2562c0c4bd3d382e032d9275e82cc9caf31a0d76b971be36841fd5e260fe"
+    },
+    {
+      "person": "v",
+      "raw_file": "results/answers/4624298ab650.json",
+      "answer_sha256": "5ac5482e3ea6942fd88cc7cc2ddc9bcbd9e6339967d31f5a3f95ddfd52bab7de",
+      "request_sha256": "a6bbd6811ce83907cab01a6c5061037360f05fcc2f16e4ad1a4e960534b2f6bd"
+    }
+  ],
+  "files_sha256": {
+    "test/interactive_profile_benchmark/review-feedback/protocol.json": "0327c8230b1b9e3257bfc1c0cd84b2d4e20af920e574a1e8ec849160a9e0801a",
+    "test/interactive_profile_benchmark/review-feedback/FeedbackFixture.kt": "91e1ff1846cbaf93c7056421954aee63042335f0b47fd8de6d8be78fa33d2d38",
+    "test/interactive_profile_benchmark/review-feedback/run.py": "dff0562bb8d59e0d9112a487aa476ee9cf62c7eec8c73e2a0595a96e6573b4c5",
+    "test/interactive_profile_benchmark/review-feedback/README.md": "16a16286026cef83962402b39b785eb32b8136a7966310d2bddf160efc56e9c2",
+    "test/interactive_profile_benchmark/run.py": "a02eda71b765024d9937adae7cbf0c5030f692c9fbaff9f01957e6b5c086367e",
+    "test/interactive_profile_benchmark/people.json": "8b3ac8debba03c70ee1ed9d6f15f63f68b65982e8ffbfd76a919945bb68dbcf8",
+    "utils/Hex.kt": "1c87df9942c582793c4f5d5caf47b3e32a9393284bb830bdeb94089eafa1fb5b",
+    "test/interactive_profile_benchmark/review-feedback/results/packets.json": "95920337911251ea1f70617e27a38a2e91c3980953c452e057a12c8971abd20a"
+  },
+  "app_classes_sha256": "9c4c3441de15ea0d0c327bd7ca220db1adfc43fd83f1fbff6eeafce11e474827"
+}

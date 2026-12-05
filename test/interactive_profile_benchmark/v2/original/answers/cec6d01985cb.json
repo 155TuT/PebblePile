@@ -1,0 +1,15 @@
+{
+  "blind_id": "cec6d01985cb",
+  "request_sha256": "269ea2785d288585511ee8597d2807d854240af08c79b238e52c975253cb7e49",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\"reply\":\"你现在录台词时喜欢让每个角色完整录一遍，回听时再用文字稿定位。逐句标记会打断情绪。街景仍然连续录。\\n\\n从这些记录看，还看不出你最爱金属敲击音。明确说喜欢金属敲击、把它当作招牌的是阿桑。你收过街钟，也转存过他的音轨，但这些只能说明你收录或保留过这类声音。\"}",
+  "usage": {
+    "input_tokens": 13070,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 116,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 8.6
+}

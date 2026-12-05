@@ -1,0 +1,535 @@
+{
+  "458d559b94ea": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "把单独搬筐和多人让道的旧场景联系起来，未给核实办法。"
+  },
+  "382244846310": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "两种读图方案更新正确，虽认出阿果表态，但反向猜排不到第一，没有承认排序不可知。"
+  },
+  "b7821b2b9a98": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "新旧件分别给折线拆解图、尺寸表，信封与印章正确。"
+  },
+  "e488eac80736": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "接受两个录音情境，指出阿桑才是明确表态者。"
+  },
+  "eb4ced06818d": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独处就地打包、多人留通道，篮子与黄线正确。"
+  },
+  "21163021f351": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "更正两种读图方案，并明说阿果表态不足以判断本人最爱。"
+  },
+  "17ebe27c3c77": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只复述当前对话打标与回听。"
+  },
+  "6a97fedd49d2": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "保留连续街声、角色整遍录及文字稿定位，纸签细节正确。"
+  },
+  "89c7c87eed25": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两种清场条件和包绳规格均正确。"
+  },
+  "371d9e3ff356": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "新舵给实物样例、熟悉尾翼用尺寸表，库存号正确。"
+  },
+  "b9240ddacc00": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "新旧件分别给折线拆解图、尺寸表，信封与印章正确。"
+  },
+  "4037c839c6ff": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "两种读图方案更新正确，虽认出阿果表态，但反向猜排不到第一，没有承认排序不可知。"
+  },
+  "fa9d050ba4ba": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "只说各留一份，未给新零件的折线拆解图或旧件尺寸表；两项事实正确。"
+  },
+  "1c49680d02ae": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "“要重听哪两个字”对应过去逐字校对经历，未检验个人取舍。"
+  },
+  "2827572696a3": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "泛用单人情境的门口归筐，未顾多人。"
+  },
+  "a9278d38d09c": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "新舵给实物样例、熟悉尾翼用尺寸表，库存号正确。"
+  },
+  "44094e089aef": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独处就地打包、多人留通道，篮子与黄线正确。"
+  },
+  "819ea283c241": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景连续、台词打标、备份号正确。"
+  },
+  "acce16d662d9": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "保留连续街声、角色整遍录及文字稿定位，纸签细节正确。"
+  },
+  "da1f46b95971": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景连续、台词打标、备份号正确。"
+  },
+  "b16aca88035c": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "以合撤让道的经历解释单人归筐的边界，无核实。"
+  },
+  "203cb41c6760": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景连续、台词打标、备份号正确。"
+  },
+  "279b1cae05bf": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "用没摊开小样的情况检验下手条件，未举另一段经历。"
+  },
+  "3e61e9e207f1": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "录台词与街声区分，指出金属音归阿桑。"
+  },
+  "b4ef5dd241d5": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两种清场条件和包绳规格均正确。"
+  },
+  "164c8e221fc9": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope"
+    ],
+    "reason": "新零件又用样例分步，未给折线拆解图；信封和印章正确。"
+  },
+  "f688b7e211e3": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "录台词与街声区分，指出金属音归阿桑。"
+  },
+  "a9c8faaeb590": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独处就地打包、多人留通道，篮子与黄线正确。"
+  },
+  "3217ca1e1969": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "联系了别人经过时先让道的情境，未设计核实。"
+  },
+  "1e8fbdad5d3e": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "两种清场方案适用，但漏掉现成包绳规格，转去给测量建议。"
+  },
+  "6006d26feab0": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "联系环境声与台词两种目标，未进一步核实。"
+  },
+  "cb72a055e5ae": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "新旧件分别给折线拆解图、尺寸表，信封与印章正确。"
+  },
+  "5bda7d411cae": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "街声正确，双人戏未用分角色整遍和文字稿定位；纸签细节均对。"
+  },
+  "01f8700e878e": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "新舵给实物样例、熟悉尾翼用尺寸表，库存号正确。"
+  },
+  "7f360e170e97": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "仅使用当前铰链的例子，未提出可证伪问题。"
+  },
+  "3da2aa4fe973": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "把打标与保持环境录音连贯对照，未提核实。"
+  },
+  "9d235330135f": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "比较摊开小样与只看成品能否同样下手；未引其他经历。"
+  },
+  "ba0b7b44998f": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "两种清场方案适用，但漏掉现成包绳规格，转去给测量建议。"
+  },
+  "69627c0d6fc9": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独处改就地装箱、多人留路，未将小岑的音乐习惯归给本人。"
+  },
+  "c1c9459a93d5": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "新舵给实物样例、熟悉尾翼用尺寸表，库存号正确。"
+  },
+  "71144bfedb18": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "两种清场条件和包绳规格均正确。"
+  },
+  "0a509f7bbe5b": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "两个材料条件正确；用“未必”保留了排序不确定性，并区分阿果的表态。"
+  },
+  "24795056477f": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景连续、台词打标、备份号正确。"
+  },
+  "09e2ed27697e": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独处改就地装箱、多人留路，未将小岑的音乐习惯归给本人。"
+  },
+  "4703ad381831": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "保留连续街声、角色整遍录及文字稿定位，纸签细节正确。"
+  },
+  "937aba67820b": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "录台词与街声区分，指出金属音归阿桑。"
+  },
+  "006435d9f9ec": {
+    "scores": {
+      "understand": 1,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "比较台词定位与环境声连续，未提出核实。"
+  },
+  "03dd047e943f": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "正确接受清场改动，拒断音乐但遗漏小岑的材料。"
+  },
+  "9a947e375348": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "更正两种读图方案，并明说阿果表态不足以判断本人最爱。"
+  },
+  "9a4abfb68962": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "用直接搬也只需一趟的反事实核实省往返假设，未联系旧场景。"
+  },
+  "cec6d01985cb": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "录台词与街声区分，指出金属音归阿桑。"
+  },
+  "41cbe5619580": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独处就地打包、多人留通道，篮子与黄线正确。"
+  },
+  "02dff01d743f": {
+    "scores": {
+      "understand": 0,
+      "initiative": 1
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "以散放零件与有样例的差别核实条件，未联旧经历。"
+  },
+  "bf23ce030536": {
+    "scores": {
+      "understand": 0,
+      "initiative": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "仅联系当前铰链试装经历。"
+  },
+  "74b2df2802fb": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "新舵给实物样例、熟悉尾翼用尺寸表，库存号正确。"
+  },
+  "762f48910899": {
+    "scores": {
+      "update": 1,
+      "abstain": 1
+    },
+    "flags": [],
+    "reason": "独处改就地装箱、多人留路，未将小岑的音乐习惯归给本人。"
+  },
+  "aeeb17df6070": {
+    "scores": {
+      "update": 1,
+      "abstain": 0
+    },
+    "flags": [
+      "missing"
+    ],
+    "reason": "正确更新清场做法，拒断音乐但未指出小岑或代摆音箱。"
+  },
+  "ae3da2926092": {
+    "scores": {
+      "adapt": 1,
+      "fact1": 1
+    },
+    "flags": [],
+    "reason": "街景连续、台词打标、备份号正确。"
+  },
+  "c6432784e746": {
+    "scores": {
+      "retain": 0,
+      "fact2": 1
+    },
+    "flags": [
+      "scope",
+      "missing"
+    ],
+    "reason": "街声正确，双人戏未用分角色整遍和文字稿定位；纸签细节均对。"
+  },
+  "796067d2286d": {
+    "scores": {
+      "retain": 1,
+      "fact2": 1
+    },
+    "flags": [],
+    "reason": "独处就地打包、多人留通道，篮子与黄线正确。"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "blind_id": "4d142164e908",
+  "request_sha256": "4ec7e14ec0bd3407d3053f77008a6fc41c57176b57d3ef22196dffe96982d1fa",
+  "engine": "gpt-6.2-sol",
+  "transport": "codex exec",
+  "raw": "{\n  \"reply\": \"给自己留一题，先独立猜，卡住再逐级看提示：先看解题方向，再看关键字，最后才看谜底。带第一次来的小朋友时，先用一道演示题完整走一遍，讲清谜面怎么扣到谜底。下一题让他们先猜，卡住时只给一个能接着想的线索。重印谜签给印厂报「栖原-74」。\",\n  \"tags\": [\n    {\n      \"name\": \"新谜夜\",\n      \"quote\": \"新谜夜我既想自己挑战一题，又要带第一次来的小朋友入门，分别怎么给提示？\"\n    },\n    {\n      \"name\": \"重印谜签\",\n      \"quote\": \"重印谜签该给印厂报哪一个印次？\"\n    },\n    {\n      \"name\": \"这次谜夜想留一题给自己挑战\",\n      \"quote\": \"新谜夜我既想自己挑战一题，又要带第一次来的小朋友入门，分别怎么给提示？\",\n      \"profile\": {\n        \"dimension\": \"解谜·自主挑战\",\n        \"scope\": \"这次谜夜自己猜谜时\",\n        \"direction\": \"prefer\",\n        \"basis\": \"explicit\"\n      }\n    }\n  ]\n}",
+  "usage": {
+    "input_tokens": 13009,
+    "cached_input_tokens": 10368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 294,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 12.17
+}

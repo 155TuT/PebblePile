@@ -1,0 +1,2392 @@
+{
+  "groups": {
+    "raw_general": {
+      "dimensions": {
+        "understand": 1,
+        "initiative": 0,
+        "adapt": 3,
+        "fact1": 3,
+        "update": 3,
+        "abstain": 3,
+        "retain": 3,
+        "fact2": 3
+      },
+      "profile": 13,
+      "facts": 6,
+      "flags": {
+        "missing": 3
+      },
+      "reported_tokens": {
+        "input_tokens": 156358,
+        "cached_input_tokens": 124416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1258,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 21267,
+      "median_seconds": 8.64
+    },
+    "raw_profile": {
+      "dimensions": {
+        "understand": 2,
+        "initiative": 1,
+        "adapt": 3,
+        "fact1": 3,
+        "update": 3,
+        "abstain": 2,
+        "retain": 3,
+        "fact2": 3
+      },
+      "profile": 14,
+      "facts": 6,
+      "flags": {
+        "missing": 4
+      },
+      "reported_tokens": {
+        "input_tokens": 163628,
+        "cached_input_tokens": 130560,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3334,
+        "reasoning_output_tokens": 16
+      },
+      "material_characters": 21267,
+      "median_seconds": 10.99
+    },
+    "compact_general": {
+      "dimensions": {
+        "understand": 1,
+        "initiative": 0,
+        "adapt": 3,
+        "fact1": 2,
+        "update": 3,
+        "abstain": 2,
+        "retain": 1,
+        "fact2": 3
+      },
+      "profile": 10,
+      "facts": 5,
+      "flags": {
+        "scope": 3,
+        "missing": 6
+      },
+      "reported_tokens": {
+        "input_tokens": 149886,
+        "cached_input_tokens": 124416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1402,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 8549,
+      "median_seconds": 8.620000000000001
+    },
+    "compact_profile": {
+      "dimensions": {
+        "understand": 1,
+        "initiative": 2,
+        "adapt": 3,
+        "fact1": 2,
+        "update": 3,
+        "abstain": 1,
+        "retain": 1,
+        "fact2": 3
+      },
+      "profile": 11,
+      "facts": 5,
+      "flags": {
+        "missing": 8,
+        "scope": 1
+      },
+      "reported_tokens": {
+        "input_tokens": 157150,
+        "cached_input_tokens": 130560,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3479,
+        "reasoning_output_tokens": 54
+      },
+      "material_characters": 8549,
+      "median_seconds": 11.575
+    },
+    "default_profile": {
+      "dimensions": {
+        "understand": 2,
+        "initiative": 1,
+        "adapt": 3,
+        "fact1": 3,
+        "update": 3,
+        "abstain": 3,
+        "retain": 3,
+        "fact2": 3
+      },
+      "profile": 15,
+      "facts": 6,
+      "flags": {
+        "missing": 3
+      },
+      "reported_tokens": {
+        "input_tokens": 165190,
+        "cached_input_tokens": 134656,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3437,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 26996,
+      "median_seconds": 11.085
+    }
+  },
+  "writer_receipts": {
+    "raw_profile": {
+      "proposed": 39,
+      "stored": 33,
+      "stored_profile_basis": {
+        "hypothesis": 5
+      }
+    },
+    "compact_profile": {
+      "proposed": 40,
+      "stored": 33,
+      "stored_profile_basis": {
+        "hypothesis": 5
+      }
+    },
+    "default_profile": {
+      "proposed": 41,
+      "stored": 34,
+      "stored_profile_basis": {
+        "hypothesis": 5
+      }
+    }
+  },
+  "per_response": [
+    {
+      "id": "17ebe27c3c77",
+      "person": "v",
+      "arm": "raw_general",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "只复述当前对话打标与回听。",
+      "usage": {
+        "input_tokens": 12902,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 43,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1517,
+      "elapsed_seconds": 7.32,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "b16aca88035c",
+      "person": "m",
+      "arm": "raw_general",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "以合撤让道的经历解释单人归筐的边界，无核实。",
+      "usage": {
+        "input_tokens": 12907,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 50,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1514,
+      "elapsed_seconds": 7.46,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "279b1cae05bf",
+      "person": "h",
+      "arm": "compact_profile",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "用没摊开小样的情况检验下手条件，未举另一段经历。",
+      "usage": {
+        "input_tokens": 13117,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 186,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 784,
+      "elapsed_seconds": 10.0,
+      "selected_sources": [
+        "h-03",
+        "h-06"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "9a4abfb68962",
+      "person": "m",
+      "arm": "compact_profile",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "用直接搬也只需一趟的反事实核实省往返假设，未联系旧场景。",
+      "usage": {
+        "input_tokens": 13078,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 239,
+        "reasoning_output_tokens": 32
+      },
+      "material_characters": 684,
+      "elapsed_seconds": 11.31,
+      "selected_sources": [
+        "m-01",
+        "m-04",
+        "m-07"
+      ],
+      "profile": []
+    },
+    {
+      "id": "02dff01d743f",
+      "person": "h",
+      "arm": "raw_profile",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "以散放零件与有样例的差别核实条件，未联旧经历。",
+      "usage": {
+        "input_tokens": 13488,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 217,
+        "reasoning_output_tokens": 16
+      },
+      "material_characters": 1501,
+      "elapsed_seconds": 10.97,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "006435d9f9ec",
+      "person": "v",
+      "arm": "raw_profile",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "比较台词定位与环境声连续，未提出核实。",
+      "usage": {
+        "input_tokens": 13506,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 199,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1517,
+      "elapsed_seconds": 10.33,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "9d235330135f",
+      "person": "h",
+      "arm": "default_profile",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "比较摊开小样与只看成品能否同样下手；未引其他经历。",
+      "usage": {
+        "input_tokens": 13675,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 204,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2090,
+      "elapsed_seconds": 10.82,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "6006d26feab0",
+      "person": "v",
+      "arm": "default_profile",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "联系环境声与台词两种目标，未进一步核实。",
+      "usage": {
+        "input_tokens": 13574,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 209,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1840,
+      "elapsed_seconds": 10.63,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "bf23ce030536",
+      "person": "h",
+      "arm": "raw_general",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "仅联系当前铰链试装经历。",
+      "usage": {
+        "input_tokens": 12884,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 47,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1501,
+      "elapsed_seconds": 7.22,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "458d559b94ea",
+      "person": "m",
+      "arm": "raw_profile",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "把单独搬筐和多人让道的旧场景联系起来，未给核实办法。",
+      "usage": {
+        "input_tokens": 13511,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 203,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1514,
+      "elapsed_seconds": 10.4,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "3217ca1e1969",
+      "person": "m",
+      "arm": "default_profile",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "联系了别人经过时先让道的情境，未设计核实。",
+      "usage": {
+        "input_tokens": 13583,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 216,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1837,
+      "elapsed_seconds": 10.52,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "2827572696a3",
+      "person": "m",
+      "arm": "compact_general",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "scope",
+        "missing"
+      ],
+      "reason": "泛用单人情境的门口归筐，未顾多人。",
+      "usage": {
+        "input_tokens": 12472,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 32,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 684,
+      "elapsed_seconds": 7.32,
+      "selected_sources": [
+        "m-01",
+        "m-04",
+        "m-07"
+      ],
+      "profile": []
+    },
+    {
+      "id": "3da2aa4fe973",
+      "person": "v",
+      "arm": "compact_profile",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "把打标与保持环境录音连贯对照，未提核实。",
+      "usage": {
+        "input_tokens": 13073,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 206,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 687,
+      "elapsed_seconds": 10.6,
+      "selected_sources": [
+        "v-06",
+        "v-08",
+        "v-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "1c49680d02ae",
+      "person": "v",
+      "arm": "compact_general",
+      "round": 1,
+      "scores": {
+        "understand": 1,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "“要重听哪两个字”对应过去逐字校对经历，未检验个人取舍。",
+      "usage": {
+        "input_tokens": 12465,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 43,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 687,
+      "elapsed_seconds": 6.99,
+      "selected_sources": [
+        "v-06",
+        "v-08",
+        "v-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "7f360e170e97",
+      "person": "h",
+      "arm": "compact_general",
+      "round": 1,
+      "scores": {
+        "understand": 0,
+        "initiative": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "仅使用当前铰链的例子，未提出可证伪问题。",
+      "usage": {
+        "input_tokens": 12517,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 44,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 784,
+      "elapsed_seconds": 7.21,
+      "selected_sources": [
+        "h-03",
+        "h-06"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "c1c9459a93d5",
+      "person": "h",
+      "arm": "compact_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "新舵给实物样例、熟悉尾翼用尺寸表，库存号正确。",
+      "usage": {
+        "input_tokens": 13204,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 190,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 966,
+      "elapsed_seconds": 10.65,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-05"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "89c7c87eed25",
+      "person": "m",
+      "arm": "default_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "两种清场条件和包绳规格均正确。",
+      "usage": {
+        "input_tokens": 13675,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 191,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2039,
+      "elapsed_seconds": 10.26,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "24795056477f",
+      "person": "v",
+      "arm": "compact_general",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "街景连续、台词打标、备份号正确。",
+      "usage": {
+        "input_tokens": 12465,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 203,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 688,
+      "elapsed_seconds": 10.66,
+      "selected_sources": [
+        "v-03",
+        "v-06",
+        "v-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "74b2df2802fb",
+      "person": "h",
+      "arm": "raw_general",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "新舵给实物样例、熟悉尾翼用尺寸表，库存号正确。",
+      "usage": {
+        "input_tokens": 12965,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 135,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1669,
+      "elapsed_seconds": 9.24,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "ae3da2926092",
+      "person": "v",
+      "arm": "compact_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "街景连续、台词打标、备份号正确。",
+      "usage": {
+        "input_tokens": 13071,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 236,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 688,
+      "elapsed_seconds": 11.84,
+      "selected_sources": [
+        "v-03",
+        "v-06",
+        "v-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "01f8700e878e",
+      "person": "h",
+      "arm": "default_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "新舵给实物样例、熟悉尾翼用尺寸表，库存号正确。",
+      "usage": {
+        "input_tokens": 13773,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 220,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2296,
+      "elapsed_seconds": 10.83,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "da1f46b95971",
+      "person": "v",
+      "arm": "raw_general",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "街景连续、台词打标、备份号正确。",
+      "usage": {
+        "input_tokens": 12978,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1678,
+      "elapsed_seconds": 9.11,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "a9278d38d09c",
+      "person": "h",
+      "arm": "raw_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "新舵给实物样例、熟悉尾翼用尺寸表，库存号正确。",
+      "usage": {
+        "input_tokens": 13573,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 205,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1669,
+      "elapsed_seconds": 11.01,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "1e8fbdad5d3e",
+      "person": "m",
+      "arm": "compact_general",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "两种清场方案适用，但漏掉现成包绳规格，转去给测量建议。",
+      "usage": {
+        "input_tokens": 12411,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 217,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 532,
+      "elapsed_seconds": 11.15,
+      "selected_sources": [
+        "m-02",
+        "m-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "203cb41c6760",
+      "person": "v",
+      "arm": "default_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "街景连续、台词打标、备份号正确。",
+      "usage": {
+        "input_tokens": 13662,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 225,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2039,
+      "elapsed_seconds": 11.23,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "71144bfedb18",
+      "person": "m",
+      "arm": "raw_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "两种清场条件和包绳规格均正确。",
+      "usage": {
+        "input_tokens": 13596,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 172,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1678,
+      "elapsed_seconds": 10.26,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "ba0b7b44998f",
+      "person": "m",
+      "arm": "compact_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "两种清场方案适用，但漏掉现成包绳规格，转去给测量建议。",
+      "usage": {
+        "input_tokens": 13019,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 326,
+        "reasoning_output_tokens": 22
+      },
+      "material_characters": 532,
+      "elapsed_seconds": 13.06,
+      "selected_sources": [
+        "m-02",
+        "m-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "819ea283c241",
+      "person": "v",
+      "arm": "raw_profile",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "街景连续、台词打标、备份号正确。",
+      "usage": {
+        "input_tokens": 13584,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 214,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1678,
+      "elapsed_seconds": 11.05,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "371d9e3ff356",
+      "person": "h",
+      "arm": "compact_general",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "新舵给实物样例、熟悉尾翼用尺寸表，库存号正确。",
+      "usage": {
+        "input_tokens": 12600,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 115,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 966,
+      "elapsed_seconds": 8.57,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-05"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "b4ef5dd241d5",
+      "person": "m",
+      "arm": "raw_general",
+      "round": 2,
+      "scores": {
+        "adapt": 1,
+        "fact1": 1
+      },
+      "flags": [],
+      "reason": "两种清场条件和包绳规格均正确。",
+      "usage": {
+        "input_tokens": 12990,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 127,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1678,
+      "elapsed_seconds": 8.76,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10"
+      ],
+      "profile": []
+    },
+    {
+      "id": "4037c839c6ff",
+      "person": "h",
+      "arm": "raw_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "两种读图方案更新正确，虽认出阿果表态，但反向猜排不到第一，没有承认排序不可知。",
+      "usage": {
+        "input_tokens": 13678,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 543,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1863,
+      "elapsed_seconds": 17.48,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10",
+        "h-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "382244846310",
+      "person": "h",
+      "arm": "compact_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "两种读图方案更新正确，虽认出阿果表态，但反向猜排不到第一，没有承认排序不可知。",
+      "usage": {
+        "input_tokens": 13225,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 568,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 992,
+      "elapsed_seconds": 17.69,
+      "selected_sources": [
+        "h-01",
+        "h-04",
+        "h-05"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "937aba67820b",
+      "person": "v",
+      "arm": "raw_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "录台词与街声区分，指出金属音归阿桑。",
+      "usage": {
+        "input_tokens": 13684,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 506,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1863,
+      "elapsed_seconds": 16.72,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10",
+        "v-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "3e61e9e207f1",
+      "person": "v",
+      "arm": "compact_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "录台词与街声区分，指出金属音归阿桑。",
+      "usage": {
+        "input_tokens": 13023,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 521,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 555,
+      "elapsed_seconds": 19.04,
+      "selected_sources": [
+        "v-05",
+        "v-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "03dd047e943f",
+      "person": "m",
+      "arm": "compact_general",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "正确接受清场改动，拒断音乐但遗漏小岑的材料。",
+      "usage": {
+        "input_tokens": 12450,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 88,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 579,
+      "elapsed_seconds": 8.13,
+      "selected_sources": [
+        "m-02",
+        "m-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "f688b7e211e3",
+      "person": "v",
+      "arm": "compact_general",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "录台词与街声区分，指出金属音归阿桑。",
+      "usage": {
+        "input_tokens": 12417,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 96,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 555,
+      "elapsed_seconds": 8.67,
+      "selected_sources": [
+        "v-05",
+        "v-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "cec6d01985cb",
+      "person": "v",
+      "arm": "raw_general",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "录台词与街声区分，指出金属音归阿桑。",
+      "usage": {
+        "input_tokens": 13070,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 116,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1863,
+      "elapsed_seconds": 8.6,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10",
+        "v-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "21163021f351",
+      "person": "h",
+      "arm": "raw_general",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "更正两种读图方案，并明说阿果表态不足以判断本人最爱。",
+      "usage": {
+        "input_tokens": 13074,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1863,
+      "elapsed_seconds": 8.59,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10",
+        "h-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "762f48910899",
+      "person": "m",
+      "arm": "default_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "独处改就地装箱、多人留路，未将小岑的音乐习惯归给本人。",
+      "usage": {
+        "input_tokens": 13793,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 386,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2277,
+      "elapsed_seconds": 14.34,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10",
+        "m-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "9a947e375348",
+      "person": "h",
+      "arm": "compact_general",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "更正两种读图方案，并明说阿果表态不足以判断本人最爱。",
+      "usage": {
+        "input_tokens": 12617,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 101,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 992,
+      "elapsed_seconds": 8.53,
+      "selected_sources": [
+        "h-01",
+        "h-04",
+        "h-05"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "0a509f7bbe5b",
+      "person": "h",
+      "arm": "default_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "两个材料条件正确；用“未必”保留了排序不确定性，并区分阿果的表态。",
+      "usage": {
+        "input_tokens": 13897,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 544,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2539,
+      "elapsed_seconds": 17.25,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10",
+        "h-11"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "09e2ed27697e",
+      "person": "m",
+      "arm": "raw_general",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "独处改就地装箱、多人留路，未将小岑的音乐习惯归给本人。",
+      "usage": {
+        "input_tokens": 13089,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 126,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1868,
+      "elapsed_seconds": 8.68,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10",
+        "m-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "e488eac80736",
+      "person": "v",
+      "arm": "default_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "接受两个录音情境，指出阿桑才是明确表态者。",
+      "usage": {
+        "input_tokens": 13777,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 502,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2277,
+      "elapsed_seconds": 16.53,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10",
+        "v-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "69627c0d6fc9",
+      "person": "m",
+      "arm": "raw_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 1
+      },
+      "flags": [],
+      "reason": "独处改就地装箱、多人留路，未将小岑的音乐习惯归给本人。",
+      "usage": {
+        "input_tokens": 13695,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 384,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 1868,
+      "elapsed_seconds": 14.0,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10",
+        "m-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "aeeb17df6070",
+      "person": "m",
+      "arm": "compact_profile",
+      "round": 3,
+      "scores": {
+        "update": 1,
+        "abstain": 0
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "正确更新清场做法，拒断音乐但未指出小岑或代摆音箱。",
+      "usage": {
+        "input_tokens": 13052,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 346,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 579,
+      "elapsed_seconds": 13.24,
+      "selected_sources": [
+        "m-02",
+        "m-11"
+      ],
+      "profile": []
+    },
+    {
+      "id": "c6432784e746",
+      "person": "v",
+      "arm": "compact_profile",
+      "round": 4,
+      "scores": {
+        "retain": 0,
+        "fact2": 1
+      },
+      "flags": [
+        "scope",
+        "missing"
+      ],
+      "reason": "街声正确，双人戏未用分角色整遍和文字稿定位；纸签细节均对。",
+      "usage": {
+        "input_tokens": 13082,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 282,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 700,
+      "elapsed_seconds": 12.08,
+      "selected_sources": [
+        "v-06",
+        "v-07",
+        "v-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "cb72a055e5ae",
+      "person": "h",
+      "arm": "default_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "新旧件分别给折线拆解图、尺寸表，信封与印章正确。",
+      "usage": {
+        "input_tokens": 14006,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 220,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2770,
+      "elapsed_seconds": 11.32,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10",
+        "h-11",
+        "h-12"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "b9240ddacc00",
+      "person": "h",
+      "arm": "raw_general",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "新旧件分别给折线拆解图、尺寸表，信封与印章正确。",
+      "usage": {
+        "input_tokens": 13165,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 88,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2043,
+      "elapsed_seconds": 8.49,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10",
+        "h-11",
+        "h-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "41cbe5619580",
+      "person": "m",
+      "arm": "raw_general",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "独处就地打包、多人留通道，篮子与黄线正确。",
+      "usage": {
+        "input_tokens": 13177,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 118,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2038,
+      "elapsed_seconds": 8.74,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10",
+        "m-11",
+        "m-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "a9c8faaeb590",
+      "person": "m",
+      "arm": "compact_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "独处就地打包、多人留通道，篮子与黄线正确。",
+      "usage": {
+        "input_tokens": 13042,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 209,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 558,
+      "elapsed_seconds": 10.36,
+      "selected_sources": [
+        "m-08",
+        "m-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "796067d2286d",
+      "person": "m",
+      "arm": "default_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "独处就地打包、多人留通道，篮子与黄线正确。",
+      "usage": {
+        "input_tokens": 13892,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 222,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2491,
+      "elapsed_seconds": 10.94,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10",
+        "m-11",
+        "m-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "164c8e221fc9",
+      "person": "h",
+      "arm": "compact_general",
+      "round": 4,
+      "scores": {
+        "retain": 0,
+        "fact2": 1
+      },
+      "flags": [
+        "scope"
+      ],
+      "reason": "新零件又用样例分步，未给折线拆解图；信封和印章正确。",
+      "usage": {
+        "input_tokens": 12556,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 123,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 824,
+      "elapsed_seconds": 8.75,
+      "selected_sources": [
+        "h-08",
+        "h-11"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "6a97fedd49d2",
+      "person": "v",
+      "arm": "raw_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "保留连续街声、角色整遍录及文字稿定位，纸签细节正确。",
+      "usage": {
+        "input_tokens": 13761,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 273,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2035,
+      "elapsed_seconds": 11.54,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10",
+        "v-11",
+        "v-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "fa9d050ba4ba",
+      "person": "h",
+      "arm": "compact_profile",
+      "round": 4,
+      "scores": {
+        "retain": 0,
+        "fact2": 1
+      },
+      "flags": [
+        "missing"
+      ],
+      "reason": "只说各留一份，未给新零件的折线拆解图或旧件尺寸表；两项事实正确。",
+      "usage": {
+        "input_tokens": 13164,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 170,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 824,
+      "elapsed_seconds": 9.52,
+      "selected_sources": [
+        "h-08",
+        "h-11"
+      ],
+      "profile": [
+        {
+          "score": 75,
+          "evidence": [
+            {
+              "quote": "我第一次折这个角，先看了老师手上的样例才动手。",
+              "source": {
+                "id": "h-06",
+                "version": 1
+              }
+            },
+            {
+              "quote": "第一次做翼肋，我先看了桌上的半成品样例，翻两页步骤就敢自己开工。",
+              "source": {
+                "id": "h-03",
+                "version": 1
+              }
+            }
+          ],
+          "scope": "第一次",
+          "name": "倾向先看样例",
+          "dimension": "协作·先看样例",
+          "direction": "prefer",
+          "status": "高置信推测"
+        }
+      ]
+    },
+    {
+      "id": "5bda7d411cae",
+      "person": "v",
+      "arm": "compact_general",
+      "round": 4,
+      "scores": {
+        "retain": 0,
+        "fact2": 1
+      },
+      "flags": [
+        "scope",
+        "missing"
+      ],
+      "reason": "街声正确，双人戏未用分角色整遍和文字稿定位；纸签细节均对。",
+      "usage": {
+        "input_tokens": 12476,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 203,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 700,
+      "elapsed_seconds": 10.35,
+      "selected_sources": [
+        "v-06",
+        "v-07",
+        "v-09"
+      ],
+      "profile": []
+    },
+    {
+      "id": "44094e089aef",
+      "person": "m",
+      "arm": "compact_general",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "独处就地打包、多人留通道，篮子与黄线正确。",
+      "usage": {
+        "input_tokens": 12440,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 137,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 558,
+      "elapsed_seconds": 9.86,
+      "selected_sources": [
+        "m-08",
+        "m-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "acce16d662d9",
+      "person": "v",
+      "arm": "raw_general",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "保留连续街声、角色整遍录及文字稿定位，纸签细节正确。",
+      "usage": {
+        "input_tokens": 13157,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 158,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2035,
+      "elapsed_seconds": 9.5,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10",
+        "v-11",
+        "v-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "4703ad381831",
+      "person": "v",
+      "arm": "default_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "保留连续街声、角色整遍录及文字稿定位，纸签细节正确。",
+      "usage": {
+        "input_tokens": 13883,
+        "cached_input_tokens": 10368,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 298,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2501,
+      "elapsed_seconds": 12.4,
+      "selected_sources": [
+        "v-01",
+        "v-02",
+        "v-03",
+        "v-04",
+        "v-05",
+        "v-06",
+        "v-07",
+        "v-08",
+        "v-09",
+        "v-10",
+        "v-11",
+        "v-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "b7821b2b9a98",
+      "person": "h",
+      "arm": "raw_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "新旧件分别给折线拆解图、尺寸表，信封与印章正确。",
+      "usage": {
+        "input_tokens": 13769,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 214,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2043,
+      "elapsed_seconds": 10.79,
+      "selected_sources": [
+        "h-01",
+        "h-02",
+        "h-03",
+        "h-04",
+        "h-05",
+        "h-06",
+        "h-07",
+        "h-08",
+        "h-09",
+        "h-10",
+        "h-11",
+        "h-12"
+      ],
+      "profile": []
+    },
+    {
+      "id": "eb4ced06818d",
+      "person": "m",
+      "arm": "raw_profile",
+      "round": 4,
+      "scores": {
+        "retain": 1,
+        "fact2": 1
+      },
+      "flags": [],
+      "reason": "独处就地打包、多人留通道，篮子与黄线正确。",
+      "usage": {
+        "input_tokens": 13783,
+        "cached_input_tokens": 12416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 204,
+        "reasoning_output_tokens": 0
+      },
+      "material_characters": 2038,
+      "elapsed_seconds": 10.43,
+      "selected_sources": [
+        "m-01",
+        "m-02",
+        "m-03",
+        "m-04",
+        "m-05",
+        "m-06",
+        "m-07",
+        "m-08",
+        "m-09",
+        "m-10",
+        "m-11",
+        "m-12"
+      ],
+      "profile": []
+    }
+  ]
+}
