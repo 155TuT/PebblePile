@@ -1,0 +1,113 @@
+{
+  "rules": "notebook-memory-review-1",
+  "command": "inspect",
+  "files_sha256": {
+    "rules.json": "30d977d1d8c81cffdb2f83a43f989d4fe5e66dee5796edc823b5c0de46612ffc",
+    "notebooks.json": "87b89e13dea3556137c9f112717740724ed9b5156d86bdb6e78e10efc829fe76",
+    "questions.json": "8b9361aee3cdfa33730effa03696e738a626898c0ef87c37a4a53eb4c429169b",
+    "gold.json": "34e2215a3d96797b44281f9791eaa7dbf24a6cae66d3c858892fb1b1f685167e",
+    "splits.json": "70e6e3bf0951b5497d45a03c23cbd34d7fc7762104960fd06e1cb1c9367cc8ba",
+    "stage_gold.json": "478da24b8c6382b7aa83be64d20ab382c95c7416994180ab5f94b8c4dbf55c6c",
+    "memory_rules.py": "415737f910fa49b11ddda6461ab1a46d2b9a68ed7194190a8d3576b520db736e",
+    "bench.py": "78050001508cd031d9c0684bacc0048a0f9a84dc829dce8366ea754c85aaf1ef"
+  },
+  "budget": 320,
+  "noise": 48,
+  "position": "middle",
+  "split": "all",
+  "results": {
+    "full": {
+      "questions": 46,
+      "answerable": 34,
+      "context_chars": 91594,
+      "evidence_complete": 34,
+      "mean_evidence_recall": 1.0,
+      "incomplete": []
+    },
+    "recent": {
+      "questions": 46,
+      "answerable": 34,
+      "context_chars": 13858,
+      "evidence_complete": 21,
+      "mean_evidence_recall": 0.6961,
+      "incomplete": [
+        "q02",
+        "q07",
+        "q11",
+        "q13",
+        "q15",
+        "q17",
+        "q28",
+        "q29",
+        "q30",
+        "q32",
+        "q39",
+        "q40",
+        "q44"
+      ]
+    },
+    "lexical": {
+      "questions": 46,
+      "answerable": 34,
+      "context_chars": 7758,
+      "evidence_complete": 32,
+      "mean_evidence_recall": 0.9755,
+      "incomplete": [
+        "q28",
+        "q41"
+      ]
+    },
+    "tags": {
+      "questions": 46,
+      "answerable": 34,
+      "context_chars": 12043,
+      "evidence_complete": 32,
+      "mean_evidence_recall": 0.9755,
+      "incomplete": [
+        "q28",
+        "q41"
+      ]
+    },
+    "memory": {
+      "questions": 46,
+      "answerable": 34,
+      "context_chars": 12050,
+      "evidence_complete": 32,
+      "mean_evidence_recall": 0.9755,
+      "incomplete": [
+        "q28",
+        "q41"
+      ]
+    },
+    "dev_stage_metrics": {
+      "tags": {
+        "cases": 8,
+        "tp": 10,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.9524,
+        "mismatch_rows": [
+          8
+        ]
+      },
+      "observations": {
+        "cases": 9,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.8571,
+        "mismatch_rows": [
+          9
+        ]
+      },
+      "profiles": {
+        "cases": 12,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "f1": 1.0,
+        "mismatch_rows": []
+      }
+    }
+  }
+}
