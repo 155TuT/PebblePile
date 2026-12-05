@@ -27,7 +27,7 @@ import kotlin.coroutines.coroutineContext
 internal class AndroidTaskRuntime(private val context: Context) : PersistentJobRunner {
     private val database by lazy { RoomStore.database(context) }
     private val repository by lazy { RoomStore.repository(context) }
-    private val cleanup by lazy { RoomCleanupRunner(database) }
+    private val cleanup by lazy { RoomCleanupRunner(database, NoteAttachmentFiles(context)::purge) }
     private val store by lazy { RoomTaskStore(database) }
     private val organize by lazy {
         coordinatorRunner(PersistentTaskCoordinator(store, store, DietTaskPipeline(store::loadDietContext)))
@@ -45,6 +45,7 @@ internal class AndroidTaskRuntime(private val context: Context) : PersistentJobR
     }
 
     fun recover() {
+        CaptureDraftStore(context).recoverFiles()
         // Complete any legacy import before enumerating work from the authoritative database.
         val pending = repository.write { store.recoverableJobIds() }
         for (id in pending) PersistentTaskWorker.enqueue(context, id).result.get()

@@ -43,6 +43,9 @@ interface CoreReader {
 }
 
 interface CoreWriter : CoreReader {
+    /** Transfer the complete ordered selection from pending files to its note in this transaction. */
+    fun claimAttachments(recordId: String, attachments: List<com.pebblepile.android.model.NoteAttachment>): Boolean =
+        attachments.isEmpty()
     fun putConversation(conversation: Conversation) { error("当前仓储未实现对话") }
     override val deletion: DeletionWriter? get() = null
 

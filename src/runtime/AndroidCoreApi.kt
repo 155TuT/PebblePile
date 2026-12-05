@@ -27,9 +27,11 @@ class AndroidCoreApi internal constructor(
     private val libraryChanges: (() -> Flow<Unit>)? = null,
     private val responder: NoteResponder? = null,
     onTurnSaved: (String, SourceRef) -> Unit = { _, _ -> },
+    attachmentDestination: () -> String? = { null },
     private val local: LocalCoreApi = LocalCoreApi(
         onTaskQueued = onQueued, repository = repository,
         requiresBackgroundProcessing = CaptureMetadata::usesBundledScene, onTurnSaved = onTurnSaved,
+        attachmentDestination = attachmentDestination,
     ),
 ) : CoreApi by local {
     constructor(context: Context) : this(
@@ -41,6 +43,7 @@ class AndroidCoreApi internal constructor(
         NoteResponder(RoomStore.repository(context), ModelConnectionStore(context)::session,
             onTaskQueued = { (context.applicationContext as PebblePileApplication).taskRuntime.enqueue(it, false) }),
         { id, source -> TurnWorker.enqueue(context, id, source) },
+        ModelConnectionStore(context)::attachmentDestination,
     )
 
     override suspend fun requestNoteReply(recordId: String): String? = responder?.respond(recordId)

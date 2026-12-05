@@ -39,6 +39,8 @@
 
 #### 笔记与导出
 
+`recordTurn(text, captureMethod, operationId, conversationId, attachments)` 接收当前草稿按选择顺序保存的附件清单，每项含 `id`、`name`、`mimeType` 与 `sizeBytes`。正文和附件至少有一项，正文最多 10,000 个码点。附件须已完成本机导入，归属随记录在同一事务提交。相同操作 ID 和输入返回首次回执，替换或调整附件顺序须使用新的操作 ID。纯文字调用沿用原签名。
+
 首页先保存原话，后台按正文版本处理。接入模型时先请求回应，再整理记忆。本机模式直接整理。`responseStage` 区分等待、发送中、收到回应、仅本机和失败。`memoryStage` 区分等待、处理中、已写入和失败。用户可在记录下通过 `requestNoteReply(recordId)` 重试。重启后从已提交的阶段继续。
 
 写日记与提出问题都使用 `recordTurn`。回应通过同一个 `recordId` 关联原文，重试沿用该编号。跨记录解释写入 `RecordTag.profile`，引用当轮的 `sourceRef`，并为较早的本人引文另存来源版本。回应请求用 `profile` 传递可复用画像，用 `tentative` 单列有两处引文支撑的近期解释。断开某条记录与旧来源的引用后，重试该条回应时也会排除这一来源版本。[成对引证和状态流转](../algorithm/cross-record-inference.md)

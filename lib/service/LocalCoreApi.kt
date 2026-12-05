@@ -17,6 +17,7 @@ import com.pebblepile.android.model.DeleteTargetType
 import com.pebblepile.android.model.DeletionResult
 import com.pebblepile.android.model.ItemStatus
 import com.pebblepile.android.model.OutcomeItem
+import com.pebblepile.android.model.NoteAttachment
 import com.pebblepile.android.model.PebbleRecord
 import com.pebblepile.android.model.ProfileClaim
 import com.pebblepile.android.model.RecordTag
@@ -83,6 +84,7 @@ class LocalCoreApi(
     private val onTaskQueued: (CoreTask, Boolean) -> Unit = { _, _ -> },
     private val requiresBackgroundProcessing: (String) -> Boolean = { true },
     private val onTurnSaved: (String, SourceRef) -> Unit = { _, _ -> },
+    private val attachmentDestination: () -> String? = { null },
 ) : CoreApi {
     private val deletionTokens by lazy { DeletionPreviewTokens() }
 
@@ -95,21 +97,41 @@ class LocalCoreApi(
     }
 
     override fun recordTurn(text: String, captureMethod: String, operationId: String, conversationId: String?): ApiReceipt =
-        write(operationId, "record_turn", text, captureMethod, conversationId) { tx ->
-            if (text.isBlank() || text.codePointCount(0, text.length) > 10_000) return@write invalid("请输入 1 至 10000 个字符的原话")
+        recordTurn(text, captureMethod, operationId, conversationId, emptyList())
+
+    override fun recordTurn(text: String, captureMethod: String, operationId: String, conversationId: String?,
+                            attachments: List<NoteAttachment>): ApiReceipt {
+        val destination = if (attachments.isEmpty()) null else attachmentDestination()
+        return write(operationId, "record_turn", text, captureMethod, conversationId,
+            *attachments.flatMap { listOf(it.id, it.name, it.mimeType, it.sizeBytes.toString()) }.toTypedArray()) { tx ->
+            if ((text.isBlank() && attachments.isEmpty()) || text.codePointCount(0, text.length) > 10_000)
+                return@write invalid("请输入不超过 10000 个字符的原话，或添加附件")
             if (captureMethod.isBlank()) return@write invalid("缺少记录来源")
             val now = clock()
             val id = newId()
-            val thread = if (conversationId == null) Conversation(newId(), NotebookIntelligence.title(text), now, titleRecordId = id)
-                else tx.conversation(conversationId)?.let { it.copy(updatedAt = now, revision = it.revision + 1) }
+            val thread = if (conversationId == null) Conversation(newId(), NotebookIntelligence.title(text.ifBlank { attachments.first().name }), now, titleRecordId = id)
+                else tx.conversation(conversationId)?.let { previous ->
+                    val updated = previous.copy(updatedAt = now, revision = previous.revision + 1)
+                    if (text.isNotBlank() && previous.titleOrigin == TitleOrigin.FIRST_NOTE &&
+                        tx.record(previous.titleRecordId.orEmpty())?.rawText?.isBlank() == true)
+                        updated.copy(title = NotebookIntelligence.title(text), titleRecordId = id)
+                    else updated
+                }
                     ?: return@write invalid("对话已删除，请新建对话")
             val source = SourceRef(newId(), 1)
-            val record = PebbleRecord(id, text, now, captureMethod, bodySource = source, processing = TurnProcessing(thread.id))
+            if (!tx.claimAttachments(id, attachments)) return@write invalid("附件已失效，请重新选择")
+            val record = PebbleRecord(id, text, now, captureMethod, bodySource = source,
+                processing = initialProcessing(thread.id, attachments, destination), attachments = attachments.ifEmpty { null })
             tx.putConversation(thread)
             tx.putRecord(record)
             tx.putSource(CapturedSource(source, id, text, captureMethod, now))
             saved(record, "已保存在本机").copy(source = source, conversationId = thread.id)
         }
+    }
+
+    private fun initialProcessing(thread: String, attachments: List<NoteAttachment>, destination: String?) =
+        if (attachments.isNotEmpty() && destination == null) TurnProcessing(thread, com.pebblepile.android.model.ResponseStage.LOCAL_ONLY)
+        else TurnProcessing(thread, attachmentDestination = destination.takeIf { attachments.isNotEmpty() })
 
     override fun renameConversation(conversationId: String, baseRevision: Long, title: String, operationId: String): ApiReceipt =
         write(operationId, "rename_conversation", conversationId, baseRevision.toString(), title) { tx ->
@@ -217,49 +239,57 @@ class LocalCoreApi(
 
     override fun editRecord(
         recordId: String, baseRevision: Long, title: String, text: String, operationId: String,
-    ): ApiReceipt = changeRecord(recordId, baseRevision, operationId, "edit_record", title, text) { tx, old ->
-        if (text.isBlank() || text.codePointCount(0, text.length) > 10_000) {
-            return@changeRecord invalid("请输入 1 至 10000 个字符的正文")
-        }
-        if (old.isGoal && title.isBlank()) return@changeRecord invalid("事项名称不能为空")
-        val next = old.copy(revision = old.revision + 1, title = title.trim(), rawText = text)
-        if (text == old.rawText) {
-            tx.putRecord(next)
-            return@changeRecord saved(next, "记录已更新")
-        }
-        val owned = tx.sources(recordId).filter { it.recordId == recordId }
-        val primary = owned.find { it.ref == old.bodySource } ?: owned.firstOrNull { it.text == old.rawText }
-        // Some migrated notes have only a text projection. Keep their original as version one.
-        val sourceId = primary?.ref?.sourceId ?: newId()
-        val previousVersion = if (primary != null) {
-            owned.filter { it.ref.sourceId == sourceId }.maxOf { it.ref.sourceVersion }
-        } else if (old.rawText.isNotBlank()) {
-            tx.putSource(CapturedSource(SourceRef(sourceId, 1), recordId, old.rawText, old.captureMethod, old.capturedAt))
-            1L
-        } else 0L
-        val source = CapturedSource(SourceRef(sourceId, previousVersion + 1), recordId, text,
-            primary?.captureMethod ?: old.captureMethod, primary?.capturedAt ?: old.capturedAt)
-        val managed = old.processing != null
-        val organize = !managed && autoOrganize
-        val updated = revisedProjection(next, owned, primary?.ref, source.ref, organize)
-            .copy(modelReply = null, processing = old.processing?.let { TurnProcessing(it.conversationId) })
-        tx.conversation(old.conversationId)?.takeIf { it.titleRecordId == recordId && it.titleOrigin != TitleOrigin.USER }?.let {
-            tx.putConversation(it.copy(title = NotebookIntelligence.title(text), titleOrigin = TitleOrigin.FIRST_NOTE, revision = it.revision + 1))
-        }
-        primary?.ref?.let { previous ->
-            tx.invalidateProfileReaders(previous)
-            // Reviewed proposals can outlive their model reply. Retract a cross-record
-            // inference when a cited version changes, including copies kept for review.
-            for (reader in tx.records()) {
-                val tags = reader.tags.filterNot { tag -> tag.profile?.historyEvidence.orEmpty().any { it.source == previous } }
-                if (tags.size != reader.tags.size) tx.putRecord(reader.copy(tags = tags, revision = reader.revision + 1))
+    ): ApiReceipt {
+        // Read the destination before holding Room's write transaction. Publication locks configuration first.
+        val destination = attachmentDestination()
+        return changeRecord(recordId, baseRevision, operationId, "edit_record", title, text) { tx, old ->
+            if ((text.isBlank() && old.noteAttachments.isEmpty()) || text.codePointCount(0, text.length) > 10_000) {
+                return@changeRecord invalid("请输入不超过 10000 个字符的正文，或保留附件")
             }
+            if (old.isGoal && title.isBlank()) return@changeRecord invalid("事项名称不能为空")
+            val next = old.copy(revision = old.revision + 1, title = title.trim(), rawText = text)
+            if (text == old.rawText) {
+                tx.putRecord(next)
+                return@changeRecord saved(next, "记录已更新")
+            }
+            val owned = tx.sources(recordId).filter { it.recordId == recordId }
+            val primary = owned.find { it.ref == old.bodySource } ?: owned.firstOrNull { it.text == old.rawText }
+            // Some migrated notes have only a text projection. Keep their original as version one.
+            val sourceId = primary?.ref?.sourceId ?: newId()
+            val previousVersion = if (primary != null) {
+                owned.filter { it.ref.sourceId == sourceId }.maxOf { it.ref.sourceVersion }
+            } else if (old.rawText.isNotBlank()) {
+                tx.putSource(CapturedSource(SourceRef(sourceId, 1), recordId, old.rawText, old.captureMethod, old.capturedAt))
+                1L
+            } else 0L
+            val source = CapturedSource(SourceRef(sourceId, previousVersion + 1), recordId, text,
+                primary?.captureMethod ?: old.captureMethod, primary?.capturedAt ?: old.capturedAt)
+            val managed = old.processing != null
+            val organize = !managed && autoOrganize
+            val updated = revisedProjection(next, owned, primary?.ref, source.ref, organize)
+                .copy(modelReply = null, processing = old.processing?.let { initialProcessing(it.conversationId, old.noteAttachments, destination) })
+            tx.conversation(old.conversationId)?.takeIf { it.titleRecordId == recordId && it.titleOrigin != TitleOrigin.USER }?.let {
+                val nextTitleNote = if (text.isNotBlank()) updated else
+                    tx.conversationRecords(it.id).firstOrNull { other -> other.id != recordId && other.rawText.isNotBlank() } ?: updated
+                val name = nextTitleNote.rawText.ifBlank { nextTitleNote.noteAttachments.firstOrNull()?.name.orEmpty() }
+                tx.putConversation(it.copy(title = NotebookIntelligence.title(name), titleRecordId = nextTitleNote.id,
+                    titleOrigin = TitleOrigin.FIRST_NOTE, revision = it.revision + 1))
+            }
+            primary?.ref?.let { previous ->
+                tx.invalidateProfileReaders(previous)
+                // Reviewed proposals can outlive their model reply. Retract a cross-record
+                // inference when a cited version changes, including copies kept for review.
+                for (reader in tx.records()) {
+                    val tags = reader.tags.filterNot { tag -> tag.profile?.historyEvidence.orEmpty().any { it.source == previous } }
+                    if (tags.size != reader.tags.size) tx.putRecord(reader.copy(tags = tags, revision = reader.revision + 1))
+                }
+            }
+            if (old.modelReply != null) tx.removeNoteReply(recordId)
+            tx.putRecord(updated)
+            tx.putSource(source)
+            saved(updated, "记录已更新").copy(source = source.ref, conversationId = updated.processing?.conversationId,
+                jobId = enqueue(tx, updated, TaskKind.ORGANIZE, organize && requiresBackgroundProcessing(text)))
         }
-        if (old.modelReply != null) tx.removeNoteReply(recordId)
-        tx.putRecord(updated)
-        tx.putSource(source)
-        saved(updated, "记录已更新").copy(source = source.ref, conversationId = updated.processing?.conversationId,
-            jobId = enqueue(tx, updated, TaskKind.ORGANIZE, organize && requiresBackgroundProcessing(text)))
     }
 
     private fun revisedProjection(

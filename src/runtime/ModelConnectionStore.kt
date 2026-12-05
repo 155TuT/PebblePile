@@ -70,6 +70,10 @@ class ModelConnectionStore(context: Context) {
     internal fun debugPaired(): Boolean = debugConnectionAvailable && preferences.contains(DEBUG_PAIR)
     internal fun responseEnabled(): Boolean = debugPaired() || read().enabled
 
+    internal fun attachmentDestination(): String? = synchronized(lock) {
+        if (responseEnabled()) preferences.getString("configuration_id", null) ?: "legacy-connection" else null
+    }
+
     internal fun observeEnabled(onChange: (Boolean) -> Unit): () -> Unit {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == null || key == "configuration_id") onChange(responseEnabled())

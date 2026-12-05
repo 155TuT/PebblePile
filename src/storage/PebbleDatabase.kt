@@ -28,6 +28,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         NoteResponseEntity::class,
         ConversationEntity::class,
         ConversationTurnEntity::class,
+        NoteAttachmentEntity::class,
         DinnerPublicationCount::class,
         SourceVersionEntity::class,
         OrganizedSourceEntity::class,
@@ -38,7 +39,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         TaskCheckpointEntity::class,
         ScheduledJobEntity::class,
     ],
-    version = 8,
+    version = 9,
     exportSchema = false,
 )
 abstract class PebbleDatabase : RoomDatabase() {
@@ -46,6 +47,7 @@ abstract class PebbleDatabase : RoomDatabase() {
     abstract fun libraryDao(): LibraryDao
     abstract fun recordDao(): RecordDao
     abstract fun conversationDao(): ConversationDao
+    abstract fun attachmentDao(): NoteAttachmentDao
     abstract fun noteResponseDao(): NoteResponseDao
     abstract fun sourceDao(): SourceDao
     abstract fun taskDao(): TaskDao
@@ -55,6 +57,13 @@ abstract class PebbleDatabase : RoomDatabase() {
     abstract fun checkpointDao(): CheckpointDao
 
     companion object {
+        private val addAttachments = object : Migration(8, 9) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE IF NOT EXISTS note_attachments (id TEXT NOT NULL PRIMARY KEY,
+                    name TEXT NOT NULL, mimeType TEXT NOT NULL, sizeBytes INTEGER NOT NULL, sha256 TEXT NOT NULL, recordId TEXT)""")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_note_attachments_recordId ON note_attachments(recordId)")
+            }
+        }
         private val addConversations = object : Migration(7, 8) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("""CREATE TABLE IF NOT EXISTS conversations (id TEXT NOT NULL PRIMARY KEY, title TEXT NOT NULL,
@@ -240,7 +249,7 @@ abstract class PebbleDatabase : RoomDatabase() {
 
         fun build(context: Context, name: String): PebbleDatabase =
             Room.databaseBuilder(context, PebbleDatabase::class.java, name)
-                .addMigrations(migrateKeys, addScheduler, indexOrganizedSources, trackDinnerPublications, migrateNotebook, addNoteResponses, addConversations)
+                .addMigrations(migrateKeys, addScheduler, indexOrganizedSources, trackDinnerPublications, migrateNotebook, addNoteResponses, addConversations, addAttachments)
                 .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                 .addCallback(pragmaCallback)
                 .build()

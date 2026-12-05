@@ -18,4 +18,6 @@ data class TurnProcessing(
     val response: ResponseStage = ResponseStage.PENDING,
     val memory: MemoryStage = MemoryStage.WAITING,
     val error: String? = null,
+    /** Configuration generation authorized when this attachment-bearing turn was sent or explicitly retried. */
+    val attachmentDestination: String? = null,
 )

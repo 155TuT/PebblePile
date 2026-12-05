@@ -110,6 +110,8 @@ internal class RoomDeletionWriter(
             }
             "record" -> {
                 if (traversal == DeletionTraversal.FULL_OBJECT) {
+                    for (attachment in database.attachmentDao().owned(ref.id))
+                        link(DeletionObject("attachment", attachment), 1, DeletionLinkKind.REMOVE_WITH_INPUT)
                     conditionDescendants(ref.id).filter { it != ref.id }.forEach(::view)
                     for (row in database.recordDao().visibleRecords()) {
                         if (row.id != ref.id && DbJson.decode<PebbleRecord>(row.recordJson)?.dinnerDecisions.orEmpty()
@@ -207,8 +209,9 @@ internal class RoomDeletionWriter(
         val changedRecords = plan.invalidate.filter { it.ref.type == "record" }.map { it.ref.id }.toSet()
         for (thread in titles) {
             if (DeletionObject("conversation", thread.id) in removed) continue
-            val remaining = database.conversationDao().records(thread.id).firstOrNull()
-            val text = DbJson.decode<PebbleRecord>(remaining?.recordJson)?.rawText.orEmpty()
+            val notes = database.conversationDao().records(thread.id).mapNotNull { DbJson.decode<PebbleRecord>(it.recordJson) }
+            val remaining = notes.firstOrNull { it.rawText.isNotBlank() } ?: notes.firstOrNull()
+            val text = remaining?.let { it.rawText.ifBlank { it.noteAttachments.firstOrNull()?.name.orEmpty() } }.orEmpty()
             database.conversationDao().put(thread.copy(title = com.pebblepile.android.algorithm.NotebookIntelligence.title(text),
                 titleRecordId = remaining?.id, titleOrigin = "FIRST_NOTE", revision = thread.revision + 1))
         }

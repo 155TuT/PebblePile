@@ -90,6 +90,8 @@ enum class ItemStatus(val label: String) {
     COMPLETED("已完成"),
 }
 
+data class NoteAttachment(val id: String, val name: String, val mimeType: String, val sizeBytes: Long)
+
 data class PebbleRecord(
     val id: String,
     val rawText: String,
@@ -118,7 +120,9 @@ data class PebbleRecord(
     // Populated from the independent response table for the current source version.
     val modelReply: NoteReply? = null,
     val processing: TurnProcessing? = null,
+    private val attachments: List<NoteAttachment>? = null,
 ) {
+    val noteAttachments get() = attachments.orEmpty()
     val conversationId get() = processing?.conversationId ?: "legacy-$id"
     val responseStage get() = processing?.response ?: if (modelReply == null) ResponseStage.LOCAL_ONLY else ResponseStage.RECEIVED
     val memoryStage get() = processing?.memory ?: MemoryStage.WRITTEN

@@ -7,7 +7,8 @@ import com.pebblepile.android.repository.DeletionPlan
 import com.pebblepile.android.repository.RepositoryWriteException
 
 /** Advances one durable step per call. A second worker observes the checkpoint of the first. */
-internal class RoomCleanupRunner(private val database: PebbleDatabase) {
+internal class RoomCleanupRunner(private val database: PebbleDatabase,
+    private val purgeFile: (String) -> Unit = { error("缺少附件清理器") }) {
     private val repository = RoomCoreRepository(database)
 
     fun advance(jobId: String): Boolean {
@@ -60,7 +61,7 @@ internal class RoomCleanupRunner(private val database: PebbleDatabase) {
                         database.sourceDao().delete(ref.id, requireNotNull(ref.version))
                     }
                     // The owning record stores these links in its projection; isolation removed them.
-                    "source", "record_source" -> requireMarker(ref)
+                    "source", "record_source", "attachment" -> requireMarker(ref)
                     "record", "conversation" -> Unit
                     else -> error("Unsupported cleanup object: ${ref.type}")
                 }
@@ -71,6 +72,9 @@ internal class RoomCleanupRunner(private val database: PebbleDatabase) {
             for ((ref) in plan.remove) {
                 if (ref.type == "record") {
                     requireMarker(ref)
+                    val attachments = database.attachmentDao()
+                    attachments.owned(ref.id).forEach(purgeFile)
+                    attachments.removeOwned(ref.id)
                     database.recordDao().delete(ref.id)
                 }
             }

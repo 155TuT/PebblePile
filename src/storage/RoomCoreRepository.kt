@@ -41,6 +41,16 @@ class RoomCoreRepository(
     fun close() = database.close()
 
     private inner class RoomWriter : CoreWriter {
+        override fun claimAttachments(recordId: String, attachments: List<com.pebblepile.android.model.NoteAttachment>): Boolean {
+            val dao = database.attachmentDao()
+            if (attachments.distinctBy { it.id }.size != attachments.size) return false
+            if (attachments.any { attachment ->
+                val row = dao.get(attachment.id)
+                row == null || row.recordId != null || row.metadata() != attachment
+            }) return false
+            attachments.forEach { check(dao.claim(it.id, recordId) == 1) }
+            return true
+        }
         override val revision: Long
             get() = database.libraryDao().get()?.revision ?: 0
 
