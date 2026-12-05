@@ -49,6 +49,7 @@ internal fun SettingsHomeScreen(
     onOpenData: () -> Unit,
     onOpenApi: () -> Unit,
     onOpenConnectors: () -> Unit,
+    onOpenSetup: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val external = LocalExternalLaunch.current
@@ -84,6 +85,7 @@ internal fun SettingsHomeScreen(
             PebbleSettingsRow("连接器", PebbleGlyph.Connection, onClick = onOpenConnectors)
         }
         SettingsGroup("关于") {
+            PebbleSettingsRow("配置向导", PebbleGlyph.Info, onClick = onOpenSetup)
             PebbleSettingsRow("项目地址", PebbleGlyph.GitHub, detail = PROJECT_URL, onClick = { openUrl(PROJECT_URL) })
             PebbleSettingsRow("版权与许可", PebbleGlyph.Info,
                 detail = "© 2026 155TuT · MIT\n霞鹜文楷 · SIL OFL 1.1\nIconoir 图标 · MIT\nLobeHub Icons · MIT\nCommonMark · BSD-2-Clause")

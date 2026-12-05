@@ -50,7 +50,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
-private enum class Page { Home, Search, Settings, Memory, Rules, Data, Api, Connectors }
+private enum class Page { Home, Setup, Search, Settings, Memory, Rules, Data, Api, Connectors }
 
 internal data class PendingShare(val text: String, val operationId: String)
 private data class UiToast(val message: String, val state: PebbleFeedbackState)
@@ -227,7 +227,11 @@ private fun PebbleApp(
     onShareConsumed: (PendingShare) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    var routes by rememberSaveable { mutableStateOf(arrayOf(Page.Home)) }
+    val context = LocalContext.current.applicationContext
+    val welcomeStore = remember(context) { WelcomeSettingsStore(context) }
+    var routes by rememberSaveable {
+        mutableStateOf(if (pendingShare == null && !welcomeStore.read().guideFinished) arrayOf(Page.Home, Page.Setup) else arrayOf(Page.Home))
+    }
     val currentRoute = routes.last()
     val pages = rememberSaveableStateHolder()
     fun navigate(route: Page) {
@@ -239,10 +243,10 @@ private fun PebbleApp(
     }
     fun returnToPrevious() {
         if (routes.size <= 1) return
+        if (currentRoute == Page.Setup) welcomeStore.dismissGuide()
         pages.removeState(routes.last().name)
         routes = routes.copyOfRange(0, routes.lastIndex)
     }
-    val context = LocalContext.current.applicationContext
     val drafts = remember(context) { CaptureDraftStore(context) }
     var conversationId by rememberSaveable { mutableStateOf<String?>(null) }
     var focusRecordId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -284,9 +288,10 @@ private fun PebbleApp(
             if (routes.size > 1) returnToPrevious() else openConversation(null)
         }
         Column(Modifier.fillMaxSize().then(if (coverHome) Modifier.clearAndSetSemantics {} else Modifier)) {
-            PebbleTopBar(
+            if (currentRoute != Page.Setup) PebbleTopBar(
                 title = when (currentRoute) {
                     Page.Home -> ""
+                    Page.Setup -> "使用设置"
                     Page.Search -> "搜索"
                     Page.Api -> "API 接入"
                     Page.Connectors -> "连接器"
@@ -353,6 +358,7 @@ private fun PebbleApp(
                             onOpenConversation = { openConversation(it) },
                         )
                     }
+                    Page.Setup -> SetupGuideScreen(onFinish = ::returnToPrevious)
                     Page.Settings -> {
                         SettingsHomeScreen(
                             settings = settings,
@@ -362,6 +368,7 @@ private fun PebbleApp(
                             onOpenData = { navigate(Page.Data) },
                             onOpenApi = { navigate(Page.Api) },
                             onOpenConnectors = { navigate(Page.Connectors) },
+                            onOpenSetup = { navigate(Page.Setup) },
                         )
                     }
                     Page.Api -> { ModelApiSettingsScreen() }

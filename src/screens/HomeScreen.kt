@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -24,7 +23,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.LocalDate
 
 @Composable
 internal fun HomeEntryScreen(
@@ -55,6 +53,7 @@ internal fun HomeEntryScreen(
     var picking by rememberSaveable { mutableStateOf(false) }
     var importing by remember { mutableStateOf(false) }
     var pickingConversation by rememberSaveable { mutableStateOf<String?>(null) }
+    var focusRequest by remember { mutableIntStateOf(0) }
     var voiceFallback by rememberSaveable { mutableStateOf(false) }
     var assistText by rememberSaveable { mutableStateOf("") }
     val tooLong = remember(draft.text) { draft.text.codePointCount(0, draft.text.length) > 10_000 }
@@ -196,14 +195,15 @@ internal fun HomeEntryScreen(
                     PebbleButton("重新读取", { readAttempt++ }, style = PebbleButtonStyle.Secondary)
                 }
             }
-            conversationId == null -> Column(
-                Modifier.weight(1f).fillMaxWidth().testTag("welcome").padding(top = 40.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                val today = LocalDate.now()
-                PebbleText("${today.monthValue} 月 ${today.dayOfMonth} 日", color = PebbleVisuals.Muted)
-                PebbleText("今天想记下什么？", style = MaterialTheme.typography.headlineSmall)
-            }
+            conversationId == null -> WelcomeSuggestions(api, { prompt ->
+                if (!saving) {
+                    val existing = draft.text
+                    if (!existing.trimEnd().endsWith(prompt)) {
+                        editDraft(if (existing.isBlank()) prompt else existing + (if (existing.endsWith('\n')) "" else "\n") + prompt)
+                    }
+                    focusRequest++
+                }
+            }, Modifier.weight(1f), rotate = draft.text.isBlank() && draft.attachments.isEmpty())
             else -> LazyColumn(
                 Modifier.weight(1f).fillMaxWidth().testTag("note_stream"), state = stream,
                 contentPadding = PaddingValues(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(24.dp),
@@ -220,7 +220,7 @@ internal fun HomeEntryScreen(
             onVoice = ::launchVoiceInput, modifier = Modifier.padding(vertical = 8.dp),
             submitting = saving, enabled = !saving && !importing && !picking,
             error = if (tooLong) "正文最多 10000 个字符" else null,
-            hasAttachments = draft.attachments.isNotEmpty(),
+            hasAttachments = draft.attachments.isNotEmpty(), focusAtEndRequest = focusRequest,
             attachmentContent = {
                 NoteAttachmentStrip(draft.attachments, onMessage, onRemove = if (saving || importing) null else { attachment ->
                     importing = true

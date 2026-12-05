@@ -1032,6 +1032,13 @@
         "trackShadow": "var(--shadow-inset)",
         "thumbShadow": "var(--shadow-raised)"
       },
+      "welcomeCard": {
+        "radius": "var(--radius-xl)",
+        "padding": "12px 16px",
+        "gap": "var(--spacing-12)",
+        "restingShadow": "var(--shadow-raised)",
+        "pressedShadow": "var(--shadow-inset)"
+      },
       "settingsRow": {
         "minHeight": "56px",
         "horizontalPadding": "var(--spacing-16)",

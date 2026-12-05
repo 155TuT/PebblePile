@@ -1,9 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <permission android:name="${applicationId}.permission.MANAGE_WELCOME_EVENTS" android:protectionLevel="signature" />
     <application>
         <provider android:name="com.pebblepile.android.NoteAttachmentProvider"
             android:authorities="${applicationId}.attachments"
             android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/note_attachment_paths" />
         </provider>
+        <provider android:name="com.pebblepile.android.WelcomeEventProvider"
+            android:authorities="${applicationId}.welcome-events"
+            android:permission="${applicationId}.permission.MANAGE_WELCOME_EVENTS"
+            android:exported="true" android:grantUriPermissions="false" />
     </application>
 </manifest>

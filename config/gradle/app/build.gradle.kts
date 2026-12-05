@@ -63,6 +63,7 @@ android {
         versionCode = pebblePileVersionCode.toInt()
         versionName = pebblePileVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunnerArguments["listener"] = "com.pebblepile.android.NotebookTestSession"
     }
 
     sourceSets {

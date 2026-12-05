@@ -27,6 +27,7 @@ python scripts/gradle.py :app:connectedDebugAndroidTest
 | 算法 | [笔记主题与人物](unit/algorithm/CaptureMetadataTest.kt)、[饮食回放](unit/algorithm/AlgorithmBaselineTest.kt) | 关键词与实际引文、人物提及与邮箱的区分，以及场景证据、条件和排序 |
 | 任务 | [调度测试](scheduler-core/SchedulerSelfTest.kt)、[Room 检查点](device/db/RoomTaskStoreTest.kt)、[WorkManager 集成](device/db/WorkDispatchIntegrationTest.kt) | 任务中断后从检查点恢复，同一阶段只提交一次，重复唤醒保留原决定 |
 | 页面 | [日期树与长按菜单](device/RecordDrawerTest.kt)、[记录与分享](device/RecordFlowTest.kt)、[Markdown 排版](unit/NoteMarkdownTest.kt)、[编辑与删除](device/NotebookEditingFlowTest.kt)、[失败恢复](device/PageRecoveryTest.kt)、[建议与反馈](device/DinnerDetailIntegrationTest.kt) | 冷启动、侧栏宽度、会话改名、搜索定位、原位编辑、删除预览和旧预览复查，以及给原决定补记反馈 |
+| 外观与首次使用 | [设置行与字号适配](device/AppearanceModeTest.kt)、[欢迎与配置](device/WelcomeFlowTest.kt) | 核对图标、标题与右侧控件的位置，切换主题并重开。逐页选择或跳过用途与模型，点推荐卡填入草稿再发送。 |
 | 模型与连接器 | [笔记上下文](unit/algorithm/NotebookContextTest.kt)、[回应与来源](unit/db/NoteResponderTest.kt)、[密钥与服务地址](device/ModelConnectionDeviceTest.kt)、[设置与文档导出](device/ConnectionSettingsFlowTest.kt) | 用测试模型检查提示词、材料预算、来源修订和授权变更。用设备密钥库保存接入设置，核对导出文件与预览的内容 |
 
 Android CI 按提交保存 JVM 测试报告。发布工作流在 API 35 模拟器上运行调试版本的设备测试，再安装签名候选 APK，检查应用能否启动并保持运行。真机操作记录需注明所测 APK 的 SHA-256、机型、系统版本和操作结果。[Android CI](../.github/workflows/android-ci.yml) · [候选包检查脚本](release/android-candidate-smoke.sh)
