@@ -18,12 +18,11 @@ import org.commonmark.parser.Parser
 import java.net.URI
 
 private val markdownParser = Parser.builder().build()
-private val emphasis = SpanStyle(color = PebbleVisuals.Moss, fontWeight = FontWeight.Medium)
-private val codeStyle = SpanStyle(background = PebbleVisuals.SurfaceMuted)
-private val linkStyle = TextLinkStyles(style = SpanStyle(color = PebbleVisuals.Focus, textDecoration = TextDecoration.Underline))
-
 /** Only deliberate taps on web links open another application. HTML, images and math stay local. */
-internal fun noteMarkdown(source: String): AnnotatedString {
+internal fun noteMarkdown(source: String, palette: PebblePalette = dayPalette): AnnotatedString {
+    val emphasis = SpanStyle(color = palette.Moss, fontWeight = FontWeight.Medium)
+    val codeStyle = SpanStyle(background = palette.SurfaceMuted)
+    val linkStyle = TextLinkStyles(style = SpanStyle(color = palette.Focus, textDecoration = TextDecoration.Underline))
     val output = AnnotatedString.Builder()
     val numbering = mutableMapOf<OrderedList, Int>()
     var breaks = 0
@@ -105,7 +104,8 @@ internal fun noteMarkdown(source: String): AnnotatedString {
 
 @Composable
 internal fun NoteMarkdown(source: String, onLinkUnavailable: () -> Unit) {
-    val rendered = remember(source) { noteMarkdown(source) }
+    val palette = PebbleVisuals
+    val rendered = remember(source, palette) { noteMarkdown(source, palette) }
     val handler = LocalUriHandler.current
     val external = LocalExternalLaunch.current
     val linkHandler = remember(handler, external, onLinkUnavailable) {

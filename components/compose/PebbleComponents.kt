@@ -84,15 +84,18 @@ private fun TagSurface(
     }
 }
 
-enum class PebbleFeedbackState(val label: String, val ink: Color, val surface: Color, val icon: PebbleGlyph) {
-    SAVED("已保存", PebbleVisuals.Success, PebbleVisuals.SuccessSoft, PebbleGlyph.Check),
-    PROCESSING("正在整理", PebbleVisuals.Info, PebbleVisuals.InfoSoft, PebbleGlyph.Info),
-    REVIEW("待核对", PebbleVisuals.Warning, PebbleVisuals.WarningSoft, PebbleGlyph.Warning),
-    FAILED("保存失败", PebbleVisuals.Danger, PebbleVisuals.DangerSoft, PebbleGlyph.Warning),
-    PROCESSING_FAILED("整理失败", PebbleVisuals.Danger, PebbleVisuals.DangerSoft, PebbleGlyph.Warning),
-    WAITING("等待条件", PebbleVisuals.Warning, PebbleVisuals.WarningSoft, PebbleGlyph.Clock),
-    UPDATED("已更新", PebbleVisuals.Success, PebbleVisuals.SuccessSoft, PebbleGlyph.Check),
-    PAUSED("已暂停", PebbleVisuals.Warning, PebbleVisuals.WarningSoft, PebbleGlyph.Pause),
+enum class PebbleFeedbackState(val label: String, private val tone: PebblePalette.() -> Color, private val fill: PebblePalette.() -> Color, val icon: PebbleGlyph) {
+    SAVED("已保存", { Success }, { SuccessSoft }, PebbleGlyph.Check),
+    PROCESSING("正在整理", { Warning }, { WarningSoft }, PebbleGlyph.Info),
+    REVIEW("待核对", { Warning }, { WarningSoft }, PebbleGlyph.Warning),
+    FAILED("保存失败", { Danger }, { DangerSoft }, PebbleGlyph.Warning),
+    PROCESSING_FAILED("整理失败", { Danger }, { DangerSoft }, PebbleGlyph.Warning),
+    WAITING("等待条件", { Warning }, { WarningSoft }, PebbleGlyph.Clock),
+    UPDATED("已更新", { Success }, { SuccessSoft }, PebbleGlyph.Check),
+    PAUSED("已暂停", { Warning }, { WarningSoft }, PebbleGlyph.Pause);
+
+    val ink: Color @Composable get() = tone(PebbleVisuals)
+    val surface: Color @Composable get() = fill(PebbleVisuals)
 }
 
 @Composable

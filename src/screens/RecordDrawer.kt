@@ -84,7 +84,7 @@ internal fun RecordDrawer(
     LaunchedEffect(drawer.currentValue) {
         if (drawer.currentValue == DrawerValue.Closed) onDismiss()
     }
-    ModalNavigationDrawer(drawerState = drawer, scrimColor = PebbleVisuals.Ink.copy(alpha = .32f),
+    ModalNavigationDrawer(drawerState = drawer, scrimColor = PebbleVisuals.Scrim,
         drawerContent = {
             Column(Modifier.fillMaxWidth(.75f).fillMaxHeight().testTag("record_drawer")
                 .background(PebbleVisuals.Sand)

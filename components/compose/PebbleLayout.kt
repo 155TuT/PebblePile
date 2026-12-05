@@ -153,8 +153,9 @@ fun PebbleSettingsRow(
 ) {
     val inset = 16.dp
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).rowAction(onClick)
-        .padding(horizontal = inset, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(inset),
-        verticalAlignment = Alignment.CenterVertically) {
+        .padding(horizontal = inset, vertical = if (detail == null) 4.dp else 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(inset),
+        verticalAlignment = if (detail == null) Alignment.CenterVertically else Alignment.Top) {
         PebbleIcon(icon)
         Column(Modifier.weight(1f)) {
             PebbleText(label)

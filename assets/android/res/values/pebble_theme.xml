@@ -1,0 +1,5 @@
+<resources>
+    <color name="pebble_page">#F5F3EB</color>
+    <color name="pebble_accent">#536D58</color>
+    <bool name="pebble_light_bars">true</bool>
+</resources>

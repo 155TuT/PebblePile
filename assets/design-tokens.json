@@ -1,6 +1,166 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "paperTokens": [
+    {
+      "name": "--color-processing-dot",
+      "type": "color",
+      "value": "#AA821D"
+    },
+    {
+      "name": "--color-dark-processing-dot",
+      "type": "color",
+      "value": "var(--color-dark-warning)"
+    },
+    {
+      "name": "--color-dark-bg",
+      "type": "color",
+      "value": "#202520"
+    },
+    {
+      "name": "--color-dark-surface",
+      "type": "color",
+      "value": "#292F29"
+    },
+    {
+      "name": "--color-dark-surface-muted",
+      "type": "color",
+      "value": "#30382F"
+    },
+    {
+      "name": "--color-dark-surface-hover",
+      "type": "color",
+      "value": "#374438"
+    },
+    {
+      "name": "--color-dark-text",
+      "type": "color",
+      "value": "#F1F0E5"
+    },
+    {
+      "name": "--color-dark-text-secondary",
+      "type": "color",
+      "value": "#B4C0AE"
+    },
+    {
+      "name": "--color-dark-text-disabled",
+      "type": "color",
+      "value": "#8EA08B"
+    },
+    {
+      "name": "--color-dark-text-inverse",
+      "type": "color",
+      "value": "#292F29"
+    },
+    {
+      "name": "--color-dark-border",
+      "type": "color",
+      "value": "#414D40"
+    },
+    {
+      "name": "--color-dark-border-control",
+      "type": "color",
+      "value": "#8EA08B"
+    },
+    {
+      "name": "--color-dark-primary",
+      "type": "color",
+      "value": "#A8C9A8"
+    },
+    {
+      "name": "--color-dark-primary-hover",
+      "type": "color",
+      "value": "#BAD8B7"
+    },
+    {
+      "name": "--color-dark-primary-pressed",
+      "type": "color",
+      "value": "#B0D2AC"
+    },
+    {
+      "name": "--color-dark-primary-soft",
+      "type": "color",
+      "value": "#334638"
+    },
+    {
+      "name": "--color-dark-on-primary",
+      "type": "color",
+      "value": "#292F29"
+    },
+    {
+      "name": "--color-dark-focus",
+      "type": "color",
+      "value": "#BCDFBA"
+    },
+    {
+      "name": "--color-dark-link",
+      "type": "color",
+      "value": "#BCDFBA"
+    },
+    {
+      "name": "--color-dark-accent",
+      "type": "color",
+      "value": "#403922"
+    },
+    {
+      "name": "--color-dark-accent-strong",
+      "type": "color",
+      "value": "#E9C574"
+    },
+    {
+      "name": "--color-dark-success",
+      "type": "color",
+      "value": "#AACD9B"
+    },
+    {
+      "name": "--color-dark-success-soft",
+      "type": "color",
+      "value": "#2F402F"
+    },
+    {
+      "name": "--color-dark-warning",
+      "type": "color",
+      "value": "#E9C574"
+    },
+    {
+      "name": "--color-dark-warning-soft",
+      "type": "color",
+      "value": "#403922"
+    },
+    {
+      "name": "--color-dark-danger",
+      "type": "color",
+      "value": "#F0A69B"
+    },
+    {
+      "name": "--color-dark-danger-soft",
+      "type": "color",
+      "value": "#452F2E"
+    },
+    {
+      "name": "--color-dark-info",
+      "type": "color",
+      "value": "#9AC9D4"
+    },
+    {
+      "name": "--color-dark-info-soft",
+      "type": "color",
+      "value": "#293C41"
+    },
+    {
+      "name": "--color-dark-relief-light",
+      "type": "color",
+      "value": "#384238"
+    },
+    {
+      "name": "--color-dark-relief-shade",
+      "type": "color",
+      "value": "#111611"
+    },
+    {
+      "name": "--color-dark-scrim",
+      "type": "color",
+      "value": "#0D120F99"
+    },
     {
       "name": "--color-bg",
       "type": "color",
@@ -749,6 +909,8 @@
   "extensions": {
     "theme": "light",
     "cssVariables": {
+      "--settings-rail-width": "152px",
+      "--settings-slider-width": "var(--settings-rail-width)",
       "--font-fallback-latin": "\"Times New Roman\", serif",
       "--border-width-hairline": "1px",
       "--border-width-strong": "2px",
@@ -833,7 +995,8 @@
         "minHeight": "var(--container-input)",
         "radius": "var(--radius-control)",
         "padding": "var(--spacing-16)",
-        "border": "var(--border-control)",
+        "border": "0",
+        "errorBorder": "1px solid var(--color-danger)",
         "fontSize": "var(--text-base)",
         "lineHeight": "var(--leading-base)",
         "background": "var(--color-control-surface)",
@@ -856,12 +1019,25 @@
         "interactiveHitArea": "var(--container-touch)",
         "usage": "状态标记；32视觉高度，可操作时由48触点容器承载"
       },
+      "appearanceSwitch": {
+        "trackWidth": "var(--settings-rail-width)",
+        "trackHeight": "36px",
+        "trackRadius": "var(--radius-md)",
+        "thumbHeight": "28px",
+        "thumbRadius": "var(--radius-sm)",
+        "duration": "var(--duration-base)",
+        "trackPadding": "4px",
+        "segmentMinSize": "var(--container-touch)",
+        "thumbInset": "2px",
+        "trackShadow": "var(--shadow-inset)",
+        "thumbShadow": "var(--shadow-raised)"
+      },
       "settingsRow": {
         "minHeight": "56px",
         "horizontalPadding": "var(--spacing-16)",
         "gap": "var(--spacing-16)",
         "iconSize": "var(--container-icon)",
-        "sliderWidth": "112px"
+        "sliderWidth": "var(--settings-rail-width)"
       },
       "listRow": {
         "minHeight": "64px",
@@ -874,7 +1050,7 @@
         "radius": "var(--radius-card)",
         "padding": "var(--spacing-24)",
         "gap": "var(--spacing-20)",
-        "scrim": "rgba(34, 44, 36, 0.32)",
+        "scrim": "var(--color-scrim)",
         "maxWidth": "var(--container-dialog)",
         "wideMaxWidth": "var(--container-dialog-wide)",
         "background": "var(--color-control-surface)",
@@ -956,6 +1132,7 @@
       },
       "icon": {
         "library": "Iconoir",
+        "darkColor": "var(--color-dark-primary)",
         "style": "Regular",
         "manifest": "assets/icons/manifest.json",
         "viewBox": "0 0 24 24",
@@ -977,7 +1154,7 @@
         "rowMinHeight": "var(--container-touch)",
         "radius": "var(--radius-sm)",
         "checkedIcon": "assets/icons/check.svg",
-        "shadow": "none",
+        "shadow": "var(--shadow-raised)",
         "checkedShadow": "var(--shadow-inset)"
       },
       "radio": {
@@ -985,7 +1162,7 @@
         "rowMinHeight": "var(--container-touch)",
         "radius": "var(--radius-full)",
         "checkedDot": "var(--spacing-12)",
-        "shadow": "none",
+        "shadow": "var(--shadow-raised)",
         "checkedShadow": "var(--shadow-inset)"
       },
       "switch": {
@@ -1049,6 +1226,24 @@
         "meaning": "Agent与本地算法生成的内容标签；筛选状态、起源与核对状态分别表达"
       }
     },
+    "darkContrastPairs": [
+      {"foreground":"--color-dark-primary","background":"--color-dark-primary-soft","ratio":5.586,"threshold":3,"pass":true},
+      {"foreground":"--color-dark-primary","background":"--color-dark-surface","ratio":7.558,"threshold":3,"pass":true},
+      {"foreground":"--color-dark-primary","background":"--color-dark-danger-soft","ratio":6.818,"threshold":3,"pass":true},
+      {"foreground":"--color-dark-text","background":"--color-dark-bg","ratio":13.613,"threshold":4.5,"pass":true},
+      {"foreground":"--color-dark-text-secondary","background":"--color-dark-bg","ratio":8.235,"threshold":4.5,"pass":true},
+      {"foreground":"--color-dark-text","background":"--color-dark-surface","ratio":11.961,"threshold":4.5,"pass":true},
+      {"foreground":"--color-dark-text-secondary","background":"--color-dark-surface","ratio":7.236,"threshold":4.5,"pass":true},
+      {"foreground":"--color-dark-primary","background":"--color-dark-bg","ratio":8.601,"threshold":4.5,"pass":true},
+      {"foreground":"--color-dark-on-primary","background":"--color-dark-primary","ratio":7.558,"threshold":4.5,"pass":true},
+      {"foreground":"--color-dark-focus","background":"--color-dark-bg","ratio":10.693,"threshold":3,"pass":true},
+      {"foreground":"--color-dark-border-control","background":"--color-dark-bg","ratio":5.606,"threshold":3,"pass":true},
+      {"foreground":"--color-dark-warning","background":"--color-dark-warning-soft","ratio":6.956,"threshold":4.5,"pass":true},
+      {"foreground":"--color-dark-success","background":"--color-dark-success-soft","ratio":6.287,"threshold":4.5,"pass":true},
+      {"foreground":"--color-dark-danger","background":"--color-dark-danger-soft","ratio":6.258,"threshold":4.5,"pass":true},
+      {"foreground":"--color-dark-info","background":"--color-dark-info-soft","ratio":6.428,"threshold":4.5,"pass":true},
+      {"foreground":"--color-dark-warning","background":"--color-dark-bg","ratio":9.432,"threshold":3,"pass":true}
+    ],
     "contrastPairs": [
       {
         "foreground": "--color-text",
@@ -1198,15 +1393,16 @@
     },
     "review": {
       "paperStatus": "formal_components_reviewed",
-      "paperComponentBaseline": "1.5.0",
+      "paperComponentBaseline": "1.6.0",
       "paperUrl": "https://app.paper.design/file/01M41JA45T3KFWNYX3GFW8SB5Q/p-1-0",
-      "paperTokenHash": "856f4858",
-      "nativeTokensApplied": 124,
+      "paperTokenHash": "e2b1456e",
+      "nativeTokensApplied": 156,
       "tokenValuesEquivalentAcrossPaperJsonCss": true,
       "localJsonCssValuesEquivalent": true,
       "verifiedSections": [
         "00 logo and monochrome brand mark",
         "01 semantic colors and contrast pairs",
+        "04 dark palette, note state dots and control relief",
         "02 selected Chinese/Latin fonts, eight type sizes, 400/500 Chinese weights and 400 Latin weight, spacing and radius scales",
         "03 seven button states, three input states, evidence card, authorization switch, checkbox, radio, segmented control and slider",
         "S independent topbar buttons, record tree, search and single-line composer, semantic tag states, modal, sheet and feedback",

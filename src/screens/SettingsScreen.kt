@@ -63,11 +63,15 @@ internal fun SettingsHomeScreen(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = PebbleVisuals.pageMargin),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         SettingsGroup("外观") {
-            PebbleSettingsRow("文字大小", PebbleGlyph.Appearance) {
-                PebbleSlider("文字大小", settings.textScale.ordinal.toFloat(), {
-                    onSettingsChange(settings.copy(textScale = PebbleTextScale.entries[it.roundToInt()]))
-                }, settings.textScale.label, Modifier.width(112.dp), valueRange = 0f..2f, steps = 1,
-                    showLabel = false, sliderTag = "text_scale_slider")
+            ColorModeRow(settings.colorMode) { onSettingsChange(settings.copy(colorMode = it)) }
+            SettingsControlRow("文字大小", PebbleGlyph.TextSize) { width ->
+                var selection by remember(settings.textScale) { mutableStateOf(settings.textScale) }
+                PebbleSlider("文字大小", selection.ordinal.toFloat(), {
+                    selection = PebbleTextScale.entries[it.roundToInt()]
+                }, selection.label, Modifier.width(width), valueRange = 0f..2f, steps = 1,
+                    showLabel = false, sliderTag = "text_scale_slider", onValueChangeFinished = {
+                        if (selection != settings.textScale) onSettingsChange(settings.copy(textScale = selection))
+                    })
             }
         }
         SettingsGroup("记忆") {

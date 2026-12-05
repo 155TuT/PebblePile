@@ -1,6 +1,6 @@
 # Iconoir Regular · 正式界面图标
 
-叠石统一使用 **Iconoir Regular**。本目录包含 36 枚界面图标，覆盖产品入口、材料与记忆操作、事项进展、语义标签和系统组件。
+叠石统一使用 **Iconoir Regular**。本目录包含 37 枚界面图标，覆盖产品入口、材料与记忆操作、事项进展、语义标签和系统组件。
 
 - 官方仓库：[iconoir-icons/iconoir](https://github.com/iconoir-icons/iconoir)
 - 固定提交：[`39834e3f193bc0cca2c36bebb6a650471977433d`](https://github.com/iconoir-icons/iconoir/commit/39834e3f193bc0cca2c36bebb6a650471977433d)
@@ -58,7 +58,8 @@ SVG 保留上游几何和属性，文件按业务语义命名。下表来源链�
 | `tag` | 语义标签筛选与纠正 | [tag.svg](tag.svg) | [label.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/label.svg) |
 | `voice` | 系统听写输入文字 | [voice.svg](voice.svg) | [microphone.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/microphone.svg) |
 | `connection` | 模型服务与外部连接 | [connection.svg](connection.svg) | [terminal.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/terminal.svg) |
-| `appearance` | 主题与文字大小 | [appearance.svg](appearance.svg) | [palette.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/palette.svg) |
+| `appearance` | 选择系统、浅色或深色模式 | [appearance.svg](appearance.svg) | [palette.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/palette.svg) |
+| `text-size` | 调整文字大小 | [text-size.svg](text-size.svg) | [text-size.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/text-size.svg) |
 | `model` | 推理位置与模型配置 | [model.svg](model.svg) | [cpu.svg](https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/cpu.svg) |
 
 `manifest.icons[语义].file` 返回仓库相对路径；`manifest.aliases` 将 `plus`、`upload`、`history` 等别名映射到正式语义。

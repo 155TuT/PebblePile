@@ -47,6 +47,7 @@ enum class PebbleGlyph(@DrawableRes val drawable: Int) {
     Voice(R.drawable.pp_voice),
     Connection(R.drawable.pp_connection),
     Appearance(R.drawable.pp_appearance),
+    TextSize(R.drawable.pp_text_size),
     Model(R.drawable.pp_model)
 }
 
@@ -55,5 +56,5 @@ fun PebbleIcon(
     icon: PebbleGlyph, modifier: Modifier = Modifier, color: Color = PebbleVisuals.Moss,
     description: String? = null,
 ) {
-    Image(painterResource(icon.drawable), description, modifier.size(24.dp), colorFilter = ColorFilter.tint(color))
+    Image(painterResource(icon.drawable), description, modifier.size(24.dp), colorFilter = ColorFilter.tint(if (PebbleVisuals.dark) PebbleVisuals.Moss else color))
 }

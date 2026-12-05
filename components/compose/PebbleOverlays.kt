@@ -148,6 +148,7 @@ private fun Overlay(title: String, onDismiss: () -> Unit, modifier: Modifier, bo
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         // The full-window dialog draws the VI scrim itself. Android's default dim would darken it twice.
         val window = (androidx.compose.ui.platform.LocalView.current.parent as? DialogWindowProvider)?.window
+        val lightBars = !PebbleVisuals.dark
         SideEffect {
             window?.apply {
                 setDimAmount(0f)
@@ -157,14 +158,14 @@ private fun Overlay(title: String, onDismiss: () -> Unit, modifier: Modifier, bo
                 }
                 WindowCompat.setDecorFitsSystemWindows(this, false)
                 WindowCompat.getInsetsController(this, decorView).apply {
-                    isAppearanceLightStatusBars = true
-                    isAppearanceLightNavigationBars = true
+                    isAppearanceLightStatusBars = lightBars
+                    isAppearanceLightNavigationBars = lightBars
                 }
             }
         }
         val dismiss by rememberUpdatedState(onDismiss)
         Box(Modifier.fillMaxSize()) {
-            Spacer(Modifier.matchParentSize().background(PebbleVisuals.Ink.copy(alpha = .32f))
+            Spacer(Modifier.matchParentSize().background(PebbleVisuals.Scrim)
                 .pointerInput(Unit) { detectTapGestures { dismiss() } })
             val safe = WindowInsets.safeDrawing
             val panelInsets = if (bottom) safe.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top) else safe

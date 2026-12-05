@@ -3,7 +3,6 @@ package com.pebblepile.android
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
@@ -50,7 +49,7 @@ fun PebbleSegmented(
                 else -> PebbleVisuals.Ink
             }
             Row(Modifier.widthIn(min = 68.dp).heightIn(min = 48.dp).pebbleSurface(relief, radius, background).pebbleFocus(focused, radius)
-                .then(if (selected) Modifier.border(1.dp, if (enabled) PebbleVisuals.Moss else PebbleVisuals.Outline, shape) else Modifier)
+
                 .clip(shape).selectable(selected, interactions, indication = null, enabled = enabled,
                     role = Role.Tab, onClick = { onSelect(i) })
                 .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -73,8 +72,7 @@ fun PebbleCheckbox(label: String, checked: Boolean, onChange: (Boolean) -> Unit,
         enabled = enabled, role = Role.Checkbox, onValueChange = onChange).padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         val color = when { !enabled -> PebbleVisuals.SurfaceMuted; checked -> PebbleVisuals.MossSoft; else -> PebbleVisuals.Sand }
-        Box(Modifier.size(24.dp).pebbleSurface(choiceRelief(enabled, checked, pressed, Relief.Flat), 8.dp, color)
-            .border(1.dp, if (checked && enabled) PebbleVisuals.Moss else PebbleVisuals.Outline, RoundedCornerShape(8.dp)),
+        Box(Modifier.size(24.dp).pebbleSurface(choiceRelief(enabled, checked, pressed, Relief.Raised), 8.dp, color),
             contentAlignment = Alignment.Center) {
             if (checked) PebbleIcon(PebbleGlyph.Check, Modifier.size(16.dp), if (enabled) PebbleVisuals.Moss else PebbleVisuals.Outline)
         }
@@ -91,8 +89,7 @@ fun PebbleRadio(label: String, selected: Boolean, onSelect: () -> Unit, modifier
     Row(modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).pebbleFocus(focused).selectable(selected, source, indication = null,
         enabled = enabled, role = Role.RadioButton, onClick = onSelect).padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(24.dp).pebbleSurface(choiceRelief(enabled, selected, pressed, Relief.Flat), 12.dp)
-            .border(1.dp, PebbleVisuals.Outline, CircleShape), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(24.dp).pebbleSurface(choiceRelief(enabled, selected, pressed, Relief.Raised), 12.dp), contentAlignment = Alignment.Center) {
             if (selected) Spacer(Modifier.size(12.dp).background(if (enabled) PebbleVisuals.Moss else PebbleVisuals.Outline, CircleShape))
         }
         PebbleText(label, color = if (enabled) PebbleVisuals.Ink else PebbleVisuals.Outline)
@@ -115,10 +112,10 @@ fun PebbleSwitch(label: String, checked: Boolean, onChange: (Boolean) -> Unit, m
         val color = if (checked && enabled) PebbleVisuals.MossSoft else PebbleVisuals.SurfaceMuted
         Box(Modifier.size(56.dp,32.dp).clip(CircleShape)
             .pebbleSurface(choiceRelief(enabled, checked, pressed, Relief.Flat), 16.dp, color)
-            .border(1.dp, PebbleVisuals.Outline, CircleShape).padding(4.dp)) {
+            .padding(4.dp)) {
             Spacer(Modifier.offset { IntOffset(position.roundToPx(), 0) }.size(24.dp)
                 .pebbleSurface(if (enabled) Relief.Primary else Relief.Flat, 12.dp,
-                    if (checked && enabled) PebbleVisuals.Moss else PebbleVisuals.Content))
+                    if (checked && enabled) PebbleVisuals.Moss else if (PebbleVisuals.dark) PebbleVisuals.Outline else PebbleVisuals.Content))
         }
     }
 }
@@ -139,23 +136,34 @@ fun PebbleSlider(
             PebbleText(label, Modifier.weight(1f))
             PebbleText(valueLabel, color = PebbleVisuals.Muted)
         }
-        Slider(value, onValueChange, Modifier.then(if (sliderTag == null) Modifier else Modifier.testTag(sliderTag)).fillMaxWidth().heightIn(min = 48.dp).pebbleFocus(focused)
-            .semantics { contentDescription = label; stateDescription = valueLabel },
-            valueRange = valueRange, steps = steps, enabled = enabled, interactionSource = interactions,
-            onValueChangeFinished = onValueChangeFinished,
-            thumb = {
-                Spacer(Modifier.pebbleShadowSpace().size(24.dp,32.dp)
-                    .pebbleSurface(choiceRelief(enabled, false, dragged || pressed, Relief.Raised), 12.dp)
-                    .border(1.dp, PebbleVisuals.Outline, RoundedCornerShape(12.dp)))
-            },
-            track = {
-                val fraction = if (valueRange.endInclusive > valueRange.start)
-                    ((value - valueRange.start) / (valueRange.endInclusive - valueRange.start)).coerceIn(0f,1f) else 0f
-                Box(Modifier.fillMaxWidth().height(8.dp).pebbleSurface(Relief.Flat, 4.dp, PebbleVisuals.SurfaceMuted)) {
-                    Spacer(Modifier.fillMaxWidth(fraction).fillMaxHeight()
-                        .background(if (enabled) PebbleVisuals.Moss else PebbleVisuals.Outline, CircleShape))
-                }
-            })
+        BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+            // Material measures its track between the thumb centres. Draw the visible rail across
+            // the full control and keep the active part under the native thumb as it moves.
+            val thumbSlot = 40.dp
+            val fraction = if (valueRange.endInclusive > valueRange.start)
+                ((value - valueRange.start) / (valueRange.endInclusive - valueRange.start)).coerceIn(0f, 1f) else 0f
+            val inset = minOf(maxWidth, thumbSlot) / 2
+            val filled = when (fraction) {
+                0f -> 0.dp
+                1f -> maxWidth
+                else -> inset + (maxWidth - inset * 2) * fraction
+            }
+            Box(Modifier.fillMaxWidth().height(8.dp)
+                .then(if (sliderTag == null) Modifier else Modifier.testTag("${sliderTag}_track"))
+                .pebbleSurface(Relief.Flat, 4.dp, PebbleVisuals.SurfaceMuted)) {
+                Spacer(Modifier.width(filled).fillMaxHeight()
+                    .background(if (enabled) PebbleVisuals.Moss else PebbleVisuals.Outline, CircleShape))
+            }
+            Slider(value, onValueChange, Modifier.then(if (sliderTag == null) Modifier else Modifier.testTag(sliderTag)).fillMaxWidth().heightIn(min = 48.dp).pebbleFocus(focused)
+                .semantics { contentDescription = label; stateDescription = valueLabel },
+                valueRange = valueRange, steps = steps, enabled = enabled, interactionSource = interactions,
+                onValueChangeFinished = onValueChangeFinished,
+                thumb = {
+                    Spacer(Modifier.width(thumbSlot).pebbleShadowSpace().fillMaxWidth().height(32.dp)
+                        .pebbleSurface(choiceRelief(enabled, false, dragged || pressed, Relief.Raised), 12.dp, PebbleVisuals.Moss))
+                },
+                track = { Spacer(Modifier.fillMaxWidth().height(8.dp)) })
+        }
     }
 }
 
@@ -170,7 +178,7 @@ fun PebbleChoiceTile(label: String, selected: Boolean, onSelect: () -> Unit, mod
     val surface = when { !enabled -> PebbleVisuals.SurfaceMuted; selected -> PebbleVisuals.MossSoft; else -> PebbleVisuals.Sand }
     val relief = choiceRelief(enabled, selected, pressed, Relief.Raised)
     Box(modifier.pebbleShadowSpace().sizeIn(minWidth = 48.dp, minHeight = 64.dp).pebbleSurface(relief, color = surface)
-        .pebbleFocus(focused).then(if (selected) Modifier.border(1.dp, if (enabled) PebbleVisuals.Moss else PebbleVisuals.Outline, shape) else Modifier)
+        .pebbleFocus(focused)
         .clip(shape).selectable(selected, source, indication = null, enabled = enabled, role = Role.RadioButton, onClick = onSelect)
         .padding(12.dp), contentAlignment = Alignment.Center) {
         PebbleText(label, color = when { !enabled -> PebbleVisuals.Outline; selected -> PebbleVisuals.Moss; else -> PebbleVisuals.Ink },

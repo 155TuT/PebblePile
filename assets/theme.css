@@ -1,4 +1,4 @@
-/* PebblePile light theme v1.5.0. Source: design-tokens.json. Components: components.css. */
+/* PebblePile theme v1.6.0. Source: design-tokens.json. Components: components.css. */
 /* Local faces only. Sources and deployment requirements: fonts/README.md. */
 @font-face {
   font-family: "LXGW WenKai";
@@ -23,6 +23,8 @@
 }
 
 :root {
+  --color-processing-dot: #AA821D;
+  --color-scrim: #222C2452;
   --color-bg: #F5F3EB;
   --color-surface: #FFFDF7;
   --color-surface-muted: #ECECE3;
@@ -144,7 +146,8 @@
   --record-turn-width: 88%;
   --settings-row-inset: var(--spacing-16);
   --settings-row-min-height: 56px;
-  --settings-slider-width: 112px;
+  --settings-rail-width: 152px;
+  --settings-slider-width: var(--settings-rail-width);
   --container-dialog: 360px;
   --container-dialog-wide: 480px;
   --radius-control: 16px;
@@ -197,6 +200,93 @@
   --dialog-wide-width: var(--container-dialog-wide);
   --toolbar-radius: var(--radius-toolbar);
   --menu-radius: 20px;
+}
+
+/* The system selects the default palette. A saved appearance choice applies to the document root. */
+:root {
+  color-scheme: light dark;
+  --color-dark-bg: #202520;
+  --color-dark-surface: #292F29;
+  --color-dark-surface-muted: #30382F;
+  --color-dark-surface-hover: #374438;
+  --color-dark-text: #F1F0E5;
+  --color-dark-text-secondary: #B4C0AE;
+  --color-dark-text-disabled: #8EA08B;
+  --color-dark-text-inverse: #292F29;
+  --color-dark-border: #414D40;
+  --color-dark-border-control: #8EA08B;
+  --color-dark-primary: #A8C9A8;
+  --color-dark-primary-hover: #BAD8B7;
+  --color-dark-primary-pressed: #B0D2AC;
+  --color-dark-primary-soft: #334638;
+  --color-dark-on-primary: #292F29;
+  --color-dark-focus: #BCDFBA;
+  --color-dark-link: #BCDFBA;
+  --color-dark-accent: #403922;
+  --color-dark-accent-strong: #E9C574;
+  --color-dark-success: #AACD9B;
+  --color-dark-success-soft: #2F402F;
+  --color-dark-warning: #E9C574;
+  --color-dark-warning-soft: #403922;
+  --color-dark-danger: #F0A69B;
+  --color-dark-danger-soft: #452F2E;
+  --color-dark-info: #9AC9D4;
+  --color-dark-info-soft: #293C41;
+  --color-dark-relief-light: #384238;
+  --color-dark-relief-shade: #111611;
+  --color-dark-processing-dot: var(--color-dark-warning);
+  --color-dark-scrim: #0D120F99;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@supports (color: light-dark(black, white)) {
+  :root {
+    --color-bg: light-dark(#F5F3EB, var(--color-dark-bg));
+    --color-surface: light-dark(#FFFDF7, var(--color-dark-surface));
+    --color-surface-muted: light-dark(#ECECE3, var(--color-dark-surface-muted));
+    --color-surface-hover: light-dark(#E6E8DE, var(--color-dark-surface-hover));
+    --color-text: light-dark(#222C24, var(--color-dark-text));
+    --color-text-secondary: light-dark(#5E6B5D, var(--color-dark-text-secondary));
+    --color-text-disabled: light-dark(#788374, var(--color-dark-text-disabled));
+    --color-text-inverse: light-dark(#FFFDF7, var(--color-dark-text-inverse));
+    --color-border: light-dark(#DADDD2, var(--color-dark-border));
+    --color-border-control: light-dark(#788374, var(--color-dark-border-control));
+    --color-primary: light-dark(#536D58, var(--color-dark-primary));
+    --color-primary-hover: light-dark(#465E4B, var(--color-dark-primary-hover));
+    --color-primary-pressed: light-dark(#36503D, var(--color-dark-primary-pressed));
+    --color-primary-soft: light-dark(#E3EBDD, var(--color-dark-primary-soft));
+    --color-on-primary: light-dark(#FFFDF7, var(--color-dark-on-primary));
+    --color-focus: light-dark(#365B44, var(--color-dark-focus));
+    --color-link: light-dark(#365B44, var(--color-dark-link));
+    --color-accent: light-dark(#E5DDC4, var(--color-dark-accent));
+    --color-accent-strong: light-dark(#6E5D40, var(--color-dark-accent-strong));
+    --color-success: light-dark(#3E6246, var(--color-dark-success));
+    --color-success-soft: light-dark(#E5EFE2, var(--color-dark-success-soft));
+    --color-warning: light-dark(#775C29, var(--color-dark-warning));
+    --color-warning-soft: light-dark(#F3EAD2, var(--color-dark-warning-soft));
+    --color-danger: light-dark(#934C47, var(--color-dark-danger));
+    --color-danger-soft: light-dark(#F5E6E2, var(--color-dark-danger-soft));
+    --color-info: light-dark(#3C6470, var(--color-dark-info));
+    --color-info-soft: light-dark(#E6EEF0, var(--color-dark-info-soft));
+    --color-relief-light: light-dark(#FFFFFF, var(--color-dark-relief-light));
+    --color-relief-shade: light-dark(#D6D7CF, var(--color-dark-relief-shade));
+    --color-processing-dot: light-dark(#AA821D, var(--color-dark-processing-dot));
+    --color-scrim: light-dark(#222C2452, var(--color-dark-scrim));
+    --shade-raised: light-dark(#D6D7CF, #111611);
+    --highlight-raised: light-dark(#FFFFFF, #384238);
+    --shade-inset: light-dark(#D1D4C9, #151B15);
+    --highlight-inset: light-dark(#FFFFFF, #3F4A3E);
+    --shade-primary: light-dark(#C6CCC0, #111611);
+    --shade-pressed: light-dark(#263F2D, #749275);
+    --highlight-pressed: light-dark(#58765F, #D6E8CE);
+    --shade-overlay: light-dark(#222C2433, #0C100D99);
+    --highlight-overlay: light-dark(#FFFFFF80, #3D4A3E55);
+    --shadow-raised: 2px 2px 4px var(--shade-raised), -2px -2px 4px var(--highlight-raised);
+    --shadow-inset: inset 3px 3px 7px var(--shade-inset), inset -3px -3px 7px var(--highlight-inset);
+    --shadow-primary: 2px 2px 4px var(--shade-primary), -2px -2px 4px var(--highlight-raised);
+    --shadow-pressed: inset 3px 3px 6px var(--shade-pressed), inset -3px -3px 6px var(--highlight-pressed);
+    --shadow-overlay: 12px 12px 32px var(--shade-overlay), -4px -4px 16px var(--highlight-overlay);
+  }
 }
 
 /* Chinese is the default role; components.css defines explicit Latin spans. */

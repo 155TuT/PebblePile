@@ -40,7 +40,7 @@ class PebbleComponentsTest {
 
     private fun show(content: @Composable () -> Unit): ActivityScenario<MainActivity> =
         ActivityScenario.launch(MainActivity::class.java).also { scenario ->
-            scenario.onActivity { it.setContent { PebbleComponentTheme { content() } } }
+            scenario.onActivity { it.setContent { PebbleComponentTheme(dark = false) { content() } } }
         }
 
     @Test fun settingsRowsAlignTextAfterTheIconAndEqualInsets() {
@@ -224,7 +224,7 @@ class PebbleComponentsTest {
             val surface = pending.captureToImage().toPixelMap()
             val middle = surface.width / 2
             assertTrue("The review tag keeps its warning surface behind its label",
-                (0 until surface.height).any { y -> surface[middle, y].toArgb() == PebbleVisuals.WarningSoft.toArgb() })
+                (0 until surface.height).any { y -> surface[middle, y].toArgb() == dayPalette.WarningSoft.toArgb() })
             pending.performClick()
             assertEquals(1, opened)
             ui.onNodeWithText("实际经历").assertHasNoClickAction()
@@ -339,7 +339,7 @@ class PebbleComponentsTest {
             with(ui.density) {
                 val x = (row.left + (row.right - row.left) / 2f - origin.left).roundToPx()
                 val y = (row.bottom - origin.top + 4.dp).roundToPx()
-                assertEquals(PebbleVisuals.Focus.toArgb(), pixels[x, y].toArgb())
+                assertEquals(dayPalette.Focus.toArgb(), pixels[x, y].toArgb())
             }
             device.sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_DOWN)
             ui.onNodeWithText("删除记录").assertIsFocused()

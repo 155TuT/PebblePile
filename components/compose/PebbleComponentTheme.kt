@@ -14,48 +14,83 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 
 /** Android roles from assets/design-tokens.json. Ordinary controls share the page surface. */
-object PebbleVisuals {
+@Immutable
+data class PebblePalette(
+    val dark: Boolean = false,
+    val Sand: Color = Color(0xFFF5F3EB),
+    val Content: Color = Color(0xFFFFFDF7),
+    val SurfaceMuted: Color = Color(0xFFECECE3),
+    val Hover: Color = Color(0xFFE6E8DE),
+    val Ink: Color = Color(0xFF222C24),
+    val Muted: Color = Color(0xFF5E6B5D),
+    val Moss: Color = Color(0xFF536D58),
+    val MossSoft: Color = Color(0xFFE3EBDD),
+    val MossHover: Color = Color(0xFF465E4B),
+    val MossPressed: Color = Color(0xFF36503D),
+    val Focus: Color = Color(0xFF365B44),
+    val Outline: Color = Color(0xFF788374),
+    val Border: Color = Color(0xFFDADDD2),
+    val Danger: Color = Color(0xFF934C47),
+    val DangerSoft: Color = Color(0xFFF5E6E2),
+    val Warning: Color = Color(0xFF775C29),
+    val WarningSoft: Color = Color(0xFFF3EAD2),
+    val Success: Color = Color(0xFF3E6246),
+    val SuccessSoft: Color = Color(0xFFE5EFE2),
+    val Info: Color = Color(0xFF3C6470),
+    val InfoSoft: Color = Color(0xFFE6EEF0),
+    val ProcessingDot: Color = Color(0xFFAA821D),
+    val Scrim: Color = Color(0x52222C24),
+) {
     val pageMargin @Composable get() = if (LocalConfiguration.current.screenWidthDp <= 360) 16.dp else 20.dp
-    val Sand = Color(0xFFF5F3EB)
-    val Content = Color(0xFFFFFDF7)
-    val SurfaceMuted = Color(0xFFECECE3)
-    val Hover = Color(0xFFE6E8DE)
-    val Ink = Color(0xFF222C24)
-    val Muted = Color(0xFF5E6B5D)
-    val Moss = Color(0xFF536D58)
-    val MossSoft = Color(0xFFE3EBDD)
-    val MossHover = Color(0xFF465E4B)
-    val MossPressed = Color(0xFF36503D)
-    val Focus = Color(0xFF365B44)
-    val Outline = Color(0xFF788374)
-    val Border = Color(0xFFDADDD2)
-    val Danger = Color(0xFF934C47)
-    val DangerSoft = Color(0xFFF5E6E2)
-    val Warning = Color(0xFF775C29)
-    val WarningSoft = Color(0xFFF3EAD2)
-    val Success = Color(0xFF3E6246)
-    val SuccessSoft = Color(0xFFE5EFE2)
-    val Info = Color(0xFF3C6470)
-    val InfoSoft = Color(0xFFE6EEF0)
 }
 
-private val colors = with(PebbleVisuals) {
-    lightColorScheme(
+internal val dayPalette = PebblePalette()
+internal val nightPalette = PebblePalette(
+    dark = true,
+    Sand = Color(0xFF202520),
+    Content = Color(0xFF292F29),
+    SurfaceMuted = Color(0xFF30382F),
+    Hover = Color(0xFF374438),
+    Ink = Color(0xFFF1F0E5),
+    Muted = Color(0xFFB4C0AE),
+    Moss = Color(0xFFA8C9A8),
+    MossSoft = Color(0xFF334638),
+    MossHover = Color(0xFFBAD8B7),
+    MossPressed = Color(0xFFB0D2AC),
+    Focus = Color(0xFFBCDFBA),
+    Outline = Color(0xFF8EA08B),
+    Border = Color(0xFF414D40),
+    Danger = Color(0xFFF0A69B),
+    DangerSoft = Color(0xFF452F2E),
+    Warning = Color(0xFFE9C574),
+    WarningSoft = Color(0xFF403922),
+    Success = Color(0xFFAACD9B),
+    SuccessSoft = Color(0xFF2F402F),
+    Info = Color(0xFF9AC9D4),
+    InfoSoft = Color(0xFF293C41),
+    ProcessingDot = Color(0xFFE9C574),
+    Scrim = Color(0x990D120F),
+)
+private val LocalPebblePalette = staticCompositionLocalOf { dayPalette }
+val PebbleVisuals: PebblePalette
+    @Composable @ReadOnlyComposable get() = LocalPebblePalette.current
+
+private fun PebblePalette.materialColors(): ColorScheme =
+    (if (dark) darkColorScheme() else lightColorScheme()).copy(
         primary = Moss, onPrimary = Content, primaryContainer = MossSoft, onPrimaryContainer = MossPressed,
         secondary = Muted, onSecondary = Content, secondaryContainer = SurfaceMuted, onSecondaryContainer = Ink,
-        tertiary = Color(0xFF6E5D40), onTertiary = Content, tertiaryContainer = Color(0xFFE5DDC4), onTertiaryContainer = Color(0xFF6E5D40),
+        tertiary = Warning, onTertiary = Content, tertiaryContainer = WarningSoft, onTertiaryContainer = Warning,
         background = Sand, onBackground = Ink, surface = Sand, onSurface = Ink,
         surfaceVariant = SurfaceMuted, onSurfaceVariant = Muted, surfaceTint = Moss,
         surfaceBright = Content, surfaceDim = SurfaceMuted, surfaceContainerLowest = Content,
         surfaceContainerLow = Sand, surfaceContainer = Sand, surfaceContainerHigh = Sand, surfaceContainerHighest = SurfaceMuted,
         outline = Outline, outlineVariant = Border, error = Danger, onError = Content,
-        errorContainer = DangerSoft, onErrorContainer = Danger, scrim = Ink,
+        errorContainer = DangerSoft, onErrorContainer = Danger, scrim = Scrim,
         inverseSurface = Ink, inverseOnSurface = Sand, inversePrimary = MossSoft,
     )
-}
 
 @Composable
-fun PebbleComponentTheme(cjk: FontFamily = PebbleWenKai, content: @Composable () -> Unit) {
+fun PebbleComponentTheme(cjk: FontFamily = PebbleWenKai, dark: Boolean = androidx.compose.foundation.isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val typography = remember(cjk) {
         fun type(size: Int, leading: Int, weight: FontWeight = FontWeight.Normal) =
             TextStyle(fontFamily = cjk, fontSize = size.sp, lineHeight = leading.sp,
@@ -69,9 +104,11 @@ fun PebbleComponentTheme(cjk: FontFamily = PebbleWenKai, content: @Composable ()
             labelLarge = type(16,26,medium), labelMedium = type(14,20,medium), labelSmall = type(12,18),
         )
     }
-    val selection = remember { TextSelectionColors(PebbleVisuals.Moss, PebbleVisuals.Moss.copy(alpha = .25f)) }
+    val palette = if (dark) nightPalette else dayPalette
+    val colors = remember(palette) { palette.materialColors() }
+    val selection = remember(palette) { TextSelectionColors(palette.Moss, palette.Moss.copy(alpha = .25f)) }
     MaterialTheme(colorScheme = colors, typography = typography) {
-        CompositionLocalProvider(LocalContentColor provides PebbleVisuals.Ink, LocalTextSelectionColors provides selection) {
+        CompositionLocalProvider(LocalPebblePalette provides palette, LocalContentColor provides palette.Ink, LocalTextSelectionColors provides selection) {
             ProvideTextStyle(typography.bodyLarge, content)
         }
     }

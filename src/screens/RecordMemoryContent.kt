@@ -1186,11 +1186,11 @@ private fun TaskAction.label(): String = when (this) {
     TaskAction.RETRY -> "重试此任务"
 }
 
-internal fun highlightedSource(text: String, range: IntRange): AnnotatedString = buildAnnotatedString {
-    append(text)
-    addStyle(
-        SpanStyle(background = PebbleVisuals.MossSoft, color = PebbleVisuals.Moss, fontWeight = FontWeight.Medium),
-        range.first,
-        range.last + 1,
-    )
+@Composable
+internal fun highlightedSource(text: String, range: IntRange): AnnotatedString {
+    val highlight = SpanStyle(background = PebbleVisuals.MossSoft, color = PebbleVisuals.Moss, fontWeight = FontWeight.Medium)
+    return buildAnnotatedString {
+        append(text)
+        addStyle(highlight, range.first, range.last + 1)
+    }
 }

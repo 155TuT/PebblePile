@@ -3,6 +3,7 @@
 @import url("./theme.css");
 
 .pebblepile-theme .pp-icon {
+  color: light-dark(currentColor, var(--color-dark-primary));
   display: block;
   flex: 0 0 auto;
   width: var(--container-icon);
@@ -38,22 +39,22 @@
   padding: var(--spacing-8) var(--spacing-20);
   border: var(--border-width-hairline) solid transparent;
   border-radius: var(--button-radius);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: light-dark(var(--color-primary), var(--color-primary-soft));
+  color: light-dark(var(--color-on-primary), var(--color-primary));
   box-shadow: var(--shadow-primary);
   font-size: var(--text-base);
   line-height: var(--leading-base);
   text-decoration: none;
 }
 
-.pebblepile-theme .pp-button:hover { background: var(--color-primary-hover); }
+.pebblepile-theme .pp-button:hover { background: light-dark(var(--color-primary-hover), var(--color-primary-soft)); }
 .pebblepile-theme .pp-button:is(:active, [aria-pressed="true"], [data-state="pressed"]) {
-  background: var(--color-primary-pressed);
+  background: light-dark(var(--color-primary-pressed), var(--color-primary-soft));
   box-shadow: var(--shadow-pressed);
 }
 
 .pebblepile-theme .pp-button--secondary {
-  border: var(--border-control);
+  border: 0;
   background: var(--color-control-surface);
   color: var(--color-primary);
   box-shadow: var(--shadow-raised);
@@ -66,11 +67,11 @@
 
 .pebblepile-theme .pp-button--danger,
 .pebblepile-theme .pp-button--danger:hover {
-  background: var(--color-danger);
-  color: var(--color-on-primary);
+  background: light-dark(var(--color-danger), var(--color-danger-soft));
+  color: light-dark(var(--color-on-primary), var(--color-danger));
 }
 .pebblepile-theme .pp-button--danger:is(:active, [aria-pressed="true"], [data-state="pressed"]) {
-  background: var(--color-danger);
+  background: light-dark(var(--color-danger), var(--color-danger-soft));
   box-shadow: inset 3px 3px 6px #00000026, inset -3px -3px 6px #FFFFFF26;
 }
 
@@ -84,7 +85,7 @@
   border: 0;
   border-radius: var(--radius-control);
   background: var(--color-control-surface);
-  color: var(--color-text);
+  color: light-dark(var(--color-text), var(--color-primary));
   box-shadow: var(--shadow-raised);
 }
 .pebblepile-theme .pp-icon-button:hover { background: var(--color-surface-hover); }
@@ -125,7 +126,7 @@
   min-width: 0;
   min-height: var(--input-min-height);
   padding: var(--input-padding);
-  border: var(--border-control);
+  border: 0;
   border-radius: var(--input-radius);
   background: var(--color-control-surface);
   color: var(--color-text);
@@ -139,7 +140,7 @@
   resize: vertical;
 }
 .pebblepile-theme .pp-input::placeholder { color: var(--color-text-secondary); opacity: 1; }
-.pebblepile-theme .pp-input[aria-invalid="true"] { border-color: var(--color-danger); }
+.pebblepile-theme .pp-input[aria-invalid="true"] { border: 1px solid var(--color-danger); }
 .pebblepile-theme .pp-input:disabled {
   background: var(--color-surface-muted);
   color: var(--color-text-disabled);
@@ -254,7 +255,7 @@
   display: flex;
   align-items: center;
   min-height: var(--composer-min-height);
-  border: var(--border-control);
+  border: 0;
   border-radius: var(--radius-toolbar);
   background: var(--color-control-surface);
   box-shadow: var(--shadow-inset);
@@ -281,8 +282,10 @@
   min-height: var(--settings-row-min-height);
   padding: var(--spacing-4) var(--settings-row-inset);
 }
+.pebblepile-theme .pp-settings-row--detailed { align-items: flex-start; padding-block: var(--spacing-8); }
 .pebblepile-theme .pp-settings-row > svg { flex: none; width: var(--container-icon); }
-.pebblepile-theme .pp-settings-row .pp-slider { width: var(--settings-slider-width); margin-inline-start: auto; }
+.pebblepile-theme .pp-settings-row > :nth-child(n+3):last-child { margin-inline-start: auto; }
+.pebblepile-theme .pp-settings-row .pp-slider { box-sizing: border-box; width: var(--settings-rail-width); flex-shrink: 0; padding: 0; }
 .pebblepile-theme .pp-record-drawer { width: var(--record-drawer-width); }
 .pebblepile-theme .pp-note-turn { max-width: var(--record-turn-width); }
 .pebblepile-theme .pp-tag-list {
@@ -337,7 +340,7 @@
   display: grid;
   place-items: center;
   padding: var(--spacing-24) var(--spacing-16);
-  background: rgb(34 44 36 / var(--opacity-scrim));
+  background: var(--color-scrim);
 }
 .pebblepile-theme .pp-overlay[hidden] { display: none; }
 .pebblepile-theme .pp-modal {
@@ -361,7 +364,7 @@
   max-width: var(--dialog-wide-width);
 }
 .pebblepile-theme :is(.pp-modal, .pp-sheet)::backdrop {
-  background: rgb(34 44 36 / var(--opacity-scrim));
+  background: var(--color-scrim);
 }
 .pebblepile-theme .pp-sheet {
   position: fixed;
@@ -449,7 +452,7 @@
   width: var(--container-icon);
   height: var(--container-icon);
   margin: 0;
-  border: var(--border-control);
+  border: 0;
   border-radius: var(--radius-sm);
   background: var(--color-control-surface);
   cursor: inherit;
@@ -481,7 +484,7 @@
   width: 56px;
   height: 32px;
   margin: 0;
-  border: var(--border-control);
+  border: 0;
   overflow: hidden;
   border-radius: var(--radius-full);
   background: var(--color-surface-muted);
@@ -496,13 +499,14 @@
   height: 24px;
   border-radius: var(--radius-full);
   background: var(--color-on-primary);
+  background: light-dark(var(--color-on-primary), var(--color-border-control));
   box-shadow: var(--shadow-primary);
   transition: transform var(--duration-fast) var(--ease-standard);
 }
 .pebblepile-theme .pp-switch__input:checked { background: var(--color-primary-soft); }
 .pebblepile-theme .pp-switch__input:checked::before { transform: translateX(24px); background: var(--color-primary); }
 .pebblepile-theme :is(.pp-switch__input, .pp-choice__input):is(:active, :checked):enabled { box-shadow: var(--shadow-inset); }
-.pebblepile-theme .pp-switch__input:disabled::before { box-shadow: none; }
+.pebblepile-theme .pp-switch__input:disabled::before { box-shadow: var(--shadow-raised); }
 .pebblepile-theme .pp-switch__input:disabled { cursor: not-allowed; opacity: var(--opacity-disabled); }
 
 .pebblepile-theme .pp-segmented {
@@ -525,7 +529,7 @@
 }
 .pebblepile-theme :is(.pp-segmented__item):is([aria-selected="true"], [aria-pressed="true"]) {
   background: var(--color-primary-soft);
-  border: 1px solid var(--color-primary);
+  border: 0;
   color: var(--color-primary);
   box-shadow: var(--shadow-inset);
 }
@@ -553,14 +557,14 @@
   width: 24px;
   height: 32px;
   margin-top: -12px;
-  border: var(--border-control);
+  border: 0;
   border-radius: var(--radius-md);
-  background: var(--color-control-surface);
+  background: var(--color-primary);
   box-shadow: var(--shadow-raised);
 }
 .pebblepile-theme .pp-slider::-moz-range-track { height: 8px; border-radius: var(--radius-full); background: var(--color-surface-muted); }
 .pebblepile-theme .pp-slider::-moz-range-progress { height: 8px; border-radius: var(--radius-full); background: var(--color-primary); }
-.pebblepile-theme .pp-slider::-moz-range-thumb { width: 24px; height: 32px; box-sizing: border-box; border: var(--border-control); border-radius: var(--radius-md); background: var(--color-control-surface); box-shadow: var(--shadow-raised); }
+.pebblepile-theme .pp-slider::-moz-range-thumb { width: 24px; height: 32px; box-sizing: border-box; border: 0; border-radius: var(--radius-md); background: var(--color-primary); box-shadow: var(--shadow-raised); }
 .pebblepile-theme .pp-slider:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .pebblepile-theme .pp-slider:enabled:active::-webkit-slider-thumb { box-shadow: var(--shadow-inset); }
 .pebblepile-theme .pp-slider:enabled:active::-moz-range-thumb { box-shadow: var(--shadow-inset); }
@@ -579,11 +583,11 @@
   box-shadow: none;
 }
 .pebblepile-theme .pp-icon-button--primary:enabled {
-  color: var(--color-on-primary);
-  background: var(--color-primary);
+  color: light-dark(var(--color-on-primary), var(--color-primary));
+  background: light-dark(var(--color-primary), var(--color-primary-soft));
   box-shadow: var(--shadow-primary);
 }
-.pebblepile-theme .pp-icon-button--primary:enabled:active { background: var(--color-primary-pressed); box-shadow: var(--shadow-pressed); }
+.pebblepile-theme .pp-icon-button--primary:enabled:active { background: light-dark(var(--color-primary-pressed), var(--color-primary-soft)); box-shadow: var(--shadow-pressed); }
 .pebblepile-theme .pp-icon-button--plain:enabled:active { background: var(--color-control-surface); box-shadow: var(--shadow-inset); }
 
 /* Latin is a separate text role, including labels, brand text and numbers.

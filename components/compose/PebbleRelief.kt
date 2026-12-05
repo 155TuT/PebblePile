@@ -1,5 +1,6 @@
 package com.pebblepile.android
 
+import androidx.compose.runtime.Composable
 import android.graphics.Bitmap
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
@@ -34,6 +35,10 @@ private val pressed = listOf(Shadow(-3,6,Color(0xFF58765F)), Shadow(3,6,Color(0x
 private val dangerPressed = listOf(Shadow(-3,6,Color.White.copy(alpha=.15f)), Shadow(3,6,Color.Black.copy(alpha=.15f)))
 private val overlay = listOf(Shadow(-4,16,Color.White.copy(alpha=.5f)), Shadow(12,32,Color(0x33222C24)))
 
+private val nightRaised = listOf(Shadow(-2,4,Color(0xFF384238)), Shadow(2,4,Color(0xFF111611)))
+private val nightInset = listOf(Shadow(-3,7,Color(0xFF3F4A3E)), Shadow(3,7,Color(0xFF151B15)))
+private val nightOverlay = listOf(Shadow(-4,16,Color(0x553D4A3E)), Shadow(12,32,Color(0x990C100D)))
+
 /** Keep the face and hit target inside their own paint slot, including when a press removes the shadow. */
 internal fun Modifier.pebbleShadowSpace(): Modifier = clipToBounds().padding(8.dp)
 
@@ -44,18 +49,24 @@ internal fun choiceRelief(enabled: Boolean, selected: Boolean, pressed: Boolean,
 }
 
 /** Render a small software mask (also works on API 26) and stretch only its straight edges and centre. */
+@Composable
 internal fun Modifier.pebbleSurface(
     relief: Relief, radius: Dp = 16.dp, color: Color = PebbleVisuals.Sand, squareBottom: Boolean = false,
-): Modifier = drawWithCache {
+): Modifier {
+    val dark = PebbleVisuals.dark
     val shadows = when (relief) {
-        Relief.Raised -> raised
-        Relief.Inset -> inset
-        Relief.Primary -> primary
-        Relief.Pressed -> pressed
+        Relief.Raised -> if (dark) nightRaised else raised
+        Relief.Inset -> if (dark) nightInset else inset
+        Relief.Primary -> if (dark) nightRaised else primary
+        Relief.Pressed -> if (dark) nightInset else pressed
         Relief.DangerPressed -> dangerPressed
-        Relief.Overlay -> overlay
+        Relief.Overlay -> if (dark) nightOverlay else overlay
         Relief.Flat -> emptyList()
     }
+    return paintSurface(relief, radius, color, squareBottom, shadows)
+}
+
+private fun Modifier.paintSurface(relief: Relief, radius: Dp, color: Color, squareBottom: Boolean, shadows: List<Shadow>): Modifier = drawWithCache {
     val width = size.width.roundToInt()
     val height = size.height.roundToInt()
     val r = minOf(radius.toPx(), width / 2f, height / 2f)
@@ -118,13 +129,16 @@ internal fun Modifier.pebbleSurface(
     }
 }
 
-internal fun Modifier.pebbleFocus(focused: Boolean, radius: Dp = 16.dp): Modifier =
-    if (!focused) this else drawWithCache {
+@Composable
+internal fun Modifier.pebbleFocus(focused: Boolean, radius: Dp = 16.dp): Modifier {
+    val focusColor = PebbleVisuals.Focus
+    return if (!focused) this else drawWithCache {
         val stroke = 2.dp.toPx()
         val offset = 3.dp.toPx() + stroke / 2
         val corner = CornerRadius(radius.toPx() + offset)
         val ring = Size(size.width + offset * 2, size.height + offset * 2)
         onDrawBehind {
-            drawRoundRect(PebbleVisuals.Focus, Offset(-offset, -offset), ring, corner, style = Stroke(stroke))
+            drawRoundRect(focusColor, Offset(-offset, -offset), ring, corner, style = Stroke(stroke))
         }
     }
+}

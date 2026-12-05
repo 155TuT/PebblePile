@@ -484,11 +484,22 @@
       "upstreamUrl": "https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/terminal.svg",
       "upstreamGitBlobSha": "381d2c3ae0e80d69e67596b23ef39417322cbd65"
     },
+    "text-size": {
+      "file": "assets/icons/text-size.svg",
+      "label": "文字大小",
+      "group": "settings",
+      "usage": "调节字号",
+      "requirements": [],
+      "aliases": [],
+      "upstreamFile": "icons/regular/text-size.svg",
+      "upstreamUrl": "https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/text-size.svg",
+      "upstreamGitBlobSha": "72257c895d8f0a857adb1222b5b044ac1b718e16"
+    },
     "appearance": {
       "file": "assets/icons/appearance.svg",
       "label": "外观",
       "group": "settings",
-      "usage": "主题与文字大小设置",
+      "usage": "颜色模式设置",
       "requirements": [],
       "aliases": [
         "palette"

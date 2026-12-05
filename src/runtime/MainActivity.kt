@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.compose.BackHandler
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
@@ -140,13 +142,33 @@ internal fun PebbleClientContent(
     val lifecycle = owner.lifecycle
     val window = (owner as? ComponentActivity)?.window
     val view = LocalView.current
-    DisposableEffect(window, view) {
+    val dark = when (settings.colorMode) {
+        PebbleColorMode.SYSTEM -> isSystemInDarkTheme()
+        PebbleColorMode.LIGHT -> false
+        PebbleColorMode.DARK -> true
+    }
+    DisposableEffect(window, view, dark) {
         val bars = window?.let { WindowCompat.getInsetsController(it, view) }
         val oldStatus = bars?.isAppearanceLightStatusBars
         val oldNavigation = bars?.isAppearanceLightNavigationBars
-        bars?.isAppearanceLightStatusBars = true
-        bars?.isAppearanceLightNavigationBars = true
+        @Suppress("DEPRECATION")
+        val oldColors = window?.let { it.statusBarColor to it.navigationBarColor }
+        if (android.os.Build.VERSION.SDK_INT < 35 && window != null) {
+            val color = (if (dark) nightPalette else dayPalette).Sand.toArgb()
+            @Suppress("DEPRECATION")
+            window.statusBarColor = color
+            @Suppress("DEPRECATION")
+            window.navigationBarColor = color
+        }
+        bars?.isAppearanceLightStatusBars = !dark
+        bars?.isAppearanceLightNavigationBars = !dark
         onDispose {
+            if (android.os.Build.VERSION.SDK_INT < 35 && window != null && oldColors != null) {
+                @Suppress("DEPRECATION")
+                window.statusBarColor = oldColors.first
+                @Suppress("DEPRECATION")
+                window.navigationBarColor = oldColors.second
+            }
             if (oldStatus != null) bars.isAppearanceLightStatusBars = oldStatus
             if (oldNavigation != null) bars.isAppearanceLightNavigationBars = oldNavigation
         }
@@ -169,7 +191,7 @@ internal fun PebbleClientContent(
         onDispose { lifecycle.removeObserver(observer) }
     }
     CompositionLocalProvider(LocalDensity provides adjustedDensity, LocalExternalLaunch provides external) {
-        PebbleComponentTheme {
+        PebbleComponentTheme(dark = dark) {
             key(processSession, launch) {
                 PebbleApp(
                     api = api,

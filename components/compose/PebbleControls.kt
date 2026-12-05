@@ -40,8 +40,9 @@ fun PebbleButton(
     val available = enabled && !busy
     val background = when {
         !available -> PebbleVisuals.SurfaceMuted
-        style == PebbleButtonStyle.Danger -> PebbleVisuals.Danger
+        style == PebbleButtonStyle.Danger -> if (PebbleVisuals.dark) PebbleVisuals.DangerSoft else PebbleVisuals.Danger
         secondary -> if (hovered && !pressed) PebbleVisuals.Hover else PebbleVisuals.Sand
+        PebbleVisuals.dark -> PebbleVisuals.MossSoft
         pressed -> PebbleVisuals.MossPressed
         hovered -> PebbleVisuals.MossHover
         else -> PebbleVisuals.Moss
@@ -54,10 +55,9 @@ fun PebbleButton(
         secondary -> Relief.Raised
         else -> Relief.Primary
     }
-    val ink = when { busy -> PebbleVisuals.Muted; !enabled -> PebbleVisuals.Outline; secondary -> PebbleVisuals.Moss; else -> PebbleVisuals.Content }
+    val ink = when { busy -> PebbleVisuals.Muted; !enabled -> PebbleVisuals.Outline; PebbleVisuals.dark && style == PebbleButtonStyle.Danger -> PebbleVisuals.Danger; secondary || PebbleVisuals.dark -> PebbleVisuals.Moss; else -> PebbleVisuals.Content }
     Box(modifier.pebbleShadowSpace().sizeIn(minWidth = 48.dp, minHeight = 48.dp)
         .pebbleSurface(relief, color = background).pebbleFocus(focused)
-        .then(if (available && secondary) Modifier.border(1.dp, PebbleVisuals.Outline, shape) else Modifier)
         .clip(shape).clickable(interactions, indication = null, enabled = available,
             role = Role.Button, onClick = onClick)
         .then(if (busy) Modifier.semantics { stateDescription = "正在处理" } else Modifier)
@@ -93,6 +93,7 @@ fun PebbleIconButton(
     val primary = style == PebbleIconButtonStyle.Primary
     val background = when {
         !enabled -> PebbleVisuals.SurfaceMuted
+        primary && PebbleVisuals.dark -> PebbleVisuals.MossSoft
         primary && pressed -> PebbleVisuals.MossPressed
         primary -> PebbleVisuals.Moss
         hovered && !pressed -> PebbleVisuals.Hover
@@ -173,7 +174,7 @@ fun PebbleInput(
                 .pebbleSurface(if (enabled) Relief.Inset else Relief.Flat,
                     color = if (enabled) PebbleVisuals.Sand else PebbleVisuals.SurfaceMuted)
                 .pebbleFocus(focused)
-                .border(1.dp, if (errorMessage != null) PebbleVisuals.Danger else PebbleVisuals.Outline, shape)
+                .then(if (errorMessage != null) Modifier.border(1.dp, PebbleVisuals.Danger, shape) else Modifier)
                 .semantics {
                     contentDescription = label
                     if (errorMessage != null) error(errorMessage)
