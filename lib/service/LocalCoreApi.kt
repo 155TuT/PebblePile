@@ -1,6 +1,5 @@
 package com.pebblepile.android.service
 
-import com.pebblepile.android.algorithm.CaptureMetadata
 import com.pebblepile.android.algorithm.NotebookIntelligence
 import com.pebblepile.android.model.Conversation
 import com.pebblepile.android.model.TitleOrigin
@@ -78,7 +77,7 @@ class LocalCoreApi(
     @Volatile private var autoOrganize: Boolean = true,
     private val clock: () -> String = { LocalDateTime.now().format(dateTimeFormat) },
     private val newId: () -> String = { UUID.randomUUID().toString() },
-    private val decorateCreatedRecord: (PebbleRecord, SourceRef) -> PebbleRecord = CaptureMetadata::apply,
+    private val decorateCreatedRecord: (PebbleRecord, SourceRef) -> PebbleRecord = ::organizeNotebookRecord,
     private val onTaskQueued: (CoreTask, Boolean) -> Unit = { _, _ -> },
     private val requiresBackgroundProcessing: (String) -> Boolean = { true },
     private val onTurnSaved: (String, SourceRef) -> Unit = { _, _ -> },

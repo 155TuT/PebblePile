@@ -27,13 +27,15 @@ class NotebookContextTest {
         JSONArray().put(JSONObject().put("message", JSONObject().put("content", content)))).toString()
 
     @Test fun materialHasABudgetAndCannotCreateNewMessageRoles() {
-        val note = "第一段\n".plus("📖".repeat(4700)).plus("结尾")
+        val withinLimit = "📖".repeat(4999) + "中间依据" + "书".repeat(4997)
+        assertEquals(withinLimit, NotebookIntelligence.context(withinLimit, null).note)
+        val note = "第一段\n".plus("📖".repeat(12_000)).plus("结尾")
         val input = NotebookIntelligence.context(note, ConditionSetting("条件".repeat(300), "owner", 2))
         assertTrue(input.note.startsWith("第一段"))
         assertTrue(input.note.endsWith("结尾"))
         assertTrue(input.note.contains("中段略"))
         assertFalse(input.note.contains('\uFFFD'))
-        assertTrue(input.note.codePointCount(0, input.note.length) <= 4096)
+        assertTrue(input.note.codePointCount(0, input.note.length) <= 10_000)
         assertEquals(512, input.condition!!.length)
         val messages = NoteHttpClient.payload("chosen-model", input).getJSONArray("messages")
         assertEquals(2, messages.length())
@@ -49,6 +51,63 @@ class NotebookContextTest {
         assertEquals("纯文字回应", NoteHttpClient.parse(response("纯文字回应")).text)
         assertThrows(ModelRequestException::class.java) { NoteHttpClient.parse("""{"error":"private server detail"}""") }
         assertThrows(ModelRequestException::class.java) { NoteHttpClient.parse("""{"choices":[{"message":{"content":null}}]}""") }
+    }
+
+    @Test fun profileJsonRequiresAnObjectAndReadsRoleSeparatedHistory() {
+        val profile = """{"dimension":"沟通·步骤","scope":"一般","direction":"prefer","basis":"hypothesis"}"""
+        val body = """{"reply":"已记下","tags":[{"name":"把环节写下来","quote":"我列出三个步骤。","profile":$profile},{"name":"步骤","quote":"三个步骤","profile":"broken"}]}"""
+        val result = NoteHttpClient.parse(response(body))
+        assertEquals("hypothesis", result.tags.single().profile?.basis)
+        val source = com.pebblepile.android.model.SourceRef("s", 1)
+        val input = NoteContext("note", null, listOf(HistoryEntry("n", source, "2026-12-05", "quoted", listOf("流程"), "manual", listOf("流程"))))
+        val data = JSONObject(NoteHttpClient.payload("model", input).getJSONArray("messages").getJSONObject(1).getString("content"))
+        assertEquals("quoted", data.getJSONArray("history").getJSONObject(0).getString("text"))
+        assertEquals("流程", data.getJSONArray("history").getJSONObject(0).getJSONArray("confirmed_topics").getString(0))
+        assertEquals(0, data.getJSONArray("profile").length())
+    }
+
+    @Test fun mechanismWireFormatSeparatesTentativeCardsAndRejectsMalformedReferences() {
+        val oldSource = com.pebblepile.android.model.SourceRef("early", 4)
+        val why = "可能在意验证成本"
+        val fields = """"dimension":"检查习惯","scope":"一般","direction":"prefer","basis":"hypothesis","mechanism":"$why","alternative":"可能恰好有余料""""
+        val link = """{"source":{"id":"early","version":4},"quote":"我试了三张样纸。"}"""
+        fun decoded(evidence: String): NoteAnswer {
+            val p = """{$fields,"history_evidence":$evidence}"""
+            return NoteHttpClient.parse(response("""{"reply":"回应","tags":[{"name":"先小试","quote":"我选了小瓶。","profile":$p}]}"""))
+        }
+        val claim = decoded("[$link]").tags.single().profile!!
+        assertEquals(why, claim.mechanism)
+        assertEquals(oldSource, claim.historyEvidence!!.single().source)
+        assertTrue(decoded("""[{"source":{"id":"early","version":"4"},"quote":"我试了三张样纸。"}]""").tags.isEmpty())
+        val card = ProfileSignal(claim.dimension, claim.scope, claim.direction, "或许先小试", "待核实线索", 20,
+            listOf(ProfileQuote(oldSource, "我试了三张样纸。")), listOf(oldSource), why, claim.alternative)
+        val data = JSONObject(NoteHttpClient.payload("chosen", NoteContext("下一次", null, tentative = listOf(card)))
+            .getJSONArray("messages").getJSONObject(1).getString("content"))
+        assertEquals(0, data.getJSONArray("profile").length())
+        val weak = data.getJSONArray("tentative").getJSONObject(0)
+        assertEquals(why, weak.getString("mechanism"))
+        assertEquals("待核实线索", weak.getString("status"))
+        assertEquals(4, weak.getJSONArray("evidence").getJSONObject(0).getJSONObject("source").getInt("version"))
+    }
+
+    @Test fun aSingleUnambiguousSiblingEvidenceArrayIsNormalizedAndParsedPerItem() {
+        val ref = JSONObject().put("source", JSONObject().put("id","folio").put("version",3)).put("quote","我把线头绾了起来。")
+        val invalid = JSONObject().put("source", JSONObject().put("id","other").put("version","3")).put("quote","我绾了线。")
+        val links = JSONArray().put(invalid).put(ref)
+        fun decode(nested: Boolean, sibling: Boolean, mechanism: Boolean = true): List<SuggestedTag> {
+            val profile = JSONObject().put("dimension","线装工序").put("scope","一般")
+                .put("direction","prefer").put("basis","hypothesis")
+            if (mechanism) profile.put("mechanism","可能倾向先整理原料再装订")
+            val tag = JSONObject().put("name","备料").put("quote","我换了线。").put("profile",profile)
+            if (nested) profile.put("history_evidence", links)
+            if (sibling) tag.put("history_evidence", links)
+            return NoteHttpClient.parse(response(JSONObject().put("reply","收到").put("tags",JSONArray().put(tag)).toString())).tags
+        }
+        val expected = com.pebblepile.android.model.SourceRef("folio",3)
+        assertEquals(expected, decode(true,false).single().profile!!.historyEvidence!!.single().source)
+        assertEquals(expected, decode(false,true).single().profile!!.historyEvidence!!.single().source)
+        assertTrue(decode(true,true).isEmpty())
+        assertTrue(decode(false,true,mechanism = false).isEmpty())
     }
 
     @Test fun httpsAdapterWritesTheSelectedModelAndNeverFollowsRedirectsWithTheKey() {

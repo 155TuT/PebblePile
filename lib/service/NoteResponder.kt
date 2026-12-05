@@ -14,6 +14,7 @@ import com.pebblepile.android.model.CoreTask
 import com.pebblepile.android.model.TaskKind
 import com.pebblepile.android.model.TurnProcessing
 import com.pebblepile.android.repository.CoreWriter
+import com.pebblepile.android.repository.CoreReader
 import com.pebblepile.android.repository.CoreRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,8 @@ import java.io.IOException
 
 internal interface NotebookModel {
     val model: String
+    val includeHistory: Boolean get() = false
+    val includeTentative: Boolean get() = false
     fun complete(context: NoteContext): NoteAnswer
     fun title(note: String): String? = null
     /** The Android connection holds its configuration lock through this short local commit. */
@@ -66,9 +69,11 @@ internal class NoteResponder(
             true
         }
         fun failure(message: String, memory: Boolean): String {
-            update { it.copy(processing = it.processing!!.let { stage ->
+            update { note ->
+                val local = if (memory) note else organizeNotebookRecord(note, source)
+                local.copy(processing = note.processing!!.let { stage ->
                 if (memory) stage.copy(memory = MemoryStage.FAILED, error = message)
-                else stage.copy(response = ResponseStage.FAILED, error = message)
+                else stage.copy(response = ResponseStage.FAILED, memory = MemoryStage.WRITTEN, error = message)
             }) }
             return message
         }
@@ -82,25 +87,40 @@ internal class NoteResponder(
                     if (!update { it.copy(processing = it.processing!!.copy(response = ResponseStage.LOCAL_ONLY, error = null)) }) return null
                 } else {
                     if (!update { it.copy(processing = it.processing!!.copy(response = ResponseStage.SENDING, memory = MemoryStage.WAITING, error = null)) }) return null
-                    val condition = repository.read { it.futureCondition }
-                    val answer = client.complete(NotebookIntelligence.context(record.rawText, condition))
+                    val (condition, prior) = repository.read { reader ->
+                        reader.futureCondition to earlierNotes(reader, record.id, client.includeHistory)
+                    }
+                    val text = if (client.includeHistory) record.rawText else originalSendRange(record.rawText)
+                    fun contextFor(note: PebbleRecord, notes: List<PebbleRecord>): NoteContext {
+                        val context = NotebookIntelligence.context(text, condition, notes, captureMethod = note.captureMethod,
+                            asOf = note.capturedAt, currentConversationId = note.conversationId)
+                        if (client.includeTentative) return context
+                        return context.copy(tentative = emptyList(), profile = context.profile.map { signal ->
+                            if (signal.mechanism == null) signal else signal.copy(mechanism = null, alternative = null,
+                                evidence = signal.evidence.take(1))
+                        })
+                    }
+                    val input = contextFor(record, prior)
+                    val answer = client.complete(input)
                     if (answer.text.isBlank()) return failure("模型返回了空回应，可以重试", false)
                     val reply = NoteReply(NotebookIntelligence.head(answer.text.trim(), 10_000), client.model, source,
-                        NotebookIntelligence.PROMPT_VERSION, NotebookIntelligence.groundedTags(record.id, source, record.rawText, client.model, answer),
-                        condition?.recordId, condition?.revision)
+                        NotebookIntelligence.PROMPT_VERSION, NotebookIntelligence.groundedTags(record.id, source, record.rawText,
+                            client.model, answer, record.captureMethod, input, prior).filter { it.sourceQuote in input.note },
+                        condition?.recordId, condition?.revision, input.usedSources)
                     var published = false
                     client.ifCurrent {
                         repository.write { tx ->
                             val current = tx.record(record.id) ?: return@write
                             if (current.bodySource != record.bodySource || current.rawText != record.rawText ||
-                                tx.sources(record.id).none { it.ref == source } || tx.futureCondition != condition) return@write
+                                tx.sources(record.id).none { it.ref == source } || tx.futureCondition != condition ||
+                                contextFor(current, earlierNotes(tx, current.id, client.includeHistory)) != input) return@write
                             tx.putRecord(current.copy(processing = current.processing!!.copy(response = ResponseStage.RECEIVED, memory = MemoryStage.WAITING)))
                             tx.putNoteReply(current.id, reply)
                             tx.advanceRevision()
                             published = true
                         }
                     }
-                    if (!published) return failure("原文、长期条件或模型接入已更新，可以重新回应", false)
+                    if (!published) return failure("笔记、画像依据或模型接入已更新，可以重新回应", false)
                 }
             } else if (record.responseStage == ResponseStage.FAILED) return record.processingError
             memoryPhase = true
@@ -119,10 +139,7 @@ internal class NoteResponder(
                         }
                     }
                 }) { note ->
-                    val metadata = CaptureMetadata.apply(note, source)
-                    val fresh = metadata.tags.filter { candidate -> note.tags.none { it.id == candidate.id || it.name == candidate.name } }
-                    note.copy(people = metadata.people, tags = note.tags + fresh,
-                        processing = note.processing!!.copy(memory = MemoryStage.WRITTEN, error = null))
+                    organizeNotebookRecord(note, source).copy(processing = note.processing!!.copy(memory = MemoryStage.WRITTEN, error = null))
                 }) return null
                 queued?.let(onTaskQueued)
             }
@@ -139,6 +156,18 @@ internal class NoteResponder(
         return null
     }
 
+    private fun earlierNotes(reader: CoreReader, recordId: String, includeHistory: Boolean): List<PebbleRecord> {
+        if (!includeHistory) return emptyList()
+        val detached = reader.detachedSources(recordId)
+        return reader.records().takeWhile { it.id != recordId }.filter {
+            it.bodySource != null && it.bodySource !in detached && it.rawText.isNotBlank() && it.captureMethod in PERSONAL_CAPTURES
+        }
+    }
+
+    private companion object {
+        val PERSONAL_CAPTURES = setOf("app_home_record", "app_home_dialog", "home")
+    }
+
     private fun nameConversation(record: PebbleRecord, source: SourceRef) {
         val eligible = repository.read { tx -> tx.conversation(record.conversationId)?.let {
             it.titleOrigin == TitleOrigin.FIRST_NOTE && it.titleRecordId == record.id && tx.record(record.id)?.modelReply?.source == source
@@ -146,7 +175,7 @@ internal class NoteResponder(
         if (!eligible) return
         try {
             val client = connection() ?: return
-            val title = client.title(NotebookIntelligence.context(record.rawText, null).note)?.lineSequence()
+            val title = client.title(originalSendRange(record.rawText))?.lineSequence()
                 ?.map(String::trim)?.firstOrNull(String::isNotEmpty)?.takeIf { it.none(Char::isISOControl) } ?: return
             client.ifCurrent {
                 repository.write { tx ->
@@ -164,6 +193,29 @@ internal class NoteResponder(
             // The saved first line already names the conversation. A later retry can refine it.
         }
     }
+
+    /** The naming endpoint and older connection grants retain their original per-note range. */
+    private fun originalSendRange(raw: String): String {
+        if (raw.codePointCount(0, raw.length) <= 4096) return raw
+        return raw.substring(0, raw.offsetByCodePoints(0, 3072)) + "\n[…中段略…]\n" +
+            raw.substring(raw.offsetByCodePoints(raw.length, -1000))
+    }
+}
+
+internal fun organizeNotebookRecord(note: PebbleRecord, source: SourceRef): PebbleRecord {
+    val topics = CaptureMetadata.apply(note, source)
+    val tags = note.tags.toMutableList()
+    val candidates = note.modelReply?.tags.orEmpty() + topics.tags + NotebookIntelligence.localProfileTags(note, source)
+    for (candidate in candidates) {
+        val duplicate = tags.any { kept ->
+            kept.id == candidate.id || (kept.sourceRef == candidate.sourceRef &&
+                if (candidate.profile == null) kept.profile == null && kept.name == candidate.name
+                else kept.profile?.dimension == candidate.profile.dimension && kept.profile.scope == candidate.profile.scope &&
+                    kept.name == candidate.name)
+        }
+        if (!duplicate) tags.add(candidate)
+    }
+    return note.copy(people = topics.people, tags = tags)
 }
 
 internal class ModelRequestException(message: String) : Exception(message)

@@ -4,6 +4,10 @@ import com.pebblepile.android.algorithm.NoteAnswer
 import com.pebblepile.android.algorithm.NoteContext
 import com.pebblepile.android.algorithm.NotebookIntelligence
 import com.pebblepile.android.algorithm.SuggestedTag
+import com.pebblepile.android.algorithm.ProfileSignal
+import com.pebblepile.android.model.ProfileClaim
+import com.pebblepile.android.model.ClaimEvidence
+import com.pebblepile.android.model.SourceRef
 import com.pebblepile.android.service.ModelRequestException
 import org.json.JSONArray
 import org.json.JSONException
@@ -13,7 +17,25 @@ import javax.net.ssl.HttpsURLConnection
 
 internal object NoteHttpClient {
     internal fun payload(model: String, context: NoteContext): JSONObject {
-        val material = JSONObject().put("note", context.note).put("confirmed_condition", context.condition ?: JSONObject.NULL)
+        fun ref(source: SourceRef) = JSONObject().put("id", source.sourceId).put("version", source.sourceVersion)
+        val history = JSONArray()
+        for (e in context.history) history.put(JSONObject().put("record", e.id).put("source", ref(e.source))
+            .put("date", e.date).put("origin", e.origin).put("text", e.text).put("topics", JSONArray(e.topics))
+            .put("confirmed_topics", JSONArray(e.confirmedTopics)))
+        fun cards(signals: List<ProfileSignal>): JSONArray {
+            val result = JSONArray()
+            for (p in signals) {
+                val evidence = JSONArray()
+                for (e in p.evidence) evidence.put(JSONObject().put("source", ref(e.source)).put("quote", e.quote))
+                result.put(JSONObject().put("name", p.name).put("dimension", p.dimension).put("scope", p.scope)
+                    .put("direction", p.direction).put("status", p.status).put("score", p.score).put("evidence", evidence)
+                    .put("mechanism", p.mechanism).put("alternative", p.alternative))
+            }
+            return result
+        }
+        val material = JSONObject().put("note", context.note).put("origin", context.captureMethod)
+            .put("confirmed_condition", context.condition ?: JSONObject.NULL).put("history", history).put("profile", cards(context.profile))
+        if (context.tentative.isNotEmpty()) material.put("tentative", cards(context.tentative))
         return messages(model, NotebookIntelligence.SYSTEM_PROMPT, material)
     }
 
@@ -87,11 +109,44 @@ internal object NoteHttpClient {
                     val tag = tags?.optJSONObject(i) ?: continue
                     val name = tag.opt("name") as? String ?: continue
                     val quote = tag.opt("quote") as? String ?: continue
-                    add(SuggestedTag(name, quote))
+                    if (tag.has("history_evidence") && !tag.has("profile")) continue
+                    val profile = if (tag.has("profile")) {
+                        val p = tag.optJSONObject("profile") ?: continue
+                        parseProfile(p, tag) ?: continue
+                    } else null
+                    add(SuggestedTag(name, quote, profile))
                 }
             })
         } catch (_: JSONException) {
             throw ModelRequestException("模型服务返回的格式无法读取，请核对接口")
         }
+    }
+
+    private fun parseProfile(p: JSONObject, tag: JSONObject): ProfileClaim? {
+        val mechanism = if (p.isNull("mechanism")) null else p.opt("mechanism") as? String ?: return null
+        val alternative = if (p.isNull("alternative")) null else p.opt("alternative") as? String ?: return null
+        if (tag.has("history_evidence") && (p.has("history_evidence") || mechanism.isNullOrBlank())) return null
+        val container = if (tag.has("history_evidence")) tag else p
+        val refs = if (container.isNull("history_evidence")) null else {
+            val arr = container.optJSONArray("history_evidence") ?: return null
+            if (arr.length() !in 1..3) return null
+            (0 until arr.length()).mapNotNull { i -> parseEvidence(arr.optJSONObject(i)) }.ifEmpty { return null }
+        }
+        return ProfileClaim(p.opt("dimension") as? String ?: return null, p.opt("scope") as? String ?: return null,
+            p.opt("direction") as? String ?: return null, p.opt("basis") as? String ?: return null,
+            mechanism, alternative, refs)
+    }
+
+    private fun parseEvidence(item: JSONObject?): ClaimEvidence? {
+        val source = item?.optJSONObject("source") ?: return null
+        val id = source.opt("id") as? String ?: return null
+        val version = when (val number = source.opt("version")) {
+            is Int -> number.toLong()
+            is Long -> number
+            else -> return null
+        }
+        if (id.isBlank() || version < 1) return null
+        val quote = item.opt("quote") as? String ?: return null
+        return ClaimEvidence(SourceRef(id, version), quote)
     }
 }
