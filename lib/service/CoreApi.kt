@@ -59,6 +59,10 @@ interface CoreApi {
     ): ApiReceipt
     suspend fun getRecord(recordId: String): PebbleRecord?
     suspend fun reviseTags(recordId: String, baseRevision: Long, tagId: String, operationId: String): ApiReceipt
+    suspend fun saveProfileTag(
+        recordId: String, source: SourceRef, tagId: String?, name: String, quote: String,
+        dimension: String, scope: String, direction: String, baseRevision: Long, operationId: String,
+    ): ApiReceipt
     suspend fun reviseTag(
         recordId: String,
         baseRevision: Long,

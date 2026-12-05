@@ -125,7 +125,11 @@ internal fun NoteTurn(
                 .clickable(interactions, indication = null, role = Role.Button, onClickLabel = label) { expanded = !expanded }
                 .semantics { stateDescription = if (expanded) "已展开" else "已折叠" },
                 horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                PebbleText("记忆 · $status", style = MaterialTheme.typography.labelMedium,
+                val pending = record.tags.count {
+                    it.profile != null && !it.excluded && it.reviewState != TagReviewState.CONFIRMED
+                }
+                val review = if (pending == 0) "" else " · ${pending} 条画像待核对"
+                PebbleText("记忆 · $status$review", style = MaterialTheme.typography.labelMedium,
                     color = if (record.memoryStage == MemoryStage.FAILED) PebbleVisuals.Danger else PebbleVisuals.Muted)
                 PebbleIcon(if (expanded) PebbleGlyph.ChevronDown else PebbleGlyph.ChevronRight)
             }

@@ -18,6 +18,8 @@ import com.pebblepile.android.model.DeletionResult
 import com.pebblepile.android.model.ItemStatus
 import com.pebblepile.android.model.OutcomeItem
 import com.pebblepile.android.model.PebbleRecord
+import com.pebblepile.android.model.ProfileClaim
+import com.pebblepile.android.model.RecordTag
 import com.pebblepile.android.model.SourceRef
 import com.pebblepile.android.model.TagAction
 import com.pebblepile.android.model.TagReviewState
@@ -381,6 +383,35 @@ class LocalCoreApi(
 
     override suspend fun reviseTags(recordId: String, baseRevision: Long, tagId: String, operationId: String): ApiReceipt =
         reviseTag(recordId, baseRevision, tagId, TagAction.EXCLUDE, null, operationId)
+
+    override suspend fun saveProfileTag(
+        recordId: String, source: SourceRef, tagId: String?, name: String, quote: String,
+        dimension: String, scope: String, direction: String, baseRevision: Long, operationId: String,
+    ): ApiReceipt = changeRecord(recordId, baseRevision, operationId, "save_profile_tag", source.sourceId,
+        source.sourceVersion.toString(), tagId.orEmpty(), name, quote, dimension, scope, direction) { tx, record ->
+        val statement = name.trim()
+        val concept = dimension.trim()
+        val applies = scope.trim().ifEmpty { "一般" }
+        val excerpt = quote.trim()
+        fun valid(value: String, limit: Int) = value.isNotEmpty() && value.none(Char::isISOControl) &&
+            value.codePointCount(0, value.length) <= limit
+        if (!valid(statement, 80) || !valid(concept, 32) || !valid(applies, 48) ||
+            direction !in setOf("prefer", "avoid", "neutral")) return@changeRecord invalid("请核对判断、维度、条件和方向")
+        if (source != record.bodySource || excerpt.isEmpty() || excerpt.codePointCount(0, excerpt.length) > 200 ||
+            tx.sources(recordId).none { it.recordId == recordId && it.ref == source && it.text.contains(excerpt) }) {
+            return@changeRecord invalid("请从本条当前版本选择不超过 200 字的原话")
+        }
+        val prior = tagId?.let { id -> record.tags.find { it.id == id } }
+        if (tagId != null && (prior?.profile == null || prior.sourceRef != source)) return@changeRecord invalid("画像或来源版本已更新")
+        val tag = RecordTag(tagId ?: "$recordId:manual:${newId()}", statement, excerpt, "user-profile-1",
+            reviewState = TagReviewState.CONFIRMED, sourceRef = source, userReviewed = true,
+            profile = ProfileClaim(concept, applies, direction, if (direction == "neutral") "withdrawal" else "explicit"))
+        val updated = record.copy(revision = record.revision + 1,
+            tags = if (prior == null) record.tags + tag else record.tags.map { if (it.id == tag.id) tag else it })
+        tx.invalidateProfileReaders(source)
+        tx.putRecord(updated)
+        saved(updated, "画像判断已确认")
+    }
 
     override suspend fun reviseTag(
         recordId: String,

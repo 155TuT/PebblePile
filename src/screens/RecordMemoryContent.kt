@@ -39,6 +39,7 @@ import com.pebblepile.android.model.EvidenceItem
 import com.pebblepile.android.model.ItemStatus
 import com.pebblepile.android.model.PebbleRecord
 import com.pebblepile.android.model.RecordTag
+import com.pebblepile.android.model.SourceRef
 import com.pebblepile.android.model.TagAction
 import com.pebblepile.android.model.TagReviewState
 import com.pebblepile.android.model.TaskAction
@@ -135,6 +136,10 @@ internal fun RecordMemoryContent(
     var evidenceId by rememberSaveable(recordId) { mutableStateOf<String?>(null) }
     var selectedTagId by rememberSaveable(recordId) { mutableStateOf<String?>(null) }
     var modifyingTagId by rememberSaveable(recordId) { mutableStateOf<String?>(null) }
+    var profileSourceId by rememberSaveable(recordId) { mutableStateOf<String?>(null) }
+    var profileVersion by rememberSaveable(recordId) { mutableLongStateOf(0L) }
+    var profileRevision by rememberSaveable(recordId) { mutableLongStateOf(0L) }
+    var profileEditId by rememberSaveable(recordId) { mutableStateOf<String?>(null) }
     var editFailure by remember(recordId) { mutableStateOf<String?>(null) }
     var modifiedTagName by rememberSaveable(recordId) { mutableStateOf("") }
     var notice by remember(recordId) { mutableStateOf<DetailNotice?>(null) }
@@ -232,6 +237,15 @@ internal fun RecordMemoryContent(
         showGoalEditor = true
     }
 
+    fun openProfile(tag: RecordTag?) {
+        val ref = item.bodySource ?: return
+        profileSourceId = ref.sourceId
+        profileVersion = ref.sourceVersion
+        profileRevision = item.revision
+        profileEditId = tag?.id
+        selectedTagId = null
+    }
+
     fun runTagAction(tag: RecordTag, action: TagAction, name: String? = null) {
         if (busyTagKey != null) return
         val baseRevision = if (action == TagAction.MODIFY) editingRecordRevision else item.revision
@@ -240,10 +254,16 @@ internal fun RecordMemoryContent(
         val operationId = tagOperations[operationKey]
             ?: UUID.randomUUID().toString().also { tagOperations[operationKey] = it }
         scope.launch {
-            val receipt = withContext(Dispatchers.IO) {
-                api.reviseTag(item.id, baseRevision, tag.id, action, name, operationId)
+            val receipt = try {
+                withContext(Dispatchers.IO) { api.reviseTag(item.id, baseRevision, tag.id, action, name, operationId) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                editFailure = "暂时无法保存标签，可以重试。"
+                return@launch
+            } finally {
+                busyTagKey = null
             }
-            busyTagKey = null
             when {
                 receipt.success -> {
                     tagOperations.remove(operationKey)
@@ -368,16 +388,36 @@ internal fun RecordMemoryContent(
             }
         }
 
-        if (item.tags.isNotEmpty()) {
+        val (profileTags, topicTags) = item.tags.partition { it.profile != null }
+        if (item.bodySource != null || profileTags.isNotEmpty()) {
             Spacer(Modifier.height(20.dp))
-            SectionTitle("标签与依据")
+            SectionTitle("对我的判断")
+            PebbleCard {
+                if (profileTags.isNotEmpty()) PebbleTagGroup {
+                    profileTags.forEach { tag ->
+                        val label = when {
+                            tag.excluded -> "${tag.name} · 已排除"
+                            tag.reviewState == TagReviewState.CONFIRMED -> "${tag.name} · 已确认"
+                            else -> tag.name
+                        }
+                        PebbleTag(label = label, modifier = Modifier.testTag("record_tag_${tag.id}"),
+                            needsReview = !tag.excluded && tag.reviewState != TagReviewState.CONFIRMED,
+                            onClick = { selectedTagId = tag.id; editFailure = null })
+                    }
+                }
+                if (item.bodySource != null) PebbleLink("补充画像判断", { openProfile(null) })
+            }
+        }
+        if (topicTags.isNotEmpty()) {
+            Spacer(Modifier.height(20.dp))
+            SectionTitle("笔记主题")
             PebbleCard {
                 PebbleTagGroup {
-                    item.tags.forEach { tag ->
+                    topicTags.forEach { tag ->
                         PebbleTag(
                             label = if (tag.excluded) "${tag.name} · 已排除" else tag.name,
                             modifier = Modifier.testTag("record_tag_${tag.id}"),
-                            needsReview = tag.reviewState == TagReviewState.NEEDS_REVIEW,
+                            needsReview = !tag.excluded && tag.reviewState == TagReviewState.NEEDS_REVIEW,
                             onClick = {
                                 selectedTagId = tag.id
                                 editFailure = null
@@ -611,42 +651,44 @@ internal fun RecordMemoryContent(
     val selectedTag = item.tags.firstOrNull { it.id == selectedTagId }
     if (selectedTag != null && modifyingTagId == null && conflict == null) {
         val ref = selectedTag.sourceRef
-        var source by remember(recordId, ref) { mutableStateOf<CapturedSource?>(null) }
-        var resolving by remember(recordId, ref) { mutableStateOf(ref != null) }
-        LaunchedEffect(recordId, ref) {
-            if (ref != null) {
-                source = withContext(Dispatchers.IO) { api.getRecordDetail(recordId, ref)?.sources?.singleOrNull { it.ref == ref } }
-                resolving = false
-            }
-        }
-        PebbleSheet("标签依据", onDismiss = { if (busyTagKey == null) selectedTagId = null }) {
-            PebbleText(selectedTag.name, style = MaterialTheme.typography.titleMedium)
-            PebbleText("${selectedTag.reviewState.label} · 标签算法 ${selectedTag.algorithmVersion}", color = PebbleVisuals.Muted)
-            when {
-                resolving -> PebbleText("正在读取来源版本")
-                ref == null -> PebbleText("这条旧标签尚待核对来源版本", color = PebbleVisuals.Muted)
-                source?.text?.contains(selectedTag.sourceQuote) == true && selectedTag.sourceQuote.isNotEmpty() ->
-                    PebbleQuote(selectedTag.sourceQuote, source = "原话版本 v${ref.sourceVersion} · ${ref.sourceId}")
-                else -> PebbleText("来源版本已失效或引文已变更", color = PebbleVisuals.Warning)
-            }
+        val profile = selectedTag.profile
+        TagReviewSheet(api, recordId, item.bodySource, selectedTag,
+            onDismiss = { if (busyTagKey == null) selectedTagId = null }) { evidenceValid ->
             editFailure?.let { PebbleFeedback(PebbleFeedbackState.FAILED, detail = it) }
             val enabled = busyTagKey == null
+            val canConfirm = enabled && (profile == null || evidenceValid)
             PebbleTagGroup {
                 if (selectedTag.excluded) {
-                    PebbleLink("恢复", { runTagAction(selectedTag, TagAction.CONFIRM) }, enabled = enabled)
+                    PebbleLink("恢复", { runTagAction(selectedTag, TagAction.CONFIRM) }, enabled = canConfirm)
                 } else {
-                    PebbleLink("确认", { runTagAction(selectedTag, TagAction.CONFIRM) }, enabled = enabled)
+                    if (selectedTag.reviewState != TagReviewState.CONFIRMED) {
+                        PebbleLink("确认", { runTagAction(selectedTag, TagAction.CONFIRM) }, enabled = canConfirm)
+                    }
                     PebbleLink("修改", {
                         editFailure = null
-                        editingRecordRevision = item.revision
-                        modifyingTagId = selectedTag.id
-                        modifiedTagName = selectedTag.name
-                    }, enabled = enabled)
-                    PebbleLink("待核对", { runTagAction(selectedTag, TagAction.REVIEW) }, enabled = enabled)
+                        if (profile != null) openProfile(selectedTag) else {
+                            editingRecordRevision = item.revision
+                            modifyingTagId = selectedTag.id
+                            modifiedTagName = selectedTag.name
+                        }
+                    }, enabled = enabled && (profile == null || ref == item.bodySource))
+                    if (selectedTag.reviewState != TagReviewState.NEEDS_REVIEW) {
+                        PebbleLink("重新核对", { runTagAction(selectedTag, TagAction.REVIEW) }, enabled = enabled)
+                    }
                     PebbleLink("排除", { runTagAction(selectedTag, TagAction.EXCLUDE) }, enabled = enabled)
                 }
             }
         }
+    }
+
+    profileSourceId?.let { id ->
+        ProfileTagEditor(api, item, SourceRef(id, profileVersion), profileRevision, profileEditId,
+            item.tags.firstOrNull { it.id == profileEditId }, onDismiss = { profileSourceId = null },
+            onSaved = { message ->
+                profileSourceId = null
+                notice = DetailNotice(message, PebbleFeedbackState.UPDATED)
+                scope.launch { reload() }
+            })
     }
 
     item.tags.firstOrNull { it.id == modifyingTagId && conflict == null }?.let { tag ->
@@ -1144,7 +1186,7 @@ private fun TaskAction.label(): String = when (this) {
     TaskAction.RETRY -> "重试此任务"
 }
 
-private fun highlightedSource(text: String, range: IntRange): AnnotatedString = buildAnnotatedString {
+internal fun highlightedSource(text: String, range: IntRange): AnnotatedString = buildAnnotatedString {
     append(text)
     addStyle(
         SpanStyle(background = PebbleVisuals.MossSoft, color = PebbleVisuals.Moss, fontWeight = FontWeight.Medium),

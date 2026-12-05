@@ -27,9 +27,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.pebblepile.android.algorithm.ProfileMemory
+import com.pebblepile.android.algorithm.ProfileSignal
 import com.pebblepile.android.model.ConditionSetting
 import com.pebblepile.android.model.ItemStatus
 import com.pebblepile.android.model.PebbleRecord
+import com.pebblepile.android.model.SourceRef
 import com.pebblepile.android.model.TagReviewState
 import com.pebblepile.android.service.CoreApi
 import kotlinx.coroutines.CancellationException
@@ -101,6 +104,8 @@ private data class MemoryOverview(
     val records: List<PebbleRecord>,
     val future: ConditionSetting?,
     val futureConversationId: String?,
+    val signals: List<ProfileSignal>,
+    val sources: Map<SourceRef, PebbleRecord>,
 )
 
 @Composable
@@ -111,8 +116,24 @@ internal fun MemorySettingsScreen(api: CoreApi, onOpenRecord: (String, String) -
         MemoryOverview(
             records.filter { !it.currentGoalCondition.isNullOrBlank() }, future,
             records.find { it.id == future?.recordId }?.conversationId,
+            ProfileMemory.signals(records.asReversed()),
+            records.mapNotNull { record -> record.bodySource?.let { it to record } }.toMap(),
         )
     }) { memory ->
+        memory.signals.forEach { signal ->
+            PebbleCard {
+                PebbleText(signal.name, style = MaterialTheme.typography.titleMedium)
+                PebbleText("${signal.dimension} · ${signal.scope} · ${profileDirectionLabel(signal.direction)}")
+                PebbleText("${signal.status} · 支持分 ${signal.score}/100", color = PebbleVisuals.Muted)
+                signal.evidence.forEach { evidence ->
+                    val record = memory.sources[evidence.source]
+                    if (record != null) PebbleListRow(
+                        label = evidence.quote, detail = "查看原话 v${evidence.source.sourceVersion}",
+                        icon = PebbleGlyph.Sources, onClick = { onOpenRecord(record.conversationId, record.id) },
+                    )
+                }
+            }
+        }
         memory.future?.let { preference ->
             PebbleCard {
                 PebbleListRow("长期条件", detail = preference.text, icon = PebbleGlyph.Memory,
@@ -130,27 +151,29 @@ internal fun MemorySettingsScreen(api: CoreApi, onOpenRecord: (String, String) -
                 )
             }
         }
-        if (memory.future == null && memory.records.isEmpty()) {
-            PebbleText("还没有保存条件。", color = PebbleVisuals.Muted)
+        if (memory.future == null && memory.records.isEmpty() && memory.signals.isEmpty()) {
+            PebbleText("可复用的画像和已保存的条件会显示在这里。", color = PebbleVisuals.Muted)
         }
     }
 }
 
 @Composable
-internal fun TagRulesScreen(api: CoreApi) {
+internal fun TagRulesScreen(api: CoreApi, onOpenRecord: (String, String) -> Unit) {
     SettingsContent(api, load = { api.queryRecords().records }) { records ->
-        val tagged = records.filter { record -> record.tags.any { !it.excluded } }
-        if (tagged.isEmpty()) PebbleText("还没有生效的标签。", color = PebbleVisuals.Muted)
+        val tagged = records.filter { it.tags.isNotEmpty() }
+        if (tagged.isEmpty()) PebbleText("还没有可核对的标签。", color = PebbleVisuals.Muted)
         tagged.forEach { record ->
             PebbleCard {
-                PebbleText(record.title.ifBlank { record.rawText.take(24) }, style = MaterialTheme.typography.titleMedium)
-                record.tags.filterNot { it.excluded }.forEach { tag ->
+                PebbleListRow(record.title.ifBlank { record.rawText.notePreview(24) }, value = "回到原话",
+                    icon = PebbleGlyph.Sources, onClick = { onOpenRecord(record.conversationId, record.id) })
+                record.tags.forEach { tag ->
+                    val state = if (tag.excluded) "已排除" else tag.reviewState.label
                     PebbleTag(
                         label = tag.name,
-                        origin = tag.algorithmVersion,
-                        needsReview = tag.reviewState == TagReviewState.NEEDS_REVIEW,
+                        origin = if (tag.profile == null) "笔记主题" else "画像判断",
+                        needsReview = !tag.excluded && tag.reviewState == TagReviewState.NEEDS_REVIEW,
                     )
-                    PebbleText("${tag.reviewState.label} · ${tag.sourceQuote}", color = PebbleVisuals.Muted)
+                    PebbleText("$state · ${tag.sourceQuote}", color = PebbleVisuals.Muted)
                 }
             }
         }
@@ -196,7 +219,7 @@ private fun <T : Any> SettingsContent(api: CoreApi, load: () -> T, content: @Com
     LaunchedEffect(api, attempt) {
         error = null
         try {
-            value = withContext(Dispatchers.IO) { load() }
+            api.observeLibraryChanges().collect { value = withContext(Dispatchers.IO) { load() } }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

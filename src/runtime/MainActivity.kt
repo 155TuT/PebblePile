@@ -353,7 +353,7 @@ private fun PebbleApp(
                         MemorySettingsScreen(api, ::openConversation)
                     }
                     Page.Rules -> {
-                        TagRulesScreen(api)
+                        TagRulesScreen(api, ::openConversation)
                     }
                     Page.Data -> {
                         DataManagementScreen(api)

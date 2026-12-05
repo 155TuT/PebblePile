@@ -15,6 +15,7 @@ import com.pebblepile.android.model.DeleteRequest
 import com.pebblepile.android.model.DeleteTarget
 import com.pebblepile.android.model.DeleteTargetType
 import com.pebblepile.android.model.TagAction
+import com.pebblepile.android.model.TagReviewState
 import com.pebblepile.android.service.NoteResponder
 import com.pebblepile.android.service.NotebookModel
 import kotlinx.coroutines.runBlocking
@@ -147,6 +148,30 @@ class ProfileTurnContractTest {
         assertTrue(remaining.sources.none { it.ref == first.source })
         assertTrue(remaining.record.tags.none { it.id == tag.id })
         assertFalse(api.exportMemoryMarkdown().contains(reason))
+    }
+
+    @Test fun manualClaimIsBoundToCurrentQuoteAndSurvivesReadThenIsWithdrawnFromNextInput() = runBlocking {
+        val first = api.recordTurn("复习时，我把提醒全关了。", "app_home_record", "one")
+        val id = first.recordId!!
+        val source = first.source!!
+        assertNull(api.requestNoteReply(id))
+        suspend fun save(quote: String, op: String) = api.saveProfileTag(id, source, null, "复习时喜欢减少打扰",
+            quote, "学习环境", "复习", "prefer", first.revision!!, op)
+        assertFalse(save("不存在的原话", "bad").success)
+        val saved = save("把提醒全关了", "manual")
+        assertTrue(saved.success)
+        assertEquals(saved, save("把提醒全关了", "manual"))
+        val reviewed = api.getRecordDetail(id)!!.record.tags.single { it.userReviewed }
+        assertEquals(TagReviewState.CONFIRMED, reviewed.reviewState)
+        assertEquals("学习环境", reviewed.profile!!.dimension)
+        val second = api.recordTurn("明天又要复习。", "app_home_record", "two")
+        assertNull(api.requestNoteReply(second.recordId!!))
+        assertTrue(source in sent.usedSources)
+        assertTrue("复习时喜欢减少打扰" in sent.toString())
+        assertTrue(api.reviseTag(id, saved.revision!!, reviewed.id, TagAction.EXCLUDE, null, "exclude").success)
+        assertNull(api.getRecordDetail(second.recordId!!)!!.record.modelReply)
+        assertNull(api.requestNoteReply(second.recordId!!))
+        assertFalse("复习时喜欢减少打扰" in sent.toString())
     }
 
     @Test fun editDuringCallAndDeletionAfterPublicationRevokeReadersButKeepTheirOwnNotes() = runBlocking {
